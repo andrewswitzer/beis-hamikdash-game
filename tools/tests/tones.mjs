@@ -1,0 +1,23 @@
+// node tones.mjs [level] [part/parts]: every mission of every building, role and day at a humor level (1). Looks through all of its texts, and then watches it
+// done (DAYS=yk,sukkos takes those days, ONLY=purim the missions with that in their name, SECONDS=0 only looks through), for a line of a higher level that still comes through, and for a choice with fewer than two answers.
+import { open } from './play.mjs'; const n = +(process.argv[2] || 1), [part, parts] = (process.argv[3] || '1/1').split('/').map(Number), { b, p } = await open(1100, 760); let bad = 0, seen = 0; const said = new Set(); const no = (...a) => { const t = a.join(' '); if (said.has(t)) return; said.add(t); bad++; console.log('BAD', t.slice(0, 260)); };
+p.on('pageerror', e => no('error', e.message)); await p.evaluate(async n => {
+  __game.stop?.(); const tone = await import('/src/tone/index.js'), { LINES } = await import('/src/tone/lines.js'); __game.day.ui.on.tone(n); const kinds = tone.LEVELS[n - 1].kinds, keys = Object.entries(LINES).filter(([k]) => !kinds.includes(k)).flatMap(([, l]) => Object.keys(l)).filter(t => t.length > 14 && !/\{/.test(t)), shown = window.shown = [];
+  window.funnyIn = t => keys.find(k => t.includes(k) || k.includes('“') && t.includes(k.replace(/[“”]/g, '')));
+  new MutationObserver(l => { for (const m of l) for (const q of m.type === 'characterData' ? [m.target] : m.addedNodes) { const t = q.textContent; if (t && t.length > 14) shown.push(t); } }).observe(document.body, { subtree: true, childList: true, characterData: true });
+}, n);
+const all = []; for (const B of ['mishkan', 'rishon', 'sheini', 'shlishi']) for (const R of ['yisrael', 'levi', 'kohen', 'gadol']) all.push([B, R]);
+let time = +(process.env.SECONDS ?? 80) * 1000, watched = 0, left = 0;
+const days = (await p.evaluate(async () => (await import('/src/data/catalog.js')).DAYS.map(d => d.id))).filter(d => !process.env.DAYS || process.env.DAYS.split(',').includes(d)), had = new Set();
+let turn = 0; for (const D of days) for (const [B, R] of all) {
+  const ids = (await p.evaluate(async ([B, R, D]) => { const C = await import('/src/data/catalog.js'), G = __game, c = G.choice, ui = G.day.ui; G.day.on.home(); if (c.building.id !== B) ui.on.pick('building', C.BUILDINGS.find(b => b.id === B)); if (c.role.id !== R) ui.on.pick('role', C.ROLES.find(b => b.id === R)); if (c.day.id !== D) ui.on.pick('day', C.DAYS.find(b => b.id === D)); return [...new Set(C.missionsFor(c).map(m => m.id))]; }, [B, R, D])).filter(id => !had.has(id) && had.add(id));
+  for (const id of ids) {
+    if (process.env.ONLY && !id.includes(process.env.ONLY) || turn++ % parts !== part - 1) continue;
+    const r = await p.evaluate(async id => { const C = await import('/src/data/catalog.js'), { T } = await import('/src/engine/lang.js'), d = C.make(id, 5), out = []; if (!d?.steps) return out; const done = new Set();
+      const walk = (o, at, deep) => { if (typeof o === 'string') { const f = window.funnyIn(T(o)); if (f) out.push(`${id} ${at}: ${T(o)}`); } else if (o && typeof o === 'object' && deep < 9 && !done.has(o) && !o.isObject3D) { done.add(o); for (const k in o) { if (['src', 'introSrc', 'mark'].includes(k)) continue; walk(o[k], `${at}.${k}`, deep + 1); } } }; walk(d, '', 0);
+      for (const s of d.steps) if (s.choices?.length > 1) { const l = s.choices.filter(c => T(c.text)); if (l.length < 2 || !l.some(c => c.id === null)) out.push(`${id}/${s.id} has too few answers`); } return out; }, id); seen++; r.forEach(t => no(t));
+    if (time <= 0) { left++; continue; } const t0 = Date.now();
+    const v = await p.evaluate(async id => { const G = __game; shown.length = 0; try { G.day.on.play(G.make(id, 5), true); } catch (e) { return ['starting: ' + e.message]; } [...document.querySelectorAll('#sheet button')].find(q => q.textContent === 'Begin' || q.classList.contains('go'))?.click(); const m = G.mission(); if (!m?.step) return ['did not start']; G.auto.start(); G.auto.speed = 16; for (let i = 0, t = performance.now(); i < 9000 && m.step && performance.now() - t < 6000; i++) { G.run(1 / 60, 1e9); if (i % 400 === 0) await new Promise(r => setTimeout(r)); } await new Promise(r => setTimeout(r, 30)); return shown.filter(t => funnyIn(t)).map(t => 'on the screen: ' + t).concat(m.step ? ['~' + m.i + '/' + m.def.steps.length] : []); }, id).catch(e => [e.message]); watched++; time -= Date.now() - t0; v.forEach(t => t[0] === '~' ? console.log('   not finished', B, id, t) : no(id, t));
+  }
+}
+console.log(`level ${n}: ${seen} missions looked through, ${watched} watched, ${left} not watched for lack of time, ${bad} problems`); await b.close(); process.exit(bad ? 1 : 0);
