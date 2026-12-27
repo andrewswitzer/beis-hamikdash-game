@@ -45,3 +45,4 @@ export { default as living } from './living/index.js';
 export { default as levels } from './levels/index.js';
 export { default as roam } from './roam/index.js';
 export { default as sources } from './sources/index.js';
+export { default as now } from './now/index.js'; // after the others, so that a key of theirs comes first

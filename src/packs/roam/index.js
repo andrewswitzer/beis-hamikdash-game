@@ -1,5 +1,5 @@
 // Between one activity and the next the player walks around freely, in the same place and at the same hour. People stand waiting, each with something to do, and he goes up to the one he wants.
-// A list inside the game (Y) holds everything that he can do there, and there he can also become somebody else.
+// A list inside the game (from the button "What do I do now?", Y, in src/packs/now/) holds everything that he can do there, and there he can also become somebody else.
 import * as THREE from '../../../vendor/three.module.min.js';
 import { MISSIONS, missionsFor } from '../../data/catalog.js';
 import { store } from '../../profiles/store.js';
@@ -74,7 +74,7 @@ const system = {
     w.on('zone', ({ id }) => { if (!washed(w) || !outside(id)) return; s.washed = s.washed.filter(r => r !== w.choice.role.id); if (roaming(w)) w.ui.say('You went out of the Azarah. Whoever went out to stay immerses, and then washes his hands and feet again.', WASH); });
     w.on('build', () => { if (s.place && s.place !== `${w.choice.building.id}/${w.choice.day.id}`) dirty(); s.place = `${w.choice.building.id}/${w.choice.day.id}`; });
     w.on('end', ({ mission }) => { s.after = mission.outcome?.stop ? '' : mission.def.from?.id || ''; if (mission.def.from?.id === 'moked-night') dirty(); }); // he slept there
-    w.lead = me => lead(w, me); w.pick.list = () => list(w); w.on('home', () => { s.to = null; });
+    w.lead = me => lead(w, me); w.pick.list = () => list(w); w.pick.waiting = () => roaming(w) ? { all: s.people.length, fresh: s.people.filter(p => p.fresh).length, old: s.people.filter(p => !p.fresh).length, lead() { const near = l => l.sort((a, b) => Math.hypot(a.q.x - w.me.x, a.q.z - w.me.z) - Math.hypot(b.q.x - w.me.x, b.q.z - w.me.z))[0]; s.to = near(s.people.filter(p => p.fresh)) || near([...s.people]) || null; w.sound.fx?.('chime'); } } : null; w.on('home', () => { s.to = null; });
   },
   tick(dt, w) {
     if (s.role !== w.choice.role.id) { if (s.role) s.washed = []; s.role = w.choice.role.id; } // whoever was somebody else in between took his mind off it
@@ -88,7 +88,5 @@ const system = {
     }
   },
   save: () => ({ washed: s.washed, offers: s.offers, at: s.at, seed: s.seed, after: s.after, role: s.role }), load(d, w) { if (!d) return; Object.assign(s, structuredClone(d)); },
-  keys: { KeyY: ['What to do now, while you walk around freely', w => { if (roaming(w)) list(w); }] },
-  button: { text: 'What to do now', when: w => roaming(w), go: w => list(w) },
 };
 export default { id: 'roam', systems: [system] };

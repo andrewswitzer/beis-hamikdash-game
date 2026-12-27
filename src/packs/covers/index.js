@@ -4,9 +4,9 @@ import { SHEETS } from './list.js';
 // A painted picture for the activities: on the button, and at the top of the first screen, where some of them move.
 // The pictures were painted by AI (textures/covers/). They show places, animals and things. The people of a story are not shown, or only from behind.
 // Which picture belongs where is in list.js. Nothing is loaded before it is needed.
-const LONG = 8, FILES = { '*': 'covers.mp4', '+': 'covers2.mp4' }, PICTURES = new Map(), FILMS = new Map();
+const LONG = 8, FILES = { '*': 'covers.mp4', '+': 'covers2.mp4', '~': 'covers3.mp4' }, PICTURES = new Map(), FILMS = new Map();
 {
-  const n = { '*': 0, '+': 0 };
+  const n = { '*': 0, '+': 0, '~': 0 };
   for (const [sheet, lines] of SHEETS) lines.forEach((line, i) => {
     const mark = line.at(-1), moves = mark in n, from = moves ? n[mark]++ * LONG : 0;
     for (const id of (moves ? line.slice(0, -1) : line).split(' ')) { PICTURES.set(id, { sheet, i, rows: Math.ceil(lines.length / 4) }); if (moves) FILMS.set(id, { name: FILES[mark], from }); }

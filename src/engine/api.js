@@ -54,7 +54,7 @@ export function startSystems(w, systems, keys) {
   const box = document.getElementById('extras'), shown = [];
   for (const s of systems) {
     for (const [code, [name, go]] of Object.entries(s.keys || {})) { keys.push([code.replace(/^(Key|Digit)/, ''), name]); addEventListener('keydown', e => { if (e.code === code && !e.repeat && !e.ctrlKey && !e.metaKey && w.live && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) go(w); }); }
-    if (s.button) { const b = document.createElement('button'); b.type = 'button'; b.onclick = () => w.live && s.button.go(w); box.append(b); shown.push([b, s.button]); }
+    if (s.button) { const b = document.createElement('button'); b.type = 'button'; if (s.button.cls) b.className = s.button.cls; b.onclick = () => w.live && s.button.go(w); box.append(b); shown.push([b, s.button]); }
     s.start?.(w);
   }
   return T => { for (const [b, o] of shown) { b.hidden = !w.live || o.when?.(w) === false; const text = T(typeof o.text === 'function' ? o.text(w) : o.text); if (b.textContent !== text) b.textContent = text; } };
