@@ -15,8 +15,9 @@ export class Law {
     const w = this.w, q = this.law(id), r = ISSURIM[id]; if (!q) return false; if (this.now?.rules.includes(id)) { inside(); return true; }
     const at = { x: w.me.x, z: w.me.z, face: w.me.face }, enter = answer => { this.begin(id, at, answer); inside(); w.emit('wrong', { rule: id }); w.score(r.points, r.act, q.src); };
     if (this.now) { enter(null); return true; } // while they run after him nobody asks him anything
-    if (!q.warn) { w.ask('You may not go in here', zone === 'traksin' ? this.law('yisrael-23').ask : q.ask, [{ text: 'Stop', esc: true, go() {} }, { text: 'Go in anyway', go: () => enter(null) }], null, zone === 'traksin' ? this.law('yisrael-23').src : q.src); return true; }
-    this.chase.pair(); w.ask('Two witnesses warn you', q.warn, [{ text: 'Stop', esc: true, go: () => { this.send(); w.ui.say('You listened. Nothing was done, and nothing is lost.'); } },
+    const lawful = w.permitted?.(zone, () => this.send()); // the pack `builders` knows how one may go in
+    if (!q.warn) { w.ask('You may not go in here', zone === 'traksin' ? this.law('yisrael-23').ask : q.ask, [{ text: 'Stop', esc: true, go() {} }, ...lawful || [], { text: 'Go in anyway', go: () => enter(null) }], null, zone === 'traksin' ? this.law('yisrael-23').src : q.src); return true; }
+    this.chase.pair(); w.ask('Two witnesses warn you', q.warn, [{ text: 'Stop', esc: true, go: () => { this.send(); w.ui.say('You listened. Nothing was done, and nothing is lost.'); } }, ...lawful || [],
       { text: '“I know, and I am doing it on that condition”', go: () => { w.answer('I know, and I am doing it on that condition'); enter('yes'); } }, { text: 'Say nothing, and do it', go: () => enter('silent') }], zone === 'traksin' ? PAROCHES.near : q.ask, q.src); return true;
   }
   begin(id, at, answer) { const c = this.now ||= { at, rules: [], points: 0, t: 0, answer: null }; c.rules.push(id); c.points += ISSURIM[id].points; c.last = id; c.since = 0; c.told = false; if (answer) c.answer = answer; }

@@ -31,3 +31,8 @@ export function sit(g, k, t = 0) {
   if (!k) return; b.hips.position.y -= .83 * k; for (const l of [b.lL, b.lR]) l.rotation.z += 1.42 * k; for (const l of [b.sL, b.sR]) l.rotation.z -= 1.42 * k; b.spine.rotation.z -= (.05 + .01 * Math.sin(t * 1.3)) * k;
   for (const [q, z] of [[b.aL, .36], [b.aR, .36], [b.fL, .22], [b.fR, .22]]) q.rotation.z += (z - q.rotation.z) * k;
 }
+// A pillar of fire that comes down, or goes out along the ground when it is laid on its side. `up(dt, t, on)` moves it.
+export function fire(h, r0, r1) {
+  const o = new T.Mesh(new T.CylinderGeometry(r0, r1, h, 28, 1, true).translate(0, h / 2, 0), new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { t: { value: 0 }, k: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform float t,k;void main(){float w=.55+.45*sin(u.x*44.+sin(u.y*19.+t*7.)*2.4)*sin(u.x*25.-t*4.),d=smoothstep(1.-k*1.25,1.02-k*1.1,u.y);gl_FragColor=vec4(vec3(2.4,.95,.2)*w*d*min(1.,k*3.)*.62,1.);}' })), u = o.material.uniforms;
+  o.frustumCulled = false; o.userData.up = (dt, t, on) => { u.t.value = t; u.k.value += ((on ? 1 : 0) - u.k.value) * Math.min(1, dt * 1.1); o.visible = u.k.value > .01; }; return o;
+}

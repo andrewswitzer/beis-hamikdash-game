@@ -6,6 +6,8 @@ Stories from Tanach, the Gemara and the Midrash. The player is one of the people
 | --- | --- | --- |
 | The tefillah of Chana | Shmuel I 1 and 2:11, with Rashi and Radak; Berachos 31a-b | Mishkan (Shilo), Eli |
 | Shmuel hears a call | Shmuel I 3, with Rashi and Radak; Kiddushin 78b; Zevachim 118a | Mishkan (Shilo), the boy Shmuel |
+| Dovid HaMelech and the deep | Sukkah 53a-b, with Rashi; Sukkah 49a; Mishnah, Sukkah 5:4 | Bayis Sheini's page, but on the open hill before the Bayis; one of the diggers |
+| Nadav and Avihu | Vayikra 9-10, with Rashi | Mishkan, one of Yisrael |
 | The gates that would not open | Shabbos 30a, with Rashi; Divrei Hayamim II 6:13, 6:42, 7:1; Melachim I 8:3-6 | Bayis Rishon, Shlomo HaMelech |
 | The one jar of oil | Shabbos 21b; Menachos 28b; Rambam, Chanukah 3:2 | Bayis Sheini, a kohen |
 | The poor man's two doves | Vayikra Rabbah 3:5 | Bayis Sheini, the poor man and then the Kohen Gadol |
@@ -38,7 +40,15 @@ Stories from Tanach, the Gemara and the Midrash. The player is one of the people
 - Chana's neder is quoted without its opening, because the Name there is one that the game does not write. Penina is left out, and so are the harsher lines of the Gemara.
 - Chana is shown, as the owner of the game decided. She speaks with a woman's voice, `chana`, which was asked for too. The player hears her neder, though Eli did not, and a line says so.
 
+- Dovid and the deep (Sukkah 53a-b): when Dovid dug, that Achisofel stood beside him, the open hill, the size and place of the hole, and everybody's look. The water in the hole is not to scale, and it never reaches the people higher than their feet.
+- Dovid: the Gemara brings two versions of the fifteen songs. The game follows the one of the shard (Rabbi Yochanan, as told on 53a-b). Rashi there brings an aggadah that the shard lay on the mouth of the deep from the days of Bereishis; that is left out.
+- Dovid: the shard is told in the words of the Gemara and never seen, as the owner of the game decided. His warning ("whoever knows and does not say") is told in softer words of ours.
+- Nadav and Avihu (Vayikra 9-10): where the people and Moshe stood, the look of the fire, and that the player sees the two go in. The two kohanim are seen only from behind, and what happened inside is told on a dark screen in the words of the pasuk. Mishael and Eltzafan (10:4-5) are left out, and so are the other reasons that Chazal give for the deaths; two are named, as Rashi brings them.
+- Nadav and Avihu is marked `grave: true`: the mentor keeps quiet beside it (src/packs/mentor/index.js).
+
 ## For a rav (RAV)
+- Dovid: whether Dovid HaMelech and Achisofel may be shown as people and have voices.
+- Nadav and Avihu: whether Moshe and Aharon may be shown, and whether the player may stand there as one of Yisrael and choose to cry with them.
 - Eli's chair: by the Gemara and the Rambam (Beis HaBechirah 7:6) nobody sits in the Azarah except kings of the house of Dovid. May the game seat Eli inside on the other opinion, which the Radak brings, while the story of Shmuel uses the rule of the Gemara? The game says that there are two opinions.
 - Whether it is right to leave out that Dovid was forgiven (Shabbos 30a), and where Shlomo stood when he spoke to the gates.
 - Whether Chana's neder may be shortened by its opening Name, on which Berachos 31b builds.

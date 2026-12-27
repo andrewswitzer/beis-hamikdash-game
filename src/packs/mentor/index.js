@@ -6,21 +6,22 @@ import { NEXT } from '../../data/missions/avodos.js';
 // The mentor: a word of praise or advice while the player works, points for going straight to the next thing, and a last word at the end.
 // It also holds what goes on with the owner of the korban, in owner.js. It only listens to the game, so any mission gets a mentor by itself.
 const speed = new Speed(), card = new Card(); let on = true, talks = 0, n = 0, nothing = 0, helped = false, wept = false, comforted = false, talking = false, hint = 0, spilt = false, lost = false, pending = null, faced = null; // faced: how the talk with the owner went
-const pick = l => l[n++ % l.length], later = (text, weight = 1) => { if (on && (!pending || weight >= pending.weight)) pending = { text, weight, left: 14 }; };
+const pick = l => l[n++ % l.length], grave = w => !!w.mission?.def?.grave, later = (text, weight = 1) => { if (on && (!pending || weight >= pending.weight)) pending = { text, weight, left: 14 }; };
 // His last word when nothing went wrong: in full the first time and after the last of several jobs, and short in between.
 const heard = new Map(); let chain = false;
 function usual(def, key) { const more = !!(def.next || NEXT[/^avodah-(.+)$/.exec(def.from?.id)?.[1]]), k = heard.get(key) || 0, last = chain && !more; chain = more; if (!k || last) { heard.set(key, k || 1); return L.LAST[key]; } heard.set(key, k + 1); return L.SHORT[key][(k - 1) % L.SHORT[key].length]; }
 // The place in the mission that a thing belongs to, so that going back in time lets it happen again.
 const reset = w => { speed.reset(); card.hide(); pending = null; nothing = 0; n = (w.def?.seed || 0) % 12; helped = wept = comforted = talking = spilt = lost = false; hint = 0; faced = null; };
+// He makes his jokes beside every activity but one that says it is a grave one (`grave: true`): there he keeps quiet.
 export const inMind = (m, s) => { const p = m.picks.findLast(q => q.step === s.id); return p?.none ? 'nothing' : p ? 'something' : null; };
 
 const system = {
   id: 'mentor',
   start(w) {
     card.build(L.MENTOR, () => { w.mentorOff(); w.ui.say('Mentor off. The Mentor button brings him back.'); });
-    w.on('mission', e => { reset(w); if (!w.def.free && !e?.going) later(pick(L.HELLO), 0); });
+    w.on('mission', e => { reset(w); on = w.mentor && !grave(w); if (!w.def.free && !e?.going) later(pick(L.HELLO), 0); });
     w.on('home', () => { card.hide(); pending = null; }); w.on('rewind', () => { card.hide(); pending = null; talking = false; if (w.owner) w.owner.pose = null; });
-    on = w.mentor; w.on('mentor', e => { on = e.on; if (on) return; card.hide(); pending = null; if (talks > 0) w.sound.hush?.(); talks = 0; });
+    on = w.mentor && !grave(w); w.on('mentor', e => { on = e.on && !grave(w); if (on) return; card.hide(); pending = null; if (talks > 0) w.sound.hush?.(); talks = 0; });
     w.on('wrong', () => later(L.ASSUR, 3));
     w.on('score', ({ points, text }) => { if (points < 0 && w.mission?.step?.rush && /spill/i.test(text)) spilt = true; });
     w.on('step', ({ step, got, of, skipped }) => {
@@ -39,7 +40,7 @@ const system = {
     });
   },
   tick(dt, w) {
-    on = w.mentor; card.tick(dt, w.live); if (!w.live || w.mission?.fx.watching?.() || w.def?.free || w.mission?.open || !w.mission?.step) return;
+    on = w.mentor && !grave(w); card.tick(dt, w.live); if (!w.live || w.mission?.fx.watching?.() || w.def?.free || w.mission?.open || !w.mission?.step) return;
     if (speed.tick(dt, w) && !lost) { lost = true; later(L.LOST_WAY); }
     if (open(w, comforted || talking)) { // he waits for the semichah
       hint += dt; if (!wept && hint > .9 && cries(w.def)) { wept = true; w.owner.pose = 'weep'; w.sound.fx('sniff'); w.ui.say(L.COMFORT.tears); }
