@@ -17291,5 +17291,12 @@ export const HE = {
   'The Kohen Gadol has finished the third viduy, and all the aveiros of Yisrael are on this goat. Since yesterday you are the one who was prepared to lead it to the desert. Ten booths stand along the way, as the Mishnah counts them, and in each of them people are waiting for you. You go in your own clothes, because bigdei kehunah are not worn outside the Mikdash. It is a long walk, on a fast day. It is twelve mil, which takes hours. Here every mil is a quarter of its real length.': 'הכהן הגדול סיים את הווידוי השלישי, וכל עוונות ישראל על השעיר הזה. מאתמול אתה המוכן להוליך אותו למדבר. עשר סוכות עומדות לאורך הדרך, כמניין המשנה, ובכל אחת מהן מחכים לך אנשים. אתה הולך בבגדי חול, כי אין לובשים בגדי כהונה מחוץ למקדש. זו הליכה ארוכה, ביום צום. הדרך שנים עשר מיל, והיא נמשכת שעות. כאן כל מיל הוא רבע מאורכו האמיתי.',
   'Some say that it is called the water gate because of this flask. Here you put on bigdei kehunah. They are not worn outside, in the city.': 'יש אומרים שהוא נקרא שער המים על שם הצלוחית הזאת. כאן אתה לובש בגדי כהונה. אין לובשים אותם בחוץ, בעיר.',
   'It fits through the gate. The gate is twenty amos high. Here you put on bigdei kehunah. They are not worn outside, in the city.': 'היא עוברת בשער. השער גבוה עשרים אמה. כאן אתה לובש בגדי כהונה. אין לובשים אותם בחוץ, בעיר.',
+  // ---- v87, from main
+  '': '',
+  // ---- v88, the way back
+  'Take me back there': 'החזר אותי לשם',
+  'You can’t walk to that place from where you are now.': 'אי אפשר ללכת אל המקום הזה מן המקום שבו אתה נמצא עכשיו.',
+  'You can’t walk back from here. Press Y to go back.': 'אי אפשר לחזור מכאן ברגל. לחץ Y כדי לחזור.',
+  'You can’t walk back from here. Press “What do I do now?” to go back.': 'אי אפשר לחזור מכאן ברגל. לחץ על "מה עושים עכשיו?" כדי לחזור.',
 };
 give(HE);
