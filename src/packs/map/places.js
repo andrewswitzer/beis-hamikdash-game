@@ -6,7 +6,7 @@ const cut = (z, b) => ({ x0: Math.max(z.x0, b.x0), x1: Math.min(z.x1, b.x1), z0:
 export const drawn = plan => plan.zones.filter(z => !BELOW.includes(z.id) && !ABOVE.includes(z.id));
 export const zoneAt = (plan, x, z) => drawn(plan).find(q => x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1);
 // The same rule as at the entrance itself (main.js): the role, the day, the building, or the task that he is in the middle of.
-export function may(w, z) { const { role, day } = w.choice, id = z?.id; return !z || id === 'out' || !!role.enter?.includes(id) || !!w.plan.open?.includes(id) || !!day.enter?.[role.id]?.includes(id) || !!w.mission?.flags.has(z.needs); }
+export function may(w, z) { const { role, day } = w.choice, id = z?.id; return !z || !!w.def?.guest || id === 'out' || !!role.enter?.includes(id) || !!w.plan.open?.includes(id) || !!day.enter?.[role.id]?.includes(id) || !!w.mission?.flags.has(z.needs); }
 // Why not. The words of the zone are meant for a Yisrael with a korban, so somebody else gets a plain line.
 export function why(w, z) { const own = z.say && !/Your korban/.test(z.say) && (w.choice.role.id === 'yisrael' || !/Yisrael/.test(z.say)); return { text: own ? z.say : 'You have nothing to do in there now.', src: own ? z.saySrc : null }; }
 // The courts and the buildings, without what lies around them.

@@ -11,7 +11,7 @@ const WASH = [['Rambam, Bias Hamikdash 5:3', 'https://www.sefaria.org/Mishneh_To
 const BODY = { yisrael: 'man', levi: 'levi', kohen: 'kohen', gadol: 'kohen' }, NEAR = 4.4, FAR = 26;
 // `washed`: roles that washed at the Kiyor today and have stayed in the Azarah since. It is kept with the running mission, so going back in time brings it back too.
 const s = { washed: [], offers: [], at: '', after: '', people: [], def: null, to: null, way: null, first: true };
-const done = k => store.get('log')?.[k]?.ok || 0, get = id => MISSIONS.find(m => m.id === id), roaming = w => !!w.def?.free && w.def.from?.id === 'walk' && !!w.mission && document.body.dataset.mode === 'play', here = w => `${w.choice.building.id}/${w.choice.day.id}/${w.choice.role.id}`;
+const done = k => store.get('log')?.[k]?.ok || 0, get = id => MISSIONS.find(m => m.id === id), roaming = w => !!w.def?.free && !w.def.guest && w.def.from?.id === 'walk' && !!w.mission && document.body.dataset.mode === 'play', here = w => `${w.choice.building.id}/${w.choice.day.id}/${w.choice.role.id}`;
 
 // ---- a mark over the head: gold for what he has never done, blue for the rest
 const marks = {}; const mark = fresh => marks[fresh] ||= (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); g.translate(64, 64); g.beginPath();

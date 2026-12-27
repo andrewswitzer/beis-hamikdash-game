@@ -14,7 +14,7 @@ export const life = {
   found: new Set(), folk: [], did: new Set(),
   enter(w, root) { this.w = w; this.root = root; this.city = w.plan.city; this.nav = null; this.people(); this.awake = true; this.dress(); },
   // After a refresh, or going back in time: his clothes as they were.
-  dress() { const { w } = this; if (!this.awake || !w.def?.free) return; const plain = this.now === 'out' && !!this.was; if (plain !== !!this.worn) { w.wear(plain ? 'man' : w.choice.role.body); this.worn = plain; } this.kit(this.now === 'out'); },
+  dress() { const { w } = this; if (!this.awake || !w.def?.free || w.def.guest) return; const plain = this.now === 'out' && !!this.was; if (plain !== !!this.worn) { w.wear(plain ? 'man' : w.choice.role.body); this.worn = plain; } this.kit(this.now === 'out'); },
   leave() { this.folk = []; this.nav = null; this.was = this.now = this.came = null; this.worn = this.awake = false; },
 
   // ---- people. They get numbers below zero, so that they are still there when a small screen shows fewer visitors on Har Habayis
@@ -61,7 +61,7 @@ export const life = {
 
   // ---- out through a gate, and back in
   gates(id, out) {
-    const { w } = this, free = !!w.def?.free, side = SIDE(w.me); if (id && !['har', 'out', 'city'].includes(id)) this.reason = true; const now = out ? 'out' : id ? 'in' : this.now; if (now === this.now) return; const first = this.now == null; this.now = now; const yk = w.choice.day.id === 'yk';
+    if (this.w.def?.guest) { this.now = null; return; } const { w } = this, free = !!w.def?.free, side = SIDE(w.me); if (id && !['har', 'out', 'city'].includes(id)) this.reason = true; const now = out ? 'out' : id ? 'in' : this.now; if (now === this.now) return; const first = this.now == null; this.now = now; const yk = w.choice.day.id === 'yk';
     if (first) { this.came = null; if (now === 'in') return; }
     if (now === 'out') {
       const kind = w.choice.role.body; if (free && !this.was && ['kohen', 'gadol'].includes(kind)) { this.was = kind; w.wear('man'); this.worn = true; w.ui.say('You changed into your own clothes. Bigdei kehunah are not worn outside, in the city.', [r.yoma('69a')]); }

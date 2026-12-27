@@ -25,5 +25,6 @@ export function activities({ BUILDINGS, ROLES, DAYS, MISSIONS }, games, goralos)
     for (const g of games) if ((g.role || 'yisrael') === role.id) rows.push({ name: g.name, what: g.what, day: null, group: 'Games', in: new Map([[g.building || 'sheini', { game: g.id }]]) });
     return { role, rows };
   });
-  return [...sections, { role: null, rows: [{ name: 'Just walk around', what: 'No task and no arrows. Go where you like', day: null, group: '', in: new Map(BUILDINGS.filter(b => b.ready && !b.aside).map(b => [b.id, { walk: true }])) }] }];
+  const open = as => new Map(BUILDINGS.filter(b => b.ready && !b.aside).map(b => [b.id, as]));
+  return [...sections, { role: null, rows: [{ name: 'Look around', what: 'Not as a person. See every place, also the Kodesh Hakodashim', day: null, group: '', in: open({ look: true }) }, { name: 'Just walk around', what: 'As one of the people there, with no task and no arrows', day: null, group: '', in: open({ walk: true }) }] }];
 }

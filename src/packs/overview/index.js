@@ -10,7 +10,7 @@ let shown = 'all', typed = ''; // the role that the player looks at, and what he
 
 function page(w, el) {
   const { BUILDINGS, DAYS } = catalog, places = BUILDINGS.filter(b => b.ready && !b.aside), sections = activities(catalog, w.pick.games(), w.pick.goralos), again = () => w.open('overview');
-  const begin = (o, b, role, day) => o.mission ? w.pick.mission(o.mission, o.building || b.id, again, role?.id, day?.id) : o.game ? w.pick.game(o.game) : o.goral ? w.pick.goral(o.lead) : w.pick.walk(b.id);
+  const begin = (o, b, role, day) => o.mission ? w.pick.mission(o.mission, o.building || b.id, again, role?.id, day?.id) : o.game ? w.pick.game(o.game) : o.goral ? w.pick.goral(o.lead) : o.look ? w.explore.ask(b.id, again) : w.pick.walk(b.id);
   const table = el('table', 'every'), head = el('tr'), top = el('thead'); head.append(el('th', '', 'Activity')); for (const b of places) { const h = el('th', '', SHORT[b.id] || b.name); h.scope = 'col'; h.title = T(b.name); head.append(h); } top.append(head); table.append(top); const lines = [], parts = [];
   for (const { role, rows } of sections) {
     const body = el('tbody'), name = role ? role.name : 'Everybody'; body.dataset.role = role ? role.id : 'any'; const line = el('tr', 'role'), title = el('th', '', name); title.scope = 'rowgroup'; line.append(title); const sums = [];

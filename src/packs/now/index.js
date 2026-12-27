@@ -48,10 +48,10 @@ function sign(w) {
   under.replaceChildren(...(crowd.all ? [...(crowd.fresh ? [bit(STAR, 'New for you')] : []), ...(crowd.old ? [bit(DOT, 'Done before, or a choice')] : []), Object.assign(document.createElement('span'), { className: 'now-bit', textContent: T('Go up to somebody with a mark, and talk to him') })] : [T('Press the button to see what you can do here')]));
 }
 const busy = w => !w.mission || !w.pick.waiting?.() && !w.mission.step || document.body.classList.contains('watching');
-const open = w => { if (!w.ui.modal && !busy(w)) w.open('now'); };
+const open = w => { if (w.def?.guest) return w.ui.modal ? null : w.explore.list(); if (!w.ui.modal && !busy(w)) w.open('now'); };
 export default {
   id: 'now',
   screens: { now: (w, el) => page(w, el) },
   systems: [{ id: 'now', start() { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./now.css', import.meta.url).href; document.head.append(l); }, tick(dt, w) { sign(w); lost(w, dt); },
-    keys: { KeyY: ['What do I do now? Says what comes next, and shows the way', open] }, button: { text: 'What do I do now?', cls: 'now', when: w => !busy(w), go: open } }],
+    keys: { KeyY: ['What do I do now? Says what comes next, and shows the way', open] }, button: { text: w => w.def?.guest ? 'Where to look' : 'What do I do now?', cls: 'now', when: w => !busy(w) || !!w.def?.guest, go: open } }],
 };
