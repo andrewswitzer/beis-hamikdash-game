@@ -147,7 +147,7 @@ export class Sound {
   again(text) { const k = key(text), n = this.heard.get(k) || 0; this.heard.set(k, n + 1); return [1, .55, .42][Math.min(n, 2)]; }
   // Fetches voices early: the player's own, and those of the people named in `who`. Any other is fetched when it first speaks.
   prepare(lang, who = []) { if (lang === 'en' && this.hebrew) lang = 'he'; if (this.a) return this.index().then(i => Promise.all([...new Set(['me', ...who].map(w => `voice-${lang}-${this.voiceOf(w)}.mp3`))].filter(p => i.packs.includes(p)).map(p => this.bytes(p)))).catch(() => {}); }
-  index() { return this.voices ||= Promise.all([this.load(this.a, 'index.fd5cd50ff0.json'), this.cast || fetch(new URL('../cast.eda6a86be8.json', this.base)).then(r => r.json())]).then(([i, c]) => { this.cast = c; return i; }).catch(e => { this.voices = null; throw e; }); }
+  index() { return this.voices ||= Promise.all([this.load(this.a, 'index.e719096a81.json'), this.cast || fetch(new URL('../cast.41892392ac.json', this.base)).then(r => r.json())]).then(([i, c]) => { this.cast = c; return i; }).catch(e => { this.voices = null; throw e; }); }
   voiceOf(who, mind) { const c = this.cast; return mind || who === 'me' ? c.me : c.names[who] || c.others[parseInt(key(who || ''), 16) % c.others.length]; }
   // The recordings that make up a line: all of it in one if there is one, else the longest runs of sentences. Null if any of it is missing. A line that got nikud since it was recorded still finds the recording without it.
   recorded(clips, parts, v, mind) {
