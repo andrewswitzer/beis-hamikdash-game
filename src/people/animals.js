@@ -15,7 +15,8 @@ const KINDS = {
 // The same animals by age and sex: which body, whether it has horns, and how big it is next to the one that was sculpted.
 const NAMES = { ewe: ['lamb', 0, .97], ram: ['lamb', 2, 1.2], nanny: ['goat', 0, .95], kid: ['goat', 0, .8], cow: ['bull', 1, .9], calf: ['bull', 0, .55] };
 // A donkey takes the player's family up for the regel. Its shape is fetched only then, by src/packs/regel/donkey.js, which hands it over here.
-export const addKind = (kind, k) => { KINDS[kind] ||= k; };
+// A camel comes the same way, from src/packs/race/. `eyes`, for a big animal, says where its eyelids and its tongue are.
+export const addKind = (kind, k) => { KINDS[kind] ||= k; if (k.eyes) { BIG.add(kind); EYES[kind] = k.eyes; } };
 const BIG = new Set(['bull', 'donkey']), EYES = { bull: [[98, 120.3, 8.2, 2.75], [112, 95, 0]], donkey: [[76, 119.8, 6.3, 2.35], [92, 92, 0]] };
 const made = new Map(), shapes = (k, bare) => { const id = k + (bare ? '-' : ''); if (!made.has(id)) made.set(id, join(Object.entries(KINDS[k].fig.parts).filter(([n]) => !bare || n !== 'horns').map(([, p]) => unpack(p)))); return made.get(id); };
 // The horns of a grown ram, which curl back, down and forward again. `d` is the side.

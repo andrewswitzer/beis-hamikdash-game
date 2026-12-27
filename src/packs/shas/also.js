@@ -21,6 +21,7 @@ export const ALSO = {
   // games
   'ramp-race': [m('Yoma', '2.1'), m('Yoma', '2.2'), g('Yoma', '22a')],
   'magreifah-run': [m('Tamid', '5.6'), m('Tamid', '3.8')], 'magreifah-levi': [m('Tamid', '5.6'), m('Tamid', '3.8')],
+  'race-up': [m('Pesachim', '8.3')],
   'before-the-gates': [m('Pesachim', '5.5'), m('Pesachim', '5.7'), g('Pesachim', '64b')],
   'bikkurim-line': [m('Bikkurim', '3.3'), m('Bikkurim', '3.4')],
   'carry-the-water': [m('Sukkah', '4.9'), m('Sukkah', '4.10')], 'water-on-feet': [m('Sukkah', '4.9'), g('Sukkah', '48b')],

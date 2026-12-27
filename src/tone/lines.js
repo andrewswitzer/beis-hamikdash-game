@@ -333,6 +333,15 @@ export const LINES = {
     'He runs. When he comes back, he has no coins, and five guests.': 'He runs. When he comes back, he has given away all the coins, and brings five guests.',
   },
   joke: {
+    // src/packs/race
+    'I hope you brought something to read for when I am waiting for you!': '',
+    'You brake too late. I only say it because I like you.': '',
+    'How do I stop this? Does anybody know how I stop this?': '',
+    'I am not lost! I am looking at the view!': '',
+    'Slowly! Yerushalayim isn’t going anywhere!': 'Slowly, please!',
+    'I also have children. I understand.': 'Look where you are going!',
+    'Get as much speed as you can downhill, and don’t waste any of it. Grandfather is not in it. We looked.': 'Get as much speed as you can downhill, and don’t waste any of it.',
+    'It has no breath left, and it stands still. A donkey can’t be argued with.': 'It has no breath left, and it stands still.',
     // src/packs/seudah
     '“That is what I said,” says the first one. “That is what I said first,” says the second one. They are still discussing it when they walk behind you. Now you are seven.': '“That is right,” they say, and they come with you. Now you are seven.',
     'He calls around the corner. A mother comes out, and a girl, and two boys, and another girl, and two more boys. “Only a few,” he says. Now you are eighteen.': 'He calls his family, and they come around the corner, eight people in all. Now you are eighteen.',
