@@ -16813,5 +16813,22 @@ export const HE = {
   'Sons of Merari': 'בני מררי',
   'Who carries each part': 'מי נושא כל חלק',
   'This link opens one activity. Nothing here is saved. The main menu brings you to your own game.': 'הקישור הזה פותח פעילות אחת. דבר ממה שנעשה כאן לא נשמר. התפריט הראשי מחזיר אתכם למשחק שלכם.',
+  // ---- in the order of Shas
+  'In the order of Shas': 'לפי סדר הש״ס',
+  'Pick what to do by its place in the Mishnah or Gemara': 'בחירת פעילות לפי מקומה במשנה או בגמרא',
+  'Pick a masechta, and see what you can do in it.': 'בחרו מסכת, וראו מה אפשר לעשות בה.',
+  '{n} activities': '{n} פעילויות',
+  '1 activity': 'פעילות אחת',
+  'Nothing here yet:': 'עדיין אין כאן כלום:',
+  'Not in Shas': 'לא מהש״ס',
+  'These come from Tanach, the Midrash or the Rambam, or their place in Shas is not marked yet.': 'אלה באות מהתנ״ך, מהמדרש או מהרמב״ם, או שמקומן בש״ס עוד לא סומן.',
+  'The place is where the Mishnah or the Gemara speaks of what you do. An activity can stand in more than one place.': 'המקום הוא היכן שהמשנה או הגמרא מדברת על מה שעושים. פעילות אחת יכולה להופיע בכמה מקומות.',
+  'Here': 'כאן',
+  'Begin at this step': 'התחלה מהשלב הזה',
+  'Only to read and watch': 'רק לקריאה ולצפייה',
+  'Read it with a film:': 'לקריאה עם סרט:',
+  '{n} more': 'עוד {n}',
+  'All masechtos': 'כל המסכתות',
+  'Game': 'משחק',
 };
 give(HE);

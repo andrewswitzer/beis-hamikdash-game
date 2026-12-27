@@ -31,6 +31,7 @@ export { default as city } from './city/index.js';
 export { default as seudah } from './seudah/index.js';
 export { default as regel } from './regel/index.js';
 export { default as overview } from './overview/index.js';
+export { default as shas } from './shas/index.js';
 export { default as count } from './count/index.js';
 export { default as flight } from './flight/index.js';
 export { default as films } from './films/index.js';

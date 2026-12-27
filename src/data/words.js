@@ -186,7 +186,7 @@ export const WORDS = {
   'Read Yoma, Sukkah, Tamid and Middos': 'Read יומא, סוכה, תמיד and מידות', 'Mishneh Torah': 'משנה תורה', 'Retzeh': 'רצה', 'Sim Shalom': 'שים שלום', 'nisuch': 'ניסוך', 'bird chataos': 'bird חטאות',
   'The mishnah': 'The משנה', 'the parah': 'the פרה', 'the bechoros': 'the בכורות', 'keturos': 'קטורות', 'Yavan': 'יון', 'the shis': 'the שית',
   'traksin': 'טרקסין', 'milas': 'מילת', 'Beis Hamitbachayim': 'בית המטבחיים', 'the gate Nitzotz': 'שער הניצוץ', 'the parah adumah': 'the פרה אדומה', 'Read Yoma, Sukkah, Tamid, Middos and parts of Yechezkel': 'Read יומא, סוכה, תמיד, מידות and parts of יחזקאל',
-  'kalah orev': 'כָּלֵה עוֹרֵב', 'one amah for the kiyur': 'one אמה for the כיור', 'roshei pispasin': 'ראשי פספסין', 'Tanach': 'תנ״ך', 'kitor': 'קיטור', 'Peirush': 'פירוש',
+  'kalah orev': 'כָּלֵה עוֹרֵב', 'one amah for the kiyur': 'one אמה for the כיור', 'roshei pispasin': 'ראשי פספסין', 'Tanach': 'תנ״ך', 'Shas': 'ש״ס', 'kitor': 'קיטור', 'Peirush': 'פירוש',
   'ariel': 'אריאל', 'chalafim': 'חלפים', 'every mishnah': 'every משנה', 'Har Hazeisim': 'הר הזיתים', 'Tiferes Yisrael': 'תפארת ישראל', 'inner chataos': 'inner חטאות',
   'The shis': 'The שית', 'Milas': 'מילת', 'for the kiyur': 'for the כיור', 'the name of the bowl': 'the name of the bowl', 'tevilos': 'טבילות', 'Lishkas Parhedrin': 'לשכת פרהדרין',
   'Parhedrin': 'פרהדרין', 'our nun': 'our נו״ן', 'or Midrash': 'or מדרש', 'in Tamid perek 1': 'in תמיד פרק א', 'The ulam': 'The אולם', 'The malach': 'The מלאך',
