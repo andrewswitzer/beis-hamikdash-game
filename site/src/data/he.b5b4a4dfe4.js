@@ -16716,7 +16716,7 @@ export const HE = {
   'Turn the sources, the mentor, the narrator, people’s remarks, music, arrows, map and clock on or off': 'להפעיל או לכבות את המקורות, המדריך, הקריין, הערות האנשים, המוזיקה, החצים, המפה והשעון',
   'Translated for this game, and not reviewed yet.': 'תורגם בשביל המשחק, ועוד לא נבדק.',
   'Walk with W A S D and look with the mouse. Hold Shift to run. Press E to do what the prompt says. Click again to free the mouse. Press ? any time to see all the controls.': 'הולכים עם W A S D ומביטים עם העכבר. החזק Shift כדי לרוץ. לחץ E כדי לעשות מה שכתוב על המסך. לחיצה נוספת בעכבר משחררת אותו. לחץ ? בכל רגע כדי לראות את כל המקשים.',
-  'The pesukim are from Miqra according to the Masorah (CC BY-SA). The English comes from Sefaria too: part of the Mishnah and of Kesuvim by R. Shraga Silverstein, with his longer explanations left out of the Mishnah, the rest of Tanach and some of Rashi from Metsudah Publications, other Rashi by R. A. J. Rosenberg (Judaica Press), and some of the Rambam by R. Francis Nataf (all CC BY). The Name is written here as Hashem. Where there is no such translation, only the Hebrew is shown. The rest of the Rambam was translated for this game, and is not reviewed yet.': 'הפסוקים לקוחים ממקרא על פי המסורה (CC BY-SA). גם התרגום לאנגלית לקוח מספריא: חלק מהמשנה ומהכתובים מאת הרב שרגא סילברסטיין, בלי ההסברים הארוכים שלו בתוך המשנה, שאר התנ״ך וחלק מרש״י מהוצאת Metsudah, עוד מרש״י מאת הרב א״י רוזנברג (Judaica Press), וחלק מהרמב״ם מאת הרב פרנסיס נטף (הכול CC BY). השם כתוב כאן Hashem. במקום שאין תרגום כזה, מופיע רק המקור בעברית. שאר הרמב״ם תורגם בשביל המשחק, והתרגום עוד לא נבדק.',
+  'The pesukim are from Miqra according to the Masorah (CC BY-SA). The English comes from Sefaria too: part of the Mishnah and of Kesuvim by R. Shraga Silverstein, with his longer explanations left out of the Mishnah, the rest of Tanach and some of Rashi from Metsudah Publications, other Rashi by R. A. J. Rosenberg (Judaica Press), and some of the Rambam by R. Francis Nataf (all CC BY). The Name is written here as Hashem. The rest was translated for this game, and is not reviewed yet, or is shown only in Hebrew.': 'הפסוקים לקוחים ממקרא על פי המסורה (CC BY-SA). גם התרגום לאנגלית לקוח מספריא: חלק מהמשנה ומהכתובים מאת הרב שרגא סילברסטיין, בלי ההסברים הארוכים שלו בתוך המשנה, שאר התנ״ך וחלק מרש״י מהוצאת Metsudah, עוד מרש״י מאת הרב א״י רוזנברג (Judaica Press), וחלק מהרמב״ם מאת הרב פרנסיס נטף (הכול CC BY). השם כתוב כאן Hashem. השאר תורגם בשביל המשחק ועוד לא נבדק, או שהוא מופיע רק בעברית.',
   // ---- v73, from main
   'For the avodos of every day a goral decided who does which. Here you may pick.': 'בעבודות של כל יום הגורל קבע מי יעשה מה. כאן מותר לך לבחור.',
   'You went out of the Azarah. Whoever went out to stay immerses, and then washes his hands and feet again.': 'יצאת מן הָעֲזָרָה. מי שיצא כדי לשהות בחוץ טובל, ואחר כך מקדש שוב ידיים ורגליים.',
@@ -16812,5 +16812,23 @@ export const HE = {
   'Sons of Gershon': 'בני גרשון',
   'Sons of Merari': 'בני מררי',
   'Who carries each part': 'מי נושא כל חלק',
+  'This link opens one activity. Nothing here is saved. The main menu brings you to your own game.': 'הקישור הזה פותח פעילות אחת. דבר ממה שנעשה כאן לא נשמר. התפריט הראשי מחזיר אתכם למשחק שלכם.',
+  // ---- in the order of Shas
+  'In the order of Shas': 'לפי סדר הש״ס',
+  'Pick what to do by its place in the Mishnah or Gemara': 'בחירת פעילות לפי מקומה במשנה או בגמרא',
+  'Pick a masechta, and see what you can do in it.': 'בחרו מסכת, וראו מה אפשר לעשות בה.',
+  '{n} activities': '{n} פעילויות',
+  '1 activity': 'פעילות אחת',
+  'Nothing here yet:': 'עדיין אין כאן כלום:',
+  'Not in Shas': 'לא מהש״ס',
+  'These come from Tanach, the Midrash or the Rambam, or their place in Shas is not marked yet.': 'אלה באות מהתנ״ך, מהמדרש או מהרמב״ם, או שמקומן בש״ס עוד לא סומן.',
+  'The place is where the Mishnah or the Gemara speaks of what you do. An activity can stand in more than one place.': 'המקום הוא היכן שהמשנה או הגמרא מדברת על מה שעושים. פעילות אחת יכולה להופיע בכמה מקומות.',
+  'Here': 'כאן',
+  'Begin at this step': 'התחלה מהשלב הזה',
+  'Only to read and watch': 'רק לקריאה ולצפייה',
+  'Read it with a film:': 'לקריאה עם סרט:',
+  '{n} more': 'עוד {n}',
+  'All masechtos': 'כל המסכתות',
+  'Game': 'משחק',
 };
 give(HE);
