@@ -1,6 +1,6 @@
 // All the sound of the game: effects, the air of the place, spoken lines, and thoughts. No dependencies.
 // It replaces src/engine/sound.js: start, step, water, coins, chime, song, noise and tone still work as they did.
-import { sentences, key } from './text.js';
+import { sentences, key, aloud } from './text.js';
 import { DOING } from './doing.js';
 import { plain } from '../tone/index.js';
 
@@ -197,7 +197,7 @@ export class Sound {
   device(text, lang, mind, soft = 1) {
     const synth = window.speechSynthesis, man = /\b(male|david|mark|guy|george|ryan|christopher|eric|roger|steffan|brian|andrew|daniel|alex|fred|james|arthur|aaron|gordon|rishi|oliver|liam|william|connor|thomas|reed|rocko|ralph|asaf|avri)\b/i;
     const v = (synth?.getVoices() || []).find(q => (lang === 'he' ? /^(he|iw)/i : /^en/i).test(q.lang) && man.test(q.name)); if (!this.deviceVoice || !v) return Promise.resolve();
-    return new Promise(done => { const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = mind ? .82 : .95; u.volume = this.volume.voices * (mind ? .55 * soft : 1); u.onend = u.onerror = done; synth.speak(u); });
+    return new Promise(done => { const u = new SpeechSynthesisUtterance(lang === 'he' ? aloud(text) : text); u.voice = v; u.lang = v.lang; u.rate = mind ? .82 : .95; u.volume = this.volume.voices * (mind ? .55 * soft : 1); u.onend = u.onerror = done; synth.speak(u); });
   }
   // How loud the speaker is right now, from 0 to 1, to move a mouth or a head with it.
   get talking() { if (!this.meter || !this.line) return 0; const d = this.scope ||= new Uint8Array(512); this.meter.getByteTimeDomainData(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x - 128)); return Math.min(1, m / 60); }
