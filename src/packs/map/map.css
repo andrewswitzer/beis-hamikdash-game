@@ -1,0 +1,19 @@
+#mapopen{position:fixed;z-index:3;padding:0;min-height:0;background:none;border:0;border-radius:50%;display:block}
+#mapopen span{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%);background:var(--tech);color:#fff;border:2px solid #fff;border-radius:20px;padding:4px 16px;font-size:15px;font-weight:700;box-shadow:0 2px 8px #0d101766}
+#mapopen span::before{content:"";position:absolute;inset:-9px -10px}
+.sheeted #mapopen,.scene #mapopen,.driven #mapopen,.nomap #mapopen,.regel #mapopen,[data-mode=home] #mapopen{display:none}
+@media(max-width:760px){#mapopen span{padding:2px 13px;font-size:14px}}
+@media(pointer:coarse) and (max-height:500px){#mapopen{pointer-events:none}#mapopen span{pointer-events:auto;bottom:-8px}}/* the left thumb walks there, so only the word itself is a button */
+#sheet:has(.bigmap){width:min(1120px,calc(100% - 24px));padding:18px 20px;gap:10px}
+.bm-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.bm-top>button{flex:none}.bm-top+.acts{display:none}
+.bigmap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px}
+.bm-view{position:relative;height:min(620px,calc(100vh - 150px));border-radius:8px;overflow:hidden;background:#c3b692}.bm-view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+.bm-tools{position:absolute;left:8px;bottom:8px;display:grid;gap:6px;direction:ltr}.bm-tools button{width:44px;padding:0;font-size:22px;line-height:1;border:0;background:var(--linen);box-shadow:0 2px 8px #1d243344}
+.bm-side{display:grid;gap:12px;align-content:start;max-height:min(620px,calc(100vh - 150px));overflow:auto}.bm-info{display:grid;gap:6px;min-height:64px;align-content:start}.bm-info h3{margin:0}.bm-no{color:var(--red);font-weight:700}
+.bm-keys{display:grid;gap:5px}.bm-key{display:flex;align-items:center;gap:9px;font-size:15px;line-height:1.25}.bm-key i{flex:none;width:18px;height:18px;border-radius:4px;border:1px solid #b9ab88}
+.bm-key .me{border:0;border-radius:0;background:var(--ink);clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%)}.bm-key .goal{border:0;border-radius:50%;background:#c4242b}.bm-key .dot{border:0;border-radius:50%;background:#1c5fe0}
+.bm-key .star{border:0;background:#e2a416;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,81% 95%,50% 74%,19% 95%,29% 59%,0 36%,37% 34%)}.bm-key .yes{background:#faf2de}.bm-key .no{background:repeating-linear-gradient(135deg,#d9b3ab 0 3px,#b97c72 3px 4.5px)}
+.bm-list div{display:flex;flex-wrap:wrap;gap:6px}.bm-list button{font-size:14px;font-weight:400;padding:6px 10px}.bm-list .no{color:var(--red);border-style:dashed}
+@media(max-width:760px){.bigmap{grid-template-columns:minmax(0,1fr);gap:10px}.bm-view{height:46vh}.bm-tools{grid-auto-flow:column}.bm-side{max-height:none;overflow:visible}.bm-keys{grid-template-columns:1fr 1fr}}
+@media(min-width:761px) and (max-height:500px){body:not([data-mode=home]) #sheet.menu:has(.bigmap){width:calc(100% - 128px)}#sheet:has(.bigmap){padding:10px 14px}#sheet:has(.bigmap) h2{font-size:20px}.bm-tools{grid-auto-flow:column}.bm-view,.bm-side{height:calc(100vh - 100px);max-height:none}}
+@media(pointer:fine){#mapopen span::after{content:".";display:inline-block;margin-inline-start:9px;padding:0 7px 3px;border-radius:4px;background:#ffffff2e;line-height:14px;font-size:17px}}

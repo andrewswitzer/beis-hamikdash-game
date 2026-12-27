@@ -29,6 +29,7 @@ function page(w, el) {
     if (a.way) add('Show me the way', () => { w.showWay(); toward(w); }, 'go');
     for (const [id, text] of [['watch', 'Watch it done'], ['skip', 'Skip this step']]) if (visible(id) && !w.mission.open) add(text, () => document.getElementById(id).click());
   }
+  if (w.map?.can()) add('Show me the map', () => w.map.open());
   const shut = add(acts.children.length ? 'Close' : 'Go on', null, acts.children.length ? '' : 'go'); shut.dataset.esc = ''; [...acts.children].forEach((b, i) => { b.dataset.key = i + 1; }); out.push(acts); return out;
 }
 
