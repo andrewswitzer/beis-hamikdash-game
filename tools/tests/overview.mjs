@@ -6,6 +6,6 @@ const list=()=>p.evaluate(()=>{for(let i=0;i<4&&!document.querySelector('.every'
 await list();const n=await p.evaluate(r=>document.querySelectorAll(`.every [data-role=${r}] .yes`).length,role);let ok=0,bad=0;
 for(let i=part;i<n;i+=parts){err=[];if(!await list()){console.log('The page does not open');bad++;break}
 const r=await p.evaluate(({role,i})=>{const q=document.querySelectorAll(`.every [data-role=${role}] .yes`)[i],label=q.getAttribute('aria-label');let u=q.closest('tr');while(u&&!u.classList.contains('under'))u=u.previousElementSibling;const day=(u?.innerText||'').split(' · ')[0];q.click();document.querySelector('#sheet.menu.wide:not([hidden]) .picks .big')?.click();
-const c=__game.choice;return{label,day,mode:document.body.dataset.mode,building:c.building.name,role:c.role.id,now:c.day.name}},{role,i});
-const good=r.mode==='play'&&!err.length&&r.label.includes(`, ${r.building}:`)&&(role==='any'||r.role===role)&&(/^(Games|The goralos|)$/.test(r.day)||r.day===r.now);good?ok++:bad++;if(!good)console.log('BAD',JSON.stringify(r),err.join(' | '))}
+const c=__game.choice;return{label,day,mode:document.body.dataset.mode,building:c.building.name,aside:!!c.building.aside,role:c.role.id,now:c.day.name}},{role,i});
+const good=r.mode==='play'&&!err.length&&(r.aside||r.label.includes(`, ${r.building}:`))&&(role==='any'||r.role===role)&&(/^(Games|The goralos|)$/.test(r.day)||r.day===r.now);good?ok++:bad++;if(!good)console.log('BAD',JSON.stringify(r),err.join(' | '))}
 console.log(role,`${ok} good, ${bad} bad, of ${n}`);await b.close();process.exit(bad?1:0);

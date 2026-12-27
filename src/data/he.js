@@ -17298,5 +17298,12 @@ export const HE = {
   'You can’t walk to that place from where you are now.': 'אי אפשר ללכת אל המקום הזה מן המקום שבו אתה נמצא עכשיו.',
   'You can’t walk back from here. Press Y to go back.': 'אי אפשר לחזור מכאן ברגל. לחץ Y כדי לחזור.',
   'You can’t walk back from here. Press “What do I do now?” to go back.': 'אי אפשר לחזור מכאן ברגל. לחץ על "מה עושים עכשיו?" כדי לחזור.',
+  // ---- v89, from main
+  // ---- v90, search
+  'Search, such as menorah or goat': 'חיפוש, למשל מנורה או שעיר',
+  'Search the activities': 'חיפוש בפעילויות',
+  'Nothing here fits that. Try another word.': 'אין כאן שום דבר מתאים. נסה מילה אחרת.',
+  'Nothing has all of these words. These come closest.': 'אין פעילות עם כל המילים האלה. אלה הקרובות ביותר.',
+  'Nothing for this role, so here is what the others have.': 'אין כלום לתפקיד הזה, אז הנה מה שיש לאחרים.',
 };
 give(HE);

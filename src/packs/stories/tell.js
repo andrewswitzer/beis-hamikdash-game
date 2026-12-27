@@ -53,7 +53,7 @@ export async function story(w, step, o) {
 }
 // The picture goes dark, `change` happens, and it comes back. Words may be read while it is dark.
 export const dark = (change, lines = []) => async (s, w, o) => {
-  veil.className = 'on'; await w.wait(.8); for (const l of lines) { if (o.off || telling?.over) return; await line(w, l); hush(); } await change(s, w); w.body.position.set(w.me.x, w.me.y, w.me.z); w.body.rotation.y = w.me.face + Math.PI / 2; beside(w, s?.down?.()); await w.wait(.3); veil.className = ''; await w.wait(.5);
+  veil.className = 'on'; await w.wait(.8); for (const l of lines) { if (o.off || telling?.over) return; if (typeof l === 'function') await Promise.race([l(s, w, o), over()]); else await line(w, l); hush(); } await change(s, w); w.body.position.set(w.me.x, w.me.y, w.me.z); w.body.rotation.y = w.me.face + Math.PI / 2; beside(w, s?.down?.()); await w.wait(.3); veil.className = ''; await w.wait(.5);
 };
 export const pause = (t, view) => (s, w) => { view?.(s, w); return w.wait(t); };
 
