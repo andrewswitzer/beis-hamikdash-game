@@ -8121,6 +8121,8 @@ export const HE = {
   'Mishnayos': 'משניות',
   // ---- v21, every activity
   'Every activity': 'כל הפעילויות',
+  'What’s new': 'מה חדש',
+  'What each version added, changed or took out': 'מה נוסף, השתנה או הוסר בכל גרסה',
   'What there is to do, and in which building': 'מה יש לעשות, ובאיזה בניין',
   'Activity': 'פעילות',
   'Rishon': 'ראשון',

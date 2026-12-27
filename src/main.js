@@ -537,7 +537,9 @@ function camera() {
   const want = inside && !w ? inside.dark ?? .95 : roofed ? 1.5 : .92; post.exposure += (want - post.exposure) * (w ? 1 : .06); // eyes adjust under the roof
   if (bark) { cam.updateMatrixWorld(); v.copy(bark.p.position); v.y += 3.9 * scale; v.project(cam); const b = document.getElementById('bubble'), w = b.offsetWidth / 2 + 10; b.style.transform = `translate(${Math.max(10, Math.min(innerWidth - 2 * w + 10, (v.x + 1) / 2 * innerWidth - w + 10))}px,${Math.max(80, (1 - v.y) / 2 * innerHeight - b.offsetHeight - 8)}px)`; b.style.visibility = v.z > 1 ? 'hidden' : ''; }
   const e = document.getElementById('mark'); if (!guide.group.visible) { e.hidden = true; return; }
-  cam.updateMatrixWorld(); const m = guide.drop.position, q = v.copy(m).project(cam), behind = q.z > 1, mx = 1 - 70 / innerWidth, out = behind || Math.abs(q.x) > mx || Math.abs(q.y) > .9; let x = behind ? -Math.sign(q.x || 1) * mx : Math.max(-mx, Math.min(mx, q.x)), y = behind ? 0 : Math.max(-.5, Math.min(innerWidth <= 760 ? 1 - 400 / innerHeight : .72, q.y + .17));
+  cam.updateMatrixWorld(); const mx = 1 - 70 / innerWidth, off = q => q.z > 1 || Math.abs(q.x) > mx || Math.abs(q.y) > .9, q = v.copy(guide.drop.position).project(cam); let out = off(q);
+  if (out && ahead.length > 1) { const n = ahead.find(o => Math.hypot(o.x - me.x, o.z - me.z) > 3); if (n) { q.set(n.x, me.eyeY + 2, n.z).project(cam); out = q.z > 1 || Math.abs(q.x) > mx; } } // with a turn on the way, it points to that turn, as the arrows on the ground do
+  const behind = q.z > 1; let x = behind ? -Math.sign(q.x || 1) * mx : Math.max(-mx, Math.min(mx, q.x)), y = behind ? 0 : Math.max(-.5, Math.min(innerWidth <= 760 ? 1 - 400 / innerHeight : .72, q.y + .17));
   e.hidden = false; e.style.transform = `translate(${(x + 1) / 2 * innerWidth}px,${(1 - y) / 2 * innerHeight}px)`; { const n = Math.round(guide.length); e.lastElementChild.textContent = T(`${n} ${n === 1 ? 'amah' : 'amos'}`); } e.firstElementChild.textContent = out ? (x < 0 ? '◀' : '▶') : '';
 }
 // Fast graphics: the soft spots under whoever is near, and the picture itself, with the shadow of the building when it has to be drawn again.

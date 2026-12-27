@@ -46,4 +46,5 @@ export { default as levels } from './levels/index.js';
 export { default as roam } from './roam/index.js';
 export { default as sources } from './sources/index.js';
 export { default as map } from './map/index.js';
+export { default as news } from './news/index.js';
 export { default as now } from './now/index.js'; // after the others, so that a key of theirs comes first
