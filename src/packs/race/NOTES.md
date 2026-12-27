@@ -30,4 +30,4 @@ The Rambam doesn’t bring this mishnah in Hilchos Korban Pesach.
 - Jokes are about people, animals and the road, never about the korban or the city.
 
 ## Not done
-Hebrew, and recorded voices. The brothers' lines are ready to be recorded; the sisters' lines are text only.
+Nothing: the Hebrew is in, and the narrator, the men on the road and the brothers and sisters are recorded in both languages.
