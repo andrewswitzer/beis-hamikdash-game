@@ -3,6 +3,7 @@ import * as THREE from '../../vendor/three.module.min.js';
 import throng from '../figures/throng.js';
 import { person, animal, trot, move, gesture, watch, face, talk } from '../engine/actors.js';
 import { unpack, join, character, palette, hash, CM } from './figure.js';
+import { fast } from '../engine/fast.js';
 import { BUMP, BUMP_RUN, BUMP_QUIET, FORGIVEN } from './words.js';
 // Everybody who isn't the player or part of his mission. Each is a small record: who he is, where he goes and what he does there.
 // Whoever is near gets a full figure that moves, talks and reacts. The others are drawn together, in one call for each kind of person, by a simple shader.
@@ -31,7 +32,7 @@ class Batch { // many of one kind in one draw call
 
 export class Crowd {
   // on: { bump(figure, line, {run, quiet}), fx(name), quiet(zoneId) }
-  constructor({ scene, on = {} }) { this.scene = scene; this.on = on; this.group = new THREE.Group(); scene.add(this.group); this.people = []; this.soon = []; this.pool = []; this.shown = true; this.amount = 1; this.t = 0; this.beasts = []; this.keep = () => false; this.max = small ? 9 : 18; this.reach = small ? 26 : 36; this.tries = 0; }
+  constructor({ scene, on = {} }) { this.scene = scene; this.on = on; this.group = new THREE.Group(); scene.add(this.group); this.people = []; this.soon = []; this.pool = []; this.shown = true; this.amount = 1; this.t = 0; this.beasts = []; this.keep = () => false; this.max = fast ? 5 : small ? 9 : 18; this.reach = fast ? 20 : small ? 26 : 36; this.tries = 0; }
   get all() { return this.pool.filter(g => g.visible); } get folk() { return this.pool.filter(g => !g.userData.agent.path); } get walkers() { return this.pool.filter(g => g.userData.agent.path); }
   // ---- filling a building. A place in plan.people is [x, z, kind, degrees], and may have { play: 'kinor' | 'nevel' | 'chatzotzrah' | 'tziltzal' } or { sings: 1 } after that.
   build(plan, phys, scale, seed = 1) {
@@ -74,7 +75,7 @@ export class Crowd {
     // the nearest get a figure; one new figure in a frame at most, so that nothing stutters
     near.sort((a, b) => (a.d - (a.play ? 8 : 0) - (a.g ? 4 : 0) - (this.keep(a.g) ? 99 : 0)) - (b.d - (b.play ? 8 : 0) - (b.g ? 4 : 0) - (this.keep(b.g) ? 99 : 0))); let made = 0; const most = this.max + (this.band && MUSIC.song ? small ? 3 : 6 : 0), inn = new Set(near.slice(0, most)); for (const a of this.people) if (a.g && !inn.has(a)) this.drop(a);
     for (const a of inn) if (!a.g && (made < 1 || a.d < 12) && this.pool.length < most + 2) { this.dress(a); made++; }
-    for (const a of this.people) { if (!a.on || a.g) continue; const ex = a.x - cam.position.x, ez = a.z - cam.position.z; if (ex * dx + ez * dz < -6 || a.d > 460) continue; const b = this.far[FAR[a.kind]]; if (b.n < b.who.length) b.add(a, a.x, a.y, a.z, a.face, this.scale * a.look.height, a.walk, a.k, a.act, still ? a.id : t + a.id); if (a.play) this.band.far(a.play, a.x, a.y, a.z, a.face, this.scale * a.look.height); }
+    for (const a of this.people) { if (!a.on || a.g) continue; const ex = a.x - cam.position.x, ez = a.z - cam.position.z; if (ex * dx + ez * dz < -6 || a.d > (fast ? 200 : 460)) continue; const b = this.far[FAR[a.kind]]; if (b.n < b.who.length) b.add(a, a.x, a.y, a.z, a.face, this.scale * a.look.height, a.walk, a.k, a.act, still ? a.id : t + a.id); if (a.play) this.band.far(a.play, a.x, a.y, a.z, a.face, this.scale * a.look.height); }
     for (const k in this.far) { this.far[k].done(); this.far[k].mesh.castShadow = this.quality > 1; }
     for (const a of inn) if (a.g) { const g = a.g, u = g.userData; g.position.set(a.x, a.y, a.z); if (g !== w.pal) g.rotation.y = a.face; else a.face = g.rotation.y; g.visible = !(w.busy && g !== w.pal && this.inTheWay(a, w)); if (!g.visible) continue; u.near(a.d); u.walk = a.walk; move(g, a.k, still ? 0 : t); if (a.prop) this.carry(a); if (a.play) this.band.hold(g, a.play, a.music ||= {}, still ? 0 : dt, t); if (a.sings && !!g.userData.act.sung !== MUSIC.song) { g.userData.act.sung = MUSIC.song; gesture(g, MUSIC.song ? 'sing' : null, { hold: true }); } }
     this.band?.done(); if (!still) MUSIC.tick(dt);

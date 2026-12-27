@@ -3,10 +3,11 @@ import { install as makeSmoke } from './smoke.js';
 import { marble } from './marble.js';
 import { hangings } from './hangings.js';
 import { vessels } from './vessels.js';
+import { fast } from '../../engine/fast.js';
 import { land, findOriginalLand } from './yerushalayim.js';
 // A richer fire and column of smoke on the Mizbeach, a fuller Yerushalayim around the Bayis Sheini, cut marble on its Heichal, a finer Shulchan and golden Mizbeach, and linen that moves around the Mishkan.
 // They take the place of the plain ones after a building is built; if one fails, the plain one stays.
-const small = () => Math.min(innerWidth, innerHeight) < 600;
+const small = () => fast || Math.min(innerWidth, innerHeight) < 600;
 let fire = null, smoke = null, city = null, light = null, walls = null, linen = null, laid = 0;
 const attempt = f => { try { return f(); } catch (e) { console.warn('scenery:', e); return null; } };
 

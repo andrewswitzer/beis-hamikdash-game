@@ -23,17 +23,17 @@ function gather(p) {
   p.guard({ x0: ARON.x - .9, x1: ARON.x + .9, z0: ARON.z - 1.2, z1: ARON.z + 1.2, y0: 0, y1: 3 }); p.zones.unshift({ id: 'har', name: 'Har Habayis, opposite the eastern gate', x0: 170, x1: 213, z0: 50, z1: 86, src: ['taanis-place'] }); p.people = p.people.filter(q => !(q[0] > 160 && q[1] > 48 && q[1] < 92));
 }
 function stage(w, c) {
-  fresh(); const box = c.thing(aron(), ARON.x, 0, ARON.z); X.aron = box; X.folk = []; const wet = { wet: 0, goal: 0 }; let sky = null, lines = null, drops = 0;
+  fresh(); const box = c.thing(aron(), ARON.x, 0, ARON.z); X.aron = box; X.folk = []; const wet = { wet: 0, goal: 0 }; let sky = null, drops = 0;
   for (let i = 0; i < 40; i++) { const r = Math.floor(i / 8), k = i % 8, f = c.add(i % 7 === 5 ? 'youth' : 'man', 100 + i, 188 + r * 3.6 + (k % 2) * .9, MID - 7.4 + k * 2.1, PI, 0); sack(f.g, i); X.folk.push(f); }
   const av = c.add('man', 97, 184.6, 58.6, PI, 0); sack(av.g, 1); X.av = av; band.list = []; const at = [[STAND.x, STAND.z + 2.1]]; at.forEach(([x, z], i) => band.list.push(blower(c.add('kohen', 41 + i, x, z, 0, 0)))); band.horns = [[47, 4.2], [42, -2.1]].map(([i, dz]) => blower(c.add('kohen', i, STAND.x, STAND.z + dz, 0, 0), horn)); [...band.list, ...band.horns].forEach(f => avnet(f.g, false)); let down = 0, low = false; // two trumpets in the middle and a shofar on each side (Rosh Hashanah 3:4, and Rashi there)
   const own = c.thing(trumpet(), 0, 0, 0), dir = V(); own.visible = false; let k = 0, blow = false; band.mine = v => { blow = v; };
   return { run: {
-      ash() { box.userData.ash.visible = true; }, nasi() { X.nasi = true; }, stand() { low = false; }, all() { low = true; X.ashes = true; X.folk.forEach(f => ashy(f.g)); ashy(av.g); }, lead() { const h = w.helper('who'); if (h) X.lead = true; }, rain() {  w.hour = 4.9; if (!sky) { sky = rain(wet, w, c); lines = c.group.children.at(-1); wet.wet = c.jump ? 1 : 0; wet.goal = 1; }
+      ash() { box.userData.ash.visible = true; }, nasi() { X.nasi = true; }, stand() { low = false; }, all() { low = true; X.ashes = true; X.folk.forEach(f => ashy(f.g)); ashy(av.g); }, lead() { const h = w.helper('who'); if (h) X.lead = true; }, rain() {  w.hour = 4.9; if (!sky) { sky = rain(wet, w, 2); wet.wet = c.jump ? 1 : 0; wet.goal = 1; }
         X.folk.forEach((f, i) => { if (i % 4 === 0) f.go([[172 - (i % 3), MID + (i % 2 ? 1 : -1), 0], [152.6 + (i * 3) % 8, 36 + (i * 11) % 62, 0, i]], 9).then(() => gesture(f.g, i % 8 ? 'cheer' : 'wonder')); else if (!c.jump) gesture(f.g, 'cheer'); }); if (!c.jump) w.sound.fx('cheer'); } },
     tick(dt) { avnet(w.body, false); const mate = w.helper('mate'); if (mate) avnet(mate.g, false); down = Math.max(0, Math.min(1, down + (low ? dt : -dt) * 1.4)); [...X.folk, av].forEach(f => { f.g.userData.sit = .92 * ease(down); }); // they sit while the elder speaks (4:2)
       for (const id of ['nasi', 'elder', 'who', 'call', 'boy']) { const h = w.helper(id); if (h) { sack(h.g, id.length); if (X.ashes || (id === 'nasi' && X.nasi)) ashy(h.g); } }
       k += ((blow ? 1 : 0) - k) * Math.min(1, dt * 8); own.visible = k > .3; if (own.visible) { const g = w.body; dir.set(.42, 2.98, 0); g.localToWorld(dir); own.position.copy(dir); own.rotation.set(0, g.rotation.y, .1); own.scale.setScalar(g.scale.x); }
-      if (sky) { sky.tick(dt); if (w.cam.position.x > 171.5 || w.cam.position.x < -200) lines.visible = false; if ((drops -= dt) < 0) { drops = 2.4; w.sound.fx('stir', { vol: .05 }); } } }, end() { sky?.end(); band.list = []; band.mine = null; band.horns = []; avnet(w.body, true); } };
+      if (sky) { sky.tick(dt); if ((drops -= dt) < 0) { drops = 2.4; w.sound.fx('stir', { vol: .05 }); } } }, end() { sky?.end(); band.list = []; band.mine = null; band.horns = []; avnet(w.body, true); } };
 }
 const fast = () => ({
   title: 'Blow for rain', finished: 'It is raining on Yerushalayim', start: 'taanis-start', hour: 2.6, sheep: 'away', place: gather, stage, crowd: ({ x, z }) => !(x > 158 && z > 46 && z < 94), introSrc: [F(3, 5), F(3, 7), F(4, 1), F(4, 15)],

@@ -1,5 +1,6 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { weathered } from './materials.js';
+import { fast } from './fast.js';
 // Sky, sun, hills, olive trees and the city around Har Habayis. The surroundings are scenery, not a reconstruction.
 export function makeSky(day) {
   const az = day.sun.az * Math.PI / 180, el = day.sun.el * Math.PI / 180, dir = new THREE.Vector3(Math.cos(el) * Math.cos(az), Math.sin(el), Math.cos(el) * Math.sin(az));
@@ -8,16 +9,16 @@ export function makeSky(day) {
     fragmentShader: `varying vec3 d; uniform vec3 sun; uniform float t;
       float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
-      float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.03+7.1; a*=.5; } return s; }
+      float fb(vec2 p){ float a=.5,s=0.; for(int i=0;i<${fast ? 3 : 5};i++){ s+=a*n(p); p=p*2.03+7.1; a*=.5; } return s; }
       void main(){ vec3 v = normalize(d); float y = max(v.y, 0.); float s = max(dot(v, sun), 0.);
         vec3 c = mix(vec3(.86,.80,.68), vec3(.10,.31,.66), pow(y, .38)); c = mix(c, vec3(.07,.21,.52), smoothstep(.3, 1., y));
         c += vec3(1.,.78,.48) * (pow(s, 6.)*.16 + pow(s, 60.)*.3); 
-        if (v.y > .02) { vec2 q = v.xz / (v.y + .16) * 1.5 + t * .004; float den = fb(q + fb(q * 2.3) * .35), k = smoothstep(.5, .82, den) * smoothstep(.02, .24, v.y), lit = clamp((den - fb(q + sun.xz * .22 + fb(q * 2.3) * .35)) * 3.2 + .55, 0., 1.); c = mix(c, mix(vec3(.56,.60,.68), vec3(1.12,1.05,.95), lit) * (.95 + .5 * pow(s, 8.)), k * .85); float ci = smoothstep(.55, .95, fb(q * vec2(.6, 3.) + 20.)) * smoothstep(.1, .5, v.y); c = mix(c, vec3(1.), ci * .22); }
+        if (v.y > .02) { vec2 q = v.xz / (v.y + .16) * 1.5 + t * .004; ${fast ? 'float den = fb(q + .3), k = smoothstep(.5, .82, den) * smoothstep(.02, .24, v.y); c = mix(c, vec3(1.02,.99,.94) * (.95 + .5 * pow(s, 8.)), k * .8); }' : `float den = fb(q + fb(q * 2.3) * .35), k = smoothstep(.5, .82, den) * smoothstep(.02, .24, v.y), lit = clamp((den - fb(q + sun.xz * .22 + fb(q * 2.3) * .35)) * 3.2 + .55, 0., 1.); c = mix(c, mix(vec3(.56,.60,.68), vec3(1.12,1.05,.95), lit) * (.95 + .5 * pow(s, 8.)), k * .85); float ci = smoothstep(.55, .95, fb(q * vec2(.6, 3.) + 20.)) * smoothstep(.1, .5, v.y); c = mix(c, vec3(1.), ci * .22); }`}
         c += vec3(1.,.9,.7) * smoothstep(.9994, .9998, s) * 9.; gl_FragColor = vec4(c, 1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }` });
-  const mesh = new THREE.Mesh(new THREE.SphereGeometry(2400, 32, 20), mat); mesh.frustumCulled = false; mesh.renderOrder = -1;
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(2400, 32, 20), mat); mesh.frustumCulled = false; mesh.renderOrder = 900; // after everything solid, so that only the sky that is seen gets worked out
   return { mesh, dir, mat };
 }
 // Plain desert, for a building that isn't in Yerushalayim: flat around the building, with low dunes further off and hills behind them.

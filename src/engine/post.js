@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.min.js';
+import { fast } from './fast.js';
 // Everything between the scene and the screen: contact shadows from depth, glow, film tone curve, colour grade and a little grain.
 // Quality 2 has all of it, 1 leaves out the contact shadows, 0 draws straight to the screen.
 const VS = 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -42,7 +43,7 @@ export class Post {
   }
   // Sends the pictures on the walls and floors to the graphics card one at a time, with a pause after each, because all of them in the first picture hold up the page.
   async upload(until) {
-    const all = new Set(); this.scene.traverse(o => { if (o.material) for (const m of [o.material].flat()) for (const k in m) if (m[k]?.isTexture) all.add(m[k]); });
+    const all = new Set(); this.scene.traverse(o => { if (o.material) for (const m of [o.material].flat()) for (const k in m) if (m[k]?.isTexture && !(fast && /^(normal|bump)Map$/.test(k))) all.add(m[k]); });
     for (const t of all) { const i = t.image; if (performance.now() > until) return; if (t.isRenderTargetTexture || !t.version || !i || i.complete === false || this.gl.properties.get(t).__version === t.version) continue; this.gl.initTexture(t); await new Promise(ok => setTimeout(ok, 0)); }
   }
   render() {

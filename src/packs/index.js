@@ -41,6 +41,7 @@ export { default as stories } from './stories/index.js';
 export { default as character } from './character/index.js';
 export { default as unusual } from './unusual/index.js';
 export { default as covers } from './covers/index.js';
+export { default as living } from './living/index.js';
 export { default as levels } from './levels/index.js';
 export { default as roam } from './roam/index.js';
 export { default as sources } from './sources/index.js';

@@ -1,16 +1,14 @@
 // Choni's bull: Taanis 23a and Mishnah Taanis 3:8. The avodah is that of shelamim, because Rashi says that he brought it as shelamim.
 import { avodah, tale, answer, hear, act, later, q, says, ours, lean, told, results, atBeast, KOR, PES, CH, M, G, RASHI } from './kit.js';
-import { T, ease } from '../days/kit.js';
+import { fast } from '../../engine/fast.js';
 const TA = (line, d = '23a') => G('Taanis', 'Taanit', d, line), D = 'Taanis 23a';
 // Rain falls around the player, wherever he looks, and the day is dark while it does.
-export function rain(s, w, c) {
-  const n = 1300, box = 34, p = new Float32Array(n * 6), at = Array.from({ length: n }, () => [Math.random() * box, Math.random() * 22, Math.random() * box, 26 + Math.random() * 10]), geo = new T.BufferGeometry(), mat = new T.LineBasicMaterial({ color: '#c8d6e6', transparent: true, opacity: .42, depthWrite: false }), l = new T.LineSegments(geo, mat); geo.setAttribute('position', new T.BufferAttribute(p, 3)); l.frustumCulled = false; c.group.add(l);
-  const sun = w.scene.children.find(o => o.isDirectionalLight), hemi = w.scene.children.find(o => o.isHemisphereLight), sky = w.scene.children.find(o => o.material?.uniforms?.day)?.material.uniforms.day, kept = new Map();
-  // The clock sets the light again whenever the hour changes. What it set is kept, and made darker from there.
-  const dim = (o, key, f) => { if (!o) return; const k = kept.get(o) || {}; if (o[key] !== k.mine) k.full = o[key]; o[key] = k.mine = k.full * f; kept.set(o, k); };
-  s.wet = 1; s.goal = 1; const wrap = (v, m) => ((v % m) + m) % m;
-  return { tick(dt) { s.wet += Math.sign(s.goal - s.wet) * Math.min(Math.abs(s.goal - s.wet), dt / 3); const k = ease(s.wet); dim(sun, 'intensity', 1 - .86 * k); dim(hemi, 'intensity', 1 - .35 * k); dim(sky, 'value', 1 - .62 * k); l.visible = k > .01; if (!l.visible) return; mat.opacity = .42 * k; const e = w.cam.position, f = w.me.y; at.forEach((q, i) => { q[1] -= q[3] * dt; if (q[1] < 0) q[1] += 22; const x = e.x - box / 2 + wrap(q[0] - e.x, box), z = e.z - box / 2 + wrap(q[2] - e.z, box), y = f - 2 + q[1]; p.set([x, y, z, x + .05, y + .75, z + .02], i * 6); }); geo.attributes.position.needsUpdate = true; },
-    end() { for (const [o, k] of kept) for (const key of ['intensity', 'value']) if (o[key] === k.mine) o[key] = k.full; } };
+// The rain, the wet stone and the dark sky. `s.goal` is 1 while it rains and 0 when it stops, and the stones stay wet for a while after that. Setting `s.wet` to 1 or 0 changes everything at once.
+// `most` is how strong it gets, from 1, light, to 3, a downpour. It is only fetched on a day when it rains.
+export function rain(s, w, most = 3) {
+  let sky = null, over = false; s.goal = 1; s.wet = 1;
+  import('../living/rain.js').then(m => { if (!over) sky = m.install(w, { strength: 0, quality: fast || Math.min(innerWidth, innerHeight) < 600 ? 0 : 1 }); }).catch(e => console.warn('rain:', e));
+  return { tick(dt) { if (!sky) return; if (s.wet != null) { sky.setStrength(most * s.wet, true); s.wet = null; } sky.setStrength(most * s.goal); sky.tick(dt); }, end() { over = true; sky?.remove(); sky = null; } };
 }
 const PRAY = [['עמך ישראל שהוצאת ממצרים אינן יכולין לא ברוב טובה ולא ברוב פורענות', 'Your people Yisrael, whom You took out of Mitzrayim, cannot bear too much good, nor too much punishment'], ['כעסת עליהם, אינן יכולין לעמוד. השפעת עליהם טובה, אינן יכולין לעמוד', 'You were angry with them, and they could not stand it. You poured good on them, and they could not stand it'], ['יהי רצון מלפניך שיפסקו הגשמים, ויהא ריוח בעולם', 'May it be Your will that the rain stop, and that there be relief in the world']];
 export default { id: 'choni-bull', name: 'The rain that would not stop', what: 'All winter there was none, and now all of Yerushalayim is on Har Habayis', make(r) {
@@ -21,7 +19,7 @@ export default { id: 'choni-bull', name: 'The rain that would not stop', what: '
   return tale(a, { title: "Bring Choni's bull", owner: "Choni HaMe'agel", note: { after: 'ask', title: "Choni HaMe'agel", text: 'A bull, shelamim' }, finished: "Choni's korban is complete, and the sun is out", uncredited: 'The korban is complete, but it does not count for Choni',
     intro: 'There was no rain all winter. Now there is so much that all of Yerushalayim is standing on Har Habayis. It has something to do with a man and a circle.', introSrc: [TA(4)],
     people: { choni: { owner: true, n: 112, old: true, name: "Choni HaMe'agel", voice: 'elder' }, farmer: { n: 58, name: 'A soaked farmer', voice: 'yehuda', at: [49, 71] }, from: { n: 97, name: 'A messenger', voice: 'matisyahu', at: [-10.8, 56, 0], off: true } },
-    begins(s, w, c) { sky = rain(s, w, c); s.drops = 0; }, tick(s, w, dt) { sky.tick(dt); if (s.goal && (s.drops -= dt) < 0) { s.drops = 2.4; w.sound.fx('stir', { vol: .05 }); } }, ends() { sky?.end(); },
+    begins(s, w, c) { sky = rain(s, w); s.drops = 0; }, tick(s, w, dt) { sky.tick(dt); if (s.goal && (s.drops -= dt) < 0) { s.drops = 2.4; w.sound.fx('stir', { vol: .05 }); } }, ends() { sky?.end(); },
     sets: { dry(s, w, c) { s.goal = 0; if (c.jump) s.wet = 0; }, letter(s) { s.show('from'); s.goal = 0; } },
     steps: [
       hear('dry', 'un-tale', 'A dripping wet man wants to tell somebody everything', told('farmer', [q('פעם אחת יצא רוב אדר ולא ירדו גשמים, שלחו לחוני המעגל: התפלל וירדו גשמים!', 'Once most of Adar had gone by and no rain had fallen. They sent to Choni HaMe’agel: daven, so that rain will fall!', D), q('התפלל, ולא ירדו גשמים. עג עוגה ועמד בתוכה', 'He davened, and no rain fell. He drew a circle and stood in the middle of it', D), q('אמר לפניו: רבונו של עולם! בניך שמו פניהם עלי, שאני כבן בית לפניך', 'He said before Him: Master of the world! Your children have turned to me, because I am like a member of Your household', D), q('שאיני זז מכאן עד שתרחם על בניך', '… that I am not moving from here until You have mercy on Your children', D), ours('And then it began to drip!', 'farmer')]), { src: [TA(4), TA(5), M('Taanis', 'Taanit', 3, 8)], done: 'He wrings out his sleeve, and it does not help.' }),

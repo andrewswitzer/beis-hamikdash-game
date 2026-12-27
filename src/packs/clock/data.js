@@ -40,3 +40,5 @@ export const EARLY = { points: 5, text: 'Slaughtered the tamid before sunrise', 
 export const HOUR = 90, SPEEDS = [[0, 'Stopped'], [.5, 'Slow'], [1, 'Normal'], [3, 'Fast'], [10, 'Very fast']];
 // How far the sun stands north of the equator, in degrees. An ordinary day is taken as one near Pesach or Sukkos.
 export const SEASON = { shavuos: 21, chanukah: -23, rosh: 2, yk: -2, sukkos: -6, pesach: 6 };
+// The day of the month, for the shape of the moon. An ordinary day is a few days before the middle of the month, so that its nights are light. 'pesach' is Erev Pesach. On the 29th no moon is seen: the mission of the witnesses has its own.
+export const DATE = { pesach: 14, sukkos: 15, shavuos: 6, rosh: 1, yk: 10, chanukah: 25, purim: 14, chodesh: 29 }, PLAIN = 12;

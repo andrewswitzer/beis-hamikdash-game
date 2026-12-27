@@ -3,6 +3,8 @@
 // Coordinates in amos (1 amah = 0.48 m): +x east, +y up, +z south. Har HaBayis center: (-37, 0, 135).
 // Strictly excludes placed structures from |x + 37| < 296, |z - 135| < 296 and joins the platform edge cleanly.
 
+import { fast } from '../../engine/fast.js';
+
 function makeRng(seed) {
   let a = seed >>> 0;
   return () => {
@@ -1095,7 +1097,7 @@ function buildTerrain(THREE, quality) {
           float slope = 1. - clamp(vAN.y, 0., 1.);
           float nBig = an3(vAW * .009);
           float nMid = an3(vAW * .055);
-          float nCobble = an3(vAW * .42) * .55 + an3(vAW * 1.85) * .45;
+          float nCobble = ${fast ? 'nMid' : 'an3(vAW * .42) * .55 + an3(vAW * 1.85) * .45'};
           float strata = sin(vAW.y * .92 + nMid * 4.2 + nBig * 5.5) * .5 + .5;
           vec3 rockCol = mix(vec3(.82, .77, .65), vec3(.60, .54, .43), strata);
           float rockMask = smoothstep(.09, .30, slope + (nMid - .5) * .14);
@@ -1103,11 +1105,11 @@ function buildTerrain(THREE, quality) {
           float tf = fract(vAW.y / 9.0 + nBig * .7);
           float wallBand = smoothstep(0., .05, tf) * (1. - smoothstep(.13, .20, tf)) * smoothstep(14., 48., vAW.y) * smoothstep(.04, .18, slope);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.66, .60, .48) * (.82 + .32 * nCobble), wallBand * .62);
-          float scrub = smoothstep(.42, .74, nMid * .52 + an3(vAW * .19) * .48) * smoothstep(.32, .04, slope);
+          float scrub = smoothstep(.42, .74, nMid * .52 + ${fast ? 'nBig' : 'an3(vAW * .19)'} * .48) * smoothstep(.32, .04, slope);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.36, .37, .20), scrub * .44);
           diffuseColor.rgb *= .83 + .34 * nCobble;
         }`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(roughnessFactor + (an3(vAW * .45) - .5) * .18, .66, 1.);');
+      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>' + (fast ? '' : '\nroughnessFactor = clamp(roughnessFactor + (an3(vAW * .45) - .5) * .18, .66, 1.);'));
   };
   mat.customProgramCacheKey = () => 'a4-yerushalayim-terrain-v3';
 

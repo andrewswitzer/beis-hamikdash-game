@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.min.js';
+import { fast as LITE } from '../engine/fast.js';
 import lambFig from '../figures/lamb.js';
 import goatFig from '../figures/goat.js';
 import bullFig from '../figures/bull.js';
@@ -25,8 +26,8 @@ const curl = d => { const P = Array.from({ length: 26 }, (_, i) => { const u = i
 export function animal(kind, s, i = 0) {
   const name = kind, [body, horns, size] = NAMES[kind] || [kind, 1, 1]; kind = body; s *= size;
   const K = KINDS[kind], lods = shapes(kind, horns !== 1), col = C(...K.coats[i % K.coats.length]), c = [col[0], col[1], col[2], new THREE.Color('#140d08'), col[3], col[4]]; while (c.length < 34) c.push(c[0]);
-  const mat = dressed(c.map((q, n) => new THREE.Vector4(q.r, q.g, q.b, K.kinds[n] ?? 1)), { beast: true }), bones = rig(K.fig), mesh = skinned(lods[0], mat, bones, null, K.r), g = new THREE.Group(); let level = 0; g.add(mesh); g.scale.setScalar(s); const J = K.fig.joints;
-  const u = g.userData = { kind, name, walk: hash(i) * 6, k: 0, mesh, bones, phase: hash(i + 3) * 40, high: J[0][1] * CM, t: null, tail: 0, vt: 0, ears: [0, 0], look: 0, lookT: 0, at: 0, watch: null, near(d) { const n = d < 10 ? 0 : d < 28 ? 1 : 2; if (n !== level) mesh.geometry = lods[level = n]; }, face() {} };
+  const mat = dressed(c.map((q, n) => new THREE.Vector4(q.r, q.g, q.b, K.kinds[n] ?? 1)), { beast: true }), bones = rig(K.fig), mesh = skinned(lods[LITE ? 1 : 0], mat, bones, null, K.r), g = new THREE.Group(); let level = LITE ? 1 : 0; g.add(mesh); g.scale.setScalar(s); const J = K.fig.joints;
+  const u = g.userData = { kind, name, walk: hash(i) * 6, k: 0, mesh, bones, phase: hash(i + 3) * 40, high: J[0][1] * CM, t: null, tail: 0, vt: 0, ears: [0, 0], look: 0, lookT: 0, at: 0, watch: null, near(d) { const n = LITE ? d < 9 ? 1 : 2 : d < 10 ? 0 : d < 28 ? 1 : 2; if (n !== level) mesh.geometry = lods[level = n]; }, face() {} };
   if (kind !== 'dove') { const big = BIG.has(kind), eye = big ? EYES[kind][0] : [42.4, 75.9, 3.7, 1.6], tip = big ? EYES[kind][1] : [53, 65, 0], tw = big ? 2.4 : 1, skin = new THREE.MeshStandardMaterial({ color: col[1], roughness: .9 }), pink = new THREE.MeshStandardMaterial({ color: '#d9808a', roughness: .35 }), at = (x, y, z) => [(x - J[2][0]) * CM, (y - J[2][1]) * CM, z * CM];
     const lids = [-1, 1].map(d => { const q = new THREE.Mesh(new THREE.SphereGeometry(eye[3] * CM, 12, 10), skin); q.position.set(...at(eye[0], eye[1], d * eye[2])); q.visible = false; bones[2].add(q); return q; }), tongue = new THREE.Mesh(new THREE.CapsuleGeometry(1.05 * CM * tw, 5 * CM * tw, 4, 10).rotateZ(PI / 2).scale(1, .45, 1), pink); tongue.position.set(...at(...tip)); tongue.visible = false; bones[2].add(tongue);
     u.face = (blink, lick) => { for (const q of lids) q.visible = blink > .4; tongue.visible = lick > .05; tongue.position.x = at(...tip)[0] + (lick * 4 - 1) * CM * tw; tongue.rotation.z = -.5 + 1.1 * lick; }; }

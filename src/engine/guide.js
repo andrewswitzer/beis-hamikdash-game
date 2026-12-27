@@ -1,5 +1,6 @@
 import { mode } from './lang.js';
 import * as THREE from '../../vendor/three.module.min.js';
+import { fast } from './fast.js';
 // Everything that shows the way: arrows flowing along the ground, a ring and a bouncing arrow at the target, and the round map.
 export class Guide {
   constructor(scene) {
@@ -16,13 +17,14 @@ export class Guide {
     for (const s of plan.solid) { if (s.y1 > 500 || s.over) continue; g.fillStyle = s.round ? '#b39f78' : s.y1 - s.y0 > 90 ? '#fff' : '#8a7550'; g.fillRect(s.x0, s.z0, Math.max(1, s.x1 - s.x0), Math.max(1, s.z1 - s.z0)); }
   }
   update(t, me, yaw, face, route, phys, still) {
+    const turn = this.turn = (this.turn || 0) + 1, same = fast && this.steps === route.length; this.steps = route.length; if (same && turn % 2) { this.group.visible = route.length > 0; return; } // looking for the floor under every arrow is the heaviest part of a step
     const on = route.length > 0; this.group.visible = on; const path = on ? [{ x: me.x, z: me.z }, ...route] : [], end = path[path.length - 1]; this.length = 0; for (let i = 1; i < path.length; i++) this.length += Math.hypot(path[i].x - path[i - 1].x, path[i].z - path[i - 1].z);
     if (on) {
       let i = 0, along = 4 + (still ? 0 : (t * 6) % 6.5), walked = 0; const floor = (x, z) => phys.under(x, z, me.y + 3) ?? phys.floor(x, z, 1e5) ?? me.y;
       for (const [n, a] of this.arrows.entries()) { a.visible = false; const want = along + n * 6.5; while (i < path.length - 1) { const p = path[i], q = path[i + 1], l = Math.hypot(q.x - p.x, q.z - p.z); if (walked + l >= want) { const k = (want - walked) / l, x = p.x + (q.x - p.x) * k, z = p.z + (q.z - p.z) * k, y = floor(x, z), dx = (q.x - p.x) / l, dz = (q.z - p.z) / l, y1 = floor(x + dx * 1.7, z + dz * 1.7), y0 = floor(x - dx * 1.7, z - dz * 1.7); const up = y1 - y0; a.position.set(x, Math.max(y, (y0 + y1) / 2) + (up ? .35 : 0), z); a.rotation.set(Math.atan2(up, 3.4), Math.atan2(-dx, -dz), 0); a.visible = true; const o = Math.min(1, (want - 2) / 4) * (1 - n / 17); a.children[0].material.opacity = o * .85; a.children[1].material.opacity = o; break; } walked += l; i++; } }
       const y = Math.max(floor(end.x, end.z), floor(end.x + 2, end.z), floor(end.x - 2, end.z)) + .12, s = end.hw ? 1.6 : 1; for (const m of [this.ring, this.disc]) { m.position.set(end.x, y, end.z); m.scale.setScalar(s * (still ? 1 : 1 + Math.sin(t * 3) * .05)); } this.drop.position.set(end.x, y + 6.6 + (still ? 0 : Math.sin(t * 3.4) * .5), end.z); this.drop.rotation.y = t * 1.4; const far = Math.min(1, Math.max(.3, Math.hypot(end.x - me.x, end.z - me.z) / 16)); this.drop.scale.setScalar(far); this.drop.position.y -= (1 - far) * 1.6;
     }
-    const c = this.map, n = c.clientWidth * Math.min(2, devicePixelRatio) | 0; if (!n) return; if (c.width !== n) c.width = c.height = n; const g = this.ctx, k = n / 190; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#b9ab88'; g.fillRect(0, 0, n, n); g.translate(n / 2, n * .6); g.rotate(yaw); g.scale(k, k); g.translate(-me.x, -me.z);
+    if (same && turn % 4) return; const c = this.map, n = c.clientWidth * Math.min(fast ? 1.25 : 2, devicePixelRatio) | 0; if (!n) return; if (c.width !== n) c.width = c.height = n; const g = this.ctx, k = n / 190; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#b9ab88'; g.fillRect(0, 0, n, n); g.translate(n / 2, n * .6); g.rotate(yaw); g.scale(k, k); g.translate(-me.x, -me.z);
     g.drawImage(this.sheet, this.b.x0, this.b.z0, this.b.x1 - this.b.x0, this.b.z1 - this.b.z0);
     if (on) { g.lineJoin = g.lineCap = 'round'; for (const [w, col] of [[7, '#fff'], [4.4, '#1c5fe0']]) { g.lineWidth = w; g.strokeStyle = col; g.beginPath(); path.forEach((p, j) => j ? g.lineTo(p.x, p.z) : g.moveTo(p.x, p.z)); g.stroke(); } }
     const v = (x, z) => { const m = g.getTransform(), p = m.transformPoint(new DOMPoint(x, z)); return [p.x, p.y]; }, dot = on && v(end.x, end.z), north = v(me.x, me.z - 400); g.setTransform(1, 0, 0, 1, 0, 0);

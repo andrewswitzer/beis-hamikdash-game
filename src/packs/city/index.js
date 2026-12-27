@@ -1,6 +1,7 @@
 // Out of Har Habayis and into Yerushalayim. The plan of the streets is always there; what they look like, and who walks in them, is fetched only when the player comes near a way out.
 import { place, AREA, MID } from './layout.js';
 import { sources } from './sources.js';
+import { WARES, guards } from './wares.js';
 import { missions, props } from './stone.js';
 const MARKET = new Set(['chol']); // days on which people buy and sell
 const system = {
@@ -17,7 +18,7 @@ const system = {
   async come() {
     if (this.root) { if (!this.seen) this.show(true); if (!this.awake) { this.awake = true; this.life.enter(this.w, this.root); } return; }
     if (this.loading) return; const open = this.market();
-    this.loading = Promise.all([import('./streets.js'), import('./life.js')]).then(async ([s, l]) => { if (!this.w.plan.city) return; const root = await s.build(this.w, open); this.streets = s; this.life = l.life; this.open = open; this.root = root; root.visible = false; if (this.kept) l.life.load(this.kept); this.w.scene.add(root); }).catch(e => { console.warn('city:', e); this.failed = this.w.calm ? 1e9 : 20; }).finally(() => { this.loading = null; });
+    this.loading = Promise.all([import('./streets.js'), import('./life.js'), import('./things.js')]).then(async ([s, l, things]) => { if (!this.w.plan.city) return; const root = await s.build(this.w, open); this.streets = s; this.life = l.life; this.open = open; this.root = root; root.visible = false; try { root.add(things.install(this.w, { quality: Math.min(innerWidth, innerHeight) < 600 ? 0 : 1, list: WARES.map(([kind, x, z, turn]) => ({ kind, x, z, turn })) }).group); } catch (e) { console.warn('city things:', e); } if (this.kept) l.life.load(this.kept); this.w.scene.add(root); }).catch(e => { console.warn('city:', e); this.failed = this.w.calm ? 1e9 : 20; }).finally(() => { this.loading = null; });
   },
   // The city of the scenery is seen from afar, and this one from close by. Under this one the hills are lowered, because the streets have their own height.
   show(on) {
@@ -39,4 +40,4 @@ const system = {
   button: { text: w => system.life?.word(w) || '', when: w => !!(system.awake && system.life.word(w)), go: w => system.life.look(w) },
   save() { return this.life?.save?.() ?? this.kept ?? null; }, load(d) { this.kept = d; this.life?.load?.(d); },
 };
-export default { id: 'city', missions, props, rooms: [{ building: 'sheini', place: p => place(p) }], systems: [system], sources };
+export default { id: 'city', missions, props, rooms: [{ building: 'sheini', place: p => { place(p); guards(p); } }], systems: [system], sources };

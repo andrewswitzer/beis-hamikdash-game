@@ -495,7 +495,9 @@ export function install(w, options = {}) {
     if (sy > -0.02) {
       colUniforms.uSunDir.value.set(sx, Math.max(sy, 0.06), sz).normalize();
     } else if (skyUniforms?.moonD) {
-      colUniforms.uSunDir.value.copy(skyUniforms.moonD.value).normalize();
+      colUniforms.uSunDir.value.copy(skyUniforms.moonD.value);
+      colUniforms.uSunDir.value.y = Math.max(colUniforms.uSunDir.value.y, 0.35); // some light from above also when the moon is down
+      colUniforms.uSunDir.value.normalize();
     } else {
       colUniforms.uSunDir.value.set(-sx, Math.max(-sy, 0.35), -sz).normalize();
     }
