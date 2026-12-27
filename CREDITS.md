@@ -23,7 +23,7 @@ Many source links go to [Sefaria](https://www.sefaria.org). The Hebrew words of 
 
 They were changed: the marks for the reading tune and the footnotes were taken out, and Hashem's name is written in a shorter way. The texts marked CC BY-SA, as they appear in `src/data/quotes.js`, stay under that license and not under the MIT license of the rest.
 
-The sources in English, in `src/data/quotes-en.js`, come from these translations on Sefaria. Most of the Rambam there was translated for this game, with AI, and nobody has reviewed it yet. Those are listed at the end of that file.
+The sources in English, in `src/data/quotes-en.js`, come from these translations on Sefaria. Most of the Rambam there, nearly all of the Gemara, and parts of the Mishnah, Tanach and Rashi were translated for this game, with AI, and nobody has reviewed them yet. Those are listed at the end of that file.
 
 | Texts | Translation | License |
 | --- | --- | --- |

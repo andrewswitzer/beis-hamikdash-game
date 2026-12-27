@@ -1,7 +1,7 @@
 # Gets the words of every source that the game names, from Sefaria: src/data/quotes.js (Hebrew) and src/data/quotes-en.js (English).
 # Run it from the game's folder after new sources were added: python3 tools/import_quotes.py [folder that keeps the answers, so that a second run is quick]
 # Only editions in the public domain, or with a license that lets everybody use them, are taken. What is very long is left out, and the game then gives only the link.
-# Nobody has translated most of the Rambam's Avodah for free use, so tools/quotes-own.json holds our own translations. They come before every other.
+# Nobody has translated most of the Rambam's Avodah for free use, so tools/quotes-own.json holds our own translations. For the Rambam they come before every other. For the rest they are used only where there is no free Orthodox translation.
 import collections,hashlib,html,json,os,re,subprocess,sys,time,urllib.request
 from concurrent.futures import ThreadPoolExecutor
 MOST=3000; FREE=('Public Domain','PD','CC0','CC-BY','CC-BY-SA'); KEEP=sys.argv[1] if len(sys.argv)>1 else None
@@ -44,6 +44,7 @@ def short(t): # The Mishna by R. Silverstein has the Bartenura in brackets insid
 def english(t):
     t=plain(t).replace('\u200e','').replace('\u200f',''); t=re.sub(r'\bthe (LORD|Lord)( (GOD|God))?(?=\W|$)','Hashem',t); t=re.sub(r'\bO (LORD|Lord)\b','Hashem',t); t=re.sub(r'\bThe (LORD|Lord)\b','Hashem',t); t=re.sub(r'(?<=You, )Lord\b|(?<=lease, )Lord\b','Hashem',t); t=re.sub(r'\b[Tt]he L-rd\b|\bL-rd\b|\bAdonoy\b|\bLORD\b','Hashem',t); t=re.sub(r'\bG d\b','G-d',t); t=re.sub(r'\bG(od|OD)\b','G-d',t); return re.sub(r'\s+',' ',t).strip()
 def ours(ref): # a range is put together from its halachos
+    if ref in own: return own[ref]
     m=re.fullmatch(r'(.+\.\d+\.)(\d+)(?:-(\d+))?',ref.replace('Those_who_Serve','Those_Who_Serve'))
     if not m: return ''
     l=[own.get(f'{m[1]}{k}') for k in range(int(m[2]),int(m[3] or m[2])+1)]; return ' '.join(l) if all(l) else ''
@@ -52,11 +53,12 @@ def pick(ref):
     for q in he:
         t=hebrew(' '.join(flat(q['text'])))
         if t: a=(t,q['versionTitle'],q['license']); break
-    if ours(ref): b=[(ours(ref),'our own','')]
+    if ref.startswith('Mishneh_Torah') and ours(ref): b=[(ours(ref),'our own','')]
     else: b=[(english((short if 'The Mishna with' in w else str)(' '.join(flat(q['text'])))),q['versionTitle'],q['license']) for w in ENGLISH for q in en if q['versionTitle'].startswith(w)]
+    if not any(q[0] for q in b): b=[(ours(ref),'our own','')]
     return ref,a,next((q for q in b if q[0]),None)
 urls=subprocess.run(['node','tools/quote_urls.mjs'],capture_output=True,text=True,check=True).stdout.split()
-refs=list(dict.fromkeys(u.split('sefaria.org/')[1].split('?')[0] for u in urls))
+refs=list(dict.fromkeys(u.split('sefaria.org/')[1].split('?')[0] for u in urls if 'sefaria.org/' in u))
 with ThreadPoolExecutor(8) as p: got=list(p.map(pick,refs))
 he={r:a[0] for r,a,b in got if a and len(a[0])<=MOST}; en={r:b[0] for r,a,b in got if b and r in he and len(b[0])<=MOST*2}
 def write(f,name,what,d): open(f,'w').write(f'// {what} Made by tools/import_quotes.py, so do not edit it here. The key is the end of the address of the source.\nexport const {name} = '+json.dumps(dict(sorted(d.items())),ensure_ascii=False,indent=1)+';\n')

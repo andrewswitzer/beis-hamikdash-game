@@ -63,6 +63,7 @@ let seed = Math.random() * 1e6 | 0, def; const drawMission = () => { const l = m
 if (!Object.keys(picked).length) try { const old = JSON.parse(localStorage.getItem('beis-hamikdash-prefs')) || {}, was = { altar: 'rambam', outline: 'tee', step: 'reby', cheil: 'wall', amah: 'naeh' }; for (const k in was) if (old[k] && old[k] !== was[k]) picked[k] = old[k]; } catch {}
 const usePicked = () => { Object.assign(prefs, defaults()); for (const q of new Set([...SHITOS, ...settings()])) if (q.options.some(o => o.id === picked[q.id])) prefs[q.id] = picked[q.id]; }; usePicked();
 
+const visit = globalThis.visit || null; // one activity that a link asked for
 const canvas = document.getElementById('view'), gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); gl.debug.checkShaderErrors = /^(localhost|127\.)/.test(location.hostname); // asking for errors makes the page wait for every program
 gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; 
 let ratio = Math.min(devicePixelRatio, 1.75); gl.setPixelRatio(ratio);
@@ -198,7 +199,7 @@ function herd() { const kind = def?.beast || 'lamb'; if (!sheep || sheep.userDat
 // The mission itself. On the harder levels of difficulty its steps can be done in any order.
 function hire() { if (levelled(def, choice.building.id) && def.from.opts?.level == null) setGrade(def, grade(picked.level).n); mission = runner(def, choice.building.id, plan, ui, fx); mission.nav = nav; }
 function newMission() { climb.stop(); tracks.clear(); soon = []; shifted = null; auto.stop(); herd(); edge.told = false; history.clear(); sound.fresh(); acts.clear(); act = perf = null; acting = 0; hire(); offered = false; pass.clear(); document.getElementById('score').textContent = T('0 points'); crowd.show(def.crowd ?? choice.day.crowd ?? true); w.begin(def); dress(); w.hour = def.hour ?? choice.day.hour ?? 3; }
-function home() { w.emit('home'); mode = 'home'; document.body.dataset.mode = 'home'; family.rest(); ui.home(mission?.i >= 0, start); }
+function home() { if (visit?.open) return ordinary(); w.emit('home'); mode = 'home'; document.body.dataset.mode = 'home'; family.rest(); ui.home(mission?.i >= 0, start); }
 const GORALOS = { building: 'sheini', role: 'kohen', day: 'chol' }, served = () => Object.entries(GORALOS).every(([k, id]) => choice[k].id === id); // the goralos and the adventure belong to him
 function start() { if (!(mission?.i >= 0)) return day.pick(); mode = 'play'; document.body.dataset.mode = 'play'; ui.close(); }
 // `on` is given when an avodah follows straight on another one: the player stays where he is, and the hour goes on.
@@ -301,6 +302,13 @@ w.pick = { roam: to => roam(to), list: () => {}, path: (p, q) => nav.path(p, q),
     if (m.choose && o.seed == null) return day.start(m, o.back, null, go); go(m.choose?.any); },
   games: troubles, home: () => home(), goralos: GORALOS, game: id => { rest(); day.adventure = false; games.play(GAMES.find(g => g.id === id)); }, goral: lead => { rest(); day.adventure = false; if (!lead) return day.first(); day.task = { id: 'lead' }; day.lead(); }, walk: b => { suitTo(b, choice.role.id, choice.day.id); day.on.walk(); },
   mission(id, b, back) { const m = MISSIONS.find(q => q.id === id); day.start(m, back, () => suitTo(b, one(m.role, choice.role.id), one(m.day, choice.day.id))); } };
+// A link to one activity: #play=<building>/<what>, where <what> is the id of a mission or a game, or goral, goral-lead or walk. index.html reads it, and keeps everything of that visit apart from what is saved. The main menu then opens the ordinary game. What a link says is only looked up, and never shown.
+function ordinary() { globalThis.history.replaceState(null, '', location.pathname + location.search); location.reload(); }
+function visiting() {
+  const b = BUILDINGS.find(q => q.id === visit.building && q.ready), id = visit.what, m = MISSIONS.find(q => q.id === id && q.menu !== false && (q.building === '*' || [q.building].flat().includes(b?.id))), g = troubles().find(q => q.id === id);
+  const go = !b ? null : m ? () => w.pick.mission(m.id, b.id, () => home()) : g ? () => w.pick.game(g.id) : id === 'goral' || id === 'goral-lead' ? () => { suitTo(b.id, GORALOS.role, GORALOS.day); w.pick.goral(id === 'goral-lead'); } : id === 'walk' ? () => w.pick.walk(b.id) : null;
+  if (!go) return ordinary(); go(); visit.open = true; const note = document.createElement('p'); note.id = 'visit'; note.setAttribute('role', 'status'); note.textContent = T('This link opens one activity. Nothing here is saved. The main menu brings you to your own game.'); document.body.append(note); const wait = setInterval(() => { if (document.getElementById('load').hidden) { clearInterval(wait); setTimeout(() => note.remove(), 9000); } }, 500);
+}
 addEventListener('pagehide', () => keepPlace(true)); document.addEventListener('visibilitychange', () => { if (document.hidden) keepPlace(true); });
 function resume(d) {
   if (!d?.from || !d.state) return false; const get = (l, id) => l.find(o => o.id === id && o.ready), b = get(BUILDINGS, d.building), r = get(ROLES, d.role), q = get(DAYS, d.day), was = { ...choice }; if (!b || !r || !q) return false;
@@ -530,6 +538,6 @@ buttons = startSystems(w, SYSTEMS, KEYS);
 const api = window.__game = { w, guide, auto, run, history, thoughts, make, resume, fire: () => fire, people, talkTo, folk: () => crowd.folk, walkers: () => crowd.walkers, crowd, perf: () => perf, acts, sheep: () => sheep, goral, games, day, sound, fx: Object.assign(fx, { reset() { perf = act = pose = null; acting = 0; } }), choice, deeds, nav: () => nav, def: () => def, glide: () => glide, seed: v => { seed = v; drawMission(); build(); newMission(); spawn(); }, post, me, ctl, prefs, step, plan: () => plan, mission: () => mission, camera, tour(v) { tour = v && { view: v }; }, floor: (x, z) => phys.floor(x, z, 200, 0) ?? 0, render() { camera(); post.render(); }, stop() { gl.setAnimationLoop(null); }, info: gl.info };
 let shown = false; w.on('build', () => { if (shown) queueMicrotask(() => warm(6000)); });
 const show = () => { globalThis.loading?.(T('The stones are coming…'), .95); Promise.race([mats.ready, new Promise(ok => setTimeout(ok, 4000))]).then(() => warm()).then(() => { shown = true; last = performance.now(); if (!location.hash.includes('still')) gl.setAnimationLoop(frame); globalThis.loaded?.(); }); };
-globalThis.loading?.(T('Building the courtyards…'), .88); const boot = d => { const now = d?.playing, back = resume(d?.state ? d : save.running()); home(); if (!back) family.first(); else if (now) start(); show(); };
+globalThis.loading?.(T('Building the courtyards…'), .88); const boot = d => { const now = d?.playing, back = resume(d?.state ? d : save.running()); home(); if (visit) visiting(); else if (!back) family.first(); else if (now) start(); show(); };
 self.claude?.hot?.snapshot?.(() => (keepPlace(true), { ...save.running(), playing: mode === 'play' }));
 self.claude?.hot?.ready ? self.claude.hot.ready(boot) : boot();
