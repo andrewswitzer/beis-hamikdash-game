@@ -73,7 +73,7 @@ const lechem = () => ({
 
 // The one who won a job of the morning tamid does the same for the two lambs of the musaf.
 const musaf = () => ({
-  title: 'Bring the musaf of Shabbos', finished: 'The musaf of Shabbos has been offered', sheep: 'lying', place: places, stage: () => ({}), introSrc: [R.tem(4, 9), R.tem(6, 3), R.tem(6, 11)],
+  title: 'Bring the musaf of Shabbos', finished: 'The musaf of Shabbos has been offered', hour: 6, sheep: 'lying', place: places, stage: () => ({}), introSrc: [R.tem(4, 9), R.tem(6, 3), R.tem(6, 11)],
   intro: 'The morning tamid is finished. Now come the two lambs of the musaf. There is no new goral for them: whoever won a part of the morning tamid does the same part again. You follow one of the two lambs from the bowl to the wine.',
   steps: [
     wash({ points: 5 }),

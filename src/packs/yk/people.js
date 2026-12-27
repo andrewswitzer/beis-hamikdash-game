@@ -2,11 +2,11 @@
 import { R, M, G, act, go, watch } from '../days/kit.js';
 import { places, court, inside } from './place.js';
 import { road } from './way.js';
-import { yard, S } from './stage.js';
+import { yard, S, LEAVE } from './stage.js';
 const Y = R.yk, AVOS = ['Mishnah Avos 5:5', 'https://www.sefaria.org/Pirkei_Avot.5.5'];
 const jumped = (c, f) => { const j = c.jump; c.jump = true; f(); c.jump = j; };
 
-const lead = (rand, { real } = {}) => ({ title: 'Lead the goat out', finished: 'The sign has reached the Mikdash', start: 'yk-startLead', place(p, w) { places(p, w); road(p, real); }, crowd: ({ x, z }) => inside({ x, z }) && !(x > 205) && Math.abs(z - 67.5) > 11, introSrc: [Y(3, 7), M.yoma(6, 3), M.yoma(6, 6)],
+const lead = (rand, { real } = {}) => ({ title: 'Lead the goat out', finished: 'The sign has reached the Mikdash', start: 'yk-startLead', hour: LEAVE, place(p, w) { places(p, w); road(p, real); }, crowd: ({ x, z }) => inside({ x, z }) && !(x > 205) && Math.abs(z - 67.5) > 11, introSrc: [Y(3, 7), M.yoma(6, 3), M.yoma(6, 6)],
   intro: 'The Kohen Gadol has finished the third viduy, and all the aveiros of Yisrael are on this goat. Since yesterday you are the one who was prepared to lead it to the desert. Ten booths stand along the way, as the Mishnah counts them, and in each of them people are waiting for you. It is a long walk, on a fast day.' + (real ? ' You chose to walk all of its twelve mil, so take your time.' : ' It is twelve mil, which takes hours. Here every mil is a quarter of its real length.'),
   stage(w, c) { const y = yard(w, c, { bull: false, side: 1, watch: true, road: true }); jumped(c, () => { y.run.kgGoat(); y.run.noGoat(); S.kg.lean = false; S.kg.g.visible = false; }); // the Kohen Gadol is a helper of this mission, because he hands over the goat himself
      y.run.hushed = () => { if (!c.jump) w.sound.fx('swish'); }; return y; },
@@ -34,7 +34,7 @@ const lead = (rand, { real } = {}) => ({ title: 'Lead the goat out', finished: '
 
 const bow = (id, title, o) => act(id, 'yk-court', title, 'Fall on your face', 'yk-bow', 'yk-ground', { points: 10, hold: 0, perform: 5.4, src: [Y(2, 7), M.yoma(6, 2)], ...o });
 const see = (id, title, show, aim, o) => ({ id, type: 'watch', quiet: true, points: 5, title, at: 'yk-court', show, aim, ...o });
-const yisrael = rand => ({ title: 'Stand in the Azarah on Yom Kippur', finished: 'He came out in peace, and so did everybody', start: 'yk-court', sheep: 'away', place: court, crowd: inside, introSrc: [Y(2, 6), Y(2, 7), M.yoma(6, 2)],
+const yisrael = rand => ({ title: 'Stand in the Azarah on Yom Kippur', finished: 'He came out in peace, and so did everybody', start: 'yk-court', hour: 3, sheep: 'away', place: court, crowd: inside, introSrc: [Y(2, 6), Y(2, 7), M.yoma(6, 2)],
   intro: 'You came early, and you have a place in the Azarah. People are standing so close together that nobody could fall over if he tried. Between the Ulam and the Mizbeach, the Kohen Gadol goes up to his bull, dressed in white.',
   stage(w, c) { const y = yard(w, c, { side: rand() < .5 ? 1 : -1, watch: true }); for (let i = 0; i < 14; i++) { const a = (i / 13 - .5) * 1.9, d = 13 + i % 2 * 3.2; if (Math.abs(a) > .16) c.add('man', 110 + i, 64 + Math.cos(a) * d, 67.5 + Math.sin(a) * d, Math.PI - a); } return y; },
   helpers: [{ id: 'friend', kind: 'man', at: 'yk-friendAt', face: 90, name: 'The man next to you' }, { id: 'friend2', kind: 'man', at: 'yk-friend2At', face: 180, name: 'A man with a sefer Torah' }],

@@ -3,9 +3,10 @@ import { T, V, std, metal, lathe, mesh, ease } from '../days/kit.js';
 import { beast } from './beasts.js';
 import { reachTo } from '../../engine/actors.js';
 import { MID, BULL, KALPI, STANDS, SHEET, READ } from './place.js';
-const LEAVE = 4, BACK = 9, NIGHT = 12.25; // hours of the day on the long road
 import { Way, W, X, D, WAY, POSTS, boothAt, land } from './way.js';
 import { mood } from './goat.js';
+export const LEAVE = 4;
+const BACK = 9, NIGHT = 12.25; // hours of the day on the long road
 const PI = Math.PI;
 export const S = {}; // what the scenes need from the stage that stands now
 export const bowl = (color = '#dfe3ea') => { const g = lathe([[0, 0], [.06, .02], [.24, .14], [.33, .3], [.36, .31], [.3, .29], [.2, .16], [0, .05]], metal(color)); g.add(mesh(new T.CircleGeometry(.28, 20).rotateX(-PI / 2), std('#8e1410', { roughness: .08 }), 0, .24, 0)); return g; };
@@ -82,7 +83,7 @@ function way(w, c, run, r) {
   S.road = (dt, t) => {
     scenery.tick(); leash(); const d = Math.max(0, Math.min(W.end, D(w.me.x))); zone.name = d ? `${Math.floor(d * 2 + .1) / 2}/12 mil` : WAY; // the sign at the top tells how far he has come
     // The sun goes on while they walk. He is at the cliff in the afternoon, long before evening, since the whole rest of the avodah comes after the sign. Then the hours pass while he sits under the branches.
-    if (S.eve === undefined) { const h = LEAVE + (BACK - LEAVE) * Math.floor(d) / W.end; if (h > w.hour + .05) w.hour = h; }
+    if (S.eve === undefined) { S.far = Math.max(S.far || 0, d); w.hour = LEAVE + (BACK - LEAVE) * S.far / W.end; } // only the way counts, however long the player takes, so it is never night before the cliff
     else if (S.eve && w.me.x < boothAt(9) + 12) { S.sat += dt; const h = Math.min(NIGHT, BACK + Math.floor(S.sat * 5) / 10); if (h > w.hour) w.hour = h; if (h === NIGHT) S.eve = false; }
     if (S.tired && S.led && w.me.x > X(W.lift) - 14) { S.led = false; S.azazel.speed = 20; S.azazel.path = [[X(W.lift) + 2.4, MID, null, PI / 2]]; } // it stands still, and waits to be carried
     walking.forEach((f, i) => { const m = w.me, back = .6 + (i >> 1) * 2.3, s = i % 2 ? 4.4 + (i >> 1) * .5 : -3 - (i >> 1) * .5, x = m.x + Math.sin(m.face) * back + Math.cos(m.face) * s, z = m.z + Math.cos(m.face) * back - Math.sin(m.face) * s, d = Math.hypot(x - f.g.position.x, z - f.g.position.z); if (m.x < W.x0 + 4) return; f.path = d > 2 ? [[x, z]] : []; f.speed = Math.max(3, d * 2.2); if (d > 45) f.put(x, z, 0); if (d <= 2) f.turn = Math.atan2(m.z - f.g.position.z, -(m.x - f.g.position.x)) + PI; });

@@ -26,7 +26,8 @@ function begun(w) { // a mission begins. It goes on with the same day when there
   const bound = def.steps.map(s => limitOf(def, s)).find(Boolean); let hour;
   if (def.hour != null || job) { hour = def.hour ?? STARTS[job] ?? LIMB; if (def.follows && c.day) hour = Math.max(hour, c.day.hour); if (c.day?.hour > hour + .01) fresh(w, hour); }
   else if (bound) { const last = LIMITS[bound].at(w.choice.day.id) - 1.5; if (c.day?.hour > last) { fresh(w, MORNING); say('It was too late in the day for another korban, so this is the next morning.'); } else if (c.day?.count) say(`You have already brought ${c.day.count} today, and there is time for one more.`); hour = Math.max(MORNING, c.day?.hour ?? MORNING); }
-  else hour = c.day?.hour ?? w.hour;
+  else hour = c.day?.hour ?? w.hour; // it goes on from the last one
+  if (def.hour == null && !job && !bound && !def.free && c.day && (hour < 0 || hour > 10)) { const h = usual(w); if (h !== hour) fresh(w, hour = h); } // but nothing starts in the dark, or just before it, unless it belongs there
   if (!c.day) fresh(w, hour); c.day.hour = hour; w.hour = hour;
 }
 function late(w, l) { // the time has passed, and this korban can't go on

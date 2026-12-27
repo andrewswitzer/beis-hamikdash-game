@@ -15,7 +15,7 @@ const stage = (o, more) => (w, c) => { const y = yard(w, c, o); y.run.next = k =
 
 export const bull = rand => {
   const right = rand() < .5; return { ...BASE, place(p) { places(p); climb(p, ['wash1'], ['viduy1']); within(p, ['between'], ['daven']); },
-    title: 'The bull and the two goats', finished: 'The ketores is offered, and the people breathe again', start: 'yk-start', stage: stage({ side: right ? 1 : -1, wear: 'gold' }), introSrc: [Y(1, 2), Y(2, 1), Y(4, 1)],
+    title: 'The bull and the two goats', finished: 'The ketores is offered, and the people breathe again', start: 'yk-start', hour: 3, stage: stage({ side: right ? 1 : -1, wear: 'gold' }), introSrc: [Y(1, 2), Y(2, 1), Y(4, 1)],
     intro: 'It is Yom Kippur, and the whole avodah is yours. The morning tamid is done, and the bull and the seven lambs of the musaf, in the golden garments. Now begins the avodah of the day itself, and for that you wear only white linen.',
     helpers: [mate, { id: 'segan', kind: 'kohen', at: 'yk-seganAt', face: 90, name: 'The segan' }, { id: 'rosh', kind: 'kohen', at: 'yk-roshAt', face: 270, name: 'The head of the beis av' }, { id: 'stir', kind: 'kohen', at: 'yk-stirAt', face: 270, name: 'The one who stirs' }, { id: 'bring', kind: 'kohen', at: 'yk-kafAt', face: 90, name: 'A kohen with the kaf' }],
     steps: [
@@ -42,7 +42,7 @@ export const bull = rand => {
 };
 
 export const blood = () => ({ ...BASE,
-  title: 'Forty-three hazayos', finished: 'Forty-three, and every one of them counted', start: 'yk-startStir', stage: stage({ bull: false, side: 1 }, (w, c, y) => { const j = c.jump; c.jump = true; y.run.lots(); y.run.wool(); c.jump = j; }), introSrc: [Y(3, 5), Y(3, 6)], place(p) { places(p); within(p, ['go1', 'go2'], ['stand1', 'stand2']); },
+  title: 'Forty-three hazayos', finished: 'Forty-three, and every one of them counted', start: 'yk-startStir', hour: 3.4, stage: stage({ bull: false, side: 1 }, (w, c, y) => { const j = c.jump; c.jump = true; y.run.lots(); y.run.wool(); c.jump = j; }), introSrc: [Y(3, 5), Y(3, 6)], place(p) { places(p); within(p, ['go1', 'go2'], ['stand1', 'stand2']); },
   intro: 'The ketores is offered. Now you sprinkle the blood of the bull and of the goat, forty-three times. For every one of them you dip your finger again. Inside, and toward the paroches, you count out loud. A kohen has been stirring the bull’s blood since you gave it to him.',
   helpers: [{ id: 'stir', kind: 'kohen', at: 'yk-stirAt', face: 270, name: 'The one who stirs' }],
   steps: [
@@ -68,7 +68,7 @@ export const blood = () => ({ ...BASE,
   ] });
 
 export const goat = () => ({ ...BASE,
-  title: 'The goat, and the reading', finished: 'The goat has reached the desert, and the Torah has been read', start: 'yk-startGoat', introSrc: [Y(3, 7), Y(3, 8), Y(3, 10)],
+  title: 'The goat, and the reading', finished: 'The goat has reached the desert, and the Torah has been read', start: 'yk-startGoat', hour: 4, introSrc: [Y(3, 7), Y(3, 8), Y(3, 10)],
   stage: stage({ bull: false, side: 1 }, (w, c, y) => { const j = c.jump; c.jump = true; y.run.lots(); y.run.wool(); y.run.noGoat(); c.jump = j; for (let i = 0; i < 16; i++) { const a = (i / 15 - .5) * 1.9, d = 11 + i % 2 * 3.4, f = c.add('man', 110 + i, 64 + Math.cos(a) * d, 67.5 + Math.sin(a) * d, Math.PI - a); y.people.push(f); } S.chain = () => ['chazan', 'roshK', 'segan'].map(k => w.helper(k)?.g).filter(Boolean); }),
   intro: 'One goat is left, with the red wool on its head. This viduy is for all of Yisrael. Then a man leads the goat out to the desert, and when it gets there, you read the Torah before the whole people.',
   helpers: [{ id: 'ish', kind: 'kohen', at: 'yk-ishAt', face: 180, name: 'The man who was prepared' }, { id: 'segan', kind: 'kohen', at: 'yk-seferAt', face: 270, name: 'The segan' }, { id: 'roshK', kind: 'man', at: 'yk-roshK', face: 270, name: 'The head of the shul' }, { id: 'keeper', kind: 'kohen', at: 'yk-partsAt', face: 270, name: 'A kohen with a bowl' }, { id: 'chazan', kind: 'man', at: 'yk-chazan', face: 270, name: 'The chazan of the shul' }],

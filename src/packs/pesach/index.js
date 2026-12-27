@@ -93,7 +93,7 @@ const scenes = {
 const cues = { 'pesach-pass': [[.1, 'swish'], [.3, 'tap'], [.45, 'swish'], [.62, 'tap'], [.8, 'swish']], 'pesach-pour': [[.32, 'pour']], 'pesach-tray': [[.45, 'setdown']], 'pesach-give': [[.5, 'tap']], 'pesach-sticks': [[.2, 'staff']], 'pesach-roast': [[.62, 'sizzle']], 'pesach-flood': [[.1, 'stone'], [.3, 'water'], [.42, 'pour'], [.6, 'water'], [.78, 'splash'], [.88, 'splash']] };
 
 const bring = () => ({
-  title: 'Bring the korban pesach', finished: 'A kezayis of Pesach, and Hallel through the roof', start: 'pesach-line', sheep: 'follow', place: places, crowd, stage: yisrael, introSrc: [R.pes(1, 1), R.pes(1, 9), R.pes(1, 11)],
+  title: 'Bring the korban pesach', finished: 'A kezayis of Pesach, and Hallel through the roof', start: 'pesach-line', hour: 9, sheep: 'follow', place: places, crowd, stage: yisrael, introSrc: [R.pes(1, 1), R.pes(1, 9), R.pes(1, 11)],
   intro: 'It is the fourteenth of Nisan, after midday, and all of Yisrael is here with their lambs. The afternoon tamid has just been offered. People go in by three groups, and the gates close behind each one. Your whole family and two neighbors are counted on your lamb.',
   helpers: [{ id: 'friend', kind: 'man', at: 'pesach-friendAt', face: 0, name: 'Your neighbor' }, { id: 'old', kind: 'man', at: 'pesach-oldAt', face: 90, name: 'A man in line' }, { id: 'kohen', kind: 'kohen', at: 'pesach-kohenAt', face: 0, name: 'A kohen' }, { id: 'son', kind: 'boy', at: 'pesach-sonAt', face: 90, name: 'Your nephew' }, { id: 'uncle', kind: 'man', at: 'pesach-uncleAt', face: 180, name: 'Your uncle' }],
   steps: [
@@ -114,7 +114,7 @@ const bring = () => ({
   ] });
 
 const row = () => ({
-  title: 'Stand in the row of bowls', finished: 'The bowls never stopped', place: places, crowd, stage: kohen, introSrc: [R.pes(1, 13), R.pes(1, 14)],
+  title: 'Stand in the row of bowls', finished: 'The bowls never stopped', hour: 9, place: places, crowd, stage: kohen, introSrc: [R.pes(1, 13), R.pes(1, 14)],
   intro: 'The gates are closed and the Azarah is full. The kohanim stand in rows from the people to the Mizbeach, one row with silver bowls and one with gold. The bowls go from hand to hand, so that many people share in the mitzvah. There is one empty place in the silver row, and it is yours.',
   steps: [
     wash(),
