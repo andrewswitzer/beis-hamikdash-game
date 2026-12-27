@@ -47,7 +47,7 @@ const night = () => ({ place(p) { rooms(p); const s = p.spots, y = UP.y; s['yk-w
 
 const feast = () => ({ place: house, crowd, title: 'A feast for his friends', finished: 'He came out of the holy in peace', start: 'yk-feast', hour: 13.6, introSrc: [Y(4, 2), M.yoma(7, 4)],
   intro: 'The whole people walked you home. Now it is night, the fast is over, and the yard is full. The Kohen Gadol makes a feast for those who love him, because he came out of the holy in peace.',
-  stage: stage({ feast: true }), helpers: [man('sub', 'yk-friend1At', 0, 'The second kohen', 'kohen'), man('ish', 'yk-tiredAt', 0, 'The man from the desert', 'kohen'), man('guest', 'yk-guestAt', 270, 'An old friend')],
+  stage: stage({ feast: true }), helpers: [man('sub', 'yk-friend1At', 0, 'The second kohen'), man('ish', 'yk-tiredAt', 0, 'The man from the desert'), man('guest', 'yk-guestAt', 270, 'An old friend')],
   steps: [
     act('sub', 'yk-friend1', 'The second kohen is the first to arrive', 'Welcome him', 'shalom', 'yk-friend1At', { with: 'sub', hold: 1, src: [Y(1, 3), Y(4, 2)], ask: '“I learned everything for seven days, I was awake all night, and I did nothing. It was the best day of my life!”', choices: [{ text: '“You will sit next to me.”', id: null }, { text: '“Maybe next year.”', mark: ['Maybe next year'], miss: 'He was hoping all day that he would not be needed. Tell him that you saw it.' }], done: 'He sits down next to your chair, and falls asleep at once.' }),
     act('wine', 'yk-wine', 'Take a jug to the table', 'Take the jug', 'yk-jug', 'yk-wine', { points: 5, hold: 1, src: [M.yoma(7, 4)], done: 'Your guests want to serve you, and you want to serve them. You are winning.' }),

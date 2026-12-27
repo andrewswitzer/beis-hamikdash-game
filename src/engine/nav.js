@@ -2,7 +2,7 @@
 const C = 2, GAP = .9;
 export class Nav {
   constructor(phys, plan, barred) {
-    this.phys = phys; const w = plan.walk.filter(q => !q.at); // over open land he goes straight
+    Object.assign(this, { phys, plan, barred }); const w = plan.walk.filter(q => !q.at); // over open land he goes straight
     this.x0 = Math.min(...w.map(q => q.x0)); this.z0 = Math.min(...w.map(q => q.z0)); this.nx = Math.ceil((Math.max(...w.map(q => q.x1)) - this.x0) / C); this.nz = Math.ceil((Math.max(...w.map(q => q.z1)) - this.z0) / C);
     const n = this.nx * this.nz, h = this.h = new Float32Array(n).fill(-1e9), bad = this.bad = new Uint8Array(n), span = (a, b, o, m) => [Math.max(0, Math.ceil((a - o) / C - .5)), Math.min(m - 1, Math.floor((b - o) / C - .5))];
     const each = (q, r, fn) => { const [a, b] = span(q.x0 - r, q.x1 + r, this.x0, this.nx), [c, d] = span(q.z0 - r, q.z1 + r, this.z0, this.nz); for (let i = a; i <= b; i++) for (let j = c; j <= d; j++) fn(i * this.nz + j, this.x0 + (i + .5) * C, this.z0 + (j + .5) * C); };
@@ -33,4 +33,12 @@ export class Nav {
     if (this.sees(p, goal, 1)) return []; this.spread(goal.x, goal.z); let k = this.open(p.x, p.z); if (k < 0 || this.next[k] < 0) return []; const all = []; for (let i = 0; i < 2000 && k >= 0; i++) { all.push(this.at(k)); k = this.next[k]; }
     const out = []; let a = p, i = 0; while (i < all.length - 1) { let j = Math.min(all.length - 1, i + 60); while (j > i + 1 && !this.sees(a, all[j])) j -= j - i > 12 ? 4 : 1; if (j >= all.length - 1) break; j = Math.max(j, i + 1); a = all[j]; i = j; out.push(a); } return out;
   }
+  joins(p, goal) { this.spread(goal.x, goal.z); const a = this.open(p.x, p.z), b = this.open(goal.x, goal.z); return a < 0 || b < 0 || a === b || this.next[a] >= 0; } // also true where this map doesn't reach
+  // The way for the arrows: [turning points], or null when he can't get there on foot. A closed door that he can push open counts as open.
+  way(p, goal) {
+    const pts = this.path(p, goal); if (pts.length || this.sees(p, goal, 1) || this.joins(p, goal)) return pts;
+    const bars = new Set((this.plan.doors || []).filter(d => !d.shut && d.bar.y1 > -90).map(d => d.bar)); if (bars.size) { const solid = this.plan.solid.filter(s => !bars.has(s)), n = this.beyond ||= new Nav(Object.assign(Object.create(this.phys), { solid }), { walk: this.plan.walk, solid }, this.barred); if (n.joins(p, goal)) return n.path(p, goal); }
+    return Math.hypot(goal.x - p.x, goal.z - p.z) > 7 && this.walled(p, goal) ? null : pts; // close by, the cells of this map are too coarse to be sure
+  }
+  walled(a, b) { const l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(l * 2); let y = a.y ?? 0; for (let i = 1; i < n; i++) { const x = a.x + (b.x - a.x) * i / n, z = a.z + (b.z - a.z) * i / n, f = this.phys.floor(x, z, 1e5); if (f != null && Math.abs(f - y) < 1.6) y = f; if (this.phys.hit(x, z, y, 0)) return true; } return false; }
 }

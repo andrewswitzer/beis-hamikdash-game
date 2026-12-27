@@ -50,9 +50,9 @@ export class Mission {
   fine(points, act, src) { if (points > 0 && this.fx.watching?.()) return; this.fines.push({ points, act, src, at: this.i }); this.ui.score(this); this.fx.emit?.('score', { points, text: act, src, step: this.step?.id, total: this.score }); }
   // The turns still ahead of the player, ending at the target. When something is in the way of the next one, `nav` finds a way there first.
   route(p) {
-    const rail = this.rail(p); if (rail) return rail;
+    this.cut = false; const rail = this.rail(p); if (rail) return rail;
     const lift = this.fx.ladder?.(this.spots[this.step?.at]), on = this.ahead(p), way = !lift && lift !== false && on.length ? this.turns.way(p, this.spots[this.step.at]) : null, rest = lift === false ? [] : lift ? [lift] : way ? [...way.filter((q, i) => i || Math.hypot(q.x - p.x, q.z - p.z) > 1.6), ...on] : on; if (!rest.length || way && this.turns.high(p) || !this.nav || this.nav.phys.under(p.x, p.z, p.y) != null || (rest[0].door && Math.hypot(rest[0].x - p.x, rest[0].z - p.z) < 16)) return rest; // a turn with `door` leads through a door that is too narrow for nav
-    const q = rest[0], c = this.way; if (!c || c.q.x !== q.x || c.q.z !== q.z || Math.hypot(c.x - p.x, c.z - p.z) > 1.5) this.way = { q, x: p.x, z: p.z, pts: this.nav.path(p, q) }; while (this.way.pts.length && Math.hypot(this.way.pts[0].x - p.x, this.way.pts[0].z - p.z) < 1.2) this.way.pts.shift(); return [...this.way.pts, ...rest];
+    const q = rest[0], c = this.way; if (!c || c.q.x !== q.x || c.q.z !== q.z || Math.hypot(c.x - p.x, c.z - p.z) > 1.5) this.way = { q, x: p.x, z: p.z, pts: this.nav.way(p, q) }; if (!this.way.pts) { this.cut = true; return []; } /* no way on foot, so no arrows into a wall */ while (this.way.pts.length && Math.hypot(this.way.pts[0].x - p.x, this.way.pts[0].z - p.z) < 1.2) this.way.pts.shift(); return [...this.way.pts, ...rest];
   }
   // The way along the sovev, which is one amah wide: up the ramp, over the small ramp on its east side, and around to the right. After the last corner `exit` leads over the small ramp on the west side. Null when it is not needed.
   rail(p) {

@@ -13,10 +13,14 @@ export function about(w) {
   if (m.open) return { title: 'You chose to find out by yourself', lines: ['Think about what comes next, go to the place where it is done, and look at what you can do there.', m.level === 2 ? 'If you forget something, the game tells you right away.' : m.level === 3 ? 'When a kohen is near you, you can ask him for a hint. It costs 10 points.' : 'On this level you find out at the end what you forgot.', 'For the next korban you can choose more help, on the page before it begins.'] };
   if (s.find) return { title: s.title, lines: ['Finding the way is your task here, so there are no arrows. Look around, and ask the people who are with you.'] };
   if (m.ready(w.me)) return { title: s.title, lines: [`You are in the right place. ${press}: “${T(s.verb)}”.`] };
-  const way = m.route(w.me), n = length(w.me, way); if (!way.length) return { title: s.title, lines: ['Wait here for a moment. It goes on by itself.'] };
+  const way = m.route(w.me), n = length(w.me, way); if (m.cut) return { title: s.title, back: true, lines: ['You can’t walk to that place from where you are now.'] }; if (!way.length) return { title: s.title, lines: ['Wait here for a moment. It goes on by itself.'] };
   return { title: s.title, way: true, lines: [`The place is ${n} amos from you. Follow the blue arrows on the ground to the blue circle.`, s.verb ? `When you stand in the circle, ${touch() ? 'press the blue button' : 'press E'}: “${T(s.verb)}”.` : 'When you stand in the circle, it goes on by itself.'] };
 }
 const toward = w => { const q = (w.def.free ? w.lead?.(w.me) || [] : w.mission.route(w.me)).find(p => Math.hypot(p.x - w.me.x, p.z - w.me.z) > 3); if (q) w.turnTo?.(q); };
+
+// He got somewhere from which there is no way on foot, such as out of a window. The arrows are gone then, and he is told once how to go on.
+const back = w => { const q = w.plan.spots[w.mission.step.at]; w.put(q.x, q.z, q.yaw); }; let cut = 0;
+function lost(w, dt) { if (!w.live || busy(w) || w.def.free || w.mission.busy || !w.mission.cut) { if (!w.mission?.cut) cut = 0; return; } if (cut < 0 || (cut += dt) < 1.2) return; cut = -1; w.ui.say(touch() ? 'You can’t walk back from here. Press “What do I do now?” to go back.' : 'You can’t walk back from here. Press Y to go back.'); }
 
 function page(w, el) {
   const out = [], acts = el('div', 'acts'), add = (text, go, c = '') => { const b = el('button', c, text); b.type = 'button'; b.onclick = () => { w.ui.close(); go?.(); }; acts.append(b); return b; }, crowd = w.pick.waiting?.();
@@ -27,6 +31,7 @@ function page(w, el) {
   } else {
     const a = about(w); out.push(el('p', 'note', 'What to do now'), el('h2', '', a.title), ...a.lines.map((t, i) => { if (a.way && !i) return mark(RING, t); return el('p', '', t); }));
     if (a.way) add('Show me the way', () => { w.showWay(); toward(w); }, 'go');
+    if (a.back) add('Take me back there', () => back(w), 'go');
     for (const [id, text] of [['watch', 'Watch it done'], ['skip', 'Skip this step']]) if (visible(id) && !w.mission.open) add(text, () => document.getElementById(id).click());
   }
   if (w.map?.can()) add('Show me the map', () => w.map.open());
@@ -47,6 +52,6 @@ const open = w => { if (!w.ui.modal && !busy(w)) w.open('now'); };
 export default {
   id: 'now',
   screens: { now: (w, el) => page(w, el) },
-  systems: [{ id: 'now', start() { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./now.css', import.meta.url).href; document.head.append(l); }, tick(dt, w) { sign(w); },
+  systems: [{ id: 'now', start() { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./now.css', import.meta.url).href; document.head.append(l); }, tick(dt, w) { sign(w); lost(w, dt); },
     keys: { KeyY: ['What do I do now? Says what comes next, and shows the way', open] }, button: { text: 'What do I do now?', cls: 'now', when: w => !busy(w), go: open } }],
 };

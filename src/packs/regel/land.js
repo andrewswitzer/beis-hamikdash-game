@@ -40,7 +40,7 @@ export function layout(m) {
   for (const w of day.walls || []) { const [a, b, c, d] = w.p, n = Math.max(1, Math.ceil(Math.hypot(c - a, d - b) / 3)); w.bars = []; for (let i = 0; i < n; i++) { const x = mix(a, c, (i + .5) / n), z = mix(b, d, (i + .5) / n), hx = Math.abs(c - a) / n / 2 + .5, hz = Math.abs(d - b) / n / 2 + .5, y = at(x, z), q = { x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz, y0: y - 4, y1: y + (w.h || 3) }; p.solid.push(q); w.bars.push(q); } }
   p.zones.push({ id: 'road', name: day.name, x0: -W - RIM, x1: W + RIM, z0: -RIM, z1: L + RIM, needs: null, src: [] });
   const spot = (x, z, o) => ({ x, z, y: at(x, z), ...o }), S = p.spots; p.aims = {}; const st = day.start; S.start = spot(st[0], st[1], { yaw: st[2] ?? Math.PI }); for (const [k, v] of Object.entries(day.spots || {})) S[k] = spot(v[0], v[1], { r: v[2] || 3.4 });
-  for (const [k, r] of Object.entries(day.routes || {})) p.routes[k] = r; p.home = q => { const x = st[0], z = st[1], a = .5 + Math.sin(q * .05) * .15; return { pos: [x + Math.sin(a) * 62, at(x, z) + 34, z - Math.cos(a) * 62], look: [x, at(x, z) + 6, z + 26] }; }; p.bounds = { x0: -W, x1: W, z0: 0, z1: L }; return p;
+  for (const [k, r] of Object.entries(day.routes || {})) p.routes[k] = r; if (S.inn) S.inn.near = 3, p.routes.night = [{ x: S.inn.x - 10, z: S.inn.z - 2, near: 2.5 }]; /* around the corner of the house, from the trough to the door */ p.home = q => { const x = st[0], z = st[1], a = .5 + Math.sin(q * .05) * .15; return { pos: [x + Math.sin(a) * 62, at(x, z) + 34, z - Math.cos(a) * 62], look: [x, at(x, z) + 6, z + 26] }; }; p.bounds = { x0: -W, x1: W, z0: 0, z1: L }; return p;
 }
 
 // ---- pictures and shapes
