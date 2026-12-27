@@ -5924,6 +5924,7 @@ export const HE = {
   'As a Levi': 'כלוי',
   'As a Kohen Gadol': 'ככהן גדול',
   // ---- v10, front page and small lines
+  'Teachers and parents: read the educator’s guide': 'מורים והורים: קראו את המדריך למחנכים',
   'Many parts of this game were added by AI and are still pending review, so play at your own risk. If something is wrong or not appropriate, please let us know.': 'חלקים רבים במשחק הזה נוספו בידי בינה מלאכותית ועדיין לא נבדקו, ולכן המשחק הוא על אחריותך. אם משהו שגוי או אינו ראוי, נשמח שתודיע לנו.',
   'Feedback': 'משוב',
   'Start': 'התחל',
