@@ -28,6 +28,7 @@ export { default as viduy } from './viduy/index.js';
 export { default as korbanos } from './korbanos/index.js';
 export { default as scenery } from './scenery/index.js';
 export { default as city } from './city/index.js';
+export { default as seudah } from './seudah/index.js';
 export { default as regel } from './regel/index.js';
 export { default as overview } from './overview/index.js';
 export { default as count } from './count/index.js';

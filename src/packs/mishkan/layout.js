@@ -47,7 +47,7 @@ export function layout(prefs = {}) {
   p.screens = [{ id: 'gate', x: X1, z: MID, w: m.gate, h: hang }, { id: 'door', x: ox1 + .75, z: MID, w: 10, h: wall }];
 
   // ---- The Ohel Moed: 20 planks on the north, 20 on the south and 8 on the west, each in two silver sockets ----
-  if (!m.bare) p.box('paroches', ox0 - m.top, ox1, wall, wall + .2, oz0 - m.top, oz1 + m.top, { over: 1, src: 'mishkan-curtains' }); // the lower curtains, seen from inside as the roof
+  if (!m.bare) p.solid.push({ x0: ox0 - m.top, x1: ox1, z0: oz0 - m.top, z1: oz1 + m.top, y0: wall, y1: wall + .2, over: 1 }); // the lower curtains, seen from inside as the roof
   solid(ox0, ox1, oz0 - 1, oz0, wall); solid(ox0, ox1, oz1, oz1 + 1, wall); solid(ox0 - 1, ox0, oz0 - 1, oz1 + 1, wall);
   for (const z of m.posts.door) p.guard({ x0: ox1 + .4, x1: ox1 + .5, z0: z - .05, z1: z + .05, y0: 0, y1: wall }); // thin, so that a person fits between them
   m.way = [m.posts.veil[1] + .25, m.posts.veil[2] - .25];                       // where a person can push past the paroches: between its two middle pillars, which leads between the poles of the aron. A guess

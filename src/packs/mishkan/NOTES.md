@@ -69,3 +69,36 @@ Rashi on Shemos 26:5, 26:9, 26:12-14, 26:17, 26:26, 26:35, 27:5, 27:10, 27:13-14
 
 ## Not built yet
 A Kohen's chatas, shelamim and daily avodos in the Mishkan, the covering of the vessels by their colors (Bamidbar 4:5-14), setting the Mishkan up in the order of Shemos 40, and night with the fire over it.
+
+## The game "The Mishkan travels" (trek.js)
+
+One game in three parts for a Levi: take the Mishkan down, travel after the cloud, set it up again. Nothing is asked. The player walks to the wagons of the sons of Gershon or of Merari and joins that family, and then does its work by hand: take a part down, carry it to the wagon, load it. The other family's work is done beside him by two Leviim.
+
+How it is built
+- `decorate.js` keeps each part in a named group, and `look.off` (a Set) names what is down: gate, hangings, pillars, tachash, ram, goat, woven, door, bars, planks, sockets, posts, aron, altar, cloud, fire, tents. `look.cloud = [x, z, lift, opacity]` moves the cloud. `decorate` resets all of it.
+- The lower curtains seen from inside as the roof are now drawn by this pack, so that they can come down. The plan keeps only a solid for the camera.
+- The vessels and the Mizbeach are drawn by the engine. The game finds them by where they stand (every mesh inside the courtyard that is not this pack's and not a person) and hides them while the camp is away.
+- `plan.open` gets 'between' for the length of the game, so that the Leviim can pass the Mizbeach. The place of the Ohel Moed stays closed, so the player never comes to the covered vessels.
+- The road is a wide bow of about 750 amos that comes back to the same place, because the building cannot move. The tents of the Leviim are hidden on the road and stand again at the arrival.
+
+Sources
+- Whose work each part is: Bamidbar 4:24-26 (Gershon), 4:31-32 (Merari). Wagons and oxen: 7:7-8. Kehas on the shoulder: 7:9.
+- The vessels are covered first, and nobody comes to them: 4:5-15, 4:20.
+- The Mishkan is taken down and Gershon and Merari set out, and Kehas later, so that the Mishkan stands when they arrive: 10:17, 10:21.
+- The cloud and the trumpets: 9:17-23, 10:5-6. The Leviim take down and set up, and camp around: 1:51, 1:53.
+- The order of setting up: Shemos 40:18-19 (sockets, planks, bars, pillars, the tent, its cover), 40:21 (aron and paroches), 40:28 (screen of the entrance), 40:33 (courtyard and screen of the gate), 40:34 (the cloud).
+
+GUESS
+- The order of taking down (gate, hangings, courtyard pillars, skins, goat hair, curtains, bars, planks, sockets). The Torah gives no order for it. It is the order of Shemos 40 turned round.
+- Which loads went on which wagon, and what a wagon looked like (an open wagon here).
+- That the courtyard is set up after the vessels arrive. Shemos 40 has that order on the day the Mishkan was first set up. Bamidbar 10:21 says only that "the Mishkan" stood before Kehas came.
+- Two rests of the cloud on one journey, and their length.
+- The kiyor has no cover in Bamidbar 4. It is simply gone with the rest while the camp travels, and nothing is said about it.
+
+RAV
+- The covered vessels are shown as plain covered shapes standing in their places (techeiles on the aron, tachash on the others), and their carrying by the sons of Kehas is told in words and never shown. Whether to show it at all is asked of the owner of the project.
+- The game lets a Levi walk between the Ohel Moed and the Mizbeach while the Mishkan is being taken down and set up.
+
+Not done
+- The pillar of fire at night, the order of the tribes on the road, and the two silver trumpets as things to see.
+- The older ask-style games journey.js and setup.js could be dropped once this is released: it covers both.

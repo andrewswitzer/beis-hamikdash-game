@@ -2,14 +2,16 @@
 // Nothing here is walked on or bumped into. That comes from layout.js, which shares its numbers through plan.measures.
 import { makeFire } from '../../engine/fire.js';
 let live = null; // what tick() moves
-export const look = { frame: false, veil: true }; // a game sets this to lift the covers for a moment and show the planks and their bars
+export const look = { frame: false, veil: true, off: new Set(), cloud: null }; let camp = null; // cloud: [x, z, lift] while a game leads the cloud away // `off` names the parts that a game has taken down: see `parts` below
+export const own = () => live?.g; // the group that this file drew
+export const dune = (x, z) => { const d = Math.hypot(x + 50, z - 25), out = Math.min(1, Math.max(0, (d - 330) / 500)), far = Math.min(1, Math.max(0, (d - 2400) / 900)); return -.03 + out * (7 * Math.sin(x * .006 + 1) * Math.cos(z * .0052) + 3 * Math.sin(x * .017 + z * .013)) + far * far * (240 + 120 * Math.sin(x * .0016) * Math.cos(z * .0021 + 2)); }; // the height of the sand // a game sets this to lift the covers for a moment and show the planks and their bars
 
 export function decorate(THREE, mats, plan) {
-  look.frame = false; look.veil = true;
+  look.frame = false; look.veil = true; look.off.clear(); look.cloud = null;
   const m = plan.measures, g = new THREE.Group(), { X0, X1, Z0, Z1, MID, hang, ox0, ox1, oz0, oz1, wall, veil, ax, aw, atop } = m;
   const plain = (color, rough = .9, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
   const M = (n, color, rough, metal) => mats[n] || (mats[n] = plain(color, rough, metal));
-  let covers = null, bars = null, blaze = null;
+  let covers = null, bars = null, blaze = null; const parts = {}, gather = (from, keep) => { const q = new THREE.Group(); for (const c of g.children.slice(from)) if (!keep || keep(c)) q.add(c); g.add(q); return q; };
   const two = q => { const c = q.clone(); c.side = THREE.DoubleSide; c.shadowSide = THREE.DoubleSide; return c; }, group = (make, on = true) => { const n = g.children.length, q = new THREE.Group(); make(); for (const c of g.children.splice(n)) q.add(c); q.visible = on; g.add(q); return q; };
   const linen = two(M('mishkan-linen', '#f3eee0', .95)), goat = two(M('mishkan-goat', '#6a5139', 1)), ram = M('mishkan-ram', '#8c2b20', .85), tachash = M('mishkan-tachash', '#5f6f86', .7),
     wood = M('mishkan-wood', '#a9743f', .8), weave = two(mats.paroches), gold = mats.gold, silver = mats.silver, copper = mats.bronze, plank = mats.goldwall; goat.vertexColors = true;
@@ -33,7 +35,7 @@ export function decorate(THREE, mats, plan) {
   };
 
   // ---- The courtyard: pillars with copper sockets, silver bands and hooks, and the linen hangings ----
-  { const out = { n: [0, -1], s: [0, 1], w: [-1, 0], e: [1, 0] }, P = plan.pillars;
+  { const out = { n: [0, -1], s: [0, 1], w: [-1, 0], e: [1, 0] }, P = plan.pillars, nC = g.children.length;
     many(cyl(.2, hang, 10, .17), wood, P, at); many(box(.9, .45, .9), copper, P, at);
     many(cyl(.24, .3, 10), silver, P, (d, e) => d.position.set(e.x, hang - .3, e.z)); many(cyl(.215, .12, 10), silver, P, (d, e) => d.position.set(e.x, hang - 1.1, e.z));
     many(new THREE.TorusGeometry(.09, .025, 5, 10, 4.4).rotateY(Math.PI / 2), silver, P, (d, e) => { const [x, z] = out[e.side]; d.position.set(e.x + x * .25, hang - .55, e.z + z * .25); d.rotation.y = Math.atan2(-z, x); });
@@ -47,6 +49,7 @@ export function decorate(THREE, mats, plan) {
     const upY = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3();
     many(cord, wood, P, (d, e) => { const [x, z] = out[e.side]; d.position.set(e.x + x * (reach + .3), 0, e.z + z * (reach + .3)); d.scale.y = L; d.quaternion.setFromUnitVectors(upY, dir.set(-x * reach, hang - .4, -z * reach).normalize()); });
     many(cyl(.06, .5, 6, .02), copper, P, (d, e) => { const [x, z] = out[e.side]; d.position.set(e.x + x * (reach + .3), -.12, e.z + z * (reach + .3)); });
+    parts.hang = g.children.slice(nC).filter(c => c.userData.hanging); parts.pillars = gather(nC, c => !c.userData.hanging);
   }
 
   // ---- Screens: two halves each, drawn aside when somebody comes near ----
@@ -61,11 +64,13 @@ export function decorate(THREE, mats, plan) {
     for (const [f, ua, va] of [[[1, 0, 3, 2], 0, 1], [[4, 5, 6, 7], 0, 1], [[0, 4, 7, 3], 2, 1], [[5, 1, 2, 6], 2, 1], [[3, 7, 6, 2], 0, 2], [[0, 1, 5, 4], 0, 2]]) for (const i of [0, 1, 2, 0, 2, 3]) { const q = c[f[i]]; P.push(...q); U.push(q[ua] / 5, q[va] / 5); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.computeVertexNormals();
     const rows = [...Array.from({ length: 20 }, (_, i) => ({ x: ox1 - i * 1.5, z: oz0, r: Math.PI })), ...Array.from({ length: 20 }, (_, i) => ({ x: ox0 + i * 1.5, z: oz1, r: 0 })), ...Array.from({ length: 8 }, (_, i) => ({ x: ox0, z: oz0 - 1 + i * 1.5, r: -Math.PI / 2 }))];
-    const set = (d, e) => { at(d, e); d.rotation.y = e.r; }; many(geo, plank, rows, set);
-    many(new THREE.BoxGeometry(.7, 1, 1.03).translate(.36, .5, .5), silver, rows.flatMap(e => [e, { ...e, far: 1 }]), (d, e) => { set(d, e); d.translateX(e.far ? .75 : 0); }); // two sockets under each plank
-    const door = m.posts.door.map(z => ({ x: ox1 + .45, z })), posts = m.posts.veil.map(z => ({ x: veil - .32, z }));
+    const set = (d, e) => { at(d, e); d.rotation.y = e.r; }; parts.planks = many(geo, plank, rows, set);
+    parts.sockets = many(new THREE.BoxGeometry(.7, 1, 1.03).translate(.36, .5, .5), silver, rows.flatMap(e => [e, { ...e, far: 1 }]), (d, e) => { set(d, e); d.translateX(e.far ? .75 : 0); }); // two sockets under each plank
+    const door = m.posts.door.map(z => ({ x: ox1 + .45, z })), posts = m.posts.veil.map(z => ({ x: veil - .32, z })), nP = g.children.length;
     many(cyl(.2, wall, 12), gold, [...door, ...posts], at); many(box(.62, .5, .62), copper, door, at); many(box(.6, .5, .6), silver, posts, at);
     many(cyl(.26, .3, 12), gold, [...door, ...posts], (d, e) => d.position.set(e.x, wall - .3, e.z));
+    parts.posts = gather(nP);
+    if (!m.bare) parts.woven = add(new THREE.BoxGeometry(ox1 - ox0 + m.top, .2, oz1 - oz0 + 2 * m.top).translate((ox0 - m.top + ox1) / 2, wall + .1, MID), weave); // the lower curtains, seen from inside as the roof
     bars = group(() => { // the bars, which the covers hide: two halves above and below, in gold rings. The middle bar runs inside the planks
       const bar = (len) => new THREE.CylinderGeometry(.1, .1, len, 8).rotateZ(Math.PI / 2).translate(len / 2, 0, 0), ring = new THREE.TorusGeometry(.17, .04, 6, 12).rotateY(Math.PI / 2);
       for (const y of [2.5, 7.5]) { const o = m.t(y) + .12;
@@ -77,6 +82,7 @@ export function decorate(THREE, mats, plan) {
   if (!m.bare) covers = group(() => { // ---- The covers: goat hair over the woven curtains, and skins on the roof ----
     const Y = wall + .26, t = m.top, xw = ox0 - t, xe = ox1 + .9, zn = oz0 - t, zs = oz1 + t, slope = Math.hypot(wall, m.thick - t);
     const side = (30 - (10 + 2 * t)) / 2, back = 44 - 2 - (30 + t), fall = (len) => { const f = Math.min(1, len / slope), y = wall * (1 - f); return { y, o: m.t(y) + .16 }; }, a = fall(side), b = fall(back);
+    const nG = g.children.length;
     sheet([xw, Y, zn], [xe, Y, zn], [xe, Y, zs], [xw, Y, zs], goat, { nu: 24, nv: 8, n: [0, 1, 0], soft: .04 });
     sheet([xw, Y, zn], [xe, Y, zn], [xe, a.y, oz0 - a.o], [ox0 - a.o, a.y, oz0 - a.o], goat, { nu: 40, nv: 6, n: [0, 0, -1], soft: .09 });
     sheet([xe, Y, zs], [xw, Y, zs], [ox0 - a.o, a.y, oz1 + a.o], [xe, a.y, oz1 + a.o], goat, { nu: 40, nv: 6, n: [0, 0, 1], soft: .09 });
@@ -85,12 +91,14 @@ export function decorate(THREE, mats, plan) {
     sheet([xe, Y, zn], [xe, Y, zs], [xe + .04, Y - 2, zs], [xe + .04, Y - 2, zn], goat, { nu: 12, nv: 3, n: [1, 0, 0], soft: .05 });    // half of the sixth curtain, folded over the front
     if (m.taper) for (const e of [-1, 1]) { const z = e < 0 ? oz0 - 1.1 : oz1 + 1.1, zi = e < 0 ? zn : zs, x0 = ox0 - b.o, x1 = ox0 + .05, k = { nu: 2, nv: 4, soft: 0 }; // the end of the western wall stands out past the leaning side wall, so the cloth wraps it. How the corner was closed is a guess
       sheet([x0, 0, z], [x1, 0, z], [x1, Y, z], [xw, Y, z], goat, k); sheet([x1, 0, z], [x1, 0, zi], [x1, Y, zi], [x1, Y, z], goat, k); sheet([xw, Y, z], [x1, Y, z], [x1, Y, zi], [xw, Y, zi], goat, k); sheet([x0, 0, z], [x0, 0, e < 0 ? oz0 - b.o : oz1 + b.o], [xw, Y, zi], [xw, Y, z], goat, k); }
+    parts.goat = gather(nG);
     const r0 = [ox0, Y + .06, oz0], r1 = [ox1, Y + .06, oz0], r2 = [ox1, Y + .06, oz1], r3 = [ox0, Y + .06, oz1], up = q => [q[0], q[1] + .06, q[2]], midN = [(ox0 + ox1) / 2, Y + .06, oz0], midS = [(ox0 + ox1) / 2, Y + .06, oz1], k = { nu: 20, nv: 6, n: [0, 1, 0], soft: .03, size: 4 };
-    if (m.half) { sheet(midN, r1, r2, midS, ram, k); sheet(r0, midN, midS, r3, tachash, k); }         // one cover, half of each. Which half is which is a guess
-    else { sheet(r0, r1, r2, r3, ram, k); sheet(up(r0), up(r1), up(r2), up(r3), tachash, k); }        // rams' skins, and tachash above them
-    many(new THREE.SphereGeometry(.05, 8, 6), gold, Array.from({ length: 50 }, (_, i) => ({ x: veil, y: wall - .03, z: MID + (i - 24.5) * .56 })).filter(e => e.z > oz0 && e.z < oz1), at); // the gold clasps, above the paroches. Fifty run along the 28 amos of the curtain, so about eighteen are over the inside
+    if (m.half) { parts.ram = sheet(midN, r1, r2, midS, ram, k); parts.tachash = sheet(r0, midN, midS, r3, tachash, k); }         // one cover, half of each. Which half is which is a guess
+    else { parts.ram = sheet(r0, r1, r2, r3, ram, k); parts.tachash = sheet(up(r0), up(r1), up(r2), up(r3), tachash, k); }        // rams' skins, and tachash above them
+    parts.clasps = many(new THREE.SphereGeometry(.05, 8, 6), gold, Array.from({ length: 50 }, (_, i) => ({ x: veil, y: wall - .03, z: MID + (i - 24.5) * .56 })).filter(e => e.z > oz0 && e.z < oz1), at); // the gold clasps, above the paroches. Fifty run along the 28 amos of the curtain, so about eighteen are over the inside
   });
 
+  const nA = g.children.length;
   // ---- The aron, behind the paroches: Shemos 25:10-22. The keruvim are forms with wings and no faces, on purpose ----
   { const A = plan.aron, y = 1.5, top = y + .17, q = new THREE.Group(); q.position.set(A.x, 0, A.z); g.add(q);
     const fine = new THREE.MeshStandardMaterial({ color: '#f4cf6a', roughness: .3, metalness: .75, emissive: '#6a4a10', emissiveIntensity: .22 }), put = (geo, mat = fine) => add(geo, mat, { to: q });
@@ -107,6 +115,7 @@ export function decorate(THREE, mats, plan) {
         for (let i = 0; i < 5; i++) { const x = -1.05 + i * .13, z = (i % 2 - .5) * .12; add(new THREE.SphereGeometry(.045, 8, 6).scale(1, .7, 1).translate(x, .13, z), i % 2 ? bloom : leaf, { to: o }); } for (const x of [-.98, -.72]) add(new THREE.SphereGeometry(.04, 8, 6).scale(1.5, .8, .9).translate(x, .12, -.1), plain('#b58f5e', .7), { to: o }); } }
   }
 
+  parts.aron = gather(nA); const nM = g.children.length;
   // ---- The Mizbeach: the michbar below the karkov, rings and poles, and its fire ----
   { const net = two(M('mishkan-net', '#c57a3a', .5, .8)); if (mats.lattice?.map) { net.map = mats.lattice.map; net.alphaTest = .4; }
     const a0 = ax - aw - .07, a1 = ax + aw + .07, n0 = MID - aw - .07, n1 = MID + aw + .07, [y0, y1] = m.net, uv = { size: .55, soft: 0, nu: 1, nv: 1 };
@@ -123,13 +132,14 @@ export function decorate(THREE, mats, plan) {
     add(new THREE.CircleGeometry(.9, 24).rotateX(-Math.PI / 2).translate(k.x, 2.75, k.z), mats.water || plain('#3f727c', .05), { cast: false });
     for (const s of [-1, 1]) add(new THREE.CylinderGeometry(.04, .06, .5, 8).rotateX(s * 1.2).translate(k.x, 2.05, k.z + s * 1.05), copper); }
 
+  parts.altar = gather(nM, c => c !== blaze?.group);
   // ---- The cloud over the Ohel Moed by day (Bamidbar 9:15-16), kept soft and plain ----
   { const c = new THREE.Group(), cv = document.createElement('canvas'); cv.width = cv.height = 128; const q = cv.getContext('2d'), gr = q.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.5, 'rgba(255,255,255,.45)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = gr; q.fillRect(0, 0, 128, 128);
     const mat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: .13, depthWrite: false, fog: false }); let s = 3; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
     for (let i = 0; i < 70; i++) { const k = i / 70, y = 22 + k * 150 + r() * 8, wide = 16 + k * 46 + r() * 14, p = new THREE.Sprite(mat); p.scale.set(wide, wide * (.55 + r() * .25), 1); p.position.set(-66 + (r() - .5) * (10 + k * 26) + k * 14, y, MID + (r() - .5) * (10 + k * 26)); p.userData.a = r() * 6; p.renderOrder = 5; c.add(p); }
     g.add(c); g.userData.cloud = c; }
 
-  live = { g, screens, t: 0, covers, bars, bare: m.bare, blaze, part: { q: part, k: 0, x: veil, z0: v0, z1: v1 }, hung: [...hung, part] };
+  live = { g, screens, t: 0, covers, bars, bare: m.bare, blaze, part: { q: part, k: 0, x: veil, z0: v0, z1: v1 }, hung: [...hung, part], parts, hid: null };
   return g;
 }
 
@@ -137,7 +147,11 @@ export function tick(dt, w) {
   if (!live?.g.parent) return; const me = w.me, on = w.live !== false; live.t += dt;
   { const v = live.part, open = on && me && Math.abs(me.x - v.x) < 1.5 && me.z > v.z0 && me.z < v.z1 ? 1 : 0; v.k += (open - v.k) * Math.min(1, dt * 6); v.q.scale.x = 1 - .7 * v.k; } // the paroches is pushed aside only while someone is passing it
   for (const q of live.hung) q.visible = look.veil; // a game takes the paroches down to cover the aron
-  if (live.covers) live.covers.visible = !look.frame; if (live.bars) live.bars.visible = live.bare || look.frame;
+  { const P = live.parts, off = n => look.off.has(n); if (live.covers) live.covers.visible = !look.frame; if (live.bars) live.bars.visible = (live.bare || look.frame || off('goat')) && !off('bars');
+    for (const n of ['pillars', 'planks', 'sockets', 'posts', 'goat', 'ram', 'tachash', 'aron', 'altar']) if (P[n]) P[n].visible = !off(n); for (const n of ['woven', 'clasps']) if (P[n]) P[n].visible = !off('woven');
+    live.screens.forEach((s, i) => { for (const h of s.half) h.visible = !off(i ? 'door' : 'gate'); }); { const c = live.g.userData.cloud, q = look.cloud; if (c) { c.visible = !off('cloud'); c.position.set(q ? q[0] + 66 : 0, q ? q[2] || 0 : 0, q ? q[1] - 25 : 0); const m = c.children[0]?.material; if (m) m.opacity = q?.[3] || .13; } } if (camp) camp.visible = !off('tents'); if (live.blaze) live.blaze.group.visible = !off('fire');
+    const h = off('hangings'); if (h !== !!live.hid) { // the linen, and the moving linen that the scenery puts in its place
+      if (h) { let top = live.g; while (top.parent) top = top.parent; live.hid = [...P.hang]; top.traverse(o => { if (o.material?.userData?.hangUniforms) live.hid.push(o); }); live.hid = live.hid.filter(o => o.visible); for (const o of live.hid) o.visible = false; } else { for (const o of live.hid) o.visible = true; live.hid = null; } } }
   for (const s of live.screens) { const open = on && me && Math.abs(me.x - s.x) < 9 && Math.abs(me.z - s.z) < s.w / 2 + 3 ? 1 : 0; s.k += (open - s.k) * Math.min(1, dt * 3.5); for (const h of s.half) h.scale.x = 1 - .76 * s.k; }
   if (w.calm) return;
   live.blaze?.update(live.t);
@@ -147,7 +161,7 @@ export function tick(dt, w) {
 // Sand, low dunes far off, the tents of the Leviim around the Mishkan, and the four camps of Yisrael 2000 amos away (Rashi, Bamidbar 2:2). All of it is scenery.
 export function land(THREE, mats, plan) {
   const g = new THREE.Group(), cx = -50, cz = 25; let s = 17; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-  const height = (x, z) => { const d = Math.hypot(x - cx, z - cz), out = Math.min(1, Math.max(0, (d - 330) / 500)), far = Math.min(1, Math.max(0, (d - 2400) / 900)); return -.03 + out * (7 * Math.sin(x * .006 + 1) * Math.cos(z * .0052) + 3 * Math.sin(x * .017 + z * .013)) + far * far * (240 + 120 * Math.sin(x * .0016) * Math.cos(z * .0021 + 2)); };
+  const height = dune;
   const geo = new THREE.PlaneGeometry(9000, 9000, 180, 180).rotateX(-Math.PI / 2), p = geo.attributes.position, col = [], a = new THREE.Color('#dcc494'), b = new THREE.Color('#c8a877'), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) { const x = p.getX(i) + cx, z = p.getZ(i) + cz; p.setXYZ(i, x, height(x, z), z); c.copy(a).lerp(b, .5 + .5 * Math.sin(x * .011) * Math.cos(z * .014) * r()); col.push(c.r, c.g, c.b); }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
@@ -159,8 +173,8 @@ export function land(THREE, mats, plan) {
   const list = [], clear = (x, z) => x < plan.bounds.x0 - 8 || x > plan.bounds.x1 + 8 || z < plan.bounds.z0 - 8 || z > plan.bounds.z1 + 8;
   for (let i = 0; i < 2600 && list.length < 230; i++) { const q = r() * 6.283, d = 150 + r() * 210, x = cx + Math.cos(q) * d * 1.25, z = cz + Math.sin(q) * d; if (clear(x, z) && list.every(e => (e.x - x) ** 2 + (e.z - z) ** 2 > 190)) list.push({ x, z, turn: Math.atan2(x - cx, z - cz), k: .85 + r() * .4 }); }
   for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let i = 0; i < 420; i++) { const along = (r() - .5) * 2600, deep = 2000 + r() * 520, x = cx + dx * deep + dz * along, z = cz + dz * deep + dx * along; list.push({ x, z, turn: Math.atan2(x - cx, z - cz) + (r() - .5) * .5, k: 1.6 + r() * .9 }); }
-  const cloth = new THREE.MeshStandardMaterial({ color: '#4a4038', roughness: 1, side: THREE.DoubleSide }), tents = new THREE.InstancedMesh(tent, cloth, list.length), d = new THREE.Object3D(), tone = new THREE.Color();
-  list.forEach((e, i) => { d.position.set(e.x, height(e.x, e.z) - .05, e.z); d.rotation.y = e.turn; d.scale.setScalar(e.k); d.updateMatrix(); tents.setMatrixAt(i, d.matrix); tents.setColorAt(i, tone.setHSL(.07 + r() * .04, .12 + r() * .12, .5 + r() * .5)); });
-  tents.castShadow = tents.receiveShadow = true; tents.frustumCulled = false; g.add(tents);
+  const cloth = new THREE.MeshStandardMaterial({ color: '#4a4038', roughness: 1, side: THREE.DoubleSide }), near = list.filter(e => Math.hypot(e.x - cx, e.z - cz) < 600), tents = new THREE.InstancedMesh(tent, cloth, list.length - near.length), by = new THREE.InstancedMesh(tent, cloth, near.length), d = new THREE.Object3D(), tone = new THREE.Color(); let nn = 0, nf = 0;
+  list.forEach((e, i) => { d.position.set(e.x, height(e.x, e.z) - .05, e.z); d.rotation.y = e.turn; d.scale.setScalar(e.k); d.updateMatrix(); const m = near.includes(e) ? by : tents, n = m === by ? nn++ : nf++; m.setMatrixAt(n, d.matrix); m.setColorAt(n, tone.setHSL(.07 + r() * .04, .12 + r() * .12, .5 + r() * .5)); });
+  for (const m of [tents, by]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); } camp = by; // the tents of the Leviim, which a game strikes for a journey
   return g;
 }

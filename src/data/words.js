@@ -148,9 +148,6 @@ export const WORDS = {
   'brachos': 'ברכות', 'chazan': 'חזן', 'hazayos': 'הזאות', 'Iyov': 'איוב', 'Bamidbar': 'במדבר', 'techum': 'תחום',
   'amen': 'אמן', 'Amen': 'אמן', 'Moshe Rabbeinu': 'משה רבנו', 'moves the bowl': 'moves the bowl', 'The lot for Hashem': 'The גורל for ה׳', 'the lot for Hashem': 'the גורל for ה׳',
   'Each lot goes': 'Each גורל goes', 'Raise the lot': 'Raise the גורל', 'two golden lots': 'two golden גורלות', 'Two golden lots': 'Two golden גורלות', 'talmid chacham': 'תלמיד חכם', 'talmidei chachamim': 'תלמידי חכמים',
-  // plain English in the talks of tangents.js: kitchen spoons, songs that are hummed, and a man whose name is Levi
-  'Levi’s son': 'Levi’s son', 'Shimon and Levi': 'Shimon and Levi', 'his brother Levi': 'his brother Levi', 'with a spoon': 'with a spoon', 'a wall and a spoon': 'a wall and a spoon', 'that spoon': 'that spoon',
-  'finishes the song': 'finishes the song', 'The song is still open': 'The song is still open',
   'coals and ash on top': 'גחלים and ash on top', 'Yericho': 'ירחו', 'Lod': 'לוד', 'Yavneh': 'יבנה', 'Chevron': 'חברון', "Modi'in": 'מודיעין',
   'Modi’in': 'מודיעין', 'Beis Lechem': 'בית לחם', 'Beis Kerem': 'בית כרם', 'Ein Gedi': 'עין גדי', 'Sartava': 'סרטבא', 'Alexandria': 'אלכסנדריה',
   'Akko': 'עכו', 'Kidron': 'קדרון', 'Azazel': 'עזאזל', 'Ein Eitam': 'עין עיטם', 'Eitam': 'עיטם', 'Tzuk': 'צוק',
@@ -237,7 +234,10 @@ export const WORDS = {
   'Ninveh': 'נינוה', 'Mi she’anah': 'מי שענה', 'Tik’u, bnei Aharon, tik’u': 'תקעו, בני אהרן, תקעו', 'Hari’u, bnei Aharon, hari’u': 'הריעו, בני אהרן, הריעו', 'Tik’u': 'תקעו', 'tik’u': 'תקעו',
   'Hari’u': 'הריעו', 'hari’u': 'הריעו', 'the dust of lashon hara': 'אבק לשון הרע', 'chullin': 'חולין', 'Nehar Peras': 'נהר פרת', 'hills of Yehudah': 'hills of יהודה',
   'Galil and Yehudah': 'גליל and יהודה', 'Kusim': 'כותים', 'tefillas haderech': 'תפילת הדרך', 'Olei regel': 'עולי רגל', 'Teveria': 'טבריה', 'regel': 'רגל',
-  'private domain': 'רשות היחיד', 'public domain': 'רשות הרבים', 'ma’amad': 'מעמד',
+  'private domain': 'רשות היחיד', 'public domain': 'רשות הרבים', 'ma’amad': 'מעמד', 'chazeh veshok': 'חזה ושוק', 'kiddushin': 'קידושין', 'brocha': 'ברכה',
+  'kodesh': 'קודש', 'Netziv': 'נצי״ב', 'The chest and the thigh': 'The חזה and the שוק', 'until midnight': 'until חצות', 'Until midnight': 'Until חצות', 'by midnight': 'by חצות',
+  'before midnight': 'before חצות', 'Levi’s son': 'Levi’s son', 'Shimon and Levi': 'Shimon and Levi', 'his brother Levi': 'his brother Levi', 'with a spoon': 'with a spoon', 'a wall and a spoon': 'a wall and a spoon',
+  'that spoon': 'that spoon', 'finishes the song': 'finishes the song', 'The song is still open': 'The song is still open',
 };
 // The names in citations.
 export const BOOKS = {
@@ -251,7 +251,7 @@ export const BOOKS = {
   'Tamid': 'תמיד', 'Yoma': 'יומא', 'Sukkah': 'סוכה', 'Zevachim': 'זבחים', 'Menachos': 'מנחות', 'Makkos': 'מכות',
   'Keilim': 'כלים', 'Berachos': 'ברכות', 'Taanis': 'תענית', "Ta'anis": 'תענית', 'Bava Basra': 'בבא בתרא', 'Bava Kamma': 'בבא קמא',
   'Gittin': 'גיטין', 'Nedarim': 'נדרים', 'Kiddushin': 'קידושין', 'Kerisos': 'כריתות', 'Horayos': 'הוריות', 'Nazir': 'נזיר',
-  'Negaim': 'נגעים', 'Parah': 'פרה', 'Pesachim': 'פסחים', 'Yevamos': 'יבמות', 'Arachin': 'ערכין', 'Bikkurim': 'ביכורים', 'Shabbos': 'שבת',
+  'Negaim': 'נגעים', 'Parah': 'פרה', 'Pesachim': 'פסחים', 'Arachin': 'ערכין', 'Bikkurim': 'ביכורים', 'Shabbos': 'שבת',
   'Sotah': 'סוטה', 'Megillah': 'מגילה', 'Bereishis': 'בראשית', 'Shemos': 'שמות', 'Mechilta': 'מכילתא', 'Gezeilah': 'גזילה',
   'Mishnah Avos': 'משנה אבות', 'Mishnah Bava Kamma': 'משנה בבא קמא', 'Meilah': 'מעילה', "Ma'achalos Asuros": 'מאכלות אסורות', 'Mechirah': 'מכירה', 'Shevuos': 'שבועות',
   'Bachodesh': 'בחודש', 'Vayikra': 'ויקרא', 'Bamidbar': 'במדבר', 'Devarim': 'דברים', 'Yechezkel': 'יחזקאל', 'Tehillim': 'תהילים',
@@ -282,7 +282,9 @@ export const BOOKS = {
   'Kislev': 'כסלו', 'Rambam, Issurei Biah': 'רמב״ם, איסורי ביאה', 'Issurei Biah': 'איסורי ביאה', 'Mishnah Kiddushin': 'משנה קידושין', 'Rambam, Me’ilah': 'רמב״ם, מעילה', 'Me’ilah': 'מעילה',
   'Mishnah Megillah': 'משנה מגילה', 'Rambam, Taaniyos': 'רמב״ם, תעניות', 'Taaniyos': 'תעניות', 'Rambam, Deos': 'רמב״ם, דעות', 'Deos': 'דעות', 'Rambam, Tumas Tzaraas': 'רמב״ם, טומאת צרעת',
   'Tumas Tzaraas': 'טומאת צרעת', 'Rambam, Tumas Ochlin': 'רמב״ם, טומאת אוכלים', 'Tumas Ochlin': 'טומאת אוכלים', 'Rambam, Kilayim': 'רמב״ם, כלאיים', 'Kilayim': 'כלאיים', 'Yerushalmi Peah': 'ירושלמי פאה',
-  'Tanna Debei Eliyahu Rabbah': 'תנא דבי אליהו רבה', 'Rambam, Nizkei Mamon': 'רמב״ם, נזקי ממון', 'Nizkei Mamon': 'נזקי ממון', 'Rambam, Tumas Mes': 'רמב״ם, טומאת מת', 'Tumas Mes': 'טומאת מת',
+  'Tanna Debei Eliyahu Rabbah': 'תנא דבי אליהו רבה', 'Rambam, Nizkei Mamon': 'רמב״ם, נזקי ממון', 'Nizkei Mamon': 'נזקי ממון', 'Rambam, Tumas Mes': 'רמב״ם, טומאת מת', 'Tumas Mes': 'טומאת מת', 'Rambam, Terumos': 'רמב״ם, תרומות',
+  'Terumos': 'תרומות', 'Haamek Davar': 'העמק דבר', 'Haamek Davar, Vayikra': 'העמק דבר, ויקרא', 'Tosefta Berachos': 'תוספתא ברכות', 'Rambam, Yom Tov': 'רמב״ם, יום טוב', 'Yom Tov': 'יום טוב',
+  'Yevamos': 'יבמות',
 };
 
 // ---- how a line is looked up

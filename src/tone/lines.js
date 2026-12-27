@@ -3,6 +3,13 @@
 // A new funny line gets a row here in the same change. tools/tests/tone.mjs finds rows whose line no longer exists.
 export const LINES = {
   warm: {
+    // src/packs/seudah
+    'He gets up so quickly that he forgets his staff, and goes back for it. Now you are five.': 'He gets up and comes along. Now you are five.',
+    '“First eat, then walk,” he says. “My mother says that too.” Now you are nineteen, and one more is coming tonight.': '“First eat, then walk,” he says. Now you are nineteen, and one more is coming tonight.',
+    '“You and your son and your daughter,” says the Torah. She tells it to her brothers right away. The part about the daughter she says twice.': '“You and your son and your daughter,” says the Torah.',
+    '“For you, and for your sons and your daughters with you,” says the Torah. He wants to carry it himself. After four steps he gives it back.': '“For you, and for your sons and your daughters with you,” says the Torah.',
+    '“I know, Abba,” she says. “I only wanted to smell it.” She sits down beside you, and her mother gives her a full plate from the other pot.': '“I know, Abba,” she says. She sits down beside you, and her mother gives her a full plate from the other pot.',
+    'You make the brocha on eating the korban. The Levi’s son and your boys have already found out that they know the same games.': 'You make the brocha on eating the korban, and everybody answers amen.',
     // src/packs/regel
     'Everybody drinks, and the animals too. Cold water!': 'Everybody drinks, and the animals too.',
     'It is Nachum, who hasn’t spoken to you since the matter of the fence. His donkey lies under its load, and he sits beside it with folded arms. “If you want to unload it, unload it,” he says. “I will sit here.”': 'It is Nachum, who hasn’t spoken to you for a long time. His donkey lies under its load, and he sits beside it. “If you want to unload it, unload it,” he says. “I will sit here.”',
@@ -326,6 +333,12 @@ export const LINES = {
     'He runs. When he comes back, he has no coins, and five guests.': 'He runs. When he comes back, he has given away all the coins, and brings five guests.',
   },
   joke: {
+    // src/packs/seudah
+    '“That is what I said,” says the first one. “That is what I said first,” says the second one. They are still discussing it when they walk behind you. Now you are seven.': '“That is right,” they say, and they come with you. Now you are seven.',
+    'He calls around the corner. A mother comes out, and a girl, and two boys, and another girl, and two more boys. “Only a few,” he says. Now you are eighteen.': 'He calls his family, and they come around the corner, eight people in all. Now you are eighteen.',
+    'He unfolds the cloth again. “Then this is my breakfast,” he says, “only early.”': 'He unfolds the cloth again, and eats it now.',
+    'Everybody has an opinion about the onions.': 'The Torah doesn’t say how the meat of shelamim is to be made.',
+    '“Another pot,” he says, “is also a pot,” and comes along.': '“Gladly,” he says, and comes along.',
     // src/packs/regel
     'You have no skins, so everybody drinks as much as they can hold. The donkey can hold the most.': 'You have no skins, so everybody drinks as much as they can.',
     'Gadya looks at your house, and at you. “I only asked,” he says.': 'Gadya nods, and wishes you a good way.',

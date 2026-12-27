@@ -156,7 +156,7 @@ export class Sound {
   lift() { this.veil(false); this.under(1); }
   // A joke is said the way the player's humor level has it, and a line that is left out is silent.
   async voice({ text, full, lang = 'en', who, pan = 0, far = 0 }, mind) {
-    text = plain(text); full = full && plain(full); if (!this.a || !text) return; if (lang === 'en' && this.hebrew) { let h = this.hebrew(text); if (full && h === text && (h = this.hebrew(full)) !== full) h = [...h.matchAll(/[“״]([^”״]+)[”״]/g)].map(m => m[1]).join(' '); if (h && h !== text && h !== full) { text = h; lang = 'he'; } } this.hush(); if (this.muted || !this.volume.voices) return; this.speaking = true; const turn = this.turn, a = this.a, parts = sentences(text); let clips = [];
+    text = plain(text); full = full && plain(full); if (!this.a || !text) return; if (lang === 'en' && this.hebrew) { let h = this.hebrew(text); if (full && h === text && (h = this.hebrew(full)) !== full) h = [...h.matchAll(/"([^"]+)"|“([^”]+)”/g)].map(m => m[1] || m[2]).join(' '); if (h && h !== text && h !== full) { text = h; lang = 'he'; } } this.hush(); if (this.muted || !this.volume.voices) return; this.speaking = true; const turn = this.turn, a = this.a, parts = sentences(text); let clips = [];
     try {
       const i = await this.index(), v = this.voiceOf(who, mind), found = this.recorded(i.clips[lang] || {}, parts, v, mind);
       if (found) clips = await Promise.all(found.map(c => this.clip(i.packs[c[0]], c[1], c[2])));
