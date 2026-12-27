@@ -40,7 +40,7 @@ import { Follow } from './engine/follow.js';
 import { sideFor, standBack, turnView } from './engine/view.js';
 import { GAMES } from './games/index.js';
 import { allows, fits as suits, level, setLevel } from './tone/index.js';
-import { learnOnly, noAssur, toneHeld } from './tone/lock.js';
+import { controls, learnOnly, noAssur, toneHeld } from './tone/lock.js';
 import { Day } from './engine/day.js';
 import { Acts } from './engine/acts.js';
 import { SCENES } from './engine/scenes.js';
@@ -310,6 +310,12 @@ w.pick = { roam: to => roam(to), list: () => {}, path: (p, q) => nav.path(p, q),
   mission(id, b, back) { const m = MISSIONS.find(q => q.id === id); day.start(m, back, () => suitTo(b, one(m.role, choice.role.id), one(m.day, choice.day.id))); } };
 // A link to one activity: #play=<building>/<what>, where <what> is the id of a mission or a game, or goral, goral-lead or walk. index.html reads it, and keeps everything of that visit apart from what is saved. The main menu then opens the ordinary game. What a link says is only looked up, and never shown.
 function ordinary() { globalThis.history.replaceState(null, '', location.pathname + location.search); location.reload(); }
+// A link such as #set=humor opens Preferences at that setting, and #set=parents the parental controls. It is the player's own game, so what is changed there is kept.
+function setting() {
+  const id = /^#set=(humor|assur|levels|troublemakers|language|sound|building|parents)$/.exec(location.hash)?.[1]; if (!id || visit) return false;
+  globalThis.history.replaceState(null, '', location.pathname + location.search); if (mode !== 'home') leave(); if (id === 'parents') controls(family); else ui.prefsAt(id); return true;
+}
+addEventListener('hashchange', setting);
 function visiting() {
   const b = BUILDINGS.find(q => q.id === visit.building && q.ready), id = visit.what, m = MISSIONS.find(q => q.id === id && q.menu !== false && (q.building === '*' || [q.building].flat().includes(b?.id))), g = troubles().find(q => q.id === id);
   const go = !b ? null : m ? () => w.pick.mission(m.id, b.id, () => home()) : g ? () => w.pick.game(g.id) : id === 'goral' || id === 'goral-lead' ? () => { suitTo(b.id, GORALOS.role, GORALOS.day); w.pick.goral(id === 'goral-lead'); } : id === 'walk' ? () => w.pick.walk(b.id) : null;
@@ -562,6 +568,6 @@ buttons = startSystems(w, SYSTEMS, KEYS);
 const api = window.__game = { offer, graphics: () => ({ look: LOOK, fast: LITE }), w, guide, auto, run, history, thoughts, make, resume, fire: () => fire, people, talkTo, folk: () => crowd.folk, walkers: () => crowd.walkers, crowd, perf: () => perf, acts, sheep: () => sheep, goral, games, day, sound, fx: Object.assign(fx, { reset() { perf = act = pose = null; acting = 0; } }), choice, deeds, nav: () => nav, def: () => def, glide: () => glide, seed: v => { seed = v; drawMission(); build(); newMission(); spawn(); }, post, me, ctl, prefs, step, plan: () => plan, mission: () => mission, camera, tour(v) { tour = v && { view: v }; }, floor: (x, z) => phys.floor(x, z, 200, 0) ?? 0, render() { camera(); paint(); }, stop() { gl.setAnimationLoop(null); }, info: gl.info };
 let shown = false; w.on('build', () => { if (shown) queueMicrotask(() => warm(6000)); });
 const show = () => { globalThis.loading?.(T('The stones are coming…'), .95); Promise.race([mats.ready, new Promise(ok => setTimeout(ok, 4000))]).then(() => warm()).then(() => { shown = true; last = performance.now(); if (!location.hash.includes('still')) gl.setAnimationLoop(frame); globalThis.loaded?.(); }); };
-globalThis.loading?.(T('Building the courtyards…'), .88); const boot = d => { let on = false; try { on = !!sessionStorage.getItem(AGAIN); sessionStorage.removeItem(AGAIN); } catch {} const now = d?.playing, back = resume(d?.state ? d : save.running()); home(); if (visit) visiting(); else if (!back) family.first(); else if (now || on) start(); show(); };
+globalThis.loading?.(T('Building the courtyards…'), .88); const boot = d => { let on = false; try { on = !!sessionStorage.getItem(AGAIN); sessionStorage.removeItem(AGAIN); } catch {} const now = d?.playing, back = resume(d?.state ? d : save.running()); home(); if (visit) visiting(); else if (setting()) { /* a link asked for it */ } else if (!back) family.first(); else if (now || on) start(); show(); };
 self.claude?.hot?.snapshot?.(() => (keepPlace(true), { ...save.running(), playing: mode === 'play' }));
 self.claude?.hot?.ready ? self.claude.hot.ready(boot) : boot();

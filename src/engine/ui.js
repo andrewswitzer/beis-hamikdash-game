@@ -99,8 +99,10 @@ export class UI {
       for (const o of q.options) { const b = this.button('', () => { set(q, o.id); f.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }); b.append(el('b', '', o.name), el('span', '', o.who), el('span', 'eff', o.effect)); if (q.id !== 'amah' && o.id === defaults[q.id]) b.append(el('span', 'tag', 'Default, by the Rambam')); b.setAttribute('aria-pressed', prefs[q.id] === o.id); f.append(b); }
       const d = el('details'); d.append(el('summary', '', 'Source'), cite(q.source)); f.append(d); parts[2].box.append(f); }
     const a = el('div', 'acts'); const all = this.button('Set all to the Rambam', reset); a.append(this.button('Done', back, 'go'), all, ...(this.on.playing() ? [this.button('Start over', () => this.on.restart()), this.button('Main menu', () => this.on.leave())] : [])); s.append(a);
-    turn = i => { this.part = i; all.hidden = i !== 2; parts.forEach((q, k) => { q.box.hidden = k !== i; tabs.children[k].setAttribute('aria-pressed', k === i); }); }; turn(this.part || 0);
+    turn = i => { this.part = i; all.hidden = i !== 2; parts.forEach((q, k) => { q.box.hidden = k !== i; tabs.children[k].setAttribute('aria-pressed', k === i); }); }; turn(this.part || 0); for (const [id, f] of [['humor', fun], ['assur', w], ['levels', help], ['troublemakers', rogues], ['language', tongue]]) f.dataset.at = id;
   }, 'side'); }
+  // Preferences, opened at one of its settings: humor, assur, levels, troublemakers, language, sound or building.
+  prefsAt(id) { this.part = ['sound', 'building'].indexOf(id) + 1; this.on.prefs(); const f = $('sheet').querySelector(`[data-at=${id}]`); if (f) { f.scrollIntoView({ block: 'start' }); f.classList.add('asked'); f.querySelector('button')?.focus({ preventScroll: true }); } }
   sources(zone) { const was = $('sheet').className === 'home' && !$('sheet').hidden; this.sheet(s => {
     const list = zone ? zone.src : Object.keys(SOURCES); s.append(el('h2', '', zone ? zone.name : 'Sources and open questions'));
     if (!zone) { s.append(el('p', '', 'This is made for fun and for learning. Open the sources, and when you find something to correct, send it with the Feedback button.'), el('h3', '', 'Open questions')); const o = el('ol'); QUESTIONS.forEach(q => o.append(el('li', '', q))); s.append(o, el('h3', '', 'Every structure and action')); }
