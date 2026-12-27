@@ -176,3 +176,6 @@ body:is([data-level="2"],[data-level="3"],[data-level="4"]) #way{display:none}bo
 #offer{position:fixed;z-index:6;left:50%;top:76px;transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 24px));background:#1d2433f2;color:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px #0005}#offer p{margin:4px 0 10px;font-size:15px;color:#d5dcea}#offer .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .langs:has(.quick){justify-self:stretch;justify-content:end}.langs .quick{margin-inline-end:auto}.langs .quick::before{content:"⚡ "}
 #sheet fieldset{scroll-margin-top:92px}#sheet fieldset.asked>legend{color:var(--tech)}
+/* The last page: what to do next stays in view, and the rest stands under the points. */
+.rest{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-height:500px){#sheet.side{width:min(54%,560px)}.side .twice{display:none}}

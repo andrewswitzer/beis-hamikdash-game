@@ -6,6 +6,6 @@
 #sheet .tales .covered{grid-template-columns:minmax(110px,30%) 1fr;column-gap:14px;align-content:center}#sheet .tales .covered .cover{grid-row:1/span 4;margin:0 0 0 -6px;align-self:center}#sheet .tales .covered>:not(.cover){grid-column:2}
 @media(max-width:480px),(max-height:500px){#sheet .picks .covered{grid-template-columns:112px 1fr;column-gap:12px;align-content:center}#sheet .picks .covered .cover{grid-row:1/span 4;margin:0 0 0 -6px;align-self:center}#sheet .picks .covered>:not(.cover){grid-column:2}}
 /* A long list has the pictures at the side, so that more of it fits. */
-#sheet .picks.many .covered{grid-template-columns:minmax(100px,38%) 1fr;column-gap:12px;align-content:center}#sheet .picks.many .covered .cover{grid-row:1/span 4;margin:0 0 0 -6px;align-self:center}#sheet .picks.many .covered>:not(.cover){grid-column:2}
+#sheet :is(.picks.many,.picks:has(>.big:not(.covered,.lead)):has(>.covered:not(.lead))) .covered{grid-template-columns:minmax(100px,38%) 1fr;column-gap:12px;align-content:center}#sheet :is(.picks.many,.picks:has(>.big:not(.covered,.lead)):has(>.covered:not(.lead))) .covered .cover{grid-row:1/span 4;margin:0 0 0 -6px;align-self:center}#sheet :is(.picks.many,.picks:has(>.big:not(.covered,.lead)):has(>.covered:not(.lead))) .covered>:not(.cover){grid-column:2}
 /* A phone held sideways has no room for it above the Begin button. */
 @media(max-height:500px){#sheet .cover.wide{display:none}}
