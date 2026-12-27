@@ -21,6 +21,7 @@ Sources read in Hebrew: Middos 1:6-9, Tamid 1:1-3, Rambam Beis Habechirah 5:9-11
 - Beis Avtinas: its size, its stairs, and that it stands west of the gate (east with thirteen gates). The Rambam says that it was built beside one of the gates of the Azarah.
 - What the kohen does there: that he helps to grind, and that he brings down the ketores for the morning in a kaf. The wedding, the forgotten honey and the elder are made up.
 - Lishkas Ha'etzim: the table, the piles and where they lie, the knife, and that a kohen who may do the avodah comes to the fifteen steps to take the wood. What was done with wood that was not fit was not found.
+- One small worm (`worms.js`): GUESS: pale dust around the holes, and that one can hear whether wood is moist. A log that is dry today but got its worm while it was moist is left out: the Rambam (Issurei Mizbeach 6:2) speaks of when the worm came, and Rashi (Menachos 85b) of what the wood is like now. The end of the game says that the signs are made up.
 - Whoever works in Lishkas Ha'etzim is shown in plain clothes, because he does no avodah. The Rambam (Bias Hamikdash 6:12) doesn't say what he wears.
 - The player has a mum that will pass. The Rambam says this about a kohen in whom a mum was found, and says before it (6:1-2) that a mum that passes also keeps him from the avodah. What the mum is, is not said, and nobody jokes about it.
 - The chamber of Pinchas: that it is north of Shaar Nikanor and the makers of the chavitin south of it (the Mishnah says only one on each side), that it stands on the side of the Ezras Nashim at the height of the Ezras Yisrael with its door to the Azarah, and its size.
@@ -83,6 +84,7 @@ Sources read in Hebrew: Middos 1:6-9, Tamid 1:1-3, Rambam Beis Habechirah 5:9-11
 - `life.js` makes the people, the lambs and the flames when the player comes near. Everything in the room follows from the step the mission has got to, so going back in time and refreshing need nothing more.
 - `chambers.js` has the three short missions in the chambers: the lamb, the bread and the stones.
 - `avtinas.js` is Beis Avtinas: the building, what is in it, and its mission.
+- `worms.js` is the game “One small worm” in the Games list, at a table of its own in Lishkas Ha'etzim: 14 logs in three levels. What can come up is in `LEVELS`, and `right()` says what is to be done with it. The holes, knots and mud are painted on the bark, and scraping paints over them. Test: tools/tests/game-worms.mjs.
 - `wood.js` is Lishkas Ha'etzim: the table and the logs, and its mission. The seed decides which three logs come, and in what order.
 - `dresser.js` is the chamber of Pinchas and its mission. The opening in the wall of Nikanor is in the building itself. The seed decides the mishmar, always one whose windows are in reach.
 - `parvah.js` is Lishkas HaParvah, Lishkas HaMedichin and the roof. `p.parvah` tells other packs where the roof, the pool and the stair are.

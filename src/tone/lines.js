@@ -333,6 +333,14 @@ export const LINES = {
     'He runs. When he comes back, he has no coins, and five guests.': 'He runs. When he comes back, he has given away all the coins, and brings five guests.',
   },
   joke: {
+    // src/packs/rooms/worms.js
+    'Forty years I look at wood. My wife says I look at her cooking the same way.': 'I have been looking at wood for forty years.',
+    'My grandson asked what I do all day. I said: I look for something and hope that I don’t find it.': 'Look well at every side.',
+    'Slowly. The worm was not in a hurry either.': 'Slowly. There is time.',
+    'At a wedding I once turned the table around. Force of habit.': 'Turn it all the way around.',
+    'Look at the side that you don’t want to look at. That is where it is.': 'Look at every side.',
+    'A good log. I would shake its hand if it had one.': 'You are doing well.',
+    'The worms send their regards': 'Try it once more',
     // src/packs/race
     'I hope you brought something to read for when I am waiting for you!': '',
     'You brake too late. I only say it because I like you.': '',

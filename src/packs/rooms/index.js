@@ -1,3 +1,4 @@
+import worms from './worms.js';
 import { moked } from './moked.js';
 import { life } from './life.js';
 import { nightMission, effects } from './night.js';
@@ -14,7 +15,7 @@ import { scenes, shows, props } from './scenes.js';
 // Rooms of the Beis Hamikdash that the player can walk into. What is a guess, and what needs a rav, is in NOTES.md.
 const s = (book, at) => `https://www.sefaria.org/${book}.${at}`;
 export default {
-  id: 'rooms', missions: [nightMission, telaim, lechem, stones, av.ketores, wood.etzim, pin.dressing, wet.hides, well.water, nashim.nazirDay, nashim.eighthDay, stores.wine, stores.salting], effects: { ...effects, ...more, ...av.effects, ...wood.effects, ...pin.effects, ...wet.effects }, scenes: { ...scenes, ...av.scenes, ...wood.scenes, ...pin.scenes, ...wet.scenes, ...well.scenes, ...nashim.scenes, ...stores.scenes }, shows: { ...shows, ...av.shows, ...wood.shows, ...pin.shows, ...wet.shows, ...well.shows, ...nashim.shows, ...stores.shows }, props: { ...props, ...pin.props, ...well.props, ...nashim.props, ...stores.props },
+  id: 'rooms', games: [worms], missions: [nightMission, telaim, lechem, stones, av.ketores, wood.etzim, pin.dressing, wet.hides, well.water, nashim.nazirDay, nashim.eighthDay, stores.wine, stores.salting], effects: { ...effects, ...more, ...av.effects, ...wood.effects, ...pin.effects, ...wet.effects }, scenes: { ...scenes, ...av.scenes, ...wood.scenes, ...pin.scenes, ...wet.scenes, ...well.scenes, ...nashim.scenes, ...stores.scenes }, shows: { ...shows, ...av.shows, ...wood.shows, ...pin.shows, ...wet.shows, ...well.shows, ...nashim.shows, ...stores.shows }, props: { ...props, ...pin.props, ...well.props, ...nashim.props, ...stores.props },
   rooms: [{ building: 'sheini', place(p, prefs, w) { moked(p, prefs, w); av.avtinas(p, prefs); wood.chamber(p); pin.chamber(p); wet.chamber(p); well.chamber(p); bakers.chamber(p); nashim.chamber(p); stores.chamber(p); torchlight(p, w); } }],
   systems: [life, av.works, wood.yard, pin.wardrobe, wet.works, well.works, bakers.works, nashim.rooms, stores.rooms, { id: 'rooms-torches', tick(dt, w) { if (!['moked-night', 'rooms-telaim'].includes(w.def?.id)) return; for (const id of ['east', 'west', 'torch']) { const q = w.helper(id); if (!q || id !== 'torch' && !q.g.userData.torch) continue; let t = q.g.userData.flame; if (!t) { t = q.g.userData.flame = props['rooms-torch'](); t.position.set(.72, 2.35, .5); q.g.add(t); } w.acts.reach(q.g, 'R', q.g.localToWorld(new w.THREE.Vector3(.72, 2.2, .5)), 1); } } }],
   sources: {

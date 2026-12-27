@@ -30,7 +30,7 @@ const bow = (b, q, d) => { b.spine.rotation.z -= d * q; b.head.rotation.z -= d *
 const BACK = [[0, [-3.1, 3.7, 1.5], [.6, 2.3, 0], { to: [-2.7, 3.5, 1.1] }]];
 // Below he stays off the yesod, which stands out one amah.
 const step = (to, low = 2) => (a, c, k) => { const d = max(0, a.S.d - (a.c.aim.y - a.S.y < 2.6 && a.c.aim.sx ? low : to) * a.s) * ease(k / .18); return { x: a.S.x + a.S.f.x * d, z: a.S.z + a.S.f.z * d }; };
-const onWall = (a, j, id, y, r) => { a.mark(id + 'x', V(j.x, y, j.z), V(j.sx, 0, 0), BLOOD, r, { opacity: .92, stay: 90, rough: .35 }); a.mark(id + 'z', V(j.x, y, j.z), V(0, 0, j.sz), BLOOD, r, { opacity: .92, stay: 90, rough: .35 }); };
+const onWall = (a, j, id, y, r) => { const e = r * 1.15; a.mark(id + 'x', V(j.x, y, j.z - j.sz * e), V(j.sx, 0, 0), BLOOD, r, { opacity: .92, stay: 90, rough: .35 }); a.mark(id + 'z', V(j.x - j.sx * e, y, j.z), V(0, 0, j.sz), BLOOD, r, { opacity: .92, stay: 90, rough: .35 }); };
 const wallward = (a, j, up = 0) => V(j.x, j.y + up, j.z).addScaledVector(a.fwd, -.42 * a.s);
 
 export const shows = {
@@ -57,10 +57,10 @@ const body = toss('dove', () => { const g = dove(); g.userData.show(5); return g
 const basketOf = g => g && hands.find(h => h.g === g && h.kind === 'birdBasket')?.o;
 const TALK = [[0, [.9, 3.2, 4.1], [.9, 2.3, 0], { to: [.9, 3, 3.5] }]], pose = () => null;
 export const scenes = {
-  birdHold: { len: 2.6, pose, shots: BACK, root: step(1.05) }, melikah: { len: 5, pose, shots: BACK, root: step(1.05) },
-  mitzui: { len: 5, pose: (k, a) => a.c?.aim.y - a.S?.y < 1.8 && k > .12 && k < .94 ? 'wash' : null, root: step(1.25, 1.75), shots: [[0, [-2.3, 3.5, 2.4], [.5, 2, 0], { to: [-1.9, 3.1, 2.1] }]] },
-  birdSprinkle: { len: 3, pose, root: step(1.1), shots: [[0, [-2.4, 3.3, 2.2], [.8, 1.9, 0], { to: [-2, 3, 1.9] }]] },
-  birdHead: FIRESIDE, birdFire: FIRESIDE, birdSplit: { len: 4, pose, shots: BACK },
+  birdHold: { len: 2.6, pose, behind: 1, shots: BACK, root: step(1.05) }, melikah: { len: 5, pose, behind: 1, shots: BACK, root: step(1.05) },
+  mitzui: { len: 5, pose: (k, a) => a.c?.aim.y - a.S?.y < 1.8 && k > .12 && k < .94 ? 'wash' : null, root: step(1.25, 1.75), shots: [[0, [-1.2, 3.3, 3.1], [.6, 1.9, 0], { to: [-.8, 2.9, 2.7] }]] },
+  birdSprinkle: { len: 3, pose, root: step(1.1), shots: [[0, [-1.3, 3.2, 3.1], [.8, 2, 0], { to: [-.9, 2.9, 2.6] }]] },
+  birdHead: FIRESIDE, birdFire: FIRESIDE, birdSplit: { len: 4, pose, behind: 1, shots: BACK },
   birdCrop: { len: 5.4, pose, shots: [[0, [-2.4, 3.4, 1.7], [.5, 2.2, 0], { to: [-2.2, 3.2, 1.5] }], [.54, [-3.4, 4.6, 1.6], [8, -1.5, 0]], [.76, [-3.2, 3, 2.2], [0, 0, 0], { of: 'aim', to: [-2.6, 2.3, 1.8] }]] },
   birdTake: { len: 3.8, talk: 1, pose, shots: TALK }, birdGive: { len: 3.4, talk: 1, pose, shots: TALK, partner: (g, k, t, a) => { const p = a.c.partner.localToWorld(V(.6, 2, 0)); for (const [s, z] of [['R', 1], ['L', -1]]) a.reach(g, s, p.clone().add(V(0, -.05, 0)).addScaledVector(a.right, -.14 * z), on(k, .3, 1.1, .08)); } },
   birdGreet: { len: 3.6, talk: 1, pose, shots: TALK, root: step(1.9) },

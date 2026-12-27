@@ -35,6 +35,7 @@ export const ALSO = {
   'which-flame': [m('Tamid', '3.9')],
   'one-jug': [g('Shabbat', '21b')],
   'found-animal': [m('Shekalim', '7.4')],
+  worms: [m('Middot', '2.5')],
   'whole-stones': [m('Middot', '3.4')],
   'beis-garmu': [m('Yoma', '3.11'), g('Yoma', '38a'), m('Menachot', '11.4')],
   'open-before-dawn': [m('Tamid', '1.4'), m('Tamid', '3.6'), m('Tamid', '3.7'), m('Middot', '1.8'), m('Middot', '1.9'), g('Yoma', '37a')],
