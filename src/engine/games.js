@@ -58,7 +58,7 @@ export class Games {
       button: alive((verb, fn) => { o.action = verb ? { verb, fn } : null; }), // the blue button, or E
       buttons: alive(l => o.pads(l)), // [{id, text, key: 'KeyA', side: 'left' | 'right', press(), release()}], and it returns {id: {held}}
       person: alive((kind, i, at) => o.person(kind, i, at)), crowd: alive(v => o.crowd(v)), tag: alive((t, big) => o.tag(t, big)), light: alive(h => o.light(h)),
-      banner: (t, sub = '') => o.ui.banner(t, sub), say: (t, src) => o.ui.say(t, src), ask: alive((t, text, opts, note, src) => o.ui.ask(t, text, opts.map(q => ({ ...q, go: () => o.on && q.go?.() })), note, src)), fx: (n, v) => o.sound.fx(n, v), speak: (text, who) => o.sound.say({ who: who || 'man', text, lang: 'en' }), score: n => { $('score').textContent = T(`${n} points`); }, wait: (sec, fn) => setTimeout(alive(fn), sec * 1000),
+      banner: (t, sub = '') => o.ui.banner(t, sub), say: (t, src) => { o.ui.say(t, src); if (t) o.sound.narrate?.({ text: t }); }, ask: alive((t, text, opts, note, src) => o.ui.ask(t, text, opts.map(q => ({ ...q, go: () => o.on && q.go?.() })), note, src)), fx: (n, v) => o.sound.fx(n, v), speak: (text, who) => o.sound.say({ who: who || 'man', text, lang: 'en' }), score: n => { $('score').textContent = T(`${n} points`); }, wait: (sec, fn) => setTimeout(alive(fn), sec * 1000),
       finish: alive(r => o.finish(r)) };
   }
   // r: {medal: 'gold' | 'silver' | 'bronze' | null, title, lines: [], src: [[text, address]], score, lower: true when a smaller score is better, show: the score as text, next: {text, go}}

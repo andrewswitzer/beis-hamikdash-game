@@ -96,9 +96,11 @@ GUESS
 - The kiyor has no cover in Bamidbar 4. It is simply gone with the rest while the camp travels, and nothing is said about it.
 
 RAV
-- The covered vessels are shown as plain covered shapes standing in their places (techeiles on the aron, tachash on the others), and their carrying by the sons of Kehas is told in words and never shown. Whether to show it at all is asked of the owner of the project.
+- The covered vessels are shown as plain covered shapes (techeiles on the aron, tachash on the others). The owner of the project chose to show the sons of Kehas carrying them: each on two poles on the shoulders of four Leviim (eight for the Mizbeach of copper), seen behind the camp once on the road, and walking in at the arrival. The player never touches them. Under Rabbi Yosei the covered Mizbeach is ten amos high as it is carried.
 - The game lets a Levi walk between the Ohel Moed and the Mizbeach while the Mishkan is being taken down and set up.
 
 Not done
 - The pillar of fire at night, the order of the tribes on the road, and the two silver trumpets as things to see.
 - The older ask-style games journey.js and setup.js could be dropped once this is released: it covers both.
+- GUESS: the order in which the sons of Kehas walk (aron, golden Mizbeach, shulchan, menorah, Mizbeach of copper), four bearers to a vessel, and the menorah on two poles like the others (Bamidbar 4:10 has it on a carrying frame).
+- After the halacha check (2026-12-27): the pillars are stood after the bars (Shemos 40:18), Gershon's line names the cords (4:26), Rashi on 10:17 is cited for Kehas setting out later, and the player is told once that the order of setting up is that of the day Moshe first set it up.
