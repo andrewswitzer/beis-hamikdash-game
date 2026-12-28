@@ -75,7 +75,7 @@ export class Mission {
   finish(say, part = 1, from = SPILT) {
     const s = this.step, th = this.thought, p = s.mind && this.picks.at(-1), none = p?.none && p.step === s.id, watched = !!this.fx.watching?.() || this.aided === s, got = this.lost || watched ? 0 : Math.round(s.points * part * (this.missed ? .5 : 1)) - (none ? 5 : 0), hidden = !watched && !!s.src && !!s.choices && s.mind; this.lost = false; this.results.push({ id: s.id, got, of: s.points, hidden, mind: s.mind, watched }); this.ui.score(this); this.fx.emit?.('step', { step: s, got, of: s.points, hidden, skipped: watched, watched });
     const line = say || (this.missed && s.wrongSay) || (none ? (th ? 'You did it while thinking about something else.' : 'You did it with nothing in mind.') : s.done); if (line) this.fx.narrate?.(line);
-    this.ui.say(line, say ? from : s.src || s.source, hidden || watched || !s.points ? null : got); this.fx.run('chime'); if (s.effect) this.fx.run(s.effect);
+    this.ui.say(line, say ? from : s.src || s.source, hidden || watched || !s.points ? null : got, !say && s.title); this.fx.run('chime'); if (s.effect) this.fx.run(s.effect);
     if (s.settle) { // the blood is on the Mizbeach, so the result is fixed
       const r = this.outcome = this.def.settle(this.picks); for (const q of this.results) q.hidden = false; this.fx.emit?.('settled'); const late = this.after?.length ? this.after : null; if (late) this.fine(-10, 'A wrong thought about a korban', LATER.src); if (r.points < 0 || r.points && !this.seen) this.fine(r.points, r.title, r.src); this.ui.score(this);
       const next = () => this.go(r.stop ? this.def.steps.length : this.i + 1), show = () => this.ui.outcome({ title: r.title, points: this.results.filter(q => q.mind).reduce((a, q) => a + q.got, 0) + r.points - (late ? 10 : 0), lines: late ? [...r.lines, ...late.map(q => `After the first time: ${q.text}`), ...LATER.lines] : r.lines, src: late ? [...r.src, ...LATER.src] : r.src }, next); this.busy = true; this.fx.after(() => { this.busy = false; show(); }); return;
@@ -132,9 +132,9 @@ export class Mission {
     else if (s.type === 'reach') { if (near(p, S[s.at])) this.finish(); }
     else if (s.type === 'game') { if (!s.at || near(p, S[s.at])) { this.busy = true; this.fx.game(s.game).then(r => { this.busy = false; if (r.part < (s.pass ?? 0)) this.missed = true; this.finish(r.say, r.part); }); } }
     else if (s.type === 'watch' && s.script) { if (near(p, S[s.at])) this.script(s); }
-    else if (s.type === 'watch' && s.show) { if (near(p, S[s.at])) { this.busy = true; if (s.during) this.ui.say(s.during, s.src || s.source); this.fx.perform(s, () => { this.busy = false; this.finish(); }); } }
+    else if (s.type === 'watch' && s.show) { if (near(p, S[s.at])) { this.busy = true; if (s.during) this.ui.say(s.during, s.src || s.source, null, s.title); this.fx.perform(s, () => { this.busy = false; this.finish(); }); } }
     else if (s.type === 'watch') { const q = S[s.at]; if (near(p, q) || this.told && near(p, { ...q, r: (q.r || 2) + 1 })) { // once it has begun he may stand a little outside the ring
-      this.wait += dt; if (!this.told) { this.told = true; if (!s.quiet) this.fx.run('rise'); if (s.aim) this.fx.turn?.(s.aim); this.ui.say(s.during, s.src || s.source); } } if (this.wait > s.seconds) this.finish(); }
+      this.wait += dt; if (!this.told) { this.told = true; if (!s.quiet) this.fx.run('rise'); if (s.aim) this.fx.turn?.(s.aim); this.ui.say(s.during, s.src || s.source, null, s.title); } } if (this.wait > s.seconds) this.finish(); }
     else if (s.type === 'backout') { if (moved && p.x < S[s.at].x && Math.sin(yaw) < -.2 && moved.x > 0) this.turned += moved.x; if (near(p, S[s.at])) { if (this.turned > 3) this.missed = true; this.finish(); } }
   }
 }

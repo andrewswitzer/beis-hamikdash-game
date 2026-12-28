@@ -55,7 +55,7 @@ export const tall = () => innerWidth < innerHeight;
 // Things to do a little later, in the game's own time, so that they wait while a panel is open. Call tick(dt) from the game's tick.
 export function later() { let list = []; const f = (sec, fn) => list.push({ sec, fn }); f.tick = dt => { for (const q of list) q.sec -= dt; const due = list.filter(q => q.sec <= 0); list = list.filter(q => q.sec > 0); for (const q of due) q.fn(); }; return f; }
 // A short remark that clears away again quickly, so that it does not cover the next person.
-export const remark = (api, wait, text, src) => { api.say(text, typeof src?.[0] === 'string' ? [src] : src); const n = remark.n = (remark.n || 0) + 1; wait(2.4, () => { if (remark.n === n) document.getElementById('toast').hidden = true; }); };
+export const remark = (api, wait, text, src) => { api.say(text, typeof src?.[0] === 'string' ? [src] : src); const n = remark.n = (remark.n || 0) + 1; wait(src ? 5 : 2.4, () => { if (remark.n === n) document.getElementById('toast').hidden = true; }); };
 // The blue button for whatever the player stands next to. list: [{p: {x, z}, verb, go, r, used}]. Call it from tick().
 export function nearby(api, list) {
   let near = null, was = ''; const look = () => {

@@ -21,7 +21,7 @@ export function layout(prefs) {
   p.wall('z', mx1, mx1 + T, mz0 - T, mz1 + T, 0, 22, [{ c: MID, w: 10, h: 20, door: 'closed', say: 'This is the eastern gate. The way to Har HaZeisim begins here.', src: 'eastwall' }], { src: 'eastwall' });
   p.wall('z', mx0 - T, mx0, mz0 - T, mz1 + T, 0, 38, [{ c: MID, w: 10, h: 20, door: 'closed', say: 'This is Kiponus, the western gate. People come in and go out here.', src: 'gates' }]);
   p.wall('x', mz1, mz1 + T, mx0, mx1, 0, 38, [{ c: -60, w: 10, h: 20, door: 'open' }, { c: 10, w: 10, h: 20, door: 'open' }]);
-  p.wall('x', mz0 - T, mz0, mx0, mx1, 0, 38, [{ c: -60, w: 10, h: 20, door: 'closed', gable: 1, shut: 1, say: 'It stays shut. This is Shaar Tadi, and nobody used it at all. The hinges have forgotten how.', src: 'tadiuse' }]);
+  p.wall('x', mz0 - T, mz0, mx0, mx1, 0, 38, [{ c: -60, w: 10, h: 20, door: 'closed', gable: 1, shut: 1, say: 'It stays shut. This is Shaar Tadi, and nobody used it at all.', src: 'tadiuse' }]);
   for (const [x0, x1] of [[mx1 + T, mx1 + T + 24], [mx0 - T - 24, mx0 - T]]) { p.box('pave', x0, x1, -1, 0, MID - 16, MID + 16, { walk: 1 }); p.box('stone', x0, x1, -14, -1, MID - 16, MID + 16); const e = x0 > 0 ? x1 : x0; for (const r of [{ x0: e - .5, x1: e + .5, z0: MID - 16, z1: MID + 16 }, { x0, x1, z0: MID - 16.5, z1: MID - 15.5 }, { x0, x1, z0: MID + 15.5, z1: MID + 16.5 }]) p.guard(r); } // a landing outside each
   p.guard({ x0: -110, x1: 60, z0: mz1 + 69, z1: mz1 + 70 }); p.guard({ x0: -111, x1: -110, z0: mz1, z1: mz1 + 70 }); p.guard({ x0: 60, x1: 61, z0: mz1, z1: mz1 + 70 });
   // One colonnade inside another. Gaps in the columns are left in front of the gates.

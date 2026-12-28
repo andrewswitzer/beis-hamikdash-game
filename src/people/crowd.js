@@ -80,7 +80,7 @@ export class Crowd {
     for (const k in this.far) { this.far[k].done(); this.far[k].mesh.castShadow = this.quality > 1; }
     for (const a of inn) if (a.g) { const g = a.g, u = g.userData; g.position.set(a.x, a.y, a.z); if (g !== w.pal) g.rotation.y = a.face; else a.face = g.rotation.y; g.visible = !(w.busy && g !== w.pal && this.inTheWay(a, w)); if (!g.visible) continue; u.near(a.d); u.walk = a.walk; move(g, a.k, still ? 0 : t); if (a.prop) this.carry(a); if (a.play) this.band.hold(g, a.play, a.music ||= {}, still ? 0 : dt, t); if (a.sings && !!g.userData.act.sung !== MUSIC.song) { g.userData.act.sung = MUSIC.song; gesture(g, MUSIC.song ? 'sing' : null, { hold: true }); } }
     this.band?.done(); if (!still) MUSIC.tick(dt);
-    this.herd(dt, t, w); this.doves(dt, t, w); if (!w.busy && this.shown && this.onFoot(w)) this.solid(dt, w);
+    this.herd(dt, t, w); this.doves(dt, t, w); if (!w.busy && this.shown && this.onFoot(w)) this.solid(dt, w.gentle ? { ...w, busy: true } : w) /* `gentle`: he is only watched, and bumps into nobody */;
   }
   // While a scene plays, nobody walks between the view and the player.
   inTheWay(a, { me, cam }) { const c = cam.position, vx = me.x - c.x, vz = me.z - c.z, l = vx * vx + vz * vz || 1, k = max(0, min(1.05, ((a.x - c.x) * vx + (a.z - c.z) * vz) / l)); return hypot(c.x + vx * k - a.x, c.z + vz * k - a.z) < 2.4 - 1.3 * k; }

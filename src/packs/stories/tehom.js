@@ -26,7 +26,7 @@ function land() {
   g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); const o = new T.Mesh(g, std('#ffffff', { roughness: 1, vertexColors: true, side: T.DoubleSide })); o.receiveShadow = true; return o;
 }
 function shaft() {
-  const g = new T.CylinderGeometry(HOLE, HOLE * .94, 74, 40, 60, true).translate(0, -37, 0), p = g.attributes.position, col = [], r = seeded(8), k = new T.Color(); for (let i = 0; i < p.count; i++) { const y = p.getY(i), a = Math.atan2(p.getZ(i), p.getX(i)), s = 1 + .035 * Math.sin(a * 5 + y * 1.7) + .025 * Math.sin(a * 9 - y * 2.6); if (y < -.3) { p.setX(i, p.getX(i) * s); p.setZ(i, p.getZ(i) * s); } k.set('#a58862').lerp(new T.Color('#1b1a20'), Math.min(1, -y / 46)).multiplyScalar(.86 + r() * .2); col.push(k.r, k.g, k.b); }
+  const g = new T.CylinderGeometry(HOLE, HOLE * .94, 74, 40, 110, true).translate(0, -37, 0), p = g.attributes.position, col = [], r = seeded(8), k = new T.Color(); for (let i = 0; i < p.count; i++) { const y = p.getY(i), a = Math.atan2(p.getZ(i), p.getX(i)), s = 1 + .035 * Math.sin(a * 5 + y * 1.7) + .025 * Math.sin(a * 9 - y * 2.6); if (y < -.3) { p.setX(i, p.getX(i) * s); p.setZ(i, p.getZ(i) * s); } k.set('#a58862').lerp(new T.Color('#2a2529'), 1 - Math.exp(y / 4.2)).multiplyScalar((.56 + r() * .18) * (.86 + .14 * Math.sin(y * 3.1 + Math.sin(a * 3) * .8))); col.push(k.r, k.g, k.b); }
   g.setAttribute('color', new T.Float32BufferAttribute(col, 3)); return new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }));
 }
 function stage(w, c) {
@@ -43,6 +43,7 @@ function stage(w, c) {
   const set = {
     dig() { flow(-70); crew.forEach((f, i) => { f.put(F.x + HOME[i][0], F.z + HOME[i][1], HOME[i][2], 0); f.act('stoop', .7); }); }, flood() { for (const f of crew) f.act(null); flow(.2, 1.5); crew.forEach((f, i) => { if (c.jump) f.put(F.x + HOME[i][0] * 2.3, F.z + HOME[i][1] * 2.3 + 3, Math.atan2(HOME[i][1], -HOME[i][0]), 0); }); }, low() { D.act(null); flow(depth(16), 3); }, rest() { D.act(null); flow(depth(1), 2); } };
   return { run: { set: n => set[n]?.() }, tick(dt, t) {
+
     crowned(D.g); const d = pit.to - pit.y; pit.y += Math.sign(d) * Math.min(Math.abs(d), dt * Math.max(1.2, Math.abs(d) * .9) * pit.speed); const over = pit.y > 0; pit.wide += ((over ? 24 : 0) - pit.wide) * Math.min(1, dt * (over ? .5 : 1.6)); water.position.y = Math.min(pit.y, .03) + (over ? 0 : .04 * Math.sin(t * 2.3)); flood.visible = pit.wide > 2; flood.scale.setScalar(Math.max(.01, pit.wide * (1 + .012 * Math.sin(t * 3)))); flood.position.y = .045 + .015 * Math.sin(t * 2);
   }, end() { document.getElementById('storyday')?.remove(); } };
 }

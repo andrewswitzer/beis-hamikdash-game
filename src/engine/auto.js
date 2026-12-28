@@ -4,7 +4,7 @@
 // It begins at the usual speed. Up to LISTEN times that it can be listened to: whoever speaks finishes, and what is written stays long enough to read, before the next thing begins.
 export const FAST = [1, 2, 4, 8, 16], LISTEN = 2;
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), LOOK = 3, GIVE_UP = 9, PATIENCE = 45;
-const FREE = /^(KeyG|KeyV|KeyB|KeyX|KeyJ|KeyK|KeyL|KeyQ|KeyU|Quote|Page(Up|Down)|Bracket|Equal|Minus|Numpad(Add|Subtract)|Shift|Control|Alt|Meta|Tab|Escape|Enter|F\d)/; // these keys leave it running
+const FREE = /^(KeyG|KeyV|KeyB|KeyX|KeyJ|KeyK|KeyL|KeyQ|KeyU|Quote|Semicolon|Page(Up|Down)|Bracket|Equal|Minus|Numpad(Add|Subtract)|Shift|Control|Alt|Meta|Tab|Escape|Enter|F\d)/; // these keys leave it running
 export class Auto {
   constructor(o) {
     Object.assign(this, { o, on: false, speed: 1 }); this.reset();
@@ -25,8 +25,12 @@ export class Auto {
   hold(dt) { if (!this.slow) return false; const talk = this.o.talking(); this.text = Math.max(0, this.text - dt); if (talk) this.text = Math.max(this.text, .5); if (!talk && !this.text) { this.patient = 0; return false; } return (this.patient += dt) < PATIENCE; }
   // How he moves now, in the terms of the controls: forward and sideways as the view stands.
   read() { return this.go || { f: 0, s: 0, run: false }; }
-  // Before every step of the world.
+  // Before every step of the world. The sign on the screen says that it is still going on, also when nothing moves: `ask` is an open question, `wait` a pause.
   tick(dt) {
+    if (this.o.ui.reading) return; this.go_(dt); if (!this.on) return; const m = this.o.mission(), rest = this.slow && !this.go && !this.o.perf() && !m?.busy && !this.o.ctl.btn && !this.o.climbing(); this.rest = rest ? (this.rest || 0) + dt : 0;
+    this.o.ui.going(this.o.ui.modal ? 'ask' : this.rest > .6 ? 'wait' : 'on');
+  }
+  go_(dt) {
     if (!this.on) return; const { me, ctl, ui } = this.o, m = this.o.mission(), s = m?.step, p = this.o.perf(); this.go = null; ctl.btn = false; if (!s) return this.stop();
     if (ctl.stick) return this.stop(); // a thumb on the screen wants to walk
     const hold = this.held = this.hold(dt); if (ui.modal) { if ((this.wait += dt) > this.reading() && !hold) this.answer(m, s); return; } this.wait = 0;
@@ -44,8 +48,14 @@ export class Auto {
     if (hold && left < 5 + (m.spots[s.at]?.r || 2)) { this.still = 0; return; } // arriving is what begins the next thing
     // Whoever turns the view himself keeps it for a moment.
     if (this.yaw != null && Math.abs(wrap(ctl.yaw - this.yaw)) > .004) this.look = LOOK; this.look = Math.max(0, this.look - dt); if (back) ctl.yaw = want; else if (!this.look) ctl.yaw += wrap(want - ctl.yaw) * Math.min(1, dt * 4); this.yaw = ctl.yaw;
-    const a = wrap(want - ctl.yaw), way = back ? -1 : 1; this.go = { f: way * Math.cos(a), s: way * -Math.sin(a), run: l > 9 && !back }; // straight at it, wherever the view looks
+    const by = back || !this.slow ? 0 : this.around(-Math.sin(want), -Math.cos(want), l), a = wrap(want + by - ctl.yaw), way = back ? -1 : 1; this.go = { f: way * Math.cos(a), s: way * -Math.sin(a), run: l > 9 && !back && Math.abs(by) < .6 }; // straight at it, wherever the view looks
     if (left < this.best - .5) { this.best = left; this.still = 0; } else if ((this.still += dt) > 1.5) { const d = this.o.door(); if (d) { this.o.push(d); this.still = 0; } else if (this.still > GIVE_UP) { this.still = 0; this.best = 1e9; this.o.pass(); } }
+  }
+  // How far to turn aside, so that he goes around the people on his way and not into them. `x, z` is the way, and `l` how far the next turn is.
+  around(x, z, l) {
+    const { me } = this.o, far = Math.min(l - .4, 3.5 + me.speed * .4), v = Math.max(8, me.speed), folk = far > 1 ? this.o.folk().filter(p => Math.abs(p.y - me.y) < 2.5 && Math.hypot(p.x - me.x, p.z - me.z) < far + 3) : []; if (!folk.length) return this.side = 0;
+    const free = by => { const c = Math.cos(by), s = Math.sin(by), dx = x * c + z * s, dz = z * c - x * s; for (let d = .8; d <= far; d += .8) { const px = me.x + dx * d, pz = me.z + dz * d; if (by && this.o.blocked(px, pz)) return false; for (const p of folk) { const n = Math.hypot(p.x + (p.vx || 0) * d / v - px, p.z + (p.vz || 0) * d / v - pz); if (n < 2 && n < Math.hypot(p.x - me.x, p.z - me.z)) return false; } } return true; };
+    if (free(0)) return this.side = 0; const one = this.side || 1; for (const by of [.2, .4, .6, .85, 1.1, 1.35]) for (const q of [one, -one]) if (free(by * q)) { this.side = q; return by * q; } return 0;
   }
   // Long enough to read what stands there.
   reading() { return Math.max(1.8, Math.min(this.slow ? 14 : 9, (document.getElementById('sheet').innerText.length || 0) * (this.slow ? .045 : .035))); }

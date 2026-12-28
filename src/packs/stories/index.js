@@ -16,5 +16,7 @@ import sanhedrin from '../sanhedrin/index.js';
 export const STORIES = [nadav, chana, shmuel, tehom, shlomo, galus, oil, doves, stone, ...sanhedrin];
 const pack = day('story', { stageEffects: ['set'], props, shows, scenes, scripts: { story }, screens: { stories: (w, el) => page(w, el, STORIES) },
   missions: STORIES.map(({ id, kind, building, role, name, what, prefs, make }) => ({ id, building, role, name, what, prefs, make, day: 'chol', group: kind === 'Sanhedrin' ? 'At the Sanhedrin' : 'Stories' })) });
-pack.id = 'stories'; pack.systems.push({ id: 'stories', home: button, start: setUp, tick });
+pack.id = 'stories'; // The hour of a story belongs to the story: the clock of the day stands still, so that nobody hears about sunset in the middle of it.
+let still = null; const hold = w => { const m = w.mission; if (!m || !STORIES.some(s => s.id === w.def?.id)) { still = null; return; } if (still?.m === m && w.hour > still.hour && w.hour - still.hour < .1) w.hour = still.hour; else still = { m, hour: w.hour }; };
+pack.systems.push({ id: 'stories', home: button, start: setUp, tick: (dt, w) => { hold(w); tick(dt, w); } });
 export default pack;

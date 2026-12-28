@@ -150,14 +150,11 @@ export const LINES = {
     'Pinchas the dresser has everything laid out. “Good morning, my lord Kohen Gadol. Arms up.”': 'Pinchas the dresser has everything laid out. “Good morning, my lord Kohen Gadol.”',
     'Pinchas steps back and looks. “My best work. Again.”': 'Pinchas steps back and looks. “All of it is right.”',
     // src/packs/gadol/missions.js
-    'The bells of the me’il ring when you walk. Nobody is ever surprised by a Kohen Gadol.': 'The bells of the me’il ring when you walk.',
-    'Careful. Even a Kohen Gadol has only two hands.': 'Careful.',
     // src/packs/gadol/urim.js
     'You came in without your eight garments, so that nobody would notice you. Everybody noticed you.': 'You came in without your eight garments. They are waiting for you.',
     // src/packs/levi/gates.js
     'The gate is shut, and the guards are awake. Probably': 'The gate is shut, and the guards are awake',
     '“I had a purpose when I came in this morning, and I have lost it. Also my sandal strap.” What do you do?': '“I lost my sandal strap.” What do you do?',
-    'Shut. Your partner gives it a pat, like a donkey that behaved well.': 'Shut.',
     // src/packs/levi/push.js
     'Two Leviim, one heavy gate, and a man who likes to shout': 'Two Leviim, one heavy gate, and a man who calls the steps',
     // src/packs/levi/shir.js
@@ -174,10 +171,8 @@ export const LINES = {
     'Eat a little. It would be a pity about the cheese': 'Eat a little',
     '“I will tell her that you looked at it with love.”': '“I will tell her that you will eat it tonight.”',
     // src/packs/pesach/index.js
-    'He looked under the bed, too. Twice.': 'He looked under the bed, too.',
     '“Why push? Wait for the third group. It is small, and there is room to breathe.”': '“Why push? Wait for the third group. It is small.”',
     'Their korban is just as good, but everybody calls the third group “the lazy group”. Somebody has to be in it. Today it does not have to be you.': 'Their korban is just as good, but everybody calls the third group “the lazy group”.',
-    'He has eleven more questions.': 'He has more questions, and you answer them.',
     'Silver bowls, gold bowls, and nowhere to put them down': 'Silver bowls and gold bowls, from hand to hand',
     'Stand in the row of bowls': 'Stand in the row that passes the bowls',
     // src/packs/rooms/avtinas.js
@@ -221,7 +216,6 @@ export const LINES = {
     '“Two weeks,” he says. “I can wait two weeks.” He is humming already.': '“Two weeks,” he says. “I can wait two weeks.”',
     'What a beautiful sound. I wonder what that horn cost': 'What a beautiful sound',
     'I wonder what that horn cost': 'What a beautiful sound',
-    'You look down, and see that you are holding your neighbor’s sleeve. He didn’t notice either.': 'Everybody around you is standing still too.',
     'Shimi is walking in circles': 'Shimi is worried',
     'The oldest of the Leviim is smiling. “This year I will remember the faces too,” he says.': 'The oldest of the Leviim is smiling.',
     'It sounds easy. There is an echo, a tree, and a man with his lunch': 'Children who practice, an echo, and a man with his lunch',
@@ -230,18 +224,11 @@ export const LINES = {
     'Agreed. Will you eat with me? I am hungry from all that holding.': 'Agreed. Will you eat with me?',
     // src/packs/sukkos/index.js
     'It is gold, it is full, and he is five. Let him walk next to you.': 'Let him walk next to you.',
-    'Now you have three children, two of them not on the list.': 'Now you have three children with you.',
-    'The children behind you are holding their ears, and asking for more.': 'The children behind you are holding their ears.',
     'There is shade under the aravos, and it smells like a river.': 'There is shade under the aravos.',
-    'Seven. The Mizbeach stands still, and everything else is turning.': 'Seven.',
-    'He looked for it for eleven days. He tells you about each one of them.': 'He looked for it for eleven days.',
     '“First time on the ladder? Then listen. Up there, don’t…”': '“First time on the ladder? Then listen. Hold on tight.”',
-    'Your mother’s courtyard is lit too. You try to wave, and remember the ladder.': 'Your mother’s courtyard is lit too.',
-    'The floor. You never noticed how nice it is.': 'You are down on the floor again.',
     'They blow at the top, on the tenth step, and on the floor below. It is hard to do through a kinnor.': 'They blow at the top, on the tenth step, and on the floor below.',
     'You came up without a jar? Nu, then look around. From here you see every courtyard in Yerushalayim.': 'You came up without a jar? Then look around. From here you see every courtyard in Yerushalayim.',
     // src/packs/unusual/choni.js
-    'He wrings out his sleeve, and it does not help.': 'He wrings out his sleeve.',
     // src/packs/unusual/ezra.js
     'We had just reached the river Ahava when my youngest asked if we are there yet. He did not stop until this morning.': 'We had just reached the river Ahava when my youngest asked if we are there yet.',
     // src/packs/yk/people.js
@@ -251,15 +238,9 @@ export const LINES = {
     'I forgive you. But next time, look behind the oven first.': 'I forgive you.',
     // src/packs/shavuos/index.js
     'Tomorrow is Shavuos. In the Mikdash they will bring a minchah of the new wheat: two loaves, the shtei halechem. They are not baked on Yom Tov itself. So today, there is a lot of flour in your beard.': 'Tomorrow is Shavuos. In the Mikdash they will bring a minchah of the new wheat: two loaves, the shtei halechem. They are not baked on Yom Tov itself, so you bake them today.',
-    'It is alive. You put it down for a moment, and it is bigger.': 'The dough rises.',
     '“And tomorrow they will be a day old.” “And nobody will mind,” you say.': '“And tomorrow they will be a day old.” “That is how it should be,” you say.',
-    'Everybody in the Azarah has found a reason to walk past the oven.': 'The whole Azarah smells of fresh bread.',
     'Golden on top. You tap on the bottom, like your mother does.': 'Golden on top.',
-    'Out and back, up and down. You didn’t drop anything. You are the most surprised of all.': 'Out and back, up and down.',
     'It must be eaten today, or in the first half of the night. Nobody here is planning to wait that long.': 'It must be eaten today, or in the first half of the night.',
-    'You turn it around three times, to find its best side.': 'You turn it around, to find its best side.',
-    'Even King Agrippas took his basket on his shoulder here. You feel a little like a king. A king with a sore shoulder.': 'Even King Agrippas took his basket on his shoulder here.',
-    'He picks his basket up again. His figs are nicer than yours.': 'He picks his basket up again, and stays.',
     'Two lambs, two loaves, and one pair of arms': 'Two lambs and two loaves, waved together',
     // src/packs/unusual/flour.js
     'She forgives him, and says that he should come and see the oven she bakes in. It is even smaller than the bag.': 'She forgives him.',
@@ -273,7 +254,6 @@ export const LINES = {
     'Now you are tired too. The ox does not move at all.': 'The ox does not move at all.',
     // src/packs/unusual/taluy.js
     'Then the dog ate the other one, so now I cannot even check. The dog will not say.': 'Then the dog ate the other one, so now I cannot check.',
-    'The Rambam really does discuss the dog.': 'The Rambam speaks of such a case, with a dog.',
     // src/packs/yk/gadol.js
     'He is already stirring. Nothing in the world will make him stop.': 'He is already stirring, and he will not stop.',
     'He gives it to you, and his hand keeps stirring the air.': 'He gives it to you.',
@@ -302,7 +282,6 @@ export const LINES = {
     'I can’t hear you! Show me with your hand!': 'Show me with your hand!',
     // src/packs/rooms/nashim.js
     'You said that you would be a nazir. For thirty days you had no wine, not even a grape, and nobody cut your hair. Your mother has stopped asking when. Today a kohen brought your chatas, your olah and your shelamim. The meat of the ram is already cooking in Lishkas HaNezirim, and now it is the turn of your hair.': 'You said that you would be a nazir. For thirty days you had no wine, not even a grape, and nobody cut your hair. Today a kohen brought your chatas, your olah and your shelamim. The meat of the ram is already cooking in Lishkas HaNezirim, and now it is the turn of your hair.',
-    'Now all of it is off, and you put your turban back on. It has become too big.': 'Now all of it is off, and you put your turban back on.',
     'The hair and the korban belong together, down to the soup.': 'The hair and the korban belong together.',
     'You are allowed to drink wine, and to have your hair cut like everybody else. When there is hair.': 'You are allowed to drink wine, and to have your hair cut like everybody else.',
     'He thinks about it. “Me? I am fine,” he says. “Nobody has asked me that since Pesach.”': 'He thinks about it. “Me? I am fine,” he says.',
@@ -322,7 +301,6 @@ export const LINES = {
     // src/packs/atzim/index.js
     'He looks at the wood, and then at you. “And what do we need so many ladders for?” “We’ll think of that when they ask.”': 'He looks at the wood, and then at you. “Good. Then nobody will see that it is wood for the Mizbeach.”',
     'Straight, dry, and not a single wormhole. You looked twice.': 'Straight, dry, and not a single wormhole.',
-    'Now walk like a man who is thinking about doves.': 'Now walk like a man who is going to a dovecote.',
     'A man with a big pestle is laughing without a sound': 'A man with a big pestle is standing here',
     // src/packs/purim/index.js
     'He walks next to you with one finger in the air, to keep his place.': 'He gets up and walks next to you.',
@@ -355,7 +333,6 @@ export const LINES = {
     '“That is what I said,” says the first one. “That is what I said first,” says the second one. They are still discussing it when they walk behind you. Now you are seven.': '“That is right,” they say, and they come with you. Now you are seven.',
     'He calls around the corner. A mother comes out, and a girl, and two boys, and another girl, and two more boys. “Only a few,” he says. Now you are eighteen.': 'He calls his family, and they come around the corner, eight people in all. Now you are eighteen.',
     'He unfolds the cloth again. “Then this is my breakfast,” he says, “only early.”': 'He unfolds the cloth again, and eats it now.',
-    'Everybody has an opinion about the onions.': 'The Torah doesn’t say how the meat of shelamim is to be made.',
     '“Another pot,” he says, “is also a pot,” and comes along.': '“Gladly,” he says, and comes along.',
     // src/packs/regel
     'You have no skins, so everybody drinks as much as they can hold. The donkey can hold the most.': 'You have no skins, so everybody drinks as much as they can.',
@@ -371,7 +348,6 @@ export const LINES = {
     'He gives the children a salted fish for the way back. They would have preferred Cyprus.': 'He gives the children a salted fish for the way back.',
     '“You followed the path? The sheep made it. It goes to the grass, and then it goes back to the sheep.”': '“This path was made by the sheep. It goes to the grass, and it ends here.”',
     'It was a long moment. Two hours are gone, and everybody is very clean. Why are there no hot springs like these in Yerushalayim? So that people go up for the mitzvah, and not for the water.': 'Two hours are gone. Why are there no hot springs like these in Yerushalayim? So that people go up for the mitzvah, and not for the water.',
-    'Now they eat too. The donkey doesn’t look at you.': 'Now they eat too.',
     'But then the donkey would eat somebody’s whole winter.': 'But that is somebody’s grain, and he needs it.',
     '“This is my threshing floor. The road ends at my door, and my door ends at my mother-in-law. Believe me, go back.”': '“This is my threshing floor, and the road ends here. You have to go back.”',
     '“Stop! From here it is only reeds and mud. The other shoe is still in there somewhere, and I am not going to visit it.”': '“Stop! From here it is only reeds and mud.”',
@@ -394,9 +370,6 @@ export const LINES = {
     '“Wool,” says the man with two hundred sheep. It takes two hours. That is why one doesn’t say: I will bring goods and sell them there. One brings coins.': 'It takes two hours until he agrees. That is why one doesn’t say: I will bring goods and sell them there. One brings coins.',
     '“And your stones? Are they still there?” “I look every year.”': '“Thank you. We will go back.”',
     '“Fine animals you have there. And they all walk! May they be accepted.”': '“Fine animals you have there. May they be accepted.”',
-    'Everything is tied down. The donkey sighs.': 'Everything is tied down.',
-    'Families from everywhere. Somebody has kept a place for you, because you are late like every year.': 'Families from everywhere. Somebody has kept a place for you.',
-    'He fills it, and puts it before the animal in a vessel. The donkey drinks as if it had walked here alone and carried you.': 'He fills it, and puts it before the animal in a vessel.',
     'Behind you, the iron pot knocks against the donkey with every step.': 'The donkey walks slowly under the iron pot.',
     'Behind you, somebody already asks if you are there yet.': 'You are on the road.',
     'Everybody sleeps in one room, eleven families and a goat. “Up for the regel?” they ask. “Us too.” Nobody asks which way, because tomorrow you will go together, until the first person takes a shortcut.': 'Many families sleep here tonight, and all of them are on the way up for the regel. Tomorrow you will go together.',
@@ -626,15 +599,12 @@ export const LINES = {
     'This one is heavier than it looks. It also looks heavy.': 'This one is heavy.',
     'My donkey would like to know if we are finished.': 'Are we finished?',
     // src/packs/chanukah/index.js
-    'Somebody has already named the pile. He calls it “the Greeks”.': 'One pile is left on the side.',
     '“At the door?” he says. “My wife will ask about the flies.” “In Kislev?” you say.': 'He nods. “At the door,” he says.',
     '“And on the hundredth night?” “On the hundredth night we go to sleep,” you say.': 'He counts the lamps once more, to be sure.',
     '“Of course. How much is it?”': '“You are right,” he says.',
     'Inside he counts forty-one. “It was forty-two,” he says, and he looks at your son.': 'Inside he counts his money, by the other lamp.',
-    'It is a camel. Of course it is a camel.': 'It is a camel, with flax on its back.',
     // src/packs/chodesh/index.js
     'He puts his pouch away. “You two are bad for business.”': 'He puts his pouch away, and goes.',
-    'Your friend has three helpings. He says it is for the testimony.': 'Your friend eats too. It was a long walk.',
     // src/packs/city/places.js
     '“Come in, come in! The cloth is hanging, so you are invited. If it isn’t hanging, you are also invited, but then you have to knock.”': '“Come in, come in! The cloth is hanging, so you are invited.”',
     '“Eat! My wife says that you look thin. She says that to everybody. She once said it to an ox.”': '“Eat! You came a long way.”',
@@ -669,7 +639,6 @@ export const LINES = {
     'One half is having a better day': 'One half is larger than the other',
     'The other six were cut by the baker, who says his were straighter.': 'The other six were cut by the baker.',
     // src/packs/gadol/missions.js
-    'Twelve. Number seven looks like Pinchas the dresser.': 'Twelve.',
     // src/packs/gadol/urim.js
     'His donkey came home by himself and was waiting at the door, looking annoyed. Some days later the king came back too, and the whole town with him.': 'The king came back, and the whole town with him.',
     'The land is quiet, and the king would like it to be a little bigger. He has a general, a map, and more pickles than any army needs. Now he is on his way to you.': 'The land is quiet, and the king would like it to be a little bigger. He has a general and a map. Now he is on his way to you.',
@@ -677,7 +646,6 @@ export const LINES = {
     'His donkey came home by himself and was waiting at the door, looking annoyed. The soldiers went home as well. Their mothers were not annoyed at all.': 'The soldiers went home. Their mothers were very happy.',
     '“So who is asked about a donkey?” he says. “My neighbors,” says another man. “We hear him every night.”': '“So whom do I ask?” he says. “Come, we will all help you look,” says another man.',
     // src/packs/levi/gates.js
-    'Good morning! The first visitors have been waiting, and some of them have opinions about how long.': 'Good morning! The first visitors have been waiting.',
     '“This is not a staff. It is a very thin friend.” What do you tell him?': '“I am used to walking with my staff.” What do you tell him?',
     '“My friend will wait outside, then. He is used to it.” He leaves everything by the wall, and goes in by the right.': '“Then it will wait outside.” He leaves everything by the wall, and goes in by the right.',
     'It was on his head the whole time. He thanks you, and hurries out to find his shoes, which he left outside.': 'You find it together. He thanks you, and hurries out to find his shoes, which he left outside.',
@@ -721,13 +689,8 @@ export const LINES = {
     '“She will ask how much. I will tell her that you took seconds.”': '“I will tell her. She will be glad.”',
     // src/packs/pesach/index.js
     '“Good idea. I will take a nap.”': '“Good idea. I will wait too.”',
-    'He yawns, and saves a place in the third group.': 'He stays, and waits for the third group.',
-    'Everybody walks out with a bundle over his shoulder, like a whole city of traveling salesmen.': 'Everybody walks out with a bundle over his shoulder.',
     '“Ask your father. I am tired.”': '“Not now. Tomorrow.”',
-    'He says that he was only looking at it.': 'He gives it back.',
-    'Take, turn, give, turn. You will dream about this.': 'Take, turn, give, turn.',
     'You would be done by Shavuos.': 'That would take far too long.',
-    'You could eat off it, except that nobody eats kodashim off the floor.': 'The floor is clean.',
     // src/packs/rishon/missions.js
     '“Look what somebody left here! Silver. You blow, I will sing twice as loud, and nobody will know.” What do you say?': '“Look what somebody left here! Silver. May I blow it?” What do you say?',
     '“Give it here. How hard can it be?”': '“Yes. Blow it”',
@@ -746,7 +709,6 @@ export const LINES = {
     'Pinchas looks at you, and then at the sky, where it is getting light. “Not by this morning.”': 'There is no time for that this morning.',
     '“Somebody did turn it around,” says Pinchas. “It has a stain on that side too.”': '“No,” says Pinchas. “With a stain it can’t be used.”',
     // src/packs/rooms/golah.js
-    'The wheel squeaks. You can hear that somebody wanted to oil it, and that he is still planning to.': 'The wheel squeaks as it turns.',
     'Because the bucket goes so far away': 'Because it is far away',
     '“It does come back,” says the man at the wheel. “So far.”': '“No,” says the man at the wheel.',
     '“Good,” he says. “My back was hoping for the other answer.”': '“Right,” he says.',
@@ -770,7 +732,6 @@ export const LINES = {
     // src/packs/rosh/index.js
     '“And nobody forgets Rosh Chodesh,” he says. “Everybody forgets Rosh Chodesh.”': '“And Rosh Chodesh too,” he says.',
     'It is Rosh Hashanah, and there is one thing you have to do today with your ears: hear the shofar. That is all. How hard can it be?': 'It is Rosh Hashanah, and there is one thing you have to do today with your ears: hear the shofar.',
-    'The littlest one blows until he is red. What comes out sounds like a sheep with a question.': 'The littlest one is blowing with all his strength.',
     '“My shofar is up there. Don’t ask. Can you climb? It’s for a mitzvah!”': '“My shofar is up there in the tree. Can you climb? It’s for a mitzvah!”',
     '“And how did it get up there?” “I said don’t ask.”': 'He nods, and comes with you.',
     '“You’re right,” he says. “Yossi! Come up!” “Up, up, up,” says the cistern.': '“You’re right,” he says. “Yossi! Come up!”',
@@ -782,30 +743,21 @@ export const LINES = {
     // src/packs/sanhedrin/cloak.js
     'So am I. My arm still thinks that it has a cloak in it.': 'Gladly.',
     // src/packs/sukkos/index.js
-    'Eleven amos long. You are now three times as long as you were.': 'Eleven amos long.',
     'When you turn around, eleven amos of aravah turn around too. Three people are looking for their turbans.': 'When you turn around, eleven amos of aravah turn around too, and somebody could get hurt.',
     '“I only wanted to say, be careful with that thing.”': '“I only wanted to say, be careful with that.”',
     'Your friend held the branch while you washed. Or the branch held him.': 'Your friend held the branch while you washed.',
     '“Finished. See you next year.”': '“Finished.”',
     'Nothing. They look for the exit': 'Nothing',
     'It is an esrog, not a melon. He has turned pale.': 'No. That is a very strange thing to say about an esrog.',
-    'He puts the esrog back into its cloth, a little disappointed.': 'He puts the esrog back into its cloth.',
-    'You try to count the torches. You lose count at five.': 'You try to count the torches.',
-    'They tell it about Rabban Shimon ben Gamliel. The man next to you tried it once at home, with cups.': 'They tell it about Rabban Shimon ben Gamliel.',
     'His head sinks down onto your shoulder. “I am not sleeping,” he says, sleeping.': 'His head sinks down onto your shoulder.',
-    'And now to shacharis. Nobody asked if you were tired.': 'And now to shacharis.',
     'Somebody’s new belt. He won’t notice': 'Somebody’s new belt',
     'He will notice. The wicks are made of the pants and belts that are worn out.': 'No. The wicks are made of the pants and belts that are worn out.',
-    'You think that you recognize your uncle’s belt.': 'They are cut and twisted already.',
-    'Thirty lug. It is heavier than you told everybody it would be.': 'Thirty lug. It is heavy.',
     '“Don’t look down. I know.”': '“I will.”',
     '“Don’t worry, I’ll climb it with no hands.”': '“I’ll climb it with no hands.”',
     '“I was going to say, don’t sneeze.”': '“Good. Go up slowly.”',
     '“The other one. Nobody will hear it.”': '“The other one”',
     'The Levi who stands next to you will hear it. He hears everything, and he will tell your father.': 'It has to be complete. The Levi in charge gives you the one that is ready.',
     '“Finally somebody noticed!”': '“Gladly!”',
-    'Your fingers stopped feeling anything around midnight. They play by themselves.': 'You have played for many hours.',
-    'It is morning. The Leviim who sing at the tamid look at you with pity. You are one of them.': 'It is morning. The Leviim who sing at the tamid are on their way, and you are one of them.',
     'Hold on with both hands! The last visitor held on with his opinions.': '',
     '“Here. Catch!”': '“No.”',
     // src/packs/unusual/choni.js
@@ -814,7 +766,6 @@ export const LINES = {
     '“Thank you. Which part of the ramp is slippery?”': '“Thank you. Where do we put our things?”',
     // src/packs/shavuos/index.js
     '“Everybody wants the new one today,” he says, and hugs his old sack.': 'He nods, and brings you the new wheat.',
-    'Twelve sieves. The flour is as fine as dust, and most of it is on you.': 'Twelve sieves. The flour is as fine as dust.',
     '“And your shoe needs a stitch,” he says. “Later, later!”': '“We are glad that you came,” he says.',
     'On the floor. I need my hands to talk': 'On the floor, beside me',
     '“Coming! Where is my shoe?”': '“Yes, I am coming!”',
@@ -880,10 +831,7 @@ export const LINES = {
     '“Only the ends. I have worked on this for a month”': '“Only the ends”',
     'He waits until you have finished laughing. All of it comes off. Whoever leaves even two hairs has not done the mitzvah of shaving.': 'No. All of it comes off. Whoever leaves even two hairs has not done the mitzvah of shaving.',
     '“All of it, but with scissors. I am ticklish”': '“All of it, but with scissors”',
-    'Your head is suddenly much colder. A pigeon looks at you as though you were new here.': 'Your head is suddenly much colder.',
-    'A month of not going to the barber. It weighs almost nothing.': 'It weighs almost nothing.',
     'Everybody around you says “No!” at the same time. It goes under the pot, and never into it.': 'No. It goes under the pot, and never into it.',
-    'Everybody takes one step back. Everybody knows that smell here, and nobody mentions it.': 'The hair burns.',
     '“You look like an egg,” says your friend. “A nice one. Tonight my father is opening a jar of wine. Can you come, or do you still only watch?”': '“Mazel tov,” says your friend. “Tonight my father is opening a jar of wine. Can you come, or do you still only watch?”',
     '“You are back! You missed everything! Did you hear what happened with Shimon and the donkey? Come here, I will tell you quietly.”': '“You are back! Did you hear what happened with Shimon? Come here, I will tell you quietly.”',
     '“I know. It was two donkeys”': '“I know about it already”',
@@ -914,11 +862,9 @@ export const LINES = {
     '“Under my cloak. I’ll walk very straight.”': '“Under my cloak, so that nobody sees it.”',
     'That would be quite a cloak. The families did something better: they made something out of the wood that nobody minds, and carried it in front of everybody.': 'A pile of wood doesn’t fit under a cloak. The families did something better: they made something out of the wood that nobody minds, and carried it in front of everybody.',
     '“Doves,” says the guard. He has been standing here for nine hours. “Go. One ladder, one man.” Behind you come your cousins, with one ladder each.': '“Go,” says the guard. “One ladder, one man.” Behind you come your cousins, with one ladder each.',
-    'A dove looks out, looks at you, and flies away. Straight to the guard.': 'A dove looks out, and flies away.',
     'The guard has a dove on his helmet': 'The guard looks at the ladders',
     '“I had doves at home,” he says, and he doesn’t move his head. “Three men, three ladders, and one little dovecote?”': '“Three men, three ladders,” he says, “and one little dovecote?”',
     '“Go on, then,” he says. “Quietly. She has just sat down.”': '“Go on, then,” he says.',
-    'About them, and about people like them, the Gemara brings the pasuk: “The memory of a tzaddik is for a blessing.” Your brother is already telling everybody about the dove on the helmet.': 'About them, and about people like them, the Gemara brings the pasuk: “The memory of a tzaddik is for a blessing.”',
     'A forbidden woodpile, a ladder, and a guard with a dove on his helmet': 'A forbidden woodpile, a ladder, and guards on the road',
     // src/packs/purim/index.js
     '“Then it was the longest Hallel I ever heard,” he says, “and the only one where I knew the end and was still worried.”': '“So we have said it already,” he says. “Thank you.”',
@@ -926,14 +872,11 @@ export const LINES = {
     'You have heard the Megillah, last night and again this morning. Now there are gifts for poor people, plates for friends, and a feast. In your street everybody is walking around with food, and nobody is eating any.': 'You have heard the Megillah, last night and again this morning. Now there are gifts for poor people, plates for friends, and a feast. In your street everybody is walking around with food.',
     'One very, very big honey cake': 'One big honey cake',
     'One very, very big': 'One big',
-    'Your son counts the cakes. Then he counts them again, and one is missing.': 'Your son counts the cakes.',
     '“Wait, don’t go away!” he calls. “I was on my way to you. I just can’t find the plate.”': '“Wait, don’t go away!” he calls. “I was on my way to you.”',
     'Wait, isn’t that your plate?': 'A plate comes back to your street',
-    'A small boy is walking up the street, very carefully, with roast meat and honey cakes. One cake is missing.': 'A small boy is walking up the street, very carefully, with roast meat and honey cakes. It is your plate.',
     '“I had my Purim feast last night, with songs, until late. So today I can sleep. Clever, no?”': '“I had my Purim feast last night, with songs, until late. So today I can sleep.”',
     '“Very clever. Sleep well!”': '“That is right. Sleep well!”',
     '“Twice,” he says. “I have to eat a feast twice.” He looks much less tired.': '“Then I will eat it by day too,” he says, and he comes along.',
-    'At the end, one of the guests is asleep with his head on the table. Before he fell asleep he said that he has a source for it.': 'You ate the feast of Purim by day, and shared it with guests.',
     'Very clever': 'That is right',
   },
   geo: {
@@ -1015,28 +958,21 @@ export const LINES = {
     'Stop, and explain to him that I am already going': 'Stop, and explain it to him',
     'He didn’t come for an explanation. People used to pull at the hair of the man who led it. That is why they built the raised way, so that nobody can reach him.': 'People used to pull at the hair of the man who led it. That is why they built the raised way, so that nobody can reach him.',
     '“Sit down, it is a long story.”': '“Sit down, and I will tell you.”',
-    'He asks questions all the way to the fourth booth. His friend asks him to breathe in between.': 'He asks questions all the way to the fourth booth.',
-    '“Here is food, and here is water.” He says it to both of your legs.': '“Here is food, and here is water.”',
     '“Here is food, and here is water. I practiced that all year. How was it?”': '“Here is food, and here is water.”',
     '“Very good. I almost got hungry.”': '“Thank you. I can go on.”',
     '“Again, and with more feeling.”': '“I will sit down for a while.”',
     'He takes it seriously, and starts from the beginning. Keep walking. You have a mitzvah to finish.': 'Keep walking. You have a mitzvah to finish.',
     'Three stars. “Here is food, and here is water,” says the man, and this time you don’t argue.': 'Three stars. “Here is food, and here is water,” says the man, and this time you accept it.',
     '“Quick, push him, and take his place too.”': '“Push him, and take his place too.”',
-    'There was room for everybody. Your neighbor is still looking for the trick.': 'There was room for everybody.',
     '“Wait. He keeps his tefillah short, just for people like you.”': '“Wait. He keeps his tefillah short, so that nobody becomes afraid.”',
     '“For people like me?” He is a little proud of it.': 'He nods, and waits.',
-    'You lost your voice, your scarf and your neighbor. It was the best day of the year.': 'You lost your voice. It was the best day of the year.',
     '“Since yesterday.”': '“I am ready.”',
     // src/packs/yk/prelude.js
     '“Good idea. I will come home at night.”': '“I will come home at night.”',
     'He stands up very straight. “I will take care of everything,” he says, and runs home to tell everybody.': '“I will take care of everything,” he says.',
-    'By the fifth day you do it without thinking. The elders tell you to think.': 'By the fifth day you know it well.',
-    'Seven animals, and seven people who each think that theirs is the most beautiful.': 'Seven animals, one after the other.',
     'All week they didn’t hold back food or drink from you. Now the elder moves the bowl a little away from you.': 'All week they didn’t hold back food or drink from you.',
     '“You will thank us at midnight,” says the elder. They hand you over to the elders of the kehunah, and you go up to Beis Avtinas.': 'They hand you over to the elders of the kehunah, and you go up to Beis Avtinas.',
     'He sits down next to your chair, and falls asleep at once.': 'He sits down next to your chair.',
-    'Your guests want to serve you, and you want to serve them. You are winning.': 'Your guests want to serve you, and you want to serve them.',
     '“Here is food, and here is water!”': '“Sit down, and eat with us!”',
     'The whole yard laughs, and he laughs the most. He has heard that sentence ten times today.': 'Everybody makes room for him.',
     // src/packs/yk/goat.js
