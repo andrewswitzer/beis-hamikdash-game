@@ -146,3 +146,19 @@ RAV
 Not done
 - Anything to do that belongs to these places: the first Pesach in Gilgal, David and the lechem hapanim in Nov, Shlomo's thousand olos in Givon, and a private bamah (the owner of the project has not yet said whether a player may offer on one).
 - RAV: did the Kohen Gadol go into the Kodesh HaKodashim on Yom Kippur in Nov and Givon, when the aron was not there? No source was found. In those two places the zone says only "The Kodesh HaKodashim. Nobody goes in here."
+
+## A bamah in Givon (bamah.js; the owner of the project approved its words on 2026-12-28)
+
+A Yisrael builds a private bamah of stones and brings his own shelamim on it. The owner of the project chose that a player may do this. It says at the start and at the end that a bamah is assur today.
+
+Sources
+- Allowed in Gilgal, Nov and Givon, assur for good since Yerushalayim: Mishnah Zevachim 14:5, 14:7, 14:8; Rambam, Beis HaBechirah 1:3.
+- No semichah, no north, no blood all around, no tenufah, no kohen, no bigdei kehunah, no kli shares: Mishnah Zevachim 14:10. No horns, ramp, base or square: 108b, 120a. A non-kohen: 118a.
+- Only an olah or a shelamim: 117a (the Chachamim). The chest and thigh are not given to a kohen: 117b.
+- Shechitah is needed, the blood permits the meat, and its time, piggul and tumah are as in the Mishkan: 120a and Mishnah 14:10.
+
+GUESS
+- The size and look of the bamah, and how the blood was put on it.
+- A shelamim was chosen and not an olah, because Rav and Rabbi Yochanan disagree whether an olah of a bamah is skinned and cut (120a).
+
+Halacha check, 2026-12-28: read, and its changes are in. The meal beside the bamah is fine, because kodashim kalim were eaten in every city (14:7). Salt and nesachim are not mentioned: no source for the first, a machlokes on the second (111a). The game stays by day, because shechitah at night on a bamah is a machlokes (120a).

@@ -60,6 +60,7 @@ export const GAPS = [
   { ids: w('sukkos-water'), in: [M, R, H], as: 'soon', why: 'Pouring the water is a halacha that Moshe received at Sinai. We have not looked up yet how it was done here.', src: [S('Rambam, Temidin Umusafin 10:6', 'Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.10.6')] },
   // One building only
   { ids: w('nachal shlishi-cooks shlishi-shabbos shlishi-moed'), in: [M, R, B], as: 'no', why: 'Yechezkel tells this about Bayis Shlishi.', src: [S('Yechezkel 46:1-10', 'Ezekiel.46.1-10'), S('Yechezkel 46:19-24', 'Ezekiel.46.19-24'), S('Yechezkel 47:1-5', 'Ezekiel.47.1-5')] },
+  { ids: w('machane'), in: [R, B, H], as: 'no', why: 'The shevatim camped around the Mishkan by their flags in the midbar.', src: [S('Bamidbar 2:2', 'Numbers.2.2')] },
   { ids: w('rishon-rinse'), in: [M, B, H], as: 'no', why: 'The ten kiyoros for rinsing the olah are told about the building of Shlomo.', src: [S('Divrei Hayamim II 4:6', 'II_Chronicles.4.6')] },
   { ids: w('levi-gates levi-closing shlishi-gates'), in: [M], as: 'no', name: 'Not in the midbar', why: 'In the midbar there were no gates to open and close. A curtain hung at the entrance of the chatzer. In Shiloh there were doors, and Shmuel opened them in the morning.', src: [S('Shmuel I 3:15', 'I_Samuel.3.15'), S('Shemos 27:16', 'Exodus.27.16')] },
   { ids: w('levi-watch'), in: [M], as: 'soon', why: 'The Leviim kept a watch around the Mishkan too.', src: [S('Bamidbar 18:2-4', 'Numbers.18.2-4')] },

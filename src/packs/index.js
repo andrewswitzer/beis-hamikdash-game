@@ -31,6 +31,7 @@ export { default as scenery } from './scenery/index.js';
 export { default as city } from './city/index.js';
 export { default as nachal } from './nachal/index.js';
 export { default as derech } from './derech/index.js';
+export { default as machane } from './machane/index.js';
 export { default as seudah } from './seudah/index.js';
 export { default as regel } from './regel/index.js';
 export { default as race } from './race/index.js';

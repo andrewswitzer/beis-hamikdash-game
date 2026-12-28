@@ -33,10 +33,17 @@ function named(id) {
   for (const [a, step] of ALSO[id] || []) add(a, steps.get(step) || {}); return out;
 }
 
+// Places in their order, as stretches with nothing between them: [[first, last]]. Mishnayos follow each other by number, and dapim by amud, also when a mishnah begins between them.
+export function runs(list) {
+  const out = [], kind = p => p.daf ? 'daf' : p.talmud ? 'talmud' : 'mishnah', n = p => p.daf ? p.order : p.mishnah;
+  for (const k of ['mishnah', 'daf', 'talmud']) { let last = null; for (const p of list.filter(p => kind(p) === k).sort((a, b) => n(a) - n(b))) { if (last && n(p) - n(last[1]) <= 1) last[1] = p; else out.push(last = [p, p]); } }
+  return out;
+}
+
 // What makes two lines the same activity when they are counted.
 export const idOf = r => [r.name, r.role?.id, r.day?.id].join();
 
-// Gives { books: Map(id => [{ perek, rows: [{ mishnah, daf, talmud, list: [{ row, step }] }] }]), count: Map(id => number), rest: [row] }. A row is one activity of the page "Every activity", with its role, day and buildings.
+// Gives { books: Map(id => [{ perek, rows: [{ runs, at, list: [{ row, at: [{ mishnah, daf, talmud, steps: [{ row, step }] }] }] }] }]), count: Map(id => number), rest: [row] }. A row is one activity of the page "Every activity", with its role, day and buildings.
 // It is worked out once, and again only when other games are offered.
 let last = null; export function shas(games, goralos) { const key = games.map(g => g.id).join(); return (last?.key === key ? last : last = { key, all: gather(games, goralos) }).all; }
 function gather(games, goralos) {
@@ -47,16 +54,24 @@ function gather(games, goralos) {
       const key = [p.book, p.perek, p.mishnah, p.order].join(); if (!found.has(key) || !found.get(key).step.step && step.step) found.set(key, { p, step: { ...step, mission: o } });
     }
     if (!found.size) { rest.push(row); continue; } many.set(row, found.size);
-    for (const { p, step } of found.values()) {
-      const book = books.get(p.book) || books.set(p.book, new Map()).get(p.book), perek = book.get(p.perek) || book.set(p.perek, new Map()).get(p.perek), key = `${p.mishnah},${p.order}`, here = perek.get(key) || perek.set(key, { ...p, list: [] }).get(key); 
-      const same = here.list.find(o => o.row.name === row.name && o.row.role === row.role && o.row.day === row.day && ![...row.in.keys()].some(b => o.row.in.has(b))); // the same korban in the Mishkan is one line with it
-      if (same) { same.others = [...(same.others || []), { row, step }]; same.row = { ...same.row, in: new Map([...same.row.in, ...row.in]), all: [...(same.row.all || [same.row]), row] }; } else here.list.push({ row, step });
+    for (const [key, { p, step }] of found) {
+      const book = books.get(p.book) || books.set(p.book, new Map()).get(p.book), perek = book.get(p.perek) || book.set(p.perek, []).get(p.perek);
+      let one = perek.find(o => o.rows.includes(row)); // an activity stands once in a perek, with all its places there
+      if (!one) { one = perek.find(o => idOf(o.rows[0]) === idOf(row) && !o.rows.some(q => [...q.in.keys()].some(b => row.in.has(b)))); one ? one.rows.push(row) : perek.push(one = { rows: [row], at: new Map() }); } // the same korban in the Mishkan is one line with it
+      const at = one.at.get(key) || one.at.set(key, { ...p, steps: [] }).get(key); at.steps.push({ row, step });
     }
   }
-  const out = new Map(), count = new Map(), most = r => many.get(r.all?.[0] || r);
+  const out = new Map(), count = new Map(), sort = (a, b) => a.mishnah - b.mishnah || a.order - b.order;
   for (const [id, book] of books) {
-    out.set(id, [...book].sort((a, b) => a[0] - b[0]).map(([perek, q]) => ({ perek, rows: [...q.values()].sort((a, b) => a.mishnah - b.mishnah || a.order - b.order) }))); count.set(id, new Set(out.get(id).flatMap(p => p.rows.flatMap(r => r.list.map(o => idOf(o.row))))).size);
-    for (const p of out.get(id)) for (const r of p.rows) r.list.sort((a, b) => most(a.row) - most(b.row)); // first what is about little else
+    out.set(id, [...book].sort((a, b) => a[0] - b[0]).map(([perek, list]) => {
+      const rows = new Map(); // what stands in the very same places is under one heading
+      for (const o of list) {
+        const at = [...o.at.values()].sort(sort), key = at.map(p => [p.mishnah, p.order]).join(' '), row = o.rows.length > 1 ? { ...o.rows[0], in: new Map(o.rows.flatMap(r => [...r.in])) } : o.rows[0];
+        (rows.get(key) || rows.set(key, { runs: runs(at), at, list: [] }).get(key)).list.push({ row, at, many: many.get(o.rows[0]) });
+      }
+      const all = [...rows.values()].sort((a, b) => sort(a.at[0], b.at[0]) || a.at.length - b.at.length || sort(a.at.at(-1), b.at.at(-1))); for (const r of all) r.list.sort((a, b) => a.many - b.many); // first what is about little else
+      return { perek, rows: all };
+    })); count.set(id, new Set(out.get(id).flatMap(p => p.rows.flatMap(r => r.list.map(o => idOf(o.row))))).size);
   }
   return { books: out, count, rest };
 }

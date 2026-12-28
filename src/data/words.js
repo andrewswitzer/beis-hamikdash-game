@@ -253,7 +253,12 @@ export const WORDS = {
   'Yosef, Binyamin, Dan': 'יוסף, בנימין, דן', 'Shimon, Yissachar, Zevulun': 'שמעון, יששכר, זבולון', 'Gad, Asher, Naftali': 'גד, אשר, נפתלי', 'Reuven, Yehudah and Levi': 'ראובן, יהודה and לוי', 'Asher, Gad and Naftali': 'אשר, גד and נפתלי', 'Gad and Naftali': 'גד and נפתלי',
   'Reuven and Levi': 'ראובן and לוי', 'man from Naftali': 'man from נפתלי', 'flour from Naftali': 'flour from נפתלי', 'man from Dan': 'man from דן', 'gate of Dan': 'gate of דן', 'Dan’s gate': 'דן’s gate',
   'grandfather from Asher': 'grandfather from אשר', 'gate of Asher': 'gate of אשר', 'young man from Yehudah': 'young man from יהודה', 'gate of Yehudah': 'gate of יהודה', 'Yehudah’s gate': 'יהודה’s gate', '“And Yehudah? Is': '“And יהודה? Is',
-  'sefer Yechezkel': 'ספר יחזקאל',
+  'sefer Yechezkel': 'ספר יחזקאל', 'The camp of Yehudah': 'The camp of יהודה', 'The camp of Yissachar': 'The camp of יששכר', 'The camp of Zevulun': 'The camp of זבולון', 'The camp of Reuven': 'The camp of ראובן', 'The camp of Shimon': 'The camp of שמעון',
+  'The camp of Gad': 'The camp of גד', 'The camp of Efraim': 'The camp of אפרים', 'The camp of Menashe': 'The camp of מנשה', 'The camp of Binyamin': 'The camp of בנימין', 'The camp of Dan': 'The camp of דן', 'The camp of Asher': 'The camp of אשר',
+  'The camp of Naftali': 'The camp of נפתלי', 'are from Naftali': 'are from נפתלי', 'are from Binyamin': 'are from בנימין', 'are from Efraim': 'are from אפרים', 'Binyamin has a wolf': 'בנימין has a wolf', 'is Naftali’s': 'is נפתלי’s',
+  '“Naftali.”': '“נפתלי.”', 'Efraim’s flag': 'אפרים’s flag', 'flag of Yehudah': 'flag of יהודה', 'Dan, Asher and Naftali': 'דן, אשר and נפתלי', 'the choshen': 'the חושן', 'Lay them in the pan': 'Lay them in the pan',
+  'color of wine': 'color of wine', 'the shevet of Yehudah': 'שבט יהודה', 'omers': 'עומרים', 'The camp of Yisrael': 'מחנה ישראל', 'piggul': 'פיגול', 'It has no horns, no ramp, no base': 'It has no קרנות, no כֶּבֶשׁ, no יסוד',
+  'the plain bowl': 'the plain bowl',
 };
 // The names in citations.
 export const BOOKS = {
@@ -302,7 +307,7 @@ export const BOOKS = {
   'Rambam, Terumos': 'רמב״ם, תרומות', 'Terumos': 'תרומות', 'Haamek Davar': 'העמק דבר', 'Haamek Davar, Vayikra': 'העמק דבר, ויקרא', 'Tosefta Berachos': 'תוספתא ברכות', 'Rambam, Yom Tov': 'רמב״ם, יום טוב',
   'Yom Tov': 'יום טוב', 'Yevamos': 'יבמות', 'with Tosafos': 'עם תוספות', 'Bamidbar Rabbah': 'במדבר רבה', 'Yonah': 'יונה', 'Pirkei deRabbi Eliezer': 'פרקי דרבי אליעזר',
   'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל', 'Rambam, Megillah VeChanukah': 'רמב״ם, מגילה וחנוכה', 'Megillah VeChanukah': 'מגילה וחנוכה', 'Esther': 'אסתר',
-  'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד',
+  'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד', 'with Rashi on': 'עם רש״י על',
 };
 
 // ---- how a line is looked up

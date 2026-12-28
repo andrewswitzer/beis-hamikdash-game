@@ -8,6 +8,7 @@ import journey from './journey.js';
 import cover from './cover.js';
 import trek from './trek.js';
 import sight from './sight.js';
+import bamah from './bamah.js';
 const KORBANOS = [['olah', "A Yisrael's olah", 'Receive the blood, throw it on the Mizbeach of copper, and burn the olah'], ['shelamim', 'Shelamim', 'Part for the Mizbeach, part for the kohanim, and the rest for him and his family in the camp'], ['todah', 'A todah', 'To give thanks, with forty loaves'], ['chatas', 'A chatas', 'For an aveirah that was done by mistake, with blood on the four horns'], ['asham', 'An asham', 'He took what was not his, and he has come to put it right']];
 export default {
   id: 'mishkan',
@@ -19,6 +20,6 @@ export default {
     { id: 'mishkan-kohen-lamps', building: 'mishkan', role: 'kohen', day: 'chol', group: 'An avodah of the day', name: 'The lamps of the menorah', what: 'Prepare the lamps in the Ohel Moed', make: (seed, o) => lamps(seed, o) },
     { id: 'mishkan-gadol-lamps', building: 'mishkan', role: 'gadol', day: 'chol', name: 'The lamps of the menorah', what: 'As Aharon did every morning', make: (seed, o) => lamps(seed, o, true) },
     { id: 'mishkan-gadol-ketores', building: 'mishkan', role: 'gadol', day: 'chol', name: 'The ketores', what: 'Offer it on the golden Mizbeach, as Aharon did every morning', make: (seed, o) => ketores(seed, o) }],
-  games: [journey, cover, trek, sight], // setup.js waits: it asks questions, and the player should do things with his hands
+  games: [journey, cover, trek, sight, bamah], // setup.js waits: it asks questions, and the player should do things with his hands
   sources,
 };
