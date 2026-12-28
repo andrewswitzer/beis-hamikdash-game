@@ -138,7 +138,7 @@ export class UI {
   score(m) { $('score').textContent = T(`${m.score} points`); }
 // A short message; with `step`, the name of a step, it belongs to that step and says so. The line under it is its source, and a press on it, or ; while the mouse steers the view, opens the words. With a source it stays longer, and as long as the mouse is on it.
   say(t, src, got, step) {
-    if (t && !T(t)) return; this.on.said?.(t); const b = $('toast'), stay = ms => { clearTimeout(this.tt); this.tt = setTimeout(() => { b.hidden = true; }, ms); }; b.replaceChildren(el('p', '', t)); if (got != null) b.firstChild.prepend(el('b', '', `+${got} `));
+    if (t ? !T(t) : got == null) return; /* nothing was said and nothing earned */ this.on.said?.(t); const b = $('toast'), stay = ms => { clearTimeout(this.tt); this.tt = setTimeout(() => { b.hidden = true; }, ms); }; b.replaceChildren(el('p', '', t)); if (got != null) b.firstChild.prepend(el('b', '', `+${got} `));
     if (Array.isArray(src) && typeof src[0] === 'string') src = [src]; this.told = src ? { title: step || t, src } : null;
     if (src) { const q = this.button('', () => this.sourceOfSaid()), k = el('kbd'); k.textContent = ';'; if (step) q.append(el('i', '', 'Source of this step:')); q.append(el('small', '', refs(src)), k); q.onpointerenter = () => clearTimeout(this.tt); q.onpointerleave = () => stay(4000); b.append(q); }
     b.hidden = false; stay(src ? 12000 : 7500);

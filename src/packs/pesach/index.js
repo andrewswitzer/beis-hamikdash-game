@@ -166,6 +166,6 @@ const one = () => ({
   ] });
 
 const YOSHI = yoshiyahu({ yard, mizrak, pack, tray, near, crowd, mind, settled });
-export default day('pesach', { props: { 'pesach-mizrak': () => mizrak('#dfe3ea', true), 'pesach-tray': tray, 'pesach-pack': pack, 'pesach-pole': pole, 'pesach-spit': spit }, shows: { ...shows, ...YOSHI.shows }, scenes: { ...scenes, ...YOSHI.scenes }, cues, stageEffects: ['shut', 'enter', 'pack', 'home', 'roast', 'sing', 'end', 'gift', 'take', 'aside', 'flay', 'pots', 'late'],
+export default day('pesach', { props: { 'pesach-mizrak': () => mizrak('#dfe3ea', true), 'pesach-tray': tray, 'pesach-pack': pack, 'pesach-pole': pole, 'pesach-spit': spit, ...YOSHI.props }, shows: { ...shows, ...YOSHI.shows }, scenes: { ...scenes, ...YOSHI.scenes }, cues, stageEffects: ['shut', 'enter', 'pack', 'home', 'roast', 'sing', 'end', 'gift', 'take', 'aside', 'flay', 'pots', 'late', 'handed', 'lifted', 'away', 'comes', 'goes'],
   days: [{ id: 'pesach', name: 'Erev Pesach', ready: true, hour: 9 }],
   missions: [{ id: 'pesach-bring', role: 'yisrael', name: 'Bring the korban pesach', what: 'From the line at the gates to Hallel at midnight', make: bring }, { id: 'pesach-kohen', role: 'kohen', name: "Bring a Yisrael's korban pesach", what: 'One lamb, from its owner’s hands to the fire', make: one }, { id: 'pesach-row', role: 'kohen', name: 'Stand in the row of bowls', what: 'Silver bowls, gold bowls, and nowhere to put them down', make: row }, ...YOSHI.missions] });
