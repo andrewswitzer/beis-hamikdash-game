@@ -95,4 +95,4 @@ export function build(m) {
   for (const q of day.water || []) { const n = 60, geo = new T.PlaneGeometry(q.x1 - q.x0, q.w * 2.4, n, 1).rotateX(-Math.PI / 2).translate((q.x0 + q.x1) / 2, 0, q.z), p = geo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getZ(i) + 5 * Math.sin(p.getX(i) * .02)); const y = Math.min(...[-60, 0, 60].map(x => at(x, q.z - q.w - 4))) - .9, s = new T.Mesh(geo, new T.MeshStandardMaterial({ color: q.color || '#4f7272', roughness: .16, metalness: .1, transparent: true, opacity: .84 })); s.position.y = q.y = y; s.receiveShadow = true; g.add(s); }
   if (day.extra) g.add(day.extra(m, { box, join, add })); return g;
 }
-export { box, join, mix, ss, noise };
+export { box, join, mix, ss, noise, shapes };
