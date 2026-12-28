@@ -1,13 +1,2 @@
-site/src/audio/audio.d81be99b77.js
-site/src/audio/clips-99d32b1ab7/index.ba7154e2d2.json
-site/src/data/feedback.56e7dc43c9.js
-site/src/data/gaps.be4694095d.js
-site/src/data/he.adfea89258.js
-site/src/data/moments.45cbd90eaa.js
-site/src/data/quotes-en.dc28626e9f.js
-site/src/data/quotes.02fbca3872.js
-site/src/data/words.d57af240b6.js
-site/src/engine/flip.4520effb49.js
-site/src/packs/covers/list.41960094bf.js
-site/src/packs/rishon/missions.2b192e8af3.js
-site/src/packs/shabbos/index.4ad827d8a0.js
+site/src/data/feedback.9c43c5a249.js
+site/src/packs/mentor/index.40db8a6e18.js
