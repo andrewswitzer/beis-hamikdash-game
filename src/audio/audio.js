@@ -151,11 +151,14 @@ export class Sound {
   recorded(clips, parts, v, mind) {
     const out = []; for (let i = 0; i < parts.length;) { let j = parts.length, c; for (; j > i && !c; j--) { const t = parts.slice(i, j).join(' '), all = clips[key(t)] || clips[key(t.replace(/[\u05b0-\u05bc\u05bf\u05c1\u05c2\u05c7]/g, ''))]; c = all && (all[v] || (!mind && (all[Object.keys(all).find(n => n !== this.cast.me)] || all[this.cast.me]))); } if (!c) return null; out.push(c); i = j + 1; } return out;
   }
-  hush() { this.turn++; this.speaking = false; this.untell(false); const t = this.a?.currentTime; for (const s of this.line || []) { s.gain.gain.setTargetAtTime(0, t, .05); try { s.stop(t + .4); } catch {} } this.line = null; if (this.a) this.lift(); try { speechSynthesis.cancel(); } catch {} }
+  hush() { this.asked = null; this.turn++; this.speaking = false; this.untell(false); const t = this.a?.currentTime; for (const s of this.line || []) { s.gain.gain.setTargetAtTime(0, t, .05); try { s.stop(t + .4); } catch {} } this.line = null; if (this.a) this.lift(); try { speechSynthesis.cancel(); } catch {} }
   veil(on) { const t = this.a.currentTime, v = this.bus; v.veil.frequency.setTargetAtTime(on ? 700 : 20000, t, on ? .18 : .5); v.world.gain.setTargetAtTime(this.volume.world * (on ? .4 : 1), t, .3); }
+  // Somebody speaks or thinks, or the narrator does, or is about to.
+  get busy() { return !!(this.speaking || this.telling || this.doingNow || this.due); }
   lift() { this.veil(false); this.under(1); }
   // A joke is said the way the player's humor level has it, and a line that is left out is silent.
   async voice({ text, full, lang = 'en', who, pan = 0, far = 0 }, mind) {
+    if (this.polite?.() && (this.telling || this.doingNow)) { const ask = this.asked = {}; for (let n = 0; n < 130 && (this.telling || this.doingNow); n++) { await wait(.15); if (ask !== this.asked) return; } } else this.asked = null; // `polite`: nobody talks over the narrator, such as while the player only watches
     text = plain(text); full = full && plain(full); if (!this.a || !text) return; if (lang === 'en' && this.hebrew) { let h = this.hebrew(text); if (full && h === text && (h = this.hebrew(full)) !== full) h = [...h.matchAll(/"([^"]+)"|“([^”]+)”/g)].map(m => m[1] || m[2]).join(' '); if (h && h !== text && h !== full) { text = h; lang = 'he'; } } this.hush(); if (this.muted || !this.volume.voices) return; this.speaking = true; const turn = this.turn, a = this.a, parts = sentences(text); let clips = [];
     try {
       const i = await this.index(), v = this.voiceOf(who, mind), found = this.recorded(i.clips[lang] || {}, parts, v, mind);
@@ -174,12 +177,12 @@ export class Sound {
   async narrate({ text, lang = 'en', still = () => true }) {
     text = plain(text); if (!this.a || !text) return; if (lang === 'en' && this.hebrew) { const h = this.hebrew(text); if (h && h !== text) { text = h; lang = 'he'; } } text = text.replace(/\s*\([^)]*\d[^)]*\)/g, '');
     const tale = this.tale = (this.tale || 0) + 1; for (let n = 0; this.doingNow && n < 25; n++) { await wait(.2); if (tale !== this.tale) return; } // what he is saying about the action itself comes to its end first
-    this.untell(false); if (this.muted || !this.volume.narrator) return;
+    this.untell(false); if (this.muted || !this.volume.narrator) return; this.due = tale;
     try {
       const clips = await this.told(text, lang); if (!clips) return;
       for (let n = 0; this.speaking && n < 60; n++) { await wait(.2); if (tale !== this.tale) return; if (!this.speaking) await wait(.25); } if (tale !== this.tale || this.speaking || !still()) return;
       await this.tell(clips, this.again(text));
-    } catch {} if (tale === this.tale) this.quiet();
+    } catch {} finally { if (this.due === tale) this.due = 0; } if (tale === this.tale) this.quiet();
   }
   // What is being done, said as the movement starts: doing(step), with the step of the mission. It never waits and never talks over anybody. Once in a mission for each action, and not when the
   // player is going fast. `sound.tells = 'results'` turns only this off. The lines are in doing.js.

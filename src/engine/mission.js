@@ -121,7 +121,7 @@ export class Mission {
   }
   // `press` is true while the action key is down. Short actions fire once; longer ones fill a ring.
   tick(p, yaw, dt, moved, press) {
-    const s = this.step, S = this.spots; if (!s || this.busy) return;
+    const s = this.step, S = this.spots; if (!s || this.busy || this.fx.waits?.()) return;
     if (s.type === 'do') {
       if (s.auto && this.ready(p) && (this.wait += dt) > s.auto) return this.close(); // some things can't wait for the player
       if (!this.ready(p)) { this.held = 0; this.fx.pose(null); return; }

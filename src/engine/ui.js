@@ -129,7 +129,7 @@ export class UI {
   note(n) { const b = $('note'); b.hidden = !n; if (n) b.replaceChildren(el('small', '', 'Remember'), el('b', '', n.title), el('span', '', n.text)); }
   bubble(t) { const b = $('bubble'); t = t && T(t); b.hidden = !t; if (t) b.textContent = t; }
   score(m) { $('score').textContent = T(`${m.score} points`); }
-  say(t, src, got) { if (t && !T(t)) return; const b = $('toast'); b.replaceChildren(el('p', '', t)); if (got != null) b.firstChild.prepend(el('b', '', `+${got} `)); if (src) b.append(el('small', '', refs(typeof src[0] === 'string' && src.length < 4 && src.length > 1 ? [src] : src))); b.hidden = false; clearTimeout(this.tt); this.tt = setTimeout(() => { b.hidden = true; }, 7500); }
+  say(t, src, got) { if (t && !T(t)) return; this.on.said?.(t); const b = $('toast'); b.replaceChildren(el('p', '', t)); if (got != null) b.firstChild.prepend(el('b', '', `+${got} `)); if (src) b.append(el('small', '', refs(typeof src[0] === 'string' && src.length < 4 && src.length > 1 ? [src] : src))); b.hidden = false; clearTimeout(this.tt); this.tt = setTimeout(() => { b.hidden = true; }, 7500); }
   // Small ticks that appear while a scene plays. null clears them.
   beat(t, warn) { const b = $('beats'); if (t == null) { b.replaceChildren(); return; } b.append(el('span', warn ? 'warn' : '', t)); }
   more(n) { $('more').hidden = !n; }

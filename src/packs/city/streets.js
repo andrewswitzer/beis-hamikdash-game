@@ -146,5 +146,11 @@ function gate(p, G, city) {
   const o = city.out; p.box('earth', o.x0 - 2, o.x1 + 2, B, g.y, o.z0, o.z1 + 2); for (const [x0, x1, z0, z1] of [[o.x0 - 2, o.x0, o.z0, o.z1 + 2], [o.x1, o.x1 + 2, o.z0, o.z1 + 2], [o.x0, o.x1, o.z1, o.z1 + 2]]) p.box('house3', x0, x1, g.y, g.y + 2.6, z0, z1);
   const s = city.stone; for (const [i, r] of [5.2, 4.2, 3.2, 2.3].entries()) p.box(i % 2 ? 'house1' : 'house3', s.x - r, s.x + r, s.y + i - .5, s.y + i + 1, s.z - r, s.z + r);
 }
+// Rows of houses for another place, without the streets of this city. Each block has the sides on which it looks at a street, and how high that street is.
+export function rows(three, M, blocks, from = 77) {
+  T = three; seed = from; const p = new Plan(), mats = materials(M);
+  for (const b of blocks) for (const side of ['w', 'e', 'n', 's']) { if (!b.side[side]) continue; const L = lot(p, b, side), z = side === 'w' || side === 'e', a = z ? b.z0 : b.x0, e = z ? b.z1 : b.x1, n = Math.max(1, Math.round((e - a) / 16)), depth = z ? b.x1 - b.x0 : b.z1 - b.z0; for (let i = 0; i < n; i++) house(p, L, a + (e - a) * i / n, a + (e - a) * (i + 1) / n, depth, b.base); }
+  return buildMeshes(p, mats);
+}
 export function night(root, hour) { const k = Math.max(0, Math.min(1, hour < 6 ? (.6 - hour) / 1.2 : (hour - 10.6) / 1.4)); for (const m of root?.userData.win || []) m.emissiveIntensity = k * 2.4; }
 void AREA; void SOUTH; void MID;

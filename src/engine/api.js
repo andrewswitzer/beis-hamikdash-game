@@ -17,7 +17,7 @@ export function makeWorld(c) {
     ask: (...a) => ui.ask(...a), open: (name, data) => ui.open(w, name, data),
     speak: (who, text, o) => Promise.resolve(c.speak(who, text, o)), answer: text => Promise.resolve(c.answer(text)), think: text => Promise.resolve(sound.think({ text, lang: 'en' })),
     // Spoken lines, large on the screen, one after another: {text, en, who, lang, hold}. A line stays until it has been said, and at least `hold` seconds.
-    async words(lines) { for (const l of lines) { const q = typeof l === 'string' ? { text: l } : l; ui.words(q); await Promise.all([w.wait(q.hold ?? 1.2 + q.text.length * .07), q.who ? Promise.race([Promise.resolve(sound.say({ who: q.who, text: q.text, lang: q.lang || 'en' })).catch(() => {}), w.wait(12)]) : null]); } ui.words(null); },
+    async words(lines) { for (const l of lines) { const q = typeof l === 'string' ? { text: l } : l; ui.words(q); await Promise.all([w.wait(q.hold ?? 1.2 + q.text.length * .07), q.who ? Promise.race([Promise.resolve(sound.say({ who: q.who, text: q.text, lang: q.lang || 'en' })).catch(() => {}), w.wait(40)]) : null]); } ui.words(null); },
     perform: (show, o = {}) => new Promise(ok => c.perform({ show, ...o }, ok)), game: id => c.game(id),
     // Seconds of the game, so they stand still behind a list of controls. It never ends for a mission that the player has left.
     wait: s => new Promise(ok => waits.add({ left: s, ok, run })),

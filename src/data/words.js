@@ -258,7 +258,11 @@ export const WORDS = {
   'The camp of Naftali': 'The camp of נפתלי', 'are from Naftali': 'are from נפתלי', 'are from Binyamin': 'are from בנימין', 'are from Efraim': 'are from אפרים', 'Binyamin has a wolf': 'בנימין has a wolf', 'is Naftali’s': 'is נפתלי’s',
   '“Naftali.”': '“נפתלי.”', 'Efraim’s flag': 'אפרים’s flag', 'flag of Yehudah': 'flag of יהודה', 'Dan, Asher and Naftali': 'דן, אשר and נפתלי', 'the choshen': 'the חושן', 'Lay them in the pan': 'Lay them in the pan',
   'color of wine': 'color of wine', 'the shevet of Yehudah': 'שבט יהודה', 'omers': 'עומרים', 'The camp of Yisrael': 'מחנה ישראל', 'piggul': 'פיגול', 'It has no horns, no ramp, no base': 'It has no קרנות, no כֶּבֶשׁ, no יסוד',
-  'the plain bowl': 'the plain bowl',
+  'the plain bowl': 'the plain bowl', 'Yoshiyahu': 'יאשיהו', 'King Yoshiyahu': 'יאשיהו המלך', 'Shmuel HaNavi': 'שמואל הנביא', 'the days of Shmuel': 'ימי שמואל', 'The sons of Asaf': 'בני אסף',
+  'Asaf': 'אסף', 'shalmei chagigah': 'שלמי חגיגה', 'the singers': 'the משוררים', 'The singers': 'The משוררים', 'levayah': 'לוויה', 'the mitah': 'the מיטה',
+  'from a meis': 'from a מת', 'the days of Shmuel HaNavi': 'ימי שמואל הנביא', 'meat of a chagigah': 'meat of a חגיגה', 'Shlomo HaMelech': 'שלמה המלך', 'the house of Shlomo': 'בית שלמה', 'The house of Shlomo': 'בית שלמה',
+  'House of the Forest of Lebanon': 'בית יער הלבנון', 'the House of the Forest of Lebanon': 'בית יער הלבנון', 'The House of the Forest of Lebanon': 'בית יער הלבנון', 'almog wood': 'עצי אלמוגים', 'king of Yisrael': 'מלך ישראל', 'Say the bracha': 'Say the ברכה',
+  'kor of fine flour': 'כור of סולת', 'kor of flour': 'כור of flour', 'Even a navi': 'Even a נביא', 'Ir David': 'עיר דוד', 'The Midrash tells': 'The מדרש tells',
 };
 // The names in citations.
 export const BOOKS = {
@@ -307,7 +311,7 @@ export const BOOKS = {
   'Rambam, Terumos': 'רמב״ם, תרומות', 'Terumos': 'תרומות', 'Haamek Davar': 'העמק דבר', 'Haamek Davar, Vayikra': 'העמק דבר, ויקרא', 'Tosefta Berachos': 'תוספתא ברכות', 'Rambam, Yom Tov': 'רמב״ם, יום טוב',
   'Yom Tov': 'יום טוב', 'Yevamos': 'יבמות', 'with Tosafos': 'עם תוספות', 'Bamidbar Rabbah': 'במדבר רבה', 'Yonah': 'יונה', 'Pirkei deRabbi Eliezer': 'פרקי דרבי אליעזר',
   'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל', 'Rambam, Megillah VeChanukah': 'רמב״ם, מגילה וחנוכה', 'Megillah VeChanukah': 'מגילה וחנוכה', 'Esther': 'אסתר',
-  'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד', 'with Rashi on': 'עם רש״י על',
+  'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד', 'with Rashi on': 'עם רש״י על', 'Yeshayahu': 'ישעיה', 'with Radak and Metzudas David': 'עם רד״ק ומצודת דוד', 'Sefer HaChinuch': 'ספר החינוך',
 };
 
 // ---- how a line is looked up

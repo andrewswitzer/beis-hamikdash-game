@@ -43,7 +43,7 @@ function look(w, l) {
 const over = () => telling?.seen?.done || new Promise(() => {}); // the player left the scene with "Skip"
 async function line(w, l) {
   if (telling.seen) look(w, l); show(l); const p = l.who && body(w, l.who), hold = reading(l), who = l.who === 'me' ? s?.mine || 'me' : s?.people?.[l.who]?.voice || 'narrator'; if (p) { talk(p, hold * .8); if (!l.still) gesture(p, l.move || 'talk', { len: Math.min(4, hold) }); }
-  await Promise.race([new Promise(ok => { next = ok; }), over(), Promise.all([w.wait(hold), Promise.race([Promise.resolve(w.sound.say({ who, text: l.he || l.text, lang: l.he ? 'he' : 'en' })).catch(() => {}), w.wait(12)])])]); w.sound.hush?.();
+  await Promise.race([new Promise(ok => { next = ok; }), over(), Promise.all([w.wait(hold), Promise.race([Promise.resolve(w.sound.say({ who, text: l.he || l.text, lang: l.he ? 'he' : 'en' })).catch(() => {}), w.wait(40)])])]); w.sound.hush?.();
 }
 // `step.walk` leaves the player free to walk about while the lines go on. Otherwise the view follows the story.
 export async function story(w, step, o) {

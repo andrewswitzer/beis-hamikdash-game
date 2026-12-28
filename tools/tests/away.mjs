@@ -1,9 +1,9 @@
 // away.mjs [phone]: from a place beside a building (the road of Bayis Shlishi, the camp) to the first screen, which marks the building itself, and back to the same step, also after a refresh there.
 import { open } from './play.mjs';
 const { b, p } = await open(...(process.argv.includes('phone') ? [390, 800, true] : [1280, 760])); let bad = 0; const ok = (t, v, x = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'BAD ', t, x); }; p.on('pageerror', e => ok('no error', 0, e.message));
-const see = () => p.evaluate(() => ({ at: __game.w.choice.building.id, step: __game.w.mission?.i, plan: !!(__game.w.plan.machane || __game.w.plan.derech), mode: document.body.dataset.mode, text: document.getElementById('sheet').innerText.length }));
+const see = () => p.evaluate(() => ({ at: __game.w.choice.building.id, step: __game.w.mission?.i, plan: !!(__game.w.plan.machane || __game.w.plan.derech || __game.w.plan.armon), mode: document.body.dataset.mode, text: document.getElementById('sheet').innerText.length }));
 const ready = () => p.waitForFunction(() => globalThis.__game?.w && document.getElementById('load').hidden, null, { timeout: 60000 });
-for (const [id, near, place] of [['machane', 'mishkan', 'machane'], ['derech', 'shlishi', 'derech']]) {
+for (const [id, near, place] of [['machane', 'mishkan', 'machane'], ['derech', 'shlishi', 'derech'], ['armon', 'rishon', 'armon']]) {
   await p.evaluate(([id, near]) => { const w = __game.w; w.pick.home(); w.pick.mission(id, near); }, [id, near]); await p.waitForTimeout(500); await p.evaluate(() => { document.querySelector('#sheet:not([hidden]) button.go')?.click(); __game.w.mission.go(2); document.getElementById('sheet').hidden || __game.w.ui.close(); for (let i = 0; i < 90; i++) __game.step(1 / 30); }); await p.waitForTimeout(300);
   let q = await see(); ok(`${id}: plays there`, q.at === place && q.step === 2, JSON.stringify(q)); await p.keyboard.press('m'); await p.waitForTimeout(600); q = await see(); ok(`${id}: the first screen knows the building`, q.at === near && q.mode === 'home', JSON.stringify(q));
   await p.locator('#sheet button.go').first().click(); await p.waitForTimeout(500); q = await see(); ok(`${id}: goes on where he was`, q.at === place && q.step === 2 && q.plan && q.mode === 'play', JSON.stringify(q));
