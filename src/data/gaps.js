@@ -43,9 +43,10 @@ export const GAPS = [
   { ids: w('seudah-todah seudah-shelamim'), in: [M], as: 'soon', why: 'The Torah tells when the meat of a todah and of a shelamim is eaten.', src: [S('Vayikra 7:15-16', 'Leviticus.7.15-16')] },
   // Shabbos and the moadim
   { ids: w('shabbos-lechem'), in: [M], as: 'soon', why: 'In the Mishkan too, the lechem hapanim was set out every Shabbos.', src: [S('Vayikra 24:5-9', 'Leviticus.24.5-9')] },
-  { ids: w('shabbos-lechem rooms-lechem'), in: [R], as: 'soon', why: 'There was lechem hapanim on the Shulchan in Bayis Rishon too.', src: [S('Divrei Hayamim II 13:10-11', 'II_Chronicles.13.10-11')] },
+  { ids: w('rooms-lechem'), in: [R], as: 'soon', why: 'There was lechem hapanim on the Shulchan in Bayis Rishon too.', src: [S('Divrei Hayamim II 13:10-11', 'II_Chronicles.13.10-11')] },
   { ids: w('shabbos-musaf chodesh-musaf'), in: [M], as: 'soon', why: 'The Torah gives the korbanos of Shabbos and of Rosh Chodesh in the midbar.', src: [S('Bamidbar 28:9-15', 'Numbers.28.9-15')] },
-  { ids: w('shabbos-musaf chodesh-musaf'), in: [R], as: 'soon', why: 'Shlomo brought the korbanos of Shabbos, of Rosh Chodesh and of the moadim.', src: [S('Divrei Hayamim II 8:12-13', 'II_Chronicles.8.12-13')] },
+  { ids: w('chodesh-musaf'), in: [R], as: 'soon', why: 'Shlomo brought the korbanos of Shabbos, of Rosh Chodesh and of the moadim.', src: [S('Divrei Hayamim II 8:12-13', 'II_Chronicles.8.12-13')] },
+  { ids: w('rishon-shabbos-shir'), in: [B], as: 'soon', why: 'On Shabbos the Leviim sang perek 92 of Tehillim at the tamid, and a part of Haazinu at the musaf.', src: [S('Rambam, Temidin Umusafin 6:9', 'Mishneh_Torah%2C_Daily_Offerings_and_Additional_Offerings.6.9')] },
   { ids: w('shabbos-musaf'), in: [H], as: 'soon', why: 'Yechezkel tells which korbanos the nasi will bring on Shabbos.', src: [S('Yechezkel 46:4-5', 'Ezekiel.46.4-5')] },
   { ids: w('chodesh-musaf'), in: [H], as: 'soon', why: 'Yechezkel tells which korbanos there will be on Rosh Chodesh.', src: [S('Yechezkel 46:6-7', 'Ezekiel.46.6-7')] },
   { ids: w('pesach-bring pesach-kohen pesach-row'), in: [M], as: 'soon', why: 'Bnei Yisrael brought the korban pesach at Har Sinai, in the second year. Rashi says that it was the only one in the midbar.', src: [S('Bamidbar 9:1-5', 'Numbers.9.1-5'), S('Rashi there', 'Rashi_on_Numbers.9.1.1')] },

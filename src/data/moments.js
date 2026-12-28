@@ -33,4 +33,9 @@ export const MOMENTS = [
     'levi-singer': { call: 1, kinor: 1.2, gate: 1.6, crash: 5, duchan: 5.4, signal: 6, shir: 6.5, leave: 7 },
     'rishon-shir': { in: 1, duchan: 5, olah: [5.4, 5.9], shir: 6.5, leave: 7 },
     ...tamid, ...Object.fromEntries(Object.entries(tamid).map(([id, t]) => [`rishon-${id}`, t])) } },
+  // Shabbos in Bayis Rishon: the shir of the tamid, the musaf, and the levonah of the lechem hapanim between the limbs of the musaf and its wine.
+  { id: 'shabbos', missions: {
+    'rishon-shabbos-shir': { in: 0, duchan: .5, olah: .8, shir: 1, which: 2, musaf: 6, bow: 6.5, next: 7 },
+    'rishon-shabbos-musaf': { kiyor: 2, catch: 2.2, limbs: 3, burn: 4, jug: 5.5, wine: 6 },
+    'rishon-shabbos-lechem': { bless: 2, kiyor: 2.5, change: 3, bow: 3.5, bazach: 4.5, burn: 5, share: 7 } } },
 ];

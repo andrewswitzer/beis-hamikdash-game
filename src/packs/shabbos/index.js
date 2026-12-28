@@ -1,6 +1,18 @@
 // Shabbos in Bayis Sheini: changing the lechem hapanim, and the musaf. The order follows the Rambam, Temidin Umusafin 4:9-14, 5:1-5 and 6:3-11.
+// Shabbos in Bayis Rishon uses the same scenes and steps. What is different there is in rishon.js.
 import { R, M, G, act, go, wash, bowOut, SALT, ease, on, T, V, std, metal, lathe, mesh, lift, toss, heave, FIRESIDE, day } from '../days/kit.js';
-const TABLE = { x: -121, z: 60.5 }, MID = 67.5;
+import { shabbosRishon } from './rishon.js';
+const MID = 67.5;
+// Where the Shulchan stands, the two tables of the Ulam (the one for the way in, and the golden one for the way out) with the place in front of each, and the way that the seven walk out.
+const SHEINI = { x: -121, z: 60.5, first: { mat: 'marble', x: -89.4, z: MID + 10, half: 1.7 }, last: { mat: 'gold', x: -89.4, z: MID - 10, half: 1.7 }, stand: [[-87.2, MID + 10], [-87.2, MID - 10]], r: 2.2, side: 58.9,
+  south: (i, UL) => [[-116 + i, 64.6, UL], [-109, MID + 6.4, UL], [-99, MID + 3, UL], [-93, MID + 2, UL], [-86.6 + (i % 2) * 1.2, MID - 6.5 - i, UL, Math.PI]],
+  north: (i, UL) => [[-114, 59.6, UL], [-109, MID - 6.4, UL], [-99, MID - 3, UL], [-93, MID - 2, UL], [-86 - i, MID + 5 + i * 1.6, UL, 0]] };
+// In Bayis Rishon the Shulchan of Moshe stands west of Shlomo's ten tables. Yachin and Boaz stand in the Ulam, so the two tables there are closer to the entrance, and the seven go on down to the court.
+const RISHON = { x: -132, z: 62.25, first: { mat: 'silver', x: -89.9, z: MID + 7.8, half: 1.5 }, last: { mat: 'gold', x: -89.9, z: MID - 7.8, half: 1.5 }, stand: [[-88.9, MID + 4.6], [-88.9, MID - 4.6]], r: 1.5, side: 60.6,
+  south: (i, UL) => [[-129.7, 65.8, UL], [-116, 65.8, UL], [-109, MID + 1, UL], [-99, MID + 1, UL], [-93, MID, UL], [-90 + (i % 2) * 1.4, MID - 4.4 + (i >> 1) * 1.4, UL, Math.PI / 2]],
+  away: (i, UL) => [[-84, MID - 1.5 + i, UL], [-78.5, MID - 5 - i * 1.5, UL, 0]],
+  north: (i, UL) => [[-129.7, 60.6, UL], [-129.7, 65.8, UL], [-116, 65.8, UL], [-109, MID - 1, UL], [-99, MID - 1, UL], [-84, MID, UL], [-78.5, MID + 5 + i * 1.5, UL, 0]] };
+let TABLE = SHEINI; // of the building that stands now
 const swap = { k: 0, on: false }; // how far the loaves have moved while they are changed
 
 // One loaf: a sheet of bread with its two sides folded up, with round edges and a crust that is not even.
@@ -12,12 +24,13 @@ const bazach = () => { const g = new T.Group(), q = mesh(new T.SphereGeometry(.1
 const levonah = () => mesh(new T.SphereGeometry(.13, 10, 7), std('#f2ead6', { roughness: 1 })), small = o => { o.scale.setScalar(.62); return o; }; // a bazach stands on the table beside each stack
 const hidden = { bazach: null }, takeBazach = lift('bazach', () => { if (hidden.bazach) hidden.bazach.visible = false; });
 
-function places(p) {
-  const { UL, EK, AZ } = p.levels, hearth = p.spots.fireSide.y - EK, up = 1.72;
-  Object.assign(p.spots, { ulamMarble: { x: -87.2, z: MID + 10, r: 2.2, y: UL }, ulamGold: { x: -87.2, z: MID - 10, r: 2.2, y: UL }, tableNorth: { x: TABLE.x + .5, z: 58.9, r: 1.3, y: UL }, rampEast: { x: -33.6, z: AZ + 52, r: 2.4 }, share: { x: -66.8, z: 22, r: 1.6, y: EK }, sharePal: { x: -63.4, z: 22, y: EK }, mishmar: { x: -21.3, z: 118, r: 1.8, y: EK }, mishmarPal: { x: -17.9, z: 118, y: EK } });
-  Object.assign(p.aims, { ulamMarble: { x: -89.4, y: UL + up, z: MID + 10 }, ulamGold: { x: -89.4, y: UL + up, z: MID - 10 }, shulchan: { x: TABLE.x + .5, y: UL + 1.5, z: TABLE.z, close: 5 }, rampEast: { x: -32.2, y: EK + hearth * 11 / 32, z: AZ + 51, close: 6 }, sharePal: { x: -63.4, y: EK, z: 22 }, mishmarPal: { x: -17.9, y: EK, z: 118 } });
-  for (const [m, z] of [['marble', MID + 10], ['gold', MID - 10]]) { p.box(m, -90.4, -88.4, UL + 1.45, UL + 1.7, z - 1.7, z + 1.7, { solid: 1 }); for (const a of [-90.2, -88.8]) for (const d of [-1.5, 1.3]) p.box(m, a, a + .2, UL, UL + 1.45, z + d, z + d + .2); } // the two tables of the Ulam
-  p.extras = p.extras.filter(e => e.k !== 'shulchan'); // the Shulchan is drawn below, because its loaves move
+export function places(p) {
+  TABLE = p.rishon ? RISHON : SHEINI;
+  const { UL, EK, AZ } = p.levels, hearth = p.spots.fireSide.y - EK, up = 1.72, { first, last, stand: [a, b], r } = TABLE, low = p.spots.rampLow, foot = p.aims.rampLow, cx = p.spots.rampFoot.x;
+  Object.assign(p.spots, { ulamMarble: { x: a[0], z: a[1], r, y: UL }, ulamGold: { x: b[0], z: b[1], r, y: UL }, tableNorth: { x: TABLE.x + .5, z: TABLE.side, r: 1.3, y: UL }, rampEast: p.rishon ? { ...low, x: 2 * cx - low.x } : { x: -33.6, z: AZ + 52, r: 2.4 }, share: { x: -66.8, z: 22, r: 1.6, y: EK }, sharePal: { x: -63.4, z: 22, y: EK }, mishmar: { x: -21.3, z: 118, r: 1.8, y: EK }, mishmarPal: { x: -17.9, z: 118, y: EK } });
+  Object.assign(p.aims, { ulamMarble: { x: first.x, y: UL + up, z: first.z }, ulamGold: { x: last.x, y: UL + up, z: last.z }, shulchan: { x: TABLE.x + .5, y: UL + 1.5, z: TABLE.z, close: 5 }, rampEast: p.rishon ? { ...foot, x: 2 * cx - foot.x } : { x: -32.2, y: EK + hearth * 11 / 32, z: AZ + 51, close: 6 }, sharePal: { x: -63.4, y: EK, z: 22 }, mishmarPal: { x: -17.9, y: EK, z: 118 } });
+  for (const { mat, x, z, half: h } of [first, last]) { p.box(mat, x - 1, x + 1, UL + 1.45, UL + 1.7, z - h, z + h, { solid: 1 }); for (const a of [x - .8, x + .6]) for (const d of [.2 - h, h - .4]) p.box(mat, a, a + .2, UL, UL + 1.45, z + d, z + d + .2); } // the two tables of the Ulam
+  p.extras = p.extras.filter(e => e.k !== 'shulchan' || Math.abs(e.x - TABLE.x) > .1); // the Shulchan is drawn below, because its loaves move
 }
 
 const shows = {
@@ -28,7 +41,7 @@ const shows = {
 const scenes = {
   'shabbos-lechem': { len: 6.5, shots: [[0, [-.2, 3.3, 3.6], [1.5, 1.7, -.2], { to: [0, 3, 3.1], free: 1 }], [.3, [-.4, 4.3, 1.9], [1.7, 1.5, -.3], { to: [-.2, 4, 1.6], free: 1 }], [.76, [1.5, 3, 4.4], [1.6, 1.9, -.4], { free: 1 }]], beats: [[.3, 'They pull, and you put down'], [.62, 'His tefach inside your tefach']],
     hands: (a, c, k) => { const z = TABLE.z - 1.15 * (1 - ease((k - .3) / .4)) - .5, y = c.aim.y + .1; return { L: V(TABLE.x + .85, y, z), R: V(TABLE.x + .15, y, z), k: on(k, .02, .86, .08) }; } },
-  'shabbos-bazach': takeBazach.scene, 'shabbos-levonah': FIRESIDE,
+  'shabbos-bazach': { ...takeBazach.scene, shots: [[0, [-2.5, 4.3, -.5], [.3, 1.3, 0], { of: 'aim', to: [-2.2, 4, -.4] }]] }, // from behind him, because the entrance of the Heichal is beside the table 'shabbos-levonah': FIRESIDE,
 };
 const cues = { 'shabbos-lechem': [[.32, 'scrape'], [.7, 'setdown']], 'shabbos-bazach': [[.4, 'setdown']], 'shabbos-levonah': [[.78, 'swish'], [.88, 'flare'], [.93, 'sizzle']] };
 
@@ -38,16 +51,16 @@ function shulchan(w, c) {
   const box = (a, h, d, x, y, z) => g.add(mesh(new T.BoxGeometry(a, h, d), gold, x, y, z)); box(2, .14, 1, 0, 1.43, 0); for (const a of [-.9, .9]) for (const b of [-.4, .4]) box(.12, 1.36, .12, a, .68, b); for (const z of [-.5, .5]) box(2.1, .16, .06, 0, 1.2, z); for (const s of [-.5, .5]) for (const z of [-.62, .62]) box(.1, 3.3, .1, s, 1.65, z); c.thing(g, TABLE.x, UL, TABLE.z);
   const stack = x => c.thing(seder(), x, UL + 1.5, TABLE.z), old = [stack(TABLE.x + .5), stack(TABLE.x - .5)], fresh = [stack(TABLE.x + .5), stack(TABLE.x - .5)], cups = [-1, 1].map(s => small(c.thing(bazach(), TABLE.x + s * .97, UL + 1.5, TABLE.z))); let state = 'before';
   // Four stand in the south and take out. Three stand in the north beside the player and bring in.
-  const S = [.5, -.5, 2, -2].map((x, i) => c.add('kohen', 20 + i, TABLE.x + x, 62.3 + (i > 1 ? .5 : 0), Math.PI / 2, UL)), N = [-.6, 2.1, -2.1].map((x, i) => c.add('kohen', 30 + i, TABLE.x + x, 58.8, -Math.PI / 2, UL)), news = [bazach(), bazach()]; N[1].hold(news[0]).act('reach', .7); N[2].hold(news[1]).act('reach', .7);
+  const S = [.5, -.5, 2, -2].map((x, i) => c.add('kohen', 20 + i, TABLE.x + x, TABLE.z + 1.8 + (i > 1 ? .5 : 0), Math.PI / 2, UL)), N = [-.6, 2.1, -2.1].map((x, i) => c.add('kohen', 30 + i, TABLE.x + x, TABLE.side - .1, -Math.PI / 2, UL)), news = [bazach(), bazach()]; N[1].hold(news[0]).act('reach', .7); N[2].hold(news[1]).act('reach', .7);
   const grip = (f, x, z) => { f.reach('L', V(x - .35 * (f.side || 1), UL + 1.6, z)); f.reach('R', V(x + .35 * (f.side || 1), UL + 1.6, z)); };
   S.slice(0, 2).forEach((f, i) => { f.each = () => { if (state === 'before' && swap.on) grip(f, TABLE.x + (i ? -.5 : .5), TABLE.z + 1.15 * swap.k + .5); }; }); N[0].side = -1; N[0].each = () => { if (state === 'before') grip(N[0], TABLE.x - .5, TABLE.z - 1.15 * (1 - swap.k) - .5); };
   return { run: {
     // They go out to the golden table of the Ulam, and the loaves and the two bazichin wait there.
     out() {
       state = 'after'; swap.k = 1; old.forEach(o => { o.visible = false; }); cups.forEach(o => { o.visible = false; }); N[1].hold(null).act(null); N[2].hold(null).act(null); fresh.forEach(o => { o.visible = true; o.position.z = TABLE.z; }); news.forEach((o, i) => small(c.thing(o, TABLE.x + (i ? -.97 : .97), UL + 1.5, TABLE.z)));
-      const load = [seder(), seder(), bazach(), bazach()], rest = () => { load.forEach((o, i) => c.thing(o, -89.4, UL + 1.7, MID - 10 + [-1, 1, -.25, .25][i])); hidden.bazach = load[3]; };
-      S.forEach((f, i) => f.hold(load[i], .9, 1.35 + (i > 1 ? .7 : 0)).act('reach', .7).go([[-116 + i, 64.6, UL], [-109, MID + 6.4, UL], [-99, MID + 3, UL], [-93, MID + 2, UL], [-86.6 + (i % 2) * 1.2, MID - 6.5 - i, UL, Math.PI]], 7 - i * .5).then(() => { f.hold(null).act(null); if (i === 3) rest(); }));
-      N.forEach((f, i) => f.go([[-114, 59.6, UL], [-109, MID - 6.4, UL], [-99, MID - 3, UL], [-93, MID - 2, UL], [-86 - i, MID + 5 + i * 1.6, UL, 0]], 4.6 - i * .4));
+      const load = [seder(), seder(), bazach(), bazach()], { last } = TABLE, rest = () => { load.forEach((o, i) => c.thing(o, last.x, UL + 1.7, last.z + [-1, 1, -.25, .25][i])); hidden.bazach = load[3]; };
+      S.forEach((f, i) => f.hold(load[i], .9, 1.35 + (i > 1 ? .7 : 0)).act('reach', .7).go(TABLE.south(i, UL), 7 - i * .5).then(() => { f.hold(null).act(null); if (i === 3) rest(); if (TABLE.away) f.go(TABLE.away(i, UL), 5); }));
+      N.forEach((f, i) => f.go(TABLE.north(i, UL), 4.6 - i * .4));
     } },
     tick() { if (state !== 'before') return; old.forEach(o => { o.position.z = TABLE.z + 1.15 * swap.k; o.position.y = UL + 1.5 + .06 * Math.sin(swap.k * Math.PI); }); fresh.forEach((o, i) => { o.visible = i === 1 || swap.k >= .99; o.position.z = TABLE.z - 1.15 * (1 - swap.k); }); } };
 }
@@ -89,6 +102,6 @@ const musaf = () => ({
     act('wine', 'wineCorner', 'Go up to the southwest corner and pour it', 'Pour the wine', 'wine', 'wine', { points: 20, hold: 3, effect: 'song', src: [R.tem(6, 9), R.tem(6, 11)], done: 'With the wine of the musaf the Leviim sing a part of Haazinu. It is divided into six, one part for each Shabbos.' }),
   ] });
 
-export default day('shabbos', { props: { seder, bazach }, shows, scenes, cues, stageEffects: ['out'],
+export default day('shabbos', { props: { seder, bazach }, shows, scenes, cues, stageEffects: ['out', 'song', 'come'],
   days: [{ id: 'shabbos', name: 'Shabbos', ready: true, hour: 6 }],
-  missions: [{ id: 'shabbos-lechem', role: 'kohen', name: 'Change the lechem hapanim', what: 'Eight kohanim, twelve loaves, and a table that is never empty', make: lechem }, { id: 'shabbos-musaf', role: 'kohen', name: 'Bring the musaf', what: 'The lambs of Shabbos, from the bowl to the wine', make: musaf }] });
+  missions: [...shabbosRishon({ lechem, musaf }), { id: 'shabbos-lechem', role: 'kohen', name: 'Change the lechem hapanim', what: 'Eight kohanim, twelve loaves, and a table that is never empty', make: lechem }, { id: 'shabbos-musaf', role: 'kohen', name: 'Bring the musaf', what: 'The lambs of Shabbos, from the bowl to the wine', make: musaf }] });

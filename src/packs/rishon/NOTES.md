@@ -86,3 +86,11 @@ A walk through every part with each setting both ways, at computer and phone siz
 - **A Kohen rinses an olah at the stands.** Divrei Hayamim II 4:6 (the ten basins are for what belongs to the olah, the Yam is for the kohanim); Vayikra 1:9, 1:13; Rambam, Ma'aseh Hakorbanos 6:4-6 (three times, in water only, then salted at the ramp). GUESS: how the water was drawn from a basin that high, which is not shown; and that the pieces are taken from the marble tables borrowed from Bayis Sheini.
 - Left out on purpose: the daily avodos by goral, since the game has not found when the goral began.
 - The large keruvim are plain upright forms with wings, with no head, face or limbs. Only their height and their wings are from the pesukim.
+
+## Shabbos (28 December 2026)
+Three activities in `src/packs/shabbos/rishon.js`. The two of the kohen reuse the steps and scenes of Bayis Sheini, with the same step ids.
+- **The lechem hapanim** (`rishon-shabbos-lechem`). The mishmaros that change on Shabbos: Divrei Hayamim II 23:8, Radak on Melachim II 11:5. Kehas prepares the loaves: Divrei Hayamim I 9:32. Bread on the table of Moshe: Menachos 99a, and the setting `rishonLit` changes the line. The table of silver in the Ulam: Rabbi Yosei the son of Rabbi Yehudah there. In the Mishnah (Shekalim 6:4) it is of marble, which is what Bayis Sheini shows. The warm loaves: Yoma 21a.
+- **The musaf** (`rishon-shabbos-musaf`). Bamidbar 28:9-10, Divrei Hayamim II 8:12-13, the order by the Rambam.
+- **The shir** (`rishon-shabbos-shir`), a Levi on the last morning of his week. Divrei Hayamim I 23:30-31, Rosh Hashanah 31a, Sukkah 56b.
+- GUESS: where the mishmaros meet and divide the loaves; the size and exact place of the two tables in the Ulam; how many Leviim come in together. Not found: when the order of the shir of Shabbos began, and the game says so.
+- Left out: the piece the size of a bean (Yoma 39a), which is told about Bayis Sheini after Shimon Hatzaddik.
