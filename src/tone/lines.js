@@ -468,6 +468,9 @@ export const LINES = {
     'Slow down! I guard the gate, not the goalposts.': 'Slow down, please. I guard the gate here.',
     'It’s nothing. My brother-in-law does it twice a day.': 'It’s nothing. I forgive you.',
     'All good. Nothing broke, and that includes me.': 'All good. Nothing broke.',
+    'Ishi Kohen Gadol! Of all the feet here, you found mine. What an honor!': 'Ishi Kohen Gadol! Please forgive me.',
+    'Oy. I just scolded the Kohen Gadol. Please forgive me!': 'I didn’t know that it was you. Please forgive me!',
+    'Oh! You are the Kohen Gadol! Sorry! Can I still tell everybody that you bumped into me?': 'Oh! You are the Kohen Gadol! Sorry!',
     // src/data/conversations.js
     'Now I have to go home and teach another one to come when I call. I have been trying with my son for years.': 'Now I will raise another one like it.',
     'I went to three market days and looked at every donkey. The donkeys began to know me. At last I found him, and I told him everything. Do you know what he said?': 'I went to three market days and looked for him. At last I found him, and I told him everything. Do you know what he said?',

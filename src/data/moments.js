@@ -11,6 +11,9 @@ export const MOMENTS = [
     'pesach-bring': { chametz: 0, group: 0, in: 1, blow: 1.2, place: 2, shecht: 3, row: [3.2, 3.9], sticks: [4, 4.9], give: 5, out: 7, roast: 8 },
     'pesach-kohen': { kiyor: 0, meet: 2, stand: 3, catch: 3.2, hand: 3.4, pour: 3.6, hang: 4, flay: 4.2, open: 4.4, emurim: 5, burn: 5.2, back: 6 },
     'pesach-row': { kiyor: 0, one: 3.2, two: 3.4, three: 3.5, pour: 3.6, tray: 5, burn: 5.2, flood: null } } },
+  { id: 'yoshiyahu', korban: true, missions: {
+    'yoshi-bring': { family: 0, gift: 0, ready: 0, in: 1, song: 1.2, place: 2, count: 2, shecht: 3, bowls: [3.2, 3.9], flay: [4, 4.9], mine: 5, out: 7, roast: 8 },
+    'yoshi-kohen': { kiyor: 0, meet: 2, stand: 3, catch: 3.2, pour: 3.6, bowl: 3.7, second: 3.8, flay: 4, emurim: 5, young: 5.1, burn: 5.2, own: 6 } } },
   { id: 'yk', missions: {
     'yk-yisrael': { room: 0, see1: 1, bow1: 1, see2: [2, 2.1], bow2: [2.1, 2.9], in: [3, 3.9], long: [3, 3.9], see3: [4, 5.9], see4: 7, bow3: [7, 8.8], nashim: 9, read: 10, sefer: 10.2, home: [11, 13] },
     'yk-bull': { wash1: 0, viduy1: 1, lots: 2, wool: 2.1, viduy2: 2.4, dam: 2.6, coals: 3, daven: 3.8, leave: 4 }, 'yk-blood': { take: 5, pour: 5.8 }, 'yk-goat': { viduy3: 7, send: 8, wait: 8.8, nashim: 9, sefer: 9.8, read: 10 }, 'yk-end': { gold1: 11, nashim: 12.8, home: 13 },

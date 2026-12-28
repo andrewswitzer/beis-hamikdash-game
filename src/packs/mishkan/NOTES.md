@@ -182,3 +182,21 @@ Left out on purpose
 - What David said about being sent by the king, the sword of Golyas, and what Shaul did to Nov (only a pointer to chapter 22).
 
 Halacha check, 2026-12-28: read twice, and its changes are in. No source was found for or against terumah standing in the courtyard. The terumah is left where the player stands, because walking back would spend time on a life in danger.
+
+## The new grain in Gilgal (gilgal.js)
+Two days after the first Pesach in Eretz Yisrael. The player shares out the last of the man, reaps and roasts new barley, and waits for the omer before his family eats. The korban pesach itself is played in the packs `pesach` and `seudah`, so it is only mentioned here.
+
+Sources
+- The korban pesach in Gilgal, the grain of the land, and the end of the man: Yehoshua 5:10-12. The omer first: Rosh Hashanah 13a. The same, and man left in the jars since Moshe died on the 7th of Adar: Rashi 5:11, Kiddushin 37b-38a.
+- "The day after the Pesach" is the 16th of Nisan: Rambam, Temidin Umusafin 7:11, from this very pasuk. The Radak (5:11) holds the 15th, with old grain; the last screen says so.
+- The omer is cut at night, and before that nobody reaps: Temidin 7:6, 7:13. The game is by day, so reaping is allowed. Grain was prepared before the omer was brought, so that it was ready at once: Rabbi Yehudah in Mishnah Menachos 10:5. Rabbi Meir says that this was not as the Chachamim wished.
+- Chadash is assur until the omer is brought, and today for the whole 16th: Vayikra 23:14; Ma'achalos Asuros 10:2.
+
+GUESS
+- The field beside the camp, the tent, the fire, and the people who come out with the news. A kohen would not come out in his bigdei kehunah.
+- That this family still had man on the last day, and that the Mishkan already stood in Gilgal on the 16th, six days after they came.
+
+Left out on purpose
+- The day of the week, the milah in Gilgal (Yehoshua 5:2-9), and whether chadash applied before the land was divided (Kiddushin 37b).
+
+Halacha check, 2026-12-28: read, nothing wrong, and its small changes are in. The field is not called the family's own planting, because that omer came from grain of the land (Rosh Hashanah 13a).

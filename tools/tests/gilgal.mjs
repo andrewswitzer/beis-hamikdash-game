@@ -1,0 +1,10 @@
+// gilgal.mjs [phone]: plays "The new grain in Gilgal" to the end, and tries to give the grain too early.
+import { open } from './play.mjs';
+const phone = process.argv.includes('phone'), { b, p } = await open(...(phone ? [390, 800, true] : [1280, 720])); const err = []; p.on('pageerror', e => err.push(e.message));
+const base = p.url().split('#')[0]; await p.goto(new URL('privacy.html', base).href); await p.goto(base + '#play=mishkan/mishkan-gilgal'); await p.waitForFunction(() => globalThis.__game?.w && document.getElementById('load').hidden, null, { timeout: 60000 }); await p.waitForTimeout(1500);
+for (let i = 0; i < 6; i++) { const q = await p.$('#sheet:not([hidden]) button.go'); if (!q) break; await q.click(); await p.waitForTimeout(1200); }
+const { KIN, EARS, JAR, FIRE, GATE } = await p.evaluate(() => import('./src/packs/mishkan/gilgal.js').then(({ KIN, EARS, JAR, FIRE, GATE }) => ({ KIN, EARS, JAR, FIRE, GATE })));
+const shot = n => n && p.screenshot({ path: `/tmp/gil${phone ? 'p' : ''}-${n}.jpg`, type: 'jpeg' });
+const go = async ([x, z], n, off = 1.7) => { await p.evaluate(([x, z]) => { const m = __game.w.me; m.x = x; m.z = z; }, [x - off, z]); await p.waitForFunction(() => __game.games?.action, null, { timeout: 9000 }).catch(() => {}); const q = await p.evaluate(() => { const a = __game.games?.action; a?.fn(); return a?.verb; }); console.log(q); await p.waitForTimeout(600); await shot(n); };
+await go(JAR); for (const k of KIN) await go(k); for (const [i, e] of EARS.entries()) await go(e, i === 2 && 1); await go(FIRE, 0, 2); await p.waitForFunction(() => /Golden/.test(document.body.innerText), null, { timeout: 60000 }); await go(FIRE, 2, 2); await go(KIN[0], 3); await p.evaluate(([x, z]) => { const m = __game.w.me; m.x = x + 3; m.z = z; }, GATE); await p.waitForTimeout(3000); await shot(4); await p.waitForTimeout(6000); for (const k of KIN) await go(k); await p.waitForTimeout(5000); await shot(5);
+const t = await p.evaluate(() => document.getElementById('sheet').innerText); console.log(t.slice(0, 200)); console.log(/first new grain/.test(t) && !err.length ? 'all ok' : 'BAD ' + err.join(' / ')); await b.close(); process.exit();

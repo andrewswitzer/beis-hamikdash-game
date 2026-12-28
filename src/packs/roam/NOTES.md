@@ -21,3 +21,9 @@ After an activity the player stays where he is, at the same hour. People stand w
 - `w.pick.roam({ role })`, `w.pick.list()` and `w.pick.begin(mission, { seed, look, washed, back })`.
 
 Tests: `tools/tests/roam.mjs [phone]`, and `tools/tests/roam-all.mjs` (every activity from a free walk; `WATCH=1` plays each to its end).
+
+## How the player gets to talk
+- After an activity the arrows lead to somebody with something new, without asking. After "Not now" they lead to the next one. "Just walk around" from the first page stays without arrows, as it says there, and so does a walk of whoever turned the arrows off.
+- Close by, a sign on the person says "E, Talk to him". A click or a tap on him works too, from up to 30 amos when he can be walked to directly. From farther the arrows lead there.
+- What is picked from the list begins at once.
+- Test: `tools/tests/talk.mjs [phone]`.

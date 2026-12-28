@@ -7,3 +7,19 @@ Sources: Rambam, Korban Pesach 1:6, 1:8, 1:14, 2:1, 2:14, 4:1-2, 5:1; Pesulei Ha
 - GUESS: "If there is still time today, they bring another lamb. Otherwise they bring Pesach Sheni." The first half follows 4:1-2. The second is from 5:1, about whoever could not bring the first one.
 - The owner's name and the number eleven are made up.
 - Our own: whoever becomes another person in the middle (src/data/moments.js) doesn't wash again when he comes back to the same activity, since the Kohen himself never stopped. After the activity, the free walk asks for washing again, as before. Bias Hamikdash 5:3 asks for washing again after leaving the Mikdash, sleeping, relieving himself or taking his mind off it, and he did none of these.
+
+# The Pesach of King Yoshiyahu (yoshiyahu.js)
+
+In Bayis Rishon, once as a Yisrael (`yoshi-bring`) and once as a Kohen (`yoshi-kohen`). Read: Divrei Hayamim II 35:1-19 with Rashi, Radak and Metzudas David; Melachim II 23:21-23; Rambam, Korban Pesach 1:1, 1:6, 1:8, 1:14, 2:1, 5:1, 8:3, 8:9.
+
+- From the pesukim: the king's gift of lambs, kids and cattle (35:7), standing by families with Leviim beside them (35:4-5), being tahor (35:6), the Leviim did the shechitah and took off the hides (35:6, 35:11, by Metzudas David and Rashi), the kohanim took the blood from the hands of the Leviim (Metzudas David on 35:11), the part for the Mizbeach was taken out before the families got theirs (35:12, Metzudas David), roasting, pots and running (35:13, Rashi: the Leviim), and the Leviim prepared for themselves, the kohanim, the singers and the gatekeepers (35:14-15).
+- From the Rambam and not from the pesukim: one pouring opposite the yesod, who is counted on the lamb, and the chagigah before the Pesach.
+- The king isn't shown and says nothing. That is on purpose.
+- Left out on purpose: what the king said about the Aron (35:3), since there are different explanations, and the kings before him.
+- The Levi who holds a bowl stands still beside the Mizbeach. This is how the Gemara reads the pasuk (Yoma 49a): he was like a bench, and only a kohen carries the blood. So no Levi may take a step with a full bowl.
+- Open: the Rambam (10:12) says that the chagigah of the fourteenth isn't brought when the pesachim are many. Rashi and Metzudas David call the cattle shalmei chagigah and don't say of which day. The Levi with the pot therefore says only "shelamim".
+- GUESS: where the king's animals stood, where the families stood in the court, and how many Leviim there were for each.
+- GUESS: that the Leviim gave the kohanim their Pesach toward evening, in the court. The game doesn't say when its shechitah was.
+- GUESS: the Yisrael roasts his own Pesach, as in the Rambam (1:6). In the pasuk the Leviim roast, cook and run (35:13, Rashi). The song from the roofs is from Pesachim 85b, about a later time. The Gemara there says that the Pesach itself isn't eaten on a roof, so the family eats below.
+- GUESS: the family eats in a yard outside the southern gates, the same yard as in Bayis Sheini. The other people are invented.
+- The names Chananyah and Elazar are made up.

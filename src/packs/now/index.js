@@ -26,7 +26,7 @@ function page(w, el) {
   const out = [], acts = el('div', 'acts'), add = (text, go, c = '') => { const b = el('button', c, text); b.type = 'button'; b.onclick = () => { w.ui.close(); go?.(); }; acts.append(b); return b; }, crowd = w.pick.waiting?.();
   if (crowd) {
     out.push(el('h2', '', 'You are free to walk around'), el('p', '', crowd.all ? 'Nothing has to be done now. The people with a mark over their heads have something for you to do.' : 'Nothing has to be done now, and nobody is waiting for you here. Pick something from the list.'));
-    if (crowd.all) { if (crowd.fresh) out.push(mark(STAR, 'Something you have never done')); if (crowd.old) out.push(mark(DOT, 'Something you did before, or a choice of several things')); out.push(el('p', '', touch() ? 'Walk up to one of them, and press the blue button to talk to him.' : 'Walk up to one of them, and press E to talk to him.')); add(crowd.fresh ? 'Lead me to something new' : 'Lead me to one of them', () => { crowd.lead(); toward(w); }, 'go'); }
+    if (crowd.all) { if (crowd.fresh) out.push(mark(STAR, 'Something you have never done')); if (crowd.old) out.push(mark(DOT, 'Something you did before, or a choice of several things')); out.push(el('p', '', touch() ? 'Walk up to one of them, and tap him to talk.' : 'Walk up to one of them. Press E or click him to talk.')); add(crowd.fresh ? 'Lead me to something new' : 'Lead me to one of them', () => { crowd.lead(); toward(w); }, 'go'); }
     add('Show me the list', () => w.pick.list(), crowd.all ? '' : 'go');
   } else {
     const a = about(w); out.push(el('p', 'note', 'What to do now'), el('h2', '', a.title), ...a.lines.map((t, i) => { if (a.way && !i) return mark(RING, t); return el('p', '', t); }));
@@ -45,7 +45,7 @@ function sign(w) {
   if (!crowd) { if (mine && title.textContent === mine) g.hidden = true; mine = ''; return; }
   const name = T('You are free to walk around'), key = `${name}|${crowd.fresh}|${crowd.old}`; if (!g.hidden && title.textContent === name && under.dataset.now === key) return;
   mine = name; w.ui.banner('You are free to walk around', ''); under.dataset.now = key; const bit = (svg, t) => { const s = document.createElement('span'); s.className = 'now-bit'; s.append(icon(svg), T(t)); return s; };
-  under.replaceChildren(...(crowd.all ? [...(crowd.fresh ? [bit(STAR, 'New for you')] : []), ...(crowd.old ? [bit(DOT, 'Done before, or a choice')] : []), Object.assign(document.createElement('span'), { className: 'now-bit', textContent: T('Go up to somebody with a mark, and talk to him') })] : [T('Press the button to see what you can do here')]));
+  under.replaceChildren(...(crowd.all ? [...(crowd.fresh ? [bit(STAR, 'New for you')] : []), ...(crowd.old ? [bit(DOT, 'Done before, or a choice')] : []), Object.assign(document.createElement('span'), { className: 'now-bit', textContent: T(touch() ? 'Walk up to somebody with a mark, and tap him to talk' : 'Walk up to somebody with a mark. Press E or click him to talk') })] : [T('Press the button to see what you can do here')]));
 }
 const busy = w => !w.mission || !w.pick.waiting?.() && !w.mission.step || document.body.classList.contains('watching');
 const open = w => { if (w.def?.guest) return w.ui.modal ? null : w.explore.list(); if (!w.ui.modal && !busy(w)) w.open('now'); };
