@@ -1,0 +1,2 @@
+const S = 'https://www.sefaria.org/', ref = (name, book) => (c, v) => [`${name} ${c}:${v}`, `${S}${book}.${c}.${v}`];
+export const SH = ref('Shemos', 'Exodus'), B = ref('Bamidbar', 'Numbers'), RSH = ref('Rashi, Shemos', 'Rashi_on_Exodus'), RB = ref('Rashi, Bamidbar', 'Rashi_on_Numbers'), RABAH = ['Bamidbar Rabbah 2:7', S + 'Bamidbar_Rabbah.2.7'], YOMA = d => [`Yoma ${d}`, S + 'Yoma.' + d], BB = ['Bava Basra 60a', S + 'Bava_Batra.60a'];
