@@ -1,6 +1,7 @@
 // What the Plan has no word for: cloth, pillars, planks that narrow, the covers, the aron, the kiyor, the fire and the camp.
 // Nothing here is walked on or bumped into. That comes from layout.js, which shares its numbers through plan.measures.
 import { makeFire } from '../../engine/fire.js';
+import { before } from './before.js';
 let live = null; // what tick() moves
 export const look = { frame: false, veil: true, off: new Set(), cloud: null }; let camp = null; // cloud: [x, z, lift] while a game leads the cloud away // `off` names the parts that a game has taken down: see `parts` below
 export const own = () => live?.g; // the group that this file drew
@@ -115,10 +116,7 @@ export function decorate(THREE, mats, plan) {
       put(new THREE.CylinderGeometry(.08, .2, .8, 12).translate(0, .4, 0).rotateX(-s * .1).translate(0, top, s * 1.02)); put(new THREE.SphereGeometry(.115, 14, 10).translate(0, top + .87, s * .92));
       for (const e of [-1, 1]) { const w = new THREE.Shape(); w.moveTo(-.06, .3); w.quadraticCurveTo(-.05, 1.45, .95, 1.64); w.quadraticCurveTo(.8, 1.3, .68, 1.27); w.quadraticCurveTo(.62, 1.02, .47, 1.02); w.quadraticCurveTo(.42, .76, .27, .78); w.quadraticCurveTo(.22, .5, .1, .52); w.quadraticCurveTo(.06, .36, -.06, .3);
         const geo = new THREE.ExtrudeGeometry(w, { depth: .03, bevelEnabled: false, curveSegments: 10 }).rotateY(Math.PI / 2 * s), at = geo.attributes.position; for (let i = 0; i < at.count; i++) at.setX(i, at.getX(i) + e * (.17 + .3 * Math.abs(at.getZ(i)))); geo.computeVertexNormals(); put(geo.translate(0, top, s * 1.0), two(fine)); } }
-    for (const b of plan.before || []) { const o = new THREE.Group(); o.position.set(b.x, 0, b.z); g.add(o);
-      if (b.kind === 'jar') { const clay = plain('#b58a5c', .9); add(new THREE.LatheGeometry([[0, 0], [.16, 0], [.25, .2], [.25, .36], [.13, .52], [.11, .6], [.15, .64]].map(v => new THREE.Vector2(v[0], v[1])), 18), two(clay), { to: o }); add(new THREE.CylinderGeometry(.16, .16, .04, 16).translate(0, .66, 0), clay, { to: o }); } // the jar of mahn, of earthenware (Shemos 16:33, Rashi)
-      else { const bark = plain('#8a6a45', .85), leaf = plain('#5d7d3a', .8), bloom = plain('#f6efe6', .6); add(new THREE.CylinderGeometry(.035, .045, 2.2, 8).rotateZ(Math.PI / 2).translate(0, .06, 0), bark, { to: o }); // the staff of Aharon, with its blossoms and almonds (Bamidbar 17:23-25)
-        for (let i = 0; i < 5; i++) { const x = -1.05 + i * .13, z = (i % 2 - .5) * .12; add(new THREE.SphereGeometry(.045, 8, 6).scale(1, .7, 1).translate(x, .13, z), i % 2 ? bloom : leaf, { to: o }); } for (const x of [-.98, -.72]) add(new THREE.SphereGeometry(.04, 8, 6).scale(1.5, .8, .9).translate(x, .12, -.1), plain('#b58f5e', .7), { to: o }); } }
+    for (const b of plan.before || []) { const o = new THREE.Group(); o.position.set(b.x, 0, b.z); g.add(o); for (const [geo, look] of before(THREE, b.kind)) add(geo, look.two ? two(plain(look.color, look.rough)) : plain(look.color, look.rough), { to: o }); }
   }
 
   parts.aron = gather(nA); const nM = g.children.length;

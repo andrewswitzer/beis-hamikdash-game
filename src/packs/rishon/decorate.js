@@ -1,5 +1,7 @@
 // The copper vessels that Chiram cast, and the bare gold tables: shapes that a Plan has no word for.
 // Sizes are from Melachim I 7:15-39. The look of the oxen, the wheels and the capitals is a drawing; see NOTES.md.
+import { before } from '../mishkan/before.js';
+
 export function decorate(THREE, mats, plan) {
   const root = new THREE.Group(), R = plan.rishon, bronze = mats.bronze, gold = mats.gold;
   const V = a => a.map(q => new THREE.Vector2(q[0], q[1])), lathe = (pts, n = 32) => new THREE.LatheGeometry(V(pts), n);
@@ -61,6 +63,7 @@ export function decorate(THREE, mats, plan) {
     if (ready) add(merge(parts), fine, A.x, y, A.z);
     if (ready) for (const e of [-1, 1]) { add(new THREE.CylinderGeometry(.06, .06, A.poles + .8, 10).rotateZ(Math.PI / 2), fine, A.x + A.poles / 2 - .4, y + 1.1, A.z + e * 1.3);                         // the poles, drawn out until they press on the paroches
       for (const f of [-1, 1]) { const w = new THREE.Shape(); w.moveTo(0, .3); w.quadraticCurveTo(.05, 1.3, f * .9, 1.6); w.quadraticCurveTo(f * .6, 1.1, f * .3, .9); w.quadraticCurveTo(f * .15, .5, 0, .3); const g = new THREE.ShapeGeometry(w, 8).rotateY(Math.PI / 2); add(g, two, A.x + f * .16, y + top, A.z + e * 1.0); } }
+    if (ready) for (const b of R.dvir.before) for (const [geo, look] of before(THREE, b.kind)) add(geo, new THREE.MeshStandardMaterial({ color: look.color, roughness: look.rough, side: look.two ? THREE.DoubleSide : THREE.FrontSide }), b.x, y, b.z);
     // Shlomo's keruvim: of olive wood overlaid with gold, ten amos high, each wing five amos, from wall to wall and touching in the middle (Melachim I 6:23-28). They stand on their feet and face the Heichal (Divrei Hayamim II 3:13).
     // Kept simple on purpose: an upright form that narrows to its top, with no head, face or limbs. Only the height and the wings are from the pesukim.
     const body = lathe([[.8, 0], [.8, .35], [.62, .5], [.56, 3], [.5, 6.5], [.4, 8.6], [.24, 9.7], [.1, 10], [0, 10]], 24);

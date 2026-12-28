@@ -146,7 +146,9 @@ export function layout(prefs) {
   for (const [z, Z, w] of [[h0, h0 + .15, h0 + .4], [h1 - .15, h1, h1 - .4]]) { p.box('cedar', HW, HE, UL, hc, z, Z, { src: 's3panel' }); for (let i = 0; i <= 5; i++) p.box('gold', HE - i * 8 - .3, HE - i * 8 + .3, UL, hc, Math.min(z, w), Math.max(Z, w)); for (const y of [0, 20, 38.6]) p.box('gold', HW, HE, UL + y, UL + y + .5, Math.min(z, w), Math.max(Z, w)); }
   p.box('cedar', HE - .15, HE, UL, hc, h0, MID - 5); p.box('cedar', HE - .15, HE, UL, hc, MID + 5, h1); p.box('cedar', HE - .15, HE, UL + 20, hc, MID - 5, MID + 5);
   p.wall('z', HW - 2, HW, h0, h1, UL, hc, [{ c: MID, w: 7, h: 6, door: 'closed', mat: 'gold', say: 'These are the two doors of the Kodesh HaKodashim.', src: 's3kodesh' }], { mat: 'cedar', plain: 1, src: 's3kodesh' });
-  // The Kodesh HaKodashim: 20 by 20 (41:4). The vision names nothing inside it, and nothing is drawn there. Its height inside is a guess
+  // The Kodesh HaKodashim: 20 by 20 (41:4). Its height inside is a guess. The vision names nothing inside it. The Aron is drawn in decorate.js, because Tzuras HaBayis 60 and Bamidbar Rabbah 15:10 say that it returns.
+  // It stands in the west, on the stone, as in Bayis Rishon (Rambam, Beis HaBechirah 4:1). For this building that place is a guess
+  p.s3aron = { x: KW + 4.5, y: UL + .16, z: MID, poles: 4.4 }; p.box('stone', KW + 3, KW + 6, UL + .04, UL + .16, MID - 2, MID + 2, { src: 's3aron' }); p.guard({ x0: KW + 3.6, x1: KW + 5.4, z0: MID - 1.45, z1: MID + 1.45, y0: UL, y1: UL + 4 });
   p.box('marble', KW, HW - 2, UL, UL + .04, h0, h1, { walk: 1, src: 's3kodesh' }); p.box('ceiling', KW, HW - 2, hc - .4, hc, h0, h1, { over: 1 });
   for (const [z, Z] of [[h0, h0 + .15], [h1 - .15, h1]]) p.box('cedar', KW, HW - 2, UL, hc, z, Z, { src: 's3panel' }); p.box('cedar', KW, KW + .15, UL, hc, h0, h1, { src: 's3panel' });
   // The table of wood "that is before Hashem" (41:22), and the menorah, each five amos from its wall (Tzuras HaBayis 56-57)
@@ -186,7 +188,7 @@ export function layout(prefs) {
   // ---- Rules by place. The first match wins, so inner places come first ----
   const noYisrael = 'Only kohanim, for their avodah, go in here.';
   p.zones.push(
-    { id: 'kodesh', name: 'Kodesh HaKodashim', x0: KW, x1: HW - .9, z0: h0, z1: h1, src: ['s3kodesh', 's3panel'], needs: 'kodesh', say: 'Nobody goes in here, except the Kohen Gadol on Yom Kippur.', saySrc: 's3kodesh' },
+    { id: 'kodesh', name: 'Kodesh HaKodashim', x0: KW, x1: HW - .9, z0: h0, z1: h1, src: ['s3kodesh', 's3aron', 's3panel'], needs: 'kodesh', say: 'Nobody goes in here, except the Kohen Gadol on Yom Kippur.', saySrc: 's3kodesh' },
     { id: 'heichal', name: 'Heichal', x0: back, x1: UW, z0: b0, z1: b1, src: ['s3heichal', 's3panel', 's3keilim', 's3kodesh', 's3height'], needs: 'heichal', say: noYisrael, saySrc: 's3who' },
     { id: 'ulam', name: 'Ulam', x0: UW, x1: W, z0: 0, z1: S, src: ['s3ulam', 's3height'], needs: 'never', say: noYisrael, saySrc: 's3who' },
     { id: 'between', name: 'Between the Ulam and the Mizbeach', x0: W, x1: ax0 - .5, z0: 0, z1: S, src: ['s3inner', 's3borrowed'], needs: 'never', say: 'A Yisrael does not go between the Ulam and the Mizbeach.', saySrc: 's3who' },

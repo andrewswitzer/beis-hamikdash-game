@@ -199,7 +199,7 @@ export function layout(prefs) {
   if (front) for (const s of [-1, 1]) p.box('marble', -76, -71.2, EK, UL, MID + s * pz - 2.6, MID + s * pz + 2.6, { solid: 1, walk: 1 });
   const pillars = [{ x: px, y: py, z: MID + pz, name: 'Yachin' }, { x: px, y: py, z: MID - pz, name: 'Boaz' }];
   for (const c of pillars) p.guard({ x0: c.x - 1.9, x1: c.x + 1.9, z0: c.z - 1.9, z1: c.z + 1.9, y0: UL, y1: UL + 24, round: { x: c.x, z: c.z, r: 1.95 } });
-  p.rishon = { dvir: { aron, y: UL, n: h0, s: h1 }, yam: { ...yam, y: EK }, mechonos: mech, kiyor: { x: KX, y: EK, z: KZ }, pillars, tables: bare };
+  p.rishon = { dvir: { aron, before: [{ kind: 'jar', x: aron.x + 2.2, z: MID - 2.6 }, { kind: 'staff', x: aron.x + 2.2, z: MID + 2.6 }], y: UL, n: h0, s: h1 }, yam: { ...yam, y: EK }, mechonos: mech, kiyor: { x: KX, y: EK, z: KZ }, pillars, tables: bare };
 
   // ---- Places that missions use. The names are those of Bayis Sheini, so its missions for a kohen can be played here. ----
   // Left out on purpose: the seals and their officers, the repaired breaches of the soreg and the rings, which all belong to Bayis Sheini.

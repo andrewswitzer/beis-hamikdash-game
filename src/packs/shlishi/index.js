@@ -1,6 +1,7 @@
 // Bayis Shlishi, by the vision of Yechezkel. NOTES.md says what each part rests on, and what is a guess.
 import { layout, info } from './layout.js';
 import { missions, effects } from './missions.js';
+import { decorate } from './decorate.js';
 
 // The same shape as SHITOS. The Rambam rules on the Mizbeach of the future (Beis HaBechirah 2:1-5) and on the corner chambers (5:7), but not on any of these three.
 // The defaults follow Rashi, on whom Tzuras HaBayis builds.
@@ -47,7 +48,8 @@ export const sources = {
   s3ulam: { ref: `Yechezkel 40:48-49, 41:12-15; Rashi 40:49, 41:12; ${TH}, 46-50`, status: 'read', say: 'The Ulam is 20 by 11, behind a wall of five amos with an opening of 14. Two pillars stand by its doorposts. The steps up to it are not counted in the pasuk, and Rashi brings the twelve of Middos. The front of the building is 100 wide: fifteen amos at each end stand out from a building of 70, and that front part is ten amos deep. The opening is shown 40 high, as in Middos.' },
   s3heichal: { ref: 'Yechezkel 41:1-2', status: 'read', say: 'The Heichal is 40 by 20, behind a wall of six amos with a doorway of 10. Its height inside, 40, and the height of its doorway, 20, are borrowed from Middos.' },
   s3panel: { ref: 'Yechezkel 41:16-20', status: 'read', say: 'The walls are covered with wood all around, carved with keruvim and palm trees. The carvings are not drawn.' },
-  s3kodesh: { ref: 'Yechezkel 41:3-4, 41:23-24; Rashi 41:3', status: 'read', say: 'The Kodesh HaKodashim is 20 by 20, behind a wall of two amos. Its doorway is six amos high and seven wide, as Rashi, Metzudas David and Tzuras HaBayis read "the doorway was six amos, and the width of the doorway seven". It has two doors. Nobody enters it except the Kohen Gadol on Yom Kippur (Vayikra 16:2). The vision names nothing that stands inside, and nothing is drawn there: Tzuras HaBayis 60 writes that the Aron will return. The height inside is a guess.' },
+  s3kodesh: { ref: 'Yechezkel 41:3-4, 41:23-24; Rashi 41:3', status: 'read', say: 'The Kodesh HaKodashim is 20 by 20, behind a wall of two amos. Its doorway is six amos high and seven wide, as Rashi, Metzudas David and Tzuras HaBayis read "the doorway was six amos, and the width of the doorway seven". It has two doors. Nobody enters it except the Kohen Gadol on Yom Kippur (Vayikra 16:2). The vision names nothing that stands inside. The height inside is a guess.' },
+  s3aron: { ref: `${TH}, 60; Bamidbar Rabbah 15:10; Yoma 21b; Shemos 25:10-22; Rambam, Beis HaBechirah 4:1`, status: 'read', say: 'Yechezkel does not mention the Aron. Tzuras HaBayis writes that it needs no proof that the Aron will return, since the Aron is one of the five things that Bayis Sheini lacked, and that its form is the one in Parshas Terumah, with its poles and the kapores with its keruvim. The Midrash says that the Aron and the keruvim are among five things that were hidden, and that they will be put back in their place. So it is shown here in the west of the room, on the stone, where the Rambam says it stood in Bayis Rishon. That place, the length of the poles, and that nothing else is shown in the room are guesses. The pasuk "they shall say no more: the Aron of the covenant of Hashem" (Yirmiyahu 3:16) is explained by Rashi, the Radak and Metzudas David in ways that do not say that there will be no Aron.' },
   s3keilim: { ref: `Yechezkel 41:22; Rashi 43:13; ${TH}, 55-57`, status: 'read', say: '"This is the table that is before Hashem": a table of wood, three amos high and two long. The menorah is not named in the vision, and Tzuras HaBayis writes that it will surely be there. He places the table and the menorah five amos from their walls. Rashi finds the golden Mizbeach in 43:13. The shapes of all three are those of Bayis Sheini.' },
   s3height: { ref: `Yechezkel 41:8; Rashi there; ${TH}, 51`, status: 'read', say: '"I saw the height of the Bayis all around", with no number. Rashi points to the 100 amos of Middos 4:6. Tzuras HaBayis writes that there is no way to determine it, since Bayis Rishon was 120.' },
   s3holy: { ref: 'Yechezkel 42:1-14', status: 'read', say: 'North and south of the building are the holy chambers, 100 by 50, in three stories of which the upper are shorter. There the kohanim eat kodshei kodashim, and there they leave the clothes of their avodah before they go out to the people. The height of a story, and how much shorter the upper ones are, is a guess.' },
@@ -56,7 +58,7 @@ export const sources = {
 
 export default {
   id: 'shlishi', sources, missions, effects,
-  buildings: [{ id: 'shlishi', name: 'Bayis Shlishi', ready: true, info, layout, settings, defaults,
+  buildings: [{ id: 'shlishi', name: 'Bayis Shlishi', ready: true, info, layout, settings, defaults, decorate,
     // Nothing is drawn around it: "on a very high mountain", with the city to the south (Yechezkel 40:2; Rashi 40:5)
     land: THREE => new THREE.Group() }],
 };

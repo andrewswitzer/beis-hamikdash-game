@@ -114,6 +114,7 @@ export function layout(prefs = {}) {
   p.people.push([ax + 5, n0 - 3, 'kohen', 200], [m.kiyor.x + 4, m.kiyor.z + 2, 'kohen', 160],
     [-10, 14, 'man', 180], [-8, 36, 'man', 170], [9, 14, 'levi', 0], [9, 37, 'levi', 0], [-50, -9, 'levi', 270], [-50, 59, 'levi', 90], [-109, 25, 'levi', 180],
     [30, 20, 'man', 200], [34, 23, 'man', 20], [52, 44, 'man', 180], [24, 60, 'man', 250], [60, 8, 'man', 140], [-30, -30, 'levi', 90], [-70, 80, 'levi', 300]);
+  p.unsaid = ['bump-4', ...(m.place === 'midbar' ? ['bump-5'] : [])]; // it did not stand on Har Habayis ("a whole mountain here"), and nobody carries olives in the midbar
   p.walkers.push([[70, 30], [16, 27]], [[40, -40], [40, 70]], [[-120, -20], [-120, 70]], [[-90, -24], [10, -24]], [[-80, 74], [20, 74]]);
   p.aims.rampLow = { x: ax - .5, y: atop * 4.6 / (m.rampFoot - n1), z: m.rampFoot - 4.6 };
   p.routes = { 'mishkan-ramp': [[ax - 7, m.rampFoot - 1.3]] }; // around to the foot of the ramp, which stands an amah from the hangings

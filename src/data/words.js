@@ -239,7 +239,7 @@ export const WORDS = {
   'until midnight': 'until חצות', 'Until midnight': 'Until חצות', 'by midnight': 'by חצות', 'before midnight': 'before חצות', 'Levi’s son': 'Levi’s son', 'Shimon and Levi': 'Shimon and Levi',
   'his brother Levi': 'his brother Levi', 'with a spoon': 'with a spoon', 'a wall and a spoon': 'a wall and a spoon', 'that spoon': 'that spoon', 'finishes the song': 'finishes the song', 'The song is still open': 'The song is still open',
   'Shas': 'ש״ס', 'Tosafos': 'תוספות', 'Dovid HaMelech': 'דוד המלך', 'Kiryas Yearim': 'קרית יערים', 'the hills of Efraim': 'הר אפרים', 'Yarden': 'ירדן',
-  'Pesach Sheni': 'פסח שני', 'borei pri ha’eitz': 'בורא פרי העץ',
+  'Pesach Sheni': 'פסח שני', 'borei pri ha’eitz': 'בורא פרי העץ', 'Parshas Terumah': 'פרשת תרומה',
 };
 // The names in citations.
 export const BOOKS = {
@@ -286,7 +286,7 @@ export const BOOKS = {
   'Tumas Tzaraas': 'טומאת צרעת', 'Rambam, Tumas Ochlin': 'רמב״ם, טומאת אוכלים', 'Tumas Ochlin': 'טומאת אוכלים', 'Rambam, Kilayim': 'רמב״ם, כלאיים', 'Kilayim': 'כלאיים', 'Yerushalmi Peah': 'ירושלמי פאה',
   'Tanna Debei Eliyahu Rabbah': 'תנא דבי אליהו רבה', 'Rambam, Nizkei Mamon': 'רמב״ם, נזקי ממון', 'Nizkei Mamon': 'נזקי ממון', 'Rambam, Tumas Mes': 'רמב״ם, טומאת מת', 'Tumas Mes': 'טומאת מת', 'Rambam, Terumos': 'רמב״ם, תרומות',
   'Terumos': 'תרומות', 'Haamek Davar': 'העמק דבר', 'Haamek Davar, Vayikra': 'העמק דבר, ויקרא', 'Tosefta Berachos': 'תוספתא ברכות', 'Rambam, Yom Tov': 'רמב״ם, יום טוב', 'Yom Tov': 'יום טוב',
-  'Yevamos': 'יבמות', 'with Tosafos': 'עם תוספות', 'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;',
+  'Yevamos': 'יבמות', 'with Tosafos': 'עם תוספות', 'Bamidbar Rabbah': 'במדבר רבה', 'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;',
 };
 
 // ---- how a line is looked up

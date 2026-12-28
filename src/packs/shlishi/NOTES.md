@@ -61,7 +61,17 @@ The building also reads four settings of Bayis Sheini: `amah`, `size` (the amos 
 - The keruvim and palm trees carved on the walls (41:18-20) are left out. Should they stay out?
 
 ## The Kodesh HaKodashim
-The room can be walked into: its zone is `kodesh` with `needs: 'kodesh'`, so that going in without leave has its result, as everywhere else in the game. Inside it is bare, with the wood panelling of 41:16-17. Nothing is drawn in it on purpose: the vision names nothing there, and Tzuras HaBayis 60 writes that the Aron will return. Its height inside (40) is a guess. RAV: whether it should be shown at all.
+The room can be walked into: its zone is `kodesh` with `needs: 'kodesh'`, so that going in without leave has its result, as everywhere else in the game. It has the wood panelling of 41:16-17. Its height inside (40) is a guess.
+
+The Aron stands in it (`decorate.js`), although the vision names nothing inside the room:
+- Tzuras HaBayis 60: the navi does not mention the Aron, and it needs no proof that it will return, because the last Bayis will be greater in the five things that Bayis Sheini lacked (Yoma 21b), and the Aron is one of them. Its form, with poles that are not taken out and the kapores with its keruvim, is the one in Parshas Terumah (Shemos 25:10-22).
+- Bamidbar Rabbah 15:10: five things were hidden, the Aron, the menorah, the fire, ruach hakodesh and the keruvim, and they will be put back in their place.
+- Where it was until then: hidden in its place in the days of Yoshiyahu (Rambam, Beis HaBechirah 4:1; Yoma 52b, 53b-54a), or taken to Bavel (Rabbi Eliezer and Rabbi Shimon bar Yochai, Yoma 53b).
+- Yirmiyahu 3:16, "they shall say no more: the Aron of the covenant of Hashem... and it shall not be made again". Rashi: the whole assembly will be holy, and He will dwell in it as if it were the Aron. Radak: it will no longer be taken out to war. Metzudas David: the people will be too many to come before it, and the Shechinah will rest on all of Yerushalayim. The Abarbanel writes that others argue from this pasuk that the Aron will not return, and explains it of the people's holiness instead. None of these says that there will be no Aron.
+
+GUESS: that it stands in the west on the stone, as the Rambam says of Bayis Rishon (4:1); the height of the stone; the length of the poles; which way it lies (its length from north to south, as in Bayis Rishon here). The two keruvim of the kapores are forms with wings and no faces, as everywhere in the game.
+Not shown, because no source for this building was found: the two large keruvim that Shlomo made (Melachim I 6:23-28), and the jar of mahn, the staff of Aharon and the oil of anointing, which were hidden with the Aron (Yoma 52b; Rambam 4:1). The keruvim and palms carved on the walls (41:18-20) are left out in the whole building.
+RAV: whether the room and the Aron should be shown at all.
 
 ## What can be done here
 Besides the Kohen's korban and the avodos of Bayis Sheini, which run here unchanged, `missions.js` has five missions of its own. Each step shows its source.
