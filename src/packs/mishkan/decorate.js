@@ -147,6 +147,7 @@ export function decorate(THREE, mats, plan) {
   if (stone && bars) { g.remove(bars); bars = null; }
   if (m.place !== 'midbar' && g.userData.cloud) { g.remove(g.userData.cloud); g.userData.cloud = null; } // the cloud that led them was of the midbar
   if (m.aron === false && parts.aron) { g.remove(parts.aron); parts.aron = null; }
+  g.userData.hung = [...screens.map(s => ({ x: s.x, z: s.z, w: s.w, h: s.h, y: 0, get k() { return s.half[0].visible ? s.k : 1; } })), { x: veil, z: (v0 + v1) / 2, w: v1 - v0, h: wall, y: 0, get k() { return part.visible ? live.part.k : 1; } }]; // so that the view doesn't stand behind a closed curtain
   live = { g, screens, t: 0, covers, bars, bare: m.bare, blaze, part: { q: part, k: 0, x: veil, z0: v0, z1: v1 }, hung: [...hung, part], parts, hid: null };
   return g;
 }

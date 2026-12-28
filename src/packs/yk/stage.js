@@ -2,7 +2,7 @@
 import { T, V, std, metal, lathe, mesh, ease } from '../days/kit.js';
 import { beast } from './beasts.js';
 import { reachTo } from '../../engine/actors.js';
-import { MID, BULL, KALPI, STANDS, SHEET, READ } from './place.js';
+import { MID, BULL, STANDS, SHEET, READ, north, kalpiOf } from './place.js';
 import { Way, W, X, D, WAY, POSTS, boothAt, land } from './way.js';
 import { mood } from './goat.js';
 export const LEAVE = 4;
@@ -17,17 +17,17 @@ export const sefer = () => { const g = new T.Group(), page = std('#ead9b4', { si
 export const rope = () => { const g = mesh(new T.TorusGeometry(.2, .05, 8, 18).rotateX(PI / 2), std('#c9ab72', { roughness: 1 })); return g; };
 
 export function yard(w, c, o = {}) {
-  const { EK, EY, EN, UL } = w.plan.levels, s = w.scale, beasts = [], put = (kind, i, x, z, turn) => { const b = beast(kind, s, i); b.put(x, c.floor(x, z), z, turn); c.group.add(b.g); beasts.push(b); return b; }, r = i => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); };
+  const { EK, EY, EN, UL } = w.plan.levels, KALPI = kalpiOf(w.plan), N = z => north(w.plan, z), s = w.scale, beasts = [], put = (kind, i, x, z, turn) => { const b = beast(kind, s, i); b.put(x, c.floor(x, z), z, turn); c.group.add(b.g); beasts.push(b); return b; }, r = i => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); };
   for (const k in S) delete S[k];
   const gild = v => w.acts.props?.get('pan')?.traverse(q => { const m = q.material; if (m?.metalness > .5) m.color.set(v ? '#ffc04a' : '#e4e6ea'); }); // today's pan is a golden one
   const people = [], kohanim = [], add = (list, kind, i, x, z, face) => { const f = c.add(kind, i, x, z, face); list.push(f); return f; }; S.people = people; S.kohanim = kohanim;
   for (let i = 0; i < 13; i++) if (!o.watch || Math.abs((i % 7) * 7.6 + 24 + (i > 6 ? 3 : 0) - 53) > 6) add(people, 'man', 70 + i, -6.5 + (i > 6 ? 5.4 : 0) + r(i), 24 + (i % 7) * 7.6 + (i > 6 ? 3 : 0) + r(i + 3) * 2, PI + (r(i) - .5) * .6);
-  for (const [i, x, z, f] of [[0, -58, 33, 0], [1, -57.6, 37, .2], [2, -47, 38, PI], [3, -40, 41, PI], [4, -26, 36, -1.4], [5, -20, 37, -1.6], [6, -16, 40, -1.8], [7, -63, 104, 1.2], [8, -24, 101, 1.8], [9, -17, 97, 2]]) add(kohanim, 'kohen', 40 + i, x, z, f);
+  for (const [i, x, z, f] of [[0, -58, 33, 0], [1, -57.6, 37, .2], [2, -47, N(38), PI], [3, -40, N(41), PI], [4, -26, N(36), -1.4], [5, -20, N(37), -1.6], [6, -16, N(40), -1.8], [7, -63, 104, 1.2], [8, -24, 101, 1.8], [9, -17, 97, 2]]) add(kohanim, 'kohen', 40 + i, x, z, f);
   // ---- the bull, with its head turned to the west, and the two goats
   const bull = o.bull === false ? null : put('bull', 0, BULL.x, BULL.z, -PI / 2); if (bull) { const t = bull.tick; bull.tick = (...a) => { t(...a); bull.bones[1].rotation.y -= .35; bull.bones[2].rotation.y -= .75 * (1 - bull.low); }; } S.bull = bull;
   const side = o.side ?? 1; // 1: the lot for Hashem is in his right hand. He faces east, so his right is the south
   const goats = o.goats === false ? [] : [1, -1].map((k, i) => { const g = put('goat', i, KALPI.x + 3.1, KALPI.z + k * 1.7, PI); g.side = k; return g; }); S.goat = goats.find(g => g.side === side); S.azazel = goats.find(g => g.side !== side); S.side = side;
-  const extra = o.lamb ? put(o.lamb.kind || 'lamb', 0, o.lamb.x, o.lamb.z, -PI / 2) : null; // the animal of a korban of its own, in the north
+  const extra = o.lamb ? put(o.lamb.kind || 'lamb', 0, o.lamb.x, N(o.lamb.z), -PI / 2) : null; // the animal of a korban of its own, in the north
   const table = c.thing(new T.Group(), KALPI.x, EK, KALPI.z); table.visible = o.table !== false; const k0 = kalpi(); k0.position.y = 1.2; table.add(k0); { const leg = std('#7b5230'); table.add(mesh(new T.BoxGeometry(.9, .1, .9), leg, 0, 1.15, 0)); for (const a of [-.35, .35]) for (const b of [-.35, .35]) table.add(mesh(new T.BoxGeometry(.1, 1.1, .1), leg, a, .55, b)); } const wall = { x0: KALPI.x - .5, x1: KALPI.x + .5, z0: KALPI.z - .5, z1: KALPI.z + .5, y0: EK, y1: o.table === false ? EK - 1 : EK + 2 }, bar = { x0: BULL.x - .8, x1: BULL.x + .8, z0: BULL.z - 2.2, z1: BULL.z + 1, y0: bull ? EK : -99, y1: bull ? EK + 3 : -99 }; w.phys.solid.push(wall, bar);
   // ---- the linen sheet
   const SH = o.sheet || SHEET(w.plan), way1 = o.sheet ? 1 : w.plan.parvah.o; const sheet = c.thing(new T.Group(), SH.x, SH.y, SH.z), cloth = mesh(new T.PlaneGeometry(6, 3.7, 24, 6), std('#fbf7ec', { side: T.DoubleSide, roughness: 1 }), 0, 0, 0); cloth.geometry.translate(0, 1.85, 0); sheet.add(cloth); S.sheet = { up: 0, k: 0 }; const hold = [-1, 1].map((d, i) => c.add('kohen', 54 + i, SH.x + d * 3.35, SH.z, way1 * PI / 2, SH.y)); hold.forEach((f, i) => { f.each = () => { const y = SH.y + .3 + 3.3 * S.sheet.k; for (const [h, u] of [['L', 0], ['R', .3]]) f.reach(h, V(f.g.position.x + (i ? -.35 : .35), Math.min(y + u, SH.y + 3.5), SH.z - .15 * way1), .9); }; });
@@ -38,7 +38,7 @@ export function yard(w, c, o = {}) {
   S.dress = kind => { if (S.worn === kind || o.watch) return; S.worn = kind; w.wear(kind); if (kind === 'gadol' && !w.body.userData.wear) w.wear('kohen'); }; const hush = f => { if (c.jump) return f(); document.body.classList.add('hush'); setTimeout(() => { f(); setTimeout(() => document.body.classList.remove('hush'), 500); }, 700); };
   const gone = b => { if (b) b.g.visible = false; }, run = {
     fall() { if (!c.jump) S.fall(); }, linen() { S.dress('levi'); }, gold() { S.dress('gadol'); }, own() { S.dress('man'); },
-    wool() { if (!S.azazel.wool) S.azazel.tie(); if (S.goat && !S.goat.wool) S.goat.tie(true); }, lots() { table.visible = false; wall.y0 = wall.y1 = -99; const A = S.azazel, G = S.goat; A.speed = G.speed = 7; if (c.jump) { A.put(-19.5, EK, 56.5, 0); G.put(-30, EK, 44.2, -PI / 2); } else { A.path = [[-15.8, 53.4, EK], [-17, 56.6, EK], [-19.4, 56.5, EK, 0]]; G.path = [[-15.8, 46, EK], [-24, 44, EK], [-30, 42.4, EK], [-30, 44.2, EK, -PI / 2]]; } },
+    wool() { if (!S.azazel.wool) S.azazel.tie(); if (S.goat && !S.goat.wool) S.goat.tie(true); }, lots() { table.visible = false; wall.y0 = wall.y1 = -99; const A = S.azazel, G = S.goat; A.speed = G.speed = 7; if (c.jump) { A.put(-19.5, EK, 56.5, 0); G.put(-30, EK, N(44.2), -PI / 2); } else { A.path = [[-15.8, 53.4, EK], [-17, 56.6, EK], [-19.4, 56.5, EK, 0]]; G.path = [[-15.8, N(46), EK], [-24, N(44), EK], [-30, N(42.4), EK], [-30, N(44.2), EK, -PI / 2]]; } },
     noBull() { gone(bull); bar.y0 = bar.y1 = -99; }, noGoat() { gone(S.goat); }, bowl(i) { bowls[+i].visible = true; }, noBowl(i) { bowls[+i].visible = false; }, put(i) { bowls[+i].visible = true; w.carry = ''; }, takeUp(i) { bowls[+i].visible = false; if (!(w.mission?.step?.id === 'mix' && i === '0')) bowls[1 - i].visible = true; w.carry = 'bowl'; }, both() { bowls.forEach(b => { b.visible = true; }); w.carry = ''; },
     tookBull() { run.noBull(); w.carry = 'bowl'; }, tookGoat() { run.noGoat(); w.carry = 'bowl'; }, tookLamb() { gone(extra); w.carry = 'bowl'; }, tookMusaf() { gone(extra); },
     // His pan waits on the floor while he fills the kaf.
@@ -49,7 +49,7 @@ export function yard(w, c, o = {}) {
     // ---- the player leads the goat
     follow() { S.led = true; w.door(215, MID)?.open(1); if (S.kg) S.kg.lean = false; }, edge() { S.edge = true; }, sent() { S.led = S.edge = S.held = false; hush(() => gone(S.azazel)); }, night() { hush(() => { w.hour = o.road ? BACK : 13; S.eve = o.road; S.sat = 0; run.home?.(); }); },
     // ---- the Kohen Gadol, for the one who watches him
-    kgLots() { const f = S.kg; if (!f) return; f.lean = false; f.put(-30, 50, 0, EK); f.go([[KALPI.x - 2, KALPI.z, EK, 0]], 9).then(() => { f.box = true; }); }, kgIn() { const f = S.kg; f.box = f.up = false; f.act('reach', .8).go([[-26, 54, EK], [-52, 47, EK], [-60, 58, null], [-74, MID, null], [-90, MID, UL], [-110, MID, UL, PI]], c.jump ? 9 : 14); }, kgOut() { const f = S.kg; f.act(null).put(-92, MID, 0, UL); if (!c.jump) f.go([[-77.4, MID, UL, 0]], 5); else f.put(-77.4, MID, 0, UL); },
+    kgLots() { const f = S.kg; if (!f) return; f.lean = false; f.put(-30, N(50), 0, EK); f.go([[KALPI.x - 2, KALPI.z, EK, 0]], 9).then(() => { f.box = true; }); }, kgIn() { const f = S.kg; f.box = f.up = false; f.act('reach', .8).go([[-26, N(54), EK], [-52, N(47), EK], [-60, 58, null], [-74, MID, null], [-90, MID, UL], [-110, MID, UL, PI]], c.jump ? 9 : 14); }, kgOut() { const f = S.kg; f.act(null).put(-92, MID, 0, UL); if (!c.jump) f.go([[-77.4, MID, UL, 0]], 5); else f.put(-77.4, MID, 0, UL); },
     kgGoat() { const f = S.kg; f.lean = true; f.put(-17, 56.5, PI, EK); run.lots(); run.wool(); }, kgRead() { const f = S.kg; f.lean = false; f.put(READ.x, READ.z, 0, EN); f.hold(sefer(), 1, 2.35).act('reach', .8); gone(S.azazel); }, kgHome() { const f = S.kg; f.hold(null).act(null); S.star = f; party(w, c); f.go([[86, MID, EN], [120, MID, EN]], 1.6); } };
   if (o.watch) { const f = S.kg = c.add('levi', 99, BULL.x + 2.1, BULL.z + 1.7, PI, EK); f.lean = true; f.each = () => { const b = f.lean && (f.g.position.x < -40 ? bull : S.azazel); if (b?.g?.visible) { const p = b.crown(); if (p.distanceTo(f.at(0, 2.4, 0)) < 3.4) for (const [h, d] of [['L', .13], ['R', -.13]]) f.reach(h, p.clone().add(V(0, 0, d)), 1); } if (f.box) for (const [h, d] of [['L', -.5], ['R', .5]]) f.reach(h, f.up && (h === 'R') === (side > 0) ? f.at(.4, 4.2, d) : f.at(.95, 2.3, d * .5), 1); }; }
   if (o.road) way(w, c, run, r);

@@ -1,6 +1,6 @@
 // The rooms of the week before Yom Kippur, the yard of the feast, and how the player gets from one to the other.
 import { T, V, std, metal, lathe, mesh, seeded } from '../days/kit.js';
-import { MID, places } from './place.js';
+import { MID, places, north } from './place.js';
 import { yard, kiton, S } from './stage.js';
 import { beast } from './beasts.js';
 const PI = Math.PI, SEAT = .92;
@@ -24,9 +24,9 @@ export function rooms(p) {
   p.glow = [{ zone: 'yk-room', x: -118, y: F + 6.5, z: -23, color: '#ffcf94', power: 150, dark: .9 }, { zone: 'yk-up', x: -52, y: U + 6, z: 142, color: '#ffcf94', power: 150, dark: .9 }, ...p.glow];
   const cx = -118; Object.assign(p.spots, { 'yk-roomIn': { x: cx - 2, z: -20, yaw: -PI / 2, y: F }, 'yk-sub': { x: cx - 3, z: -24, r: 1.8, y: F }, 'yk-subAt': { x: cx - 3, z: -27.4, y: F }, 'yk-elder': { x: cx + 3.6, z: -21, r: 1.9, y: F }, 'yk-elderAt': { x: cx + 6.9, z: -21, y: F }, 'yk-table': { x: cx + 6.4, z: -26.8, r: 1.8, y: F }, 'yk-tableAt': { x: cx + 9, z: -26.6, y: F }, 'yk-floor': { x: cx, z: -23, r: 2.4, y: F },
     'yk-upIn': { x: -50, z: 145, yaw: PI / 2, y: U }, 'yk-lesson': { x: -57.6, z: 142, r: 2, y: U }, 'yk-oath': { x: -51, z: 142, r: 2, y: U }, 'yk-oathAt': { x: -47.4, z: 142, y: U }, 'yk-dawn': { x: -66, z: 116, r: 2.4, yaw: PI, y: EK }, 'yk-dawnAt': { x: -63, z: 114.4, y: EK },
-    'yk-homeAt': { x: 60, z: MID, yaw: PI / 2, y: EN }, 'yk-son': { x: 52, z: MID, r: 2, y: EN }, 'yk-sonAt': { x: 48.6, z: MID, y: EN }, 'yk-parade': { x: PARADE - 7, z: MID, r: 2.4, yaw: -PI / 2, y: EN }, 'yk-herder': { x: PARADE - 7, z: MID + 3, r: 1.9, y: EN }, 'yk-herderAt': { x: PARADE - 3.8, z: MID + 3, y: EN }, 'yk-lamb': { x: -48, z: 47.6, r: 1.6, y: EK }, 
+    'yk-homeAt': { x: 60, z: MID, yaw: PI / 2, y: EN }, 'yk-son': { x: 52, z: MID, r: 2, y: EN }, 'yk-sonAt': { x: 48.6, z: MID, y: EN }, 'yk-parade': { x: PARADE - 7, z: MID, r: 2.4, yaw: -PI / 2, y: EN }, 'yk-herder': { x: PARADE - 7, z: MID + 3, r: 1.9, y: EN }, 'yk-herderAt': { x: PARADE - 3.8, z: MID + 3, y: EN }, 'yk-lamb': { x: -48, z: north(p, 47.6), r: 1.6, y: EK }, 
     'yk-feast': { x: -60, z: 438, yaw: PI / 3 }, 'yk-friend1': { x: -64.4, z: 435, r: 1.9 }, 'yk-friend1At': { x: -67.6, z: 435 }, 'yk-wine': { x: -79, z: 432, r: 1.9 }, 'yk-tired': { x: -78, z: 425.6, r: 1.9 }, 'yk-tiredAt': { x: -81.2, z: 425.6 }, 'yk-guest': { x: -70, z: 429.6, r: 2 }, 'yk-guestAt': { x: -70, z: 426.2 }, 'yk-dance': { x: -70, z: 437, r: 2.6 } });
-  Object.assign(p.aims, { 'yk-subAt': { x: cx - 3, y: F, z: -27.4 }, 'yk-elderAt': { x: cx + 6.9, y: F, z: -21 }, 'yk-tableAt': { x: cx + 9, y: F + 1.8, z: -28.6 }, 'yk-floor': { x: cx + 2, y: F, z: -23 }, 'yk-oathAt': { x: -47.4, y: U, z: 142 }, 'yk-lesson': { x: -61.6, y: U + 1.9, z: 142 }, 'yk-lookout': { x: -81, y: 45.6, z: 137.4 }, 'yk-sonAt': { x: 48.6, y: EN, z: MID }, 'yk-parade': { x: PARADE, y: EN + 1.5, z: MID }, 'yk-herderAt': { x: PARADE - 3.8, y: EN, z: MID + 3 }, 'yk-lamb': { x: -48, y: EK + 1.2, z: 45 },
+  Object.assign(p.aims, { 'yk-subAt': { x: cx - 3, y: F, z: -27.4 }, 'yk-elderAt': { x: cx + 6.9, y: F, z: -21 }, 'yk-tableAt': { x: cx + 9, y: F + 1.8, z: -28.6 }, 'yk-floor': { x: cx + 2, y: F, z: -23 }, 'yk-oathAt': { x: -47.4, y: U, z: 142 }, 'yk-lesson': { x: -61.6, y: U + 1.9, z: 142 }, 'yk-lookout': { x: -81, y: 45.6, z: 137.4 }, 'yk-sonAt': { x: 48.6, y: EN, z: MID }, 'yk-parade': { x: PARADE, y: EN + 1.5, z: MID }, 'yk-herderAt': { x: PARADE - 3.8, y: EN, z: MID + 3 }, 'yk-lamb': { x: -48, y: EK + 1.2, z: north(p, 45) },
     'yk-friend1At': { x: -67.6, y: 0, z: 435 }, 'yk-wine': { x: -81, y: 1.7, z: 432 }, 'yk-tiredAt': { x: -81.2, y: 0, z: 425.6 }, 'yk-guestAt': { x: -70, y: 0, z: 426.2 }, 'yk-dance': { x: -70, y: 2, z: 430 } });
 }
 // The yard of his house, for the feast. Where he lived is not known, and this is a yard to the south of Har Habayis.
