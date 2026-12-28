@@ -1,6 +1,6 @@
 # Korbanos with a story
 
-Twelve missions for the Kohen in Bayis Sheini. Each one is the avodah of a korban with the story of how it came to be brought. The avodah itself is that of the packs `role`, `korbanos` and `yk`; this pack adds the stories, the thoughts that belong to each korban, and what is done nowhere else.
+Thirteen missions for the Kohen in Bayis Sheini. Each one is the avodah of a korban with the story of how it came to be brought. The avodah itself is that of the packs `role`, `korbanos` and `yk`; this pack adds the stories, the thoughts that belong to each korban, and what is done nowhere else.
 
 | Mission | Source of the story | Korban |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Twelve missions for the Kohen in Bayis Sheini. Each one is the avodah of a korba
 | `metzora` | Vayikra Rabbah 16:2; Rambam, Mechusrei Kapparah 4:2 | The lamb of the asham, blood and oil |
 | `hidden-omer` | Menachos 64b; Rambam, Temidin Umusafin 7:11-12 | The omer |
 | `captain-olah` | Rambam, Ma'aseh Hakorbanos 3:2-5; Shekalim 7:6; Yonah 1:16; Melachim I 8:41 | A ram, olah, from a goy |
+| `bar-kamtza` | Gittin 55b-56a, with Rashi | A calf from the emperor. It has a mum and is not brought |
 
 ## Rules
 - Every line on the screen says whether it is "Words of the source", with the place, or "Our words". The Hebrew of the source is quoted, sometimes shortened, and never reworded.
@@ -26,9 +27,11 @@ Twelve missions for the Kohen in Bayis Sheini. Each one is the avodah of a korba
 - Choni: that he compared himself to a son who begs his father for hot and cold water and nuts, and the part about nidui is kept to one sentence.
 - The omer: what the besiegers sent up in place of a lamb.
 - Hillel: that he said "a female, for shelamim" is kept, with Rashi's reason, the sake of peace.
+- `bar-kamtza`: that the Chachamim thought of killing Bar Kamtza, and Rabbi Zecharyah's second answer. Eichah Rabbah 4:3 tells the story in another way; the game follows the Gemara. The war itself is not told.
 
 ## Guesses
 - `captain-olah`: the captain, his ship and the storm are invented. That he waits at the eastern side of the soreg.
+- `bar-kamtza`: what the servant says about himself, and that he waits in the Ezras Nashim. That the kohen found the mum, that the cut looked fresh, and that the Chachamim came to the Ezras Yisrael to talk about it. The Gemara doesn't say which korban it was; from a goy it is an olah.
 - `par-helem`: that the elders say viduy aloud. The Rambam gives the viduy of a chatas in general. The village and the challah: the Rambam's example is only that beis din permitted throwing. From one house to another across the street is exempt (Shabbos 13:16), so the challah lands in the road.
 - `choni-bull`: the farmer and his words are invented. That the talk with Choni was in the Azarah; the Gemara says only that the people had gone up to Har Habayis.
 - `shepherd-nazir`: that the talk was on the day of his korbanos, how he became tamei, and the scene of the meal. That he shaved in the Lishkas HaNezirim: he may shave anywhere (Nezirus 6:14). Nobody is shown sitting, because nobody sits in the Azarah but the kings of the house of Dovid (Beis Habechirah 7:6).

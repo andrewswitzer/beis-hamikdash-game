@@ -248,6 +248,12 @@ export const WORDS = {
   'You see the platform': 'You see the בימה', 'around the platform': 'around the בימה', 'wooden platform for the reading': 'wooden בימה for the reading', 'A platform, a sefer': 'A בימה, a ספר', 'Aser te’aser': 'עשר תעשר', 'Hakhel es ha’am, ha’anashim vehanashim vehataf': 'הקהל את העם האנשים והנשים והטף',
   'Eileh hadevarim asher diber Moshe el kol Yisrael': 'אלה הדברים אשר דבר משה אל כל ישראל', 'Chag HaSukkos': 'חג הסוכות', 'lashon hakodesh': 'לשון הקודש', 'A ger': 'A גר', 'gerim': 'גרים', 'shemittah': 'שמיטה',
   'klalos': 'קללות', 'the bris that Hashem made': 'the ברית that ה׳ made', 'in Moav': 'in מואב', 'the head of the shul': 'the ראש הכנסת', 'The head of the shul': 'The ראש הכנסת', 'trumpet': 'חצוצרה',
+  'chatzer': 'חצר', 'lishkah': 'לשכה', 'neis': 'נס', "ma'amados": 'מעמדות', 'ma’amados': 'מעמדות', 'Bnei Yisrael': 'בני ישראל',
+  'kiyoros': 'כיורות', "nevi'im": 'נביאים', 'ask the Urim': 'ask the אורים', 'to Melachim': 'to מלכים', 'kanim': 'קנים', 'Reuven, Yehudah, Levi': 'ראובן, יהודה, לוי',
+  'Yosef, Binyamin, Dan': 'יוסף, בנימין, דן', 'Shimon, Yissachar, Zevulun': 'שמעון, יששכר, זבולון', 'Gad, Asher, Naftali': 'גד, אשר, נפתלי', 'Reuven, Yehudah and Levi': 'ראובן, יהודה and לוי', 'Asher, Gad and Naftali': 'אשר, גד and נפתלי', 'Gad and Naftali': 'גד and נפתלי',
+  'Reuven and Levi': 'ראובן and לוי', 'man from Naftali': 'man from נפתלי', 'flour from Naftali': 'flour from נפתלי', 'man from Dan': 'man from דן', 'gate of Dan': 'gate of דן', 'Dan’s gate': 'דן’s gate',
+  'grandfather from Asher': 'grandfather from אשר', 'gate of Asher': 'gate of אשר', 'young man from Yehudah': 'young man from יהודה', 'gate of Yehudah': 'gate of יהודה', 'Yehudah’s gate': 'יהודה’s gate', '“And Yehudah? Is': '“And יהודה? Is',
+  'sefer Yechezkel': 'ספר יחזקאל',
 };
 // The names in citations.
 export const BOOKS = {
@@ -295,7 +301,8 @@ export const BOOKS = {
   'Yerushalmi Peah': 'ירושלמי פאה', 'Tanna Debei Eliyahu Rabbah': 'תנא דבי אליהו רבה', 'Rambam, Nizkei Mamon': 'רמב״ם, נזקי ממון', 'Nizkei Mamon': 'נזקי ממון', 'Rambam, Tumas Mes': 'רמב״ם, טומאת מת', 'Tumas Mes': 'טומאת מת',
   'Rambam, Terumos': 'רמב״ם, תרומות', 'Terumos': 'תרומות', 'Haamek Davar': 'העמק דבר', 'Haamek Davar, Vayikra': 'העמק דבר, ויקרא', 'Tosefta Berachos': 'תוספתא ברכות', 'Rambam, Yom Tov': 'רמב״ם, יום טוב',
   'Yom Tov': 'יום טוב', 'Yevamos': 'יבמות', 'with Tosafos': 'עם תוספות', 'Bamidbar Rabbah': 'במדבר רבה', 'Yonah': 'יונה', 'Pirkei deRabbi Eliezer': 'פרקי דרבי אליעזר',
-  'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל',
+  'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל', 'Rambam, Megillah VeChanukah': 'רמב״ם, מגילה וחנוכה', 'Megillah VeChanukah': 'מגילה וחנוכה', 'Esther': 'אסתר',
+  'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד',
 };
 
 // ---- how a line is looked up
