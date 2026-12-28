@@ -117,7 +117,8 @@ export class Mission {
   script(s) { this.busy = true; this.fx.pose(null); this.fx.script(s).then(left => { if (left || this.step?.id !== s.id || !this.fx.running(this)) return; this.busy = false; this.close(); }); }
   act(s) {
     if (s.face) this.fx.face(s.face); if (s.script) return this.script(s);
-      if ((s.show || s.anim) && s.hold) { this.busy = true; this.fx.perform(s, spilt => { this.busy = false; if (spilt > 1.6) this.finish(this.spill(spilt)); else this.close(); }, () => this.tooLate()); } else this.close(); // one press, and the player sees himself do it
+      if ((s.show || s.anim) && (s.hold || s.perform && !s.choices && !s.talk)) { // with a question or a talk, what is done is seen after the answer
+        this.busy = true; this.fx.perform(s, spilt => { this.busy = false; if (spilt > 1.6) this.finish(this.spill(spilt)); else this.close(); }, () => this.tooLate()); } else this.close(); // one press, and the player sees himself do it
   }
   // `press` is true while the action key is down. Short actions fire once; longer ones fill a ring.
   tick(p, yaw, dt, moved, press) {
