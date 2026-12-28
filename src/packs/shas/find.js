@@ -42,7 +42,7 @@ let last = null; export function shas(games, goralos) { const key = games.map(g 
 function gather(games, goralos) {
   const books = new Map(), rest = [], many = new Map();
   for (const { role, rows } of activities(catalog, games, goralos)) for (const r of rows) {
-    const row = { ...r, role }, first = [...r.in.values()][0]; if (first.walk) continue; const found = new Map();
+    const row = { ...r, role }, first = [...r.in.values()][0]; if (first.walk || first.look) continue; /* no activity, only a place */ const found = new Map();
     for (const o of new Set([...r.in.values()].map(o => o.mission || o.game || (o.goral && 'goral')))) for (const [a, step] of [...r.in.values()].some(v => v.mission === o) ? named(o) : (ALSO[o] || []).map(([a]) => [a, {}])) for (const p of places(a)) {
       const key = [p.book, p.perek, p.mishnah, p.order].join(); if (!found.has(key) || !found.get(key).step.step && step.step) found.set(key, { p, step: { ...step, mission: o } });
     }

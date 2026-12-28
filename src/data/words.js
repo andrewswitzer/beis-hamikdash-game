@@ -239,6 +239,7 @@ export const WORDS = {
   'until midnight': 'until חצות', 'Until midnight': 'Until חצות', 'by midnight': 'by חצות', 'before midnight': 'before חצות', 'Levi’s son': 'Levi’s son', 'Shimon and Levi': 'Shimon and Levi',
   'his brother Levi': 'his brother Levi', 'with a spoon': 'with a spoon', 'a wall and a spoon': 'a wall and a spoon', 'that spoon': 'that spoon', 'finishes the song': 'finishes the song', 'The song is still open': 'The song is still open',
   'Shas': 'ש״ס', 'Tosafos': 'תוספות', 'Dovid HaMelech': 'דוד המלך', 'Kiryas Yearim': 'קרית יערים', 'the hills of Efraim': 'הר אפרים', 'Yarden': 'ירדן',
+  'Pesach Sheni': 'פסח שני',
 };
 // The names in citations.
 export const BOOKS = {
