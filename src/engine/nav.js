@@ -14,7 +14,8 @@ export class Nav {
   }
   cell(x, z) { const i = Math.floor((x - this.x0) / C), j = Math.floor((z - this.z0) / C); return i < 0 || j < 0 || i >= this.nx || j >= this.nz ? -1 : i * this.nz + j; }
   at(k) { return { x: this.x0 + (Math.floor(k / this.nz) + .5) * C, z: this.z0 + (k % this.nz + .5) * C }; }
-  open(x, z) { let k = this.cell(x, z); if (k >= 0 && !this.bad[k] && this.h[k] > -1e8) return k; for (let r = 1; r < 5; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { k = this.cell(x + a * C, z + b * C); if (k >= 0 && !this.bad[k] && this.h[k] > -1e8) return k; } return -1; }
+  // The cell where he stands, or the closest open one. A cell can hold the foot of a wall and the floor on top of it, so whoever stands below, at height y, belongs to the cell beside it.
+  open(x, z, y) { let k = this.cell(x, z); if (y != null && k >= 0 && this.h[k] > y + 1.2) { let best = -1, far = 9; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const q = this.cell(x + a * C, z + b * C); if (q < 0 || this.bad[q] || Math.abs(this.h[q] - y) > 1.2) continue; const c = this.at(q), d = Math.hypot(c.x - x, c.z - z); if (d < far) { far = d; best = q; } } if (best >= 0) return best; } if (k >= 0 && !this.bad[k] && this.h[k] > -1e8) return k; for (let r = 1; r < 5; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { k = this.cell(x + a * C, z + b * C); if (k >= 0 && !this.bad[k] && this.h[k] > -1e8) return k; } return -1; }
   joined(a, b) { const d = Math.abs(this.h[a] - this.h[b]); if (d < 1.2) return true; if (d > 3.2) return false; const p = this.at(a), q = this.at(b); let y = this.h[a]; for (let i = 1; i <= 8; i++) { const f = this.phys.floor(p.x + (q.x - p.x) * i / 8, p.z + (q.z - p.z) * i / 8, 1e5); if (f == null || Math.abs(f - y) > 1.2) return false; y = f; } return true; }
   spread(x, z) { // distance from every cell to the goal
     const key = `${x},${z}`; if (key === this.key) return; this.key = key; const { from, next, nz, bad, h } = this, goal = this.open(x, z); from.fill(1e9); next.fill(-1); if (goal < 0) return; from[goal] = 0;
@@ -30,10 +31,10 @@ export class Nav {
     return true;
   }
   path(p, goal) { // turning points from p up to, but not including, the goal
-    if (this.sees(p, goal, 1)) return []; this.spread(goal.x, goal.z); let k = this.open(p.x, p.z); if (k < 0 || this.next[k] < 0) return []; const all = []; for (let i = 0; i < 2000 && k >= 0; i++) { all.push(this.at(k)); k = this.next[k]; }
+    if (this.sees(p, goal, 1)) return []; this.spread(goal.x, goal.z); let k = this.open(p.x, p.z, p.y); if (k < 0 || this.next[k] < 0) return []; const all = []; for (let i = 0; i < 2000 && k >= 0; i++) { all.push(this.at(k)); k = this.next[k]; }
     const out = []; let a = p, i = 0; while (i < all.length - 1) { let j = Math.min(all.length - 1, i + 60); while (j > i + 1 && !this.sees(a, all[j])) j -= j - i > 12 ? 4 : 1; if (j >= all.length - 1) break; j = Math.max(j, i + 1); a = all[j]; i = j; out.push(a); } return out;
   }
-  joins(p, goal) { this.spread(goal.x, goal.z); const a = this.open(p.x, p.z), b = this.open(goal.x, goal.z); return a < 0 || b < 0 || a === b || this.next[a] >= 0; } // also true where this map doesn't reach
+  joins(p, goal) { this.spread(goal.x, goal.z); const a = this.open(p.x, p.z, p.y), b = this.open(goal.x, goal.z); return a < 0 || b < 0 || a === b || this.next[a] >= 0; } // also true where this map doesn't reach
   // The way for the arrows: [turning points], or null when he can't get there on foot. A closed door that he can push open counts as open.
   way(p, goal) {
     const pts = this.path(p, goal); if (pts.length || this.sees(p, goal, 1) || this.joins(p, goal)) return pts;

@@ -423,6 +423,11 @@ export const LINES = {
     'You have a strong back and a good heart. Do you also have a cousin with a room?': 'Thank you. You have a strong back and a good heart.',
     // src/packs/mentor/lines.js
     'Shalom! I am Tuvyah. I have been here for forty years, and I only got lost for the first two.': 'Shalom! I am Tuvyah. I have been here for forty years, and I will help you.',
+    'Back already? My own children do not visit this often.': '',
+    'Shalom! I told my wife about you. Only good things.': '',
+    'You again! Now I can finish the story about my cousin. No? Later, then.': '',
+    'I will try to be quiet today. I have never managed it yet.': '',
+    'Ready? I have been ready since breakfast.': '',
     'I am Tuvyah. My mother said that I talk too much, so they gave me a job where I talk.': 'I am Tuvyah. I am here to help you learn the avodah.',
     'All of it on the yesod, and nothing on your sleeve. I still have a sleeve from my first week.': 'All of it on the yesod. Very good.',
     'You are folding a cloth. You have been folding the same cloth for a while. What happened to my korban?': 'What happened to my korban?',

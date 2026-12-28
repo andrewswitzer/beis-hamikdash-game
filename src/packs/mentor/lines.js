@@ -7,11 +7,17 @@ const TELL = [['Gittin 53a', 'https://www.sefaria.org/Gittin.53a.12-13'], ['Rash
 
 // ---- the mentor
 export const MENTOR = { name: 'Tuvyah', what: 'your mentor' };
+// He introduces himself once to each player.
 export const HELLO = [
   'Shalom! I am Tuvyah. I have been here for forty years, and I only got lost for the first two.',
   'There you are. I am Tuvyah, and I will be watching. Kindly, but I will be watching.',
   'I am Tuvyah. My mother said that I talk too much, so they gave me a job where I talk.',
 ];
+// After that he greets now and then, with one of these. Beside a chatas or an asham and on Yom Kippur only the calm ones.
+export const AGAIN = {
+  calm: ['Good to see you again.', 'Come, let us do this one well.', 'There you are. Take your time, I am not going anywhere.'],
+  light: ['Back already? My own children do not visit this often.', 'Shalom! I told my wife about you. Only good things.', 'You again! Now I can finish the story about my cousin. No? Later, then.', 'I will try to be quiet today. I have never managed it yet.', 'Ready? I have been ready since breakfast.'],
+};
 // After a step that was done as it should be, by the id of the step. The others get one of GOOD now and then.
 export const WELL = {
   kiyor: 'Hands and feet, both together. Very good. Yes, it is cold. It was cold in my time too.',
@@ -29,11 +35,11 @@ export const SPILT = 'You caught it, but some ran out. Next time be ready before
 export const NOTHING = ['Your korban is fine, and it counts for him. A little tip from an old man: think of whose it is and what it is. It makes the work sweeter.', 'Still fine, and it still counts. If you like, think of the man who brought it. I always liked that part.'];
 export const EMPTY = 'You said the words, but with nothing in mind they do not help. Say them again, and mean them.'; // for the viduy (Rambam, Teshuvah 2:3)
 export const ASSUR = 'That is assur. You can go back in time to just before it, and I would.';
-export const LOST_WAY = 'Are you looking for something? Follow the arrows on the ground. After forty years, I still do.';
+export const LOST_WAY = ['Are you looking for something? Follow the arrows on the ground. After forty years, I still do.', 'The arrows on the ground show the way. Take your time.'];
 export const PROMPT = ['Calm, and straight there. That is how it is done.', 'You did not keep anybody waiting. Good.', 'Straight there. I had not even finished my sentence.'];
-export const HE_CRIES = 'Look at him. Go over and say a kind word. The bowl can wait a moment.';
-export const NOT_YET = 'He came to put something right, and that is hard. A kind word from you would help.';
-export const KIND = 'That was well said. He will remember it longer than anything else today.';
+export const HE_CRIES = ['Look at him. Go over and say a kind word. The bowl can wait a moment.', 'He is crying. Go to him, and say a kind word.'];
+export const NOT_YET = ['He came to put something right, and that is hard. A kind word from you would help.', 'He is quiet. A kind word from you would do him good.'];
+export const KIND = ['That was well said. He will remember it longer than anything else today.', 'Look, he is standing straighter already. That was you.'];
 // His last word, on the last page.
 export const LAST = {
   whole: 'Everything as it should be, from beginning to end. I am going to tell people that I know you.',
@@ -50,7 +56,7 @@ export const LAST = {
   uncredited: 'The korban is fine, but it was done with the wrong thing in mind, and he still went home without his. Say to yourself whose it is and what it is, each time.',
   told: 'But you told him the truth, and you asked him to forgive you. That part you did right.',
 };
-// He says each of these three in full only once. When job follows job, one of these comes instead, and after the last job the full one again.
+// When he said one of these three in full lately, one of these comes instead.
 export const SHORT = {
   whole: ['Nothing missing. On to the next.', 'All of it, just as it should be.', 'Very good. I saw that.', 'Done, and done well.', 'I looked for something to correct. I did not find it.', 'Clean work. Keep going.'],
   good: ['Done. A little was missing, and the list shows where.', 'Good. There is still something to win here.', 'Not all of it, but most of it. Go on.', 'That is behind you. The next one can be whole.', 'Fine. Look at the list for a moment, and go on.', 'I have seen worse. I have done worse. Go on.'],
