@@ -12,6 +12,15 @@ export function standBack(S, aim, scale, phys) {
   return null;
 }
 
+// Whoever puts a thing down or takes it up walks up to it first. A scene says how near he comes: `to: 1.2`, in amos from the thing for someone of ordinary size, or to(acts, c), which gives { x, z, gap } when the thing doesn't stand at the aim itself.
+// This gives the free place at that distance nearest to where he is, with a free way to it, or a bit farther away when a table is as deep as that. Null when he is near enough.
+export function stepUp(a, c, to, phys) {
+  const S = a.S, q = typeof to === 'function' ? to(a, c) : c.aim && { x: c.aim.x, z: c.aim.z, gap: to }; if (!q) return null; const x0 = S.x - q.x, z0 = S.z - q.z, l0 = Math.hypot(x0, z0), from = Math.atan2(x0, z0), gap = (q.gap || 1.2) * a.s; if (l0 < gap + .08) return null;
+  const free = (x, z) => !phys.hit(x, z, S.y, .3) && Math.abs((phys.floor(x, z, S.y) ?? 1e9) - S.y) < 1, way = (x, z) => { const n = Math.ceil(Math.hypot(x - S.x, z - S.z) / .3); for (let i = 1; i <= n; i++) if (!free(S.x + (x - S.x) * i / n, S.z + (z - S.z) * i / n)) return false; return true; };
+  for (let l = gap; l < Math.min(l0, gap + 1.6); l += .12) for (const turn of [0, ...ANGLES.slice(0, 6)]) { const w = from + turn, x = q.x + Math.sin(w) * l, z = q.z + Math.cos(w) * l; if (way(x, z)) return { x, z }; }
+  return null;
+}
+
 // How to turn the view: null to leave it, or { a: how far around, by: how far what it looks at moves }. `shot` is from acts.shot(), `at` is where he stands by then ({ x, y, z, face }), and clear(a, b) tells how far from a to b nothing is in the way (0 to 1).
 export function sideFor(shot, at, aim, scale, clear, turned) {
   const V = (x, y, z) => shot.look.clone().set(x, y, z), low = aim && aim.y - at.y < 1.3 * scale, hands = shot.of === 'aim' ? shot.look : V(at.x - Math.sin(at.face) * .56 * scale, at.y + (low ? 1.25 : 2) * scale, at.z - Math.cos(at.face) * .56 * scale);

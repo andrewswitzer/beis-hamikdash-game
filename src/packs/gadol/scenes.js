@@ -18,7 +18,7 @@ export const props = {
 };
 // He steps up to the table and works there with both hands. `pour` is what he first pours from a jug, straight into the bowl or the pan. `side` films it from the left only, because the baker stands on the right.
 const POUR = .42, at = (a, c, f, u, r) => V(c.aim.x, c.aim.y + u, c.aim.z).addScaledVector(a.fwd, f).addScaledVector(a.right, r);
-const work = (kind, o = {}) => ({ len: o.len || 4, pose: () => null, shots: o.side || [[0, [.7, 3.5, 2.9], [1, 1.9, 0], { to: [.8, 3.3, 2.5] }], [.5, [.5, 4.1, -2.1], [1.1, 1.7, 0], { to: [.6, 3.8, -1.8] }]],
+const work = (kind, o = {}) => ({ len: o.len || 4, to: 1.3, pose: () => null, shots: o.side || [[0, [.7, 3.5, 2.9], [1, 1.9, 0], { to: [.8, 3.3, 2.5] }], [.5, [.5, 4.1, -2.1], [1.1, 1.7, 0], { to: [.6, 3.8, -1.8] }]],
   root(a, c, k) { const dx = c.aim.x - a.S.x, dz = c.aim.z - a.S.z, l = Math.hypot(dx, dz) || 1, d = Math.max(0, l - 1.3 * a.s) * ease(k / .1); return { x: a.S.x + dx / l * d, z: a.S.z + dz / l * d }; },
   hands(a, c, k) { const w = sin(a.t * (o.speed || 6)), h = o.high || .38, L = at(a, c, -.1, h + .1 * w, -.26 + .06 * w), R = at(a, c, -.1, h - .1 * w, .26 + .06 * w); return o.pour && k < POUR ? { L: at(a, c, -.2, .36, -.5), k: on(k, .03, .97) } : { L, R, k: on(k, .03, .97) }; },
   limbs(b, k, t, q) { b.spine.rotation.z -= (.2 + .04 * sin(t * 6)) * q; b.head.rotation.z -= .25 * q; },

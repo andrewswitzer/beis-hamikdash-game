@@ -67,7 +67,7 @@ const G9 = -26, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), rnd = a => 
 // Taking up one of the day's own things from where it stands. `hide` hides the one that stood there.
 export const lift = (kind, hide) => ({
   show: { run(a, c) { const f = ease((c.k - .4) / .4); if (c.k > .4) { a.hold(kind, V(c.aim.x, c.aim.y, c.aim.z).lerp(a.M, f), { size: 1.15 }); hide?.(); } } },
-  scene: { len: 2.2, shots: [[0, [-.5, 2.9, 3.9], [-.5, 1.1, 0], { of: 'aim', to: [-.6, 2.5, 3.4] }]], hands: (a, c, k) => { const q = V(c.aim.x, c.aim.y + .15, c.aim.z).lerp(a.B(1, 2.05, 0), ease((k - .45) / .4)); return { L: q.clone().addScaledVector(a.right, -.25), R: q.addScaledVector(a.right, .25), k: ease(k / .25) }; } } });
+  scene: { len: 2.2, to: 1.15, pose: (k, a) => a.c?.aim && a.c.aim.y - a.S.y < 1.1 && k > .06 && k < .62 ? 'wash' : 'reach', shots: [[0, [-.5, 2.9, 3.9], [-.5, 1.1, 0], { of: 'aim', to: [-.6, 2.5, 3.4] }]], hands: (a, c, k) => { const q = V(c.aim.x, c.aim.y + .15, c.aim.z).lerp(a.B(1, 2.05, 0), ease((k - .45) / .4)); return { L: q.clone().addScaledVector(a.right, -.25), R: q.addScaledVector(a.right, .25), k: ease(k / .25) }; } } });
 // Handing something over with two hands. With `back`, the other one gives it to the player.
 export const give = (kind, back, o = {}) => {
   const y = o.y || 2.05, w = o.w || .38, spot = (a, c, k) => { const f = ease((k - .4) / .25), q = c.partner ? c.partner.localToWorld(V(.95, y, 0)) : a.B(1.4, y, 0); return a.B(.95, y, 0).lerp(q, back ? 1 - f : f); }, mine = k => back ? on(k, .3, 1.1, .08) : on(k, .02, .62, .08), his = k => back ? on(k, .02, .62, .08) : on(k, .35, 1.1, .08);
@@ -84,7 +84,7 @@ export const heave = (b, k, t, q) => { const back = bell(k, .4, .72), go = bell(
 export const FIRESIDE = { len: 4.2, shots: [[0, [2.3, 3.1, 2.4], [.5, 2.1, 0], { to: [1.9, 2.8, 1.9] }], [.46, [-1.8, 3.1, 4.8], [2, 2.2, 0], { to: [-1.4, 2.4, 4.4] }], [.8, [-4.4, 4.4, 3.2], [3, 3.1, 0], { to: [-5, 4.8, 3.6] }]] };
 
 // He steps up to what he is working with, until he is `to` amos from it.
-export const step = (to, k0 = .15) => (a, c, k) => { const d = (a.S.d - to) * ease(k / k0); return { x: a.S.x + a.S.f.x * d, z: a.S.z + a.S.f.z * d }; };
+export const step = (to, k0 = .15) => Object.assign((a, c, k) => { const d = (a.S.d - to) * ease(k / k0); return { x: a.S.x + a.S.f.x * d, z: a.S.z + a.S.f.z * d }; }, { to: (a, c) => c.aim && { x: c.aim.x, z: c.aim.z, gap: to / a.s } });
 // The view goes close to what he is looking at.
 export const look = (from, to, len, o = {}) => ({ len, pose: () => null, shots: [[0, from, [0, 0, 0], { of: 'aim', to, free: 1 }]], ...o });
 // Tekiah, teruah, tekiah.

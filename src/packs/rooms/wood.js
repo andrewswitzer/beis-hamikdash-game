@@ -84,7 +84,7 @@ const now = () => { const w = yard.w, id = w.mission?.step?.id || '', i = +id.sl
 const ends = q => ({ L: q.localToWorld(V(0, 0, -.5)).add(V(0, -.12, 0)), R: q.localToWorld(V(0, 0, .5)).add(V(0, -.12, 0)) });
 export const scenes = {
   // He takes a log from the row, turns it around in his hands, and lays it down in front of him.
-  'etzim-look': { len: 6.4, pose: () => null, shots: [[0, [-.7, 3.7, 2.8], [1.4, 2, 0], { to: [-.4, 3.4, 2.3] }], [.3, [.15, 3.5, 1.05], [1.15, 2.2, 0], { to: [.2, 3.4, .9] }], [.8, [-.7, 3.7, 2.8], [1.4, 2, 0]]], root: (a, c, k) => close(a, c, 1.15, k),
+  'etzim-look': { len: 6.4, to: 1.15, pose: () => null, shots: [[0, [-.7, 3.7, 2.8], [1.4, 2, 0], { to: [-.4, 3.4, 2.3] }], [.3, [.15, 3.5, 1.05], [1.15, 2.2, 0], { to: [.2, 3.4, .9] }], [.8, [-.7, 3.7, 2.8], [1.4, 2, 0]]], root: (a, c, k) => close(a, c, 1.15, k),
     hands(a, c, k) { const { q } = now(); return q && { ...ends(q), k: on(k, .1, .93) }; }, limbs(b, k, t, q) { b.head.rotation.z -= .3 * on(k, .2, .85) * q; b.spine.rotation.z -= .12 * (1 - on(k, .3, .75)) * q; },
     tick(a, c, k) { const { i, q, Y } = now(); if (!q) return; yard.grab = k < .985 ? i : -1; const h = a.B(1.02, 2.35, 0), hold = { x: h.x, y: h.y, z: h.z }, f = ease((k - .16) / .16), d = ease((k - .78) / .14); q.position.copy(d > 0 ? mix(yard.front(Y), hold, 1 - d) : mix(yard.home(i, Y), hold, f, .2)); q.rotation.set(0, EAST + (a.face || 0) * on(k, .3, .8, .1), 0); q.children.forEach(m => m); q.rotateZ(-6.6 * ease((k - .32) / .44)); a.at(.17, 'u', () => a.sound.fx?.('lift')); a.at(.92, 'd', () => a.sound.fx?.('wood', { vol: .5 })); } },
   // What he decided: to the good wood, aside, or first the knife.
@@ -97,6 +97,6 @@ export const scenes = {
       yard.scraped = !!cut; const n = yard.logs.slice(0, i).filter(l => (LOGS[l.userData.kind].is === 'aside') === (is === 'aside')).length, to = yard.pile(is !== 'aside', n, Y), h = a.B(.95, 1.95, 0), up = ease((j - .08) / .16), dn = ease((j - .56) / .28); q.position.copy(dn > 0 ? mix(to, h, 1 - dn) : mix(yard.front(Y), h, up, .1)); q.rotation.set(0, dn > 0 ? a.face + (Math.PI / 2 * -side - a.face) * dn : a.face * up, 0); a.at(cut + .84 * (1 - cut), 'd', () => a.sound.fx?.('wood', { vol: .6 }));
     } },
   // He holds out the wood, and the other kohen takes it into his arms.
-  'etzim-give': { len: 3.6, talk: 1, pose: () => null, shots: [[0, [.6, 3.4, 4.2], [1.2, 2.1, 0], { to: [.7, 3.1, 3.6] }]], root: (a, c, k) => close(a, c, 1.7, k), tick(a, c, k) { if (k > .5 && !yard.given) { yard.given = true; yard.w.carry = ''; a.sound.fx?.('wood', { vol: .5 }); } } },
+  'etzim-give': { len: 3.6, to: 1.7, talk: 1, pose: () => null, shots: [[0, [.6, 3.4, 4.2], [1.2, 2.1, 0], { to: [.7, 3.1, 3.6] }]], root: (a, c, k) => close(a, c, 1.7, k), tick(a, c, k) { if (k > .5 && !yard.given) { yard.given = true; yard.w.carry = ''; a.sound.fx?.('wood', { vol: .5 }); } } },
 };
 export const shows = Object.fromEntries(Object.keys(scenes).map(k => [k, {}]));
