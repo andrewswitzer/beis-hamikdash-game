@@ -1053,6 +1053,10 @@ export const LINES = {
     // src/engine/blaze.js
     'Hot! Hot! Hot!': 'Help!',
     'What were you thinking?': 'Be careful!',
+    // src/packs/stories/tehom-jump.js
+    'The whole world is running away from the water, and you jump in. They pull you out.': 'They pull you out of the water.',
+    'They pull you up. The water is sixteen thousand amos down, more than seven kilometers. Nobody has a rope like that.': 'They pull you up. The water is sixteen thousand amos down, more than seven kilometers.',
+    'They pull you up. The hole is deep. You could also have asked.': 'They pull you up. The hole is deep.',
     // src/games/ravens.js
     'That one winked at me.': '',
     // src/games/runaway-goat.js

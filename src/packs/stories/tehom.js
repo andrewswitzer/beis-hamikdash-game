@@ -6,6 +6,7 @@ import { T, std, seeded } from '../days/kit.js';
 import { GRIPS } from '../../people/hold.js';
 import { gesture, face, talk } from '../../engine/actors.js';
 import { T as say } from '../../engine/lang.js';
+import { jumping, scene as leap } from './tehom-jump.js';
 const A = 'Sukkah 53a', B = 'Sukkah 53b', RA = ref(A, 'Sukkah.53a.12-13'), RB = ref(B, 'Sukkah.53b.1-2'), SH = ref('Sukkah 49a', 'Sukkah.49a.3'), M = ref('Mishnah, Sukkah 5:4', 'Mishnah_Sukkah.5.4'), RS = ref('Rashi, Sukkah 53b', 'Rashi_on_Sukkah.53b.2.1');
 // How the fifteen begin, Tehillim 120 to 134, in their order.
 const SONGS = ['אל ה׳ בצרתה לי קראתי', 'אשא עיני אל ההרים', 'שמחתי באמרים לי', 'אליך נשאתי את עיני', 'לולי ה׳ שהיה לנו', 'הבטחים בה׳', 'בשוב ה׳ את שיבת ציון', 'אם ה׳ לא יבנה בית', 'אשרי כל ירא ה׳', 'רבת צררוני מנעורי', 'ממעמקים קראתיך ה׳', 'ה׳ לא גבה לבי', 'זכור ה׳ לדוד', 'הנה מה טוב ומה נעים', 'הנה ברכו את ה׳'];
@@ -42,10 +43,11 @@ function stage(w, c) {
     quiet() { for (const f of [...crew, ...wise]) { gesture(f.g, 'think', { len: 5 }); face(f.g, 'calm', 9); } }, sing() { D.act('awe', .7); } });
   const set = {
     dig() { flow(-70); crew.forEach((f, i) => { f.put(F.x + HOME[i][0], F.z + HOME[i][1], HOME[i][2], 0); f.act('stoop', .7); }); }, flood() { for (const f of crew) f.act(null); flow(.2, 1.5); crew.forEach((f, i) => { if (c.jump) f.put(F.x + HOME[i][0] * 2.3, F.z + HOME[i][1] * 2.3 + 3, Math.atan2(HOME[i][1], -HOME[i][0]), 0); }); }, low() { D.act(null); flow(depth(16), 3); }, rest() { D.act(null); flow(depth(1), 2); } };
+  const jump = jumping(w, c, { F, hole: HOLE, crew, pit: () => pit, after: () => pit.to > -70 });
   return { run: { set: n => set[n]?.() }, tick(dt, t) {
-
+    jump.tick();
     crowned(D.g); const d = pit.to - pit.y; pit.y += Math.sign(d) * Math.min(Math.abs(d), dt * Math.max(1.2, Math.abs(d) * .9) * pit.speed); const over = pit.y > 0; pit.wide += ((over ? 24 : 0) - pit.wide) * Math.min(1, dt * (over ? .5 : 1.6)); water.position.y = Math.min(pit.y, .03) + (over ? 0 : .04 * Math.sin(t * 2.3)); flood.visible = pit.wide > 2; flood.scale.setScalar(Math.max(.01, pit.wide * (1 + .012 * Math.sin(t * 3)))); flood.position.y = .045 + .015 * Math.sin(t * 2);
-  }, end() { document.getElementById('storyday')?.remove(); } };
+  }, end() { jump.end(); document.getElementById('storyday')?.remove(); } };
 }
 const by = (a, b, slide = [0, 0, 0]) => () => aimAt([F.x + a[0], a[1], F.z + a[2]], [F.x + b[0], b[1], F.z + b[2]], slide), into = by([1.5, 7.4, 3.2], [0, -4, -.2], [0, .1, 0]), wide = by([13, 6.6, 12.5], [0, 1, -1], [-.25, 0, -.1]), behind = by([3.2, 4, -11.4], [0, 1.2, -3.8], [-.04, 0, .02]), singer = by([4.6, 2.6, -.2], [0, 1.2, -4.8], [-.04, 0, 0]);
 const sign = async f => { const e = document.createElement('div'); e.id = 'storyday'; document.body.append(e); try { await f(e); } finally { e.remove(); } };
@@ -53,7 +55,7 @@ const sign = async f => { const e = document.createElement('div'); e.id = 'story
 const songs = (s, w, o) => { into(); s.sing(); return sign(async e => { for (let i = 0; i < 15 && !o.off; i++) { e.replaceChildren(Object.assign(document.createElement('div'), { textContent: SONGS[i], dir: 'rtl' }), Object.assign(document.createElement('small'), { textContent: say(`Song ${i + 1} of 15`) })); talk(s.people.dovid.f.g, 1.2); w.sound.fx(i === 14 ? 'chime' : 'tick'); s.flow(depth(15 - i), 2.4); await w.wait(1.5); } }); };
 const dig = { run(a, c, dt) { const beat = Math.sin(a.t * 7); a.hold('story-hammer', a.R.clone(), { size: 1.1, grip: 'R', tip: -.7 - .6 * beat }); if (Math.random() < dt * 20) a.drop(new T.Vector3(F.x + Math.random() * 1.6 - .8, .3, F.z + 2.7), new T.Vector3(Math.random() * 3 - 1.5, 2 + Math.random() * 2, Math.random() * 2), '#a98d63', .06 + Math.random() * .05, { floor: 0, life: 2 }); a.at(Math.floor(a.t * 1.1) / 1.1 / 60, 'd' + Math.floor(a.t * 1.1), () => a.sound.fx?.('stone')); }, limbs(b, k, t, p) { const beat = Math.sin(t * 7); b.spine.rotation.z -= .35 * p; b.aR.rotation.z += (.9 + .5 * beat) * p; b.fR.rotation.z += (.7 + .4 * beat) * p; b.aL.rotation.z += .6 * p; } };
 export const shows = { 'story-dig': dig };
-export const scenes = { 'story-dig': { len: 5, shots: [[0, [4.4, 3.2, 4.4], [0, .5, 0], { of: 'aim', to: [3.6, 3.6, 4.6], free: 1 }]] } };
+export const scenes = { 'story-jump': leap, 'story-dig': { len: 5, shots: [[0, [4.4, 3.2, 4.4], [0, .5, 0], { of: 'aim', to: [3.6, 3.6, 4.6], free: 1 }]] } };
 export default {
   id: 'story-tehom', kind: 'Gemara', building: 'sheini', role: 'yisrael', name: 'Dovid HaMelech and the deep', what: 'You dig the shisin with Dovid HaMelech, and the water under the earth begins to rise', from: 'Sukkah 53a-b',
   make: () => ({
