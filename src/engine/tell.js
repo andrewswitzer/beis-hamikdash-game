@@ -11,7 +11,9 @@ async function send(where) {
   try { await fetch(`${FEEDBACK.form}/formResponse`, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', body: answers(where, draft.kind, draft.text.trim()), signal: stop.signal }); return true; } catch { return false; } finally { clearTimeout(late); }
 }
 // ui: the game's panels. where: which part of the game he is in. close: what to do when the box closes.
-export function tell(ui, where, close) {
+// `first`: words that begin the message, when he hasn't written anything yet.
+export function tell(ui, where, close, first) {
+  if (!draft.text.trim() || draft.text === draft.first) draft.text = first || ''; draft.first = first; // words that he didn't write himself don't stay for the next time
   ui.sheet(s => {
     const form = el('form'), kinds = el('fieldset'), label = el('label', '', 'Your message'), box = el('textarea'), msg = el('p', 'note'), acts = el('div', 'acts'), go = el('button', 'go', 'Send'), shut = ui.button('Close', close), out = el('div', 'out');
     kinds.append(el('legend', '', 'What is this about?'));

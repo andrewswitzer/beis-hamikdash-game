@@ -39,9 +39,9 @@ export class UI {
   source(o, back, at = 0) {
     const list = Array.isArray(o.src) ? (typeof o.src[0] === 'string' ? [o.src] : o.src) : null, close = () => { back(); $('sheet').scrollTop = at; };
     this.sheet(s => {
-      s.append(el('p', 'note', 'Where this comes from'), el('h2', '', o.title)); if (o.text) s.append(el('p', '', o.text)); if (!o.src) s.append(el('p', '', 'This step has no source of its own yet.')); else if (!list) s.append(cite(o.src));
+      s.append(el('p', 'note', o.head || 'Where this comes from'), el('h2', '', o.title)); if (o.sub) s.append(el('p', 'sub', o.sub)); if (o.text) s.append(el('p', '', o.text)); if (!o.src) o.head || s.append(el('p', '', 'This step has no source of its own yet.')); else if (!list) s.append(cite(o.src));
       const box = el('div', 'quotes'); for (const [t, u] of list || []) { const d = el('div'), a = el('a', '', t); a.href = u; a.target = '_blank'; a.rel = 'noopener'; d.append(a); d.dataset.ref = u.split('sefaria.org/')[1] || ''; box.append(d); } if (list) s.append(box, el('p', 'note', 'Each link opens the whole source on Sefaria, often with a translation.'));
-      const a = el('div', 'acts'), b = this.button('Back', close, 'go'); b.dataset.esc = ''; a.append(b); s.append(a);
+      const a = el('div', 'acts'), b = this.button('Back', close, 'go'); b.dataset.esc = ''; for (const q of o.more || []) a.append(this.button(q.text, q.go)); a.append(b); s.append(a);
       if (list) import('../data/quotes.js').then(({ QUOTES }) => { for (const d of box.children) { const q = QUOTES[d.dataset.ref]; if (!q || d.children.length > 1) continue; const p = el('blockquote'); p.lang = 'he'; p.dir = 'rtl'; p.textContent = q; d.append(p); } }).catch(() => {}); // the words come a moment after the links
     }, 'menu'); }
   // A small question that waits in a corner and doesn't stop the game.
@@ -113,7 +113,7 @@ export class UI {
   }, 'side'); }
   // A button for feedback. When the form is closed again, the page it was on comes back.
   tell() { return FEEDBACK.form ? [this.button('Feedback', () => { const s = $('sheet'), cls = s.className, was = [...s.childNodes]; this.feedback(() => { this.sheet(q => q.append(...was), cls); }); }, 'say')] : []; }
-  feedback(back) { const home = document.body.dataset.mode === 'home'; tell(this, this.on.where(), () => back ? back() : home ? this.on.home() : this.close()); }
+  feedback(back, first) { const home = document.body.dataset.mode === 'home'; tell(this, this.on.where(), () => back ? back() : home ? this.on.home() : this.close(), first); }
   // How much the game helps. `done` marks the last level when an avodah was done by heart.
   grades(now, set, done) { const f = el('fieldset', 'shita grades'); f.append(el('legend', '', 'How much the game helps you')); for (const g of GRADES) { const b = this.button('', () => { set(g.n); f.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }); b.append(el('b', '', g.name), el('span', '', g.what)); if (g.n === 4 && done) b.append(el('span', 'tag', '✓ Done by heart')); b.setAttribute('aria-pressed', now === g.n); f.append(b); } return f; }
   intro(m, go, levels) { this.sheet(s => { s.append(el('h2', '', m.title), el('p', '', m.intro)); if (levels) s.append(this.grades(levels.now(), levels.set, this.on.marks()[m.type])); m.introSrc ? s.append(links(m.introSrc)) : s.append(cite(m.introSource), cite(m.introAlso)); const t = el('p', 'note', matchMedia('(pointer:coarse)').matches ? 'Drag on the left of the screen to walk and on the right to look around. The blue button does what it says. Press ? any time to see all the controls.' : 'Walk with W A S D and look with the mouse. Hold Shift to run. Press E to do what the prompt says. Click again to free the mouse. Press ? any time to see all the controls.'); const a = el('div', 'acts'); a.append(this.button('Begin', () => go(), 'go'), this.button('Watch it done', () => go(true))); s.append(t, a); }, levels ? 'intro' : ''); }
