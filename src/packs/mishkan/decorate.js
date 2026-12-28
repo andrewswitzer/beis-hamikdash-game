@@ -146,7 +146,9 @@ export function decorate(THREE, mats, plan) {
     g.add(c); g.userData.cloud = c; }
 
   fitLand(m.place);
-  if (stone) { if (bars) { g.remove(bars); bars = null; } if (g.userData.cloud) { g.remove(g.userData.cloud); g.userData.cloud = null; } }
+  if (stone && bars) { g.remove(bars); bars = null; }
+  if (m.place !== 'midbar' && g.userData.cloud) { g.remove(g.userData.cloud); g.userData.cloud = null; } // the cloud that led them was of the midbar
+  if (m.aron === false && parts.aron) { g.remove(parts.aron); parts.aron = null; }
   live = { g, screens, t: 0, covers, bars, bare: m.bare, blaze, part: { q: part, k: 0, x: veil, z0: v0, z1: v1 }, hung: [...hung, part], parts, hid: null };
   return g;
 }
@@ -168,9 +170,9 @@ export function tick(dt, w) {
 
 // Sand, low dunes far off, the tents of the Leviim around the Mishkan, and the four camps of Yisrael 2000 amos away (Rashi, Bamidbar 2:2). All of it is scenery.
 // The game builds the land once for a building, and the place can change afterwards. So both lands are built, and decorate() shows the one that fits.
-let lands = null; const fitLand = place => { if (lands) { lands.desert.visible = place !== 'shiloh'; lands.hills.visible = place === 'shiloh'; } };
-export function land(THREE, mats, plan) { const g = new THREE.Group(); lands = { desert: desert(THREE, mats, plan), hills: hills(THREE, mats, plan) }; g.add(lands.desert, lands.hills); fitLand(plan.measures?.place); return g; }
-function desert(THREE, mats, plan) {
+let lands = null; const fitLand = place => { if (lands) { const n = !place || place === 'midbar' ? 'desert' : place === 'gilgal' ? 'plain' : 'hills'; for (const k in lands) lands[k].visible = k === n; } };
+export function land(THREE, mats, plan) { const g = new THREE.Group(); lands = { desert: desert(THREE, mats, plan, true), hills: hills(THREE, mats, plan), plain: desert(THREE, mats, plan, false) }; g.add(lands.desert, lands.hills, lands.plain); fitLand(plan.measures?.place); return g; }
+function desert(THREE, mats, plan, camp) {
   const g = new THREE.Group(), cx = -50, cz = 25; let s = 17; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
   const height = dune;
   const geo = new THREE.PlaneGeometry(9000, 9000, 180, 180).rotateX(-Math.PI / 2), p = geo.attributes.position, col = [], a = new THREE.Color('#dcc494'), b = new THREE.Color('#c8a877'), c = new THREE.Color();
@@ -181,6 +183,14 @@ function desert(THREE, mats, plan) {
   const P = [], I = [], w = 3.2, l = 4.5, h = 3.4, v = [[-w, 0, -l], [w, 0, -l], [0, h, -l * .8], [-w, 0, l], [w, 0, l], [0, h, l * .8]];
   for (const f of [[0, 3, 5, 2], [4, 1, 2, 5]]) { const k = P.length / 3; for (const i of f) P.push(...v[i]); I.push(k, k + 1, k + 2, k, k + 2, k + 3); } { const k = P.length / 3; for (const i of [1, 0, 2]) P.push(...v[i]); I.push(k, k + 1, k + 2); }
   const tent = new THREE.BufferGeometry(); tent.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); tent.setIndex(I); tent.computeVertexNormals();
+  if (!camp) { // Gilgal: the plain east of Yericho, with date palms, and the twelve stones that Yehoshua set up (Yehoshua 4:19-20). Where they stood, and their look, are guesses
+    const d = new THREE.Object3D(), put = (mesh, l, fn) => { l.forEach((e, i) => { d.position.set(e.x, height(e.x, e.z) + (e.y || 0), e.z); d.rotation.set(e.tilt || 0, e.turn || 0, 0); d.scale.setScalar(e.k || 1); fn?.(d, e); d.updateMatrix(); mesh.setMatrixAt(i, d.matrix); }); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; g.add(mesh); };
+    const palms = []; for (let i = 0; i < 6000 && palms.length < 260; i++) { const q = r() * 6.283, dist = 90 + r() * r() * 1300, x = cx + Math.cos(q) * dist * 1.2, z = cz + Math.sin(q) * dist; if ((x < -125 || x > 30 || z < -25 || z > 75) && !(x > 0 && x < 130 && Math.abs(z - 25) < 18) && palms.every(e => (e.x - x) ** 2 + (e.z - z) ** 2 > 120)) palms.push({ x, z, k: .8 + r() * .5, turn: r() * 6 }); }
+    put(new THREE.InstancedMesh(new THREE.CylinderGeometry(.3, .45, 11, 7).translate(0, 5.5, 0), new THREE.MeshStandardMaterial({ color: '#7a6248', roughness: 1 }), palms.length), palms);
+    const frond = new THREE.ConeGeometry(4.2, 2.2, 9, 1, true).translate(0, 10.6, 0); put(new THREE.InstancedMesh(frond, new THREE.MeshStandardMaterial({ color: '#5f7d3e', roughness: 1, side: THREE.DoubleSide, flatShading: true }), palms.length), palms);
+    const stones = Array.from({ length: 12 }, (_, i) => ({ x: 62 + (i % 6) * 2.6, z: -14 - Math.floor(i / 6) * 2.8, k: .8 + r() * .4, turn: r() * 3 }));
+    put(new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0).scale(1, 1.25, .9).translate(0, .9, 0), new THREE.MeshStandardMaterial({ color: '#9a958a', roughness: 1, flatShading: true }), 12), stones);
+    return g; }
   const list = [], clear = (x, z) => x < plan.bounds.x0 - 8 || x > plan.bounds.x1 + 8 || z < plan.bounds.z0 - 8 || z > plan.bounds.z1 + 8;
   for (let i = 0; i < 2600 && list.length < 230; i++) { const q = r() * 6.283, d = 150 + r() * 210, x = cx + Math.cos(q) * d * 1.25, z = cz + Math.sin(q) * d; if (clear(x, z) && list.every(e => (e.x - x) ** 2 + (e.z - z) ** 2 > 190)) list.push({ x, z, turn: Math.atan2(x - cx, z - cz), k: .85 + r() * .4 }); }
   for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) for (let i = 0; i < 420; i++) { const along = (r() - .5) * 2600, deep = 2000 + r() * 520, x = cx + dx * deep + dz * along, z = cz + dz * deep + dx * along; list.push({ x, z, turn: Math.atan2(x - cx, z - cz) + (r() - .5) * .5, k: 1.6 + r() * .9 }); }

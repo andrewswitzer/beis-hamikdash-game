@@ -2,7 +2,10 @@
 export const settings = [
   { id: 'mishkan-place', first: true, name: 'Where the Mishkan stands', source: 'mishkan-shiloh', options: [
     { id: 'midbar', name: 'In the midbar', who: 'Thirty-nine years, from the second year after leaving Mitzrayim (Zevachim 118b)', effect: 'Planks and curtains, with the camp around it and the cloud above' },
-    { id: 'shiloh', name: 'In Shiloh', who: 'Mishnah Zevachim 14:6, and Rambam, Beis HaBechirah 1:2. It stood there 369 years', effect: 'Walls of stone below and the curtains spread above, in the hills of Efraim' } ],
+    { id: 'gilgal', name: 'In Gilgal', who: 'Rambam, Beis HaBechirah 1:2, and Mishnah Zevachim 14:5. Fourteen years, while the land was conquered and divided', effect: 'The same Mishkan, on the plain east of Yericho, with the twelve stones from the Yarden nearby' },
+    { id: 'shiloh', name: 'In Shiloh', who: 'Mishnah Zevachim 14:6, and Rambam, Beis HaBechirah 1:2. It stood there 369 years', effect: 'Walls of stone below and the curtains spread above, in the hills of Efraim' },
+    { id: 'nov', name: 'In Nov', who: 'Rambam, Beis HaBechirah 1:2, and Mishnah Zevachim 14:7. Nov and Givon together were 57 years', effect: 'The Mishkan in the city of the kohanim. The aron is not in it' },
+    { id: 'givon', name: 'In Givon', who: 'Divrei Hayamim II 1:3-5, and Mishnah Zevachim 14:7', effect: 'The Ohel Moed that Moshe made and the Mizbeach of copper, at the great bamah. The aron is not in it' } ],
     view: { pos: [30, 26, 70], look: [-62, 5, 25] } },
   { id: 'mishkan-court', name: 'Hangings and the Mizbeach', source: 'mishkan-altar', options: [
     { id: 'yosei', name: 'Hangings 15 high, Mizbeach 10 high', who: 'Rabbi Yosei, Zevachim 59b-60a. Rambam rules that the Mizbeach was 10 high', effect: 'The Mizbeach is 5 by 5, and the hangings hide the courtyard' },

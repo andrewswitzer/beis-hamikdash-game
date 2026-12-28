@@ -127,3 +127,21 @@ RAV
 Not done
 - Gilgal, Nov and Givon. The plan for them is linked in the handbook page.
 - The trees are not solid. 
+
+## Gilgal, Nov and Givon (setting `mishkan-place`)
+
+The setting now has all five places, in order: midbar, Gilgal, Shiloh, Nov, Givon (Rambam, Beis HaBechirah 1:2).
+- Gilgal: the Mishkan as in the midbar, on a plain with date palms, and the twelve stones from the Yarden nearby (Yehoshua 4:19-20). No cloud and no camps.
+- Nov and Givon: the Mishkan as in the midbar ("the Ohel Moed that Moshe made in the midbar" was in Givon with the Mizbeach of copper: Divrei Hayamim II 1:3-5, I 21:29), in the hills. The aron, the jar and the staff are not there (II 1:4), and the Kodesh HaKodashim is empty. Its zone still lets nobody in.
+- `layout` sets `m.aron = false` for Nov and Givon and leaves out the aron's guards. `land()` builds three lands (desert camp, hills, plain) and shows one.
+
+GUESS
+- That the building in Nov looked like the one in Givon. The Rambam says of both that "they built a Mikdash there"; the pasuk about the tent of Moshe speaks of Givon. For planks to the end: the Ohel Moed was hidden with its planks, bars and sockets when the Beis Hamikdash was built (Sotah 9a). Against: "they built a Mikdash" could mean a built house.
+- The look of each land, where the twelve stones stood, and how they were set.
+- Nov and Givon share one land for now.
+
+RAV
+- Whether the jar of mahn and the staff of Aharon were with the aron in those years, as assumed here. The halacha check found no source either way, so nothing is said of them to the player.
+
+Not done
+- Anything to do that belongs to these places: the first Pesach in Gilgal, David and the lechem hapanim in Nov, Shlomo's thousand olos in Givon, and a private bamah (the owner of the project has not yet said whether a player may offer on one).

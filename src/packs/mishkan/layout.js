@@ -7,7 +7,7 @@ import { Plan } from '../../engine/plan.js';
 export function measures(prefs = {}) {
   const yosei = prefs['mishkan-court'] !== 'yehuda', taper = prefs['mishkan-planks'] === 'yehuda';
   const m = {
-    place: prefs['mishkan-place'] === 'shiloh' ? 'shiloh' : 'midbar', yosei, taper, bare: prefs['mishkan-view'] === 'frame', half: prefs['mishkan-covers'] === 'half',
+    place: ['gilgal', 'shiloh', 'nov', 'givon'].includes(prefs['mishkan-place']) ? prefs['mishkan-place'] : 'midbar', yosei, taper, bare: prefs['mishkan-view'] === 'frame', half: prefs['mishkan-covers'] === 'half',
     X0: -100, X1: 0, Z0: 0, Z1: 50, MID: 25,            // the courtyard: Shemos 27:18
     hang: yosei ? 15 : 5,                                // height of the hangings: Zevachim 59b-60a
     gate: 20,                                            // width of the entrance: Shemos 27:16
@@ -56,7 +56,8 @@ export function layout(prefs = {}) {
   p.extra('menorah', -65, 0, oz1 - 2.5); p.guard({ x0: -65.5, x1: -64.5, z0: oz1 - 3.9, z1: oz1 - 1.1, y0: 0, y1: 4 });   // 2.5 from the south wall
   p.extra('goldaltar', -62.5, 0, MID); p.guard({ x0: -63, x1: -62, z0: MID - .5, z1: MID + .5, y0: 0, y1: 2 });           // between them, a little to the east
   p.lamps = Array.from({ length: 7 }, (_, i) => ({ x: -65, y: 3.02, z: oz1 - 2.5 + (i - 3) * .42 }));
-  p.aron = { x: -75, z: MID }; p.guard({ x0: -75.8, x1: -74.2, z0: MID - 1.3, z1: MID + 1.3, y0: 0, y1: 4 });
+  const aron = m.place !== 'nov' && m.place !== 'givon'; m.aron = aron; // in Nov and Givon the aron was elsewhere: in Kiryas Yearim, and then in the tent David pitched for it
+  p.aron = { x: -75, z: MID }; if (aron) p.guard({ x0: -75.8, x1: -74.2, z0: MID - 1.3, z1: MID + 1.3, y0: 0, y1: 4 });
   for (const z of [MID - 1.3, MID + 1.3]) p.guard({ x0: -78, x1: veil - .5, z0: z - .06, z1: z + .06, y0: 0, y1: 1.5 }); // its poles, which nobody steps over
   p.before = [{ kind: 'jar', x: -73.3, z: MID - 2.6 }, { kind: 'staff', x: -73.3, z: MID + 2.6 }];                    // the jar of mahn and the staff of Aharon, before the aron
   p.glow = [{ zone: 'heichal', x: -63, y: 6, z: MID, color: '#ffb866', power: 70, dark: .6 }, { zone: 'mishkan-kodesh', x: -73, y: 6, z: MID, color: '#ffd9a0', power: 45, dark: .6 }];
@@ -105,7 +106,7 @@ export function layout(prefs = {}) {
     { id: 'heichal', name: 'Ohel Moed', x0: ox0 - 1.2, x1: ox1 + .2, z0: oz0 - 1.2, z1: oz1 + 1.2, src: ['mishkan-ohel', 'mishkan-planks', 'mishkan-curtains', 'mishkan-vessels'], needs: 'heichal', say: 'Only kohanim, for their avodah, go in here.', saySrc: 'mishkan-ohel' },
     { id: 'between', name: 'Between the Ohel Moed and the Mizbeach', x0: ox1 + .2, x1: a0 - .5, z0: Z0, z1: Z1, src: ['mishkan-kiyor', 'mishkan-between'], needs: 'never', say: 'A Yisrael does not go between the Ohel Moed and the Mizbeach.', saySrc: 'mishkan-between' },
     { id: 'yisrael', name: 'Courtyard of the Mishkan', x0: X0, x1: X1, z0: Z0, z1: Z1, src: ['mishkan-court', 'mishkan-hangings', 'mishkan-altar', 'mishkan-ramp', 'mishkan-karkov', 'mishkan-table', 'mishkan-camps'] },
-    { id: 'har', name: m.place === 'shiloh' ? 'Shiloh' : 'Machaneh Leviyah', x0: p.bounds.x0, x1: p.bounds.x1, z0: p.bounds.z0, z1: p.bounds.z1, src: m.place === 'shiloh' ? ['mishkan-shiloh'] : ['mishkan-camps', 'mishkan-levi', 'mishkan-cloud'] });
+    { id: 'har', name: { gilgal: 'Gilgal', shiloh: 'Shiloh', nov: 'Nov', givon: 'Givon' }[m.place] || 'Machaneh Leviyah', x0: p.bounds.x0, x1: p.bounds.x1, z0: p.bounds.z0, z1: p.bounds.z1, src: { gilgal: ['mishkan-places'], shiloh: ['mishkan-shiloh', 'mishkan-places'], nov: ['mishkan-places', 'mishkan-noaron'], givon: ['mishkan-places', 'mishkan-noaron'] }[m.place] || ['mishkan-camps', 'mishkan-levi', 'mishkan-cloud'] });
   p.holy = ['yisrael', 'between', 'heichal', 'mishkan-kodesh'];
   p.air = { har: { crowd: .3 }, yisrael: { crowd: .1 } };
 

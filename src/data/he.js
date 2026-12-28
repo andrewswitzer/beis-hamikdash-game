@@ -17362,5 +17362,20 @@ export const HE = {
   'Mishnah Zevachim 14:6, and Rambam, Beis HaBechirah 1:2. It stood there 369 years': 'משנה זבחים יד, ו; רמב״ם, בית הבחירה א, ב. הוא עמד שם 369 שנה',
   'Walls of stone below and the curtains spread above, in the hills of Efraim': 'כותלי אבן מלמטה והיריעות פרוסות מלמעלה, בהר אפרים',
   'When they came to Shiloh, bamos became assur. There was no roof there, only a house of stone below and the curtains above, and it was the "rest". Kodshei kodashim were eaten inside the hangings, and kodashim kalim and maaser sheni wherever Shiloh could be seen.': 'באו לשילה, נאסרו הבמות. לא היה שם תקרה, אלא בית של אבנים מלמטן ויריעות מלמעלן, והיא היתה מנוחה. קדשי קדשים נאכלים לפנים מן הקלעים, קדשים קלים ומעשר שני בכל הרואה.',
+  // ---- v93, Gilgal Nov Givon
+  'Gilgal': 'גלגל',
+  'Nov': 'נוב',
+  'Givon': 'גבעון',
+  'In Gilgal': 'בגלגל',
+  'In Nov': 'בנוב',
+  'In Givon': 'בגבעון',
+  'Rambam, Beis HaBechirah 1:2, and Mishnah Zevachim 14:5. Fourteen years, while the land was conquered and divided': 'רמב״ם, בית הבחירה א, ב; משנה זבחים יד, ה. ארבע עשרה שנה, שבהן כבשו וחילקו את הארץ',
+  'The same Mishkan, on the plain east of Yericho, with the twelve stones from the Yarden nearby': 'אותו המשכן, במישור שממזרח לירחו, וסמוך לו שתים עשרה האבנים מן הירדן',
+  'Rambam, Beis HaBechirah 1:2, and Mishnah Zevachim 14:7. Nov and Givon together were 57 years': 'רמב״ם, בית הבחירה א, ב; משנה זבחים יד, ז. ימי נוב וגבעון יחד 57 שנה',
+  'The Mishkan in the city of the kohanim. The aron is not in it': 'המשכן בעיר הכוהנים. הארון אינו בתוכו',
+  'Divrei Hayamim II 1:3-5, and Mishnah Zevachim 14:7': 'דברי הימים ב א, ג-ה; משנה זבחים יד, ז',
+  'The Ohel Moed that Moshe made and the Mizbeach of copper, at the great bamah. The aron is not in it': 'אוהל מועד שעשה משה ומזבח הנחושת, בבמה הגדולה. הארון אינו בתוכו',
+  'When they came into the land, the Mishkan stood in Gilgal for fourteen years. From there they came to Shiloh, for 369 years. When Eli died it was destroyed, and they came to Nov. When Shmuel died it was destroyed, and they came to Givon. Nov and Givon together were 57 years, and from Givon they came to the Beis Hamikdash.': 'כיוון שנכנסו לארץ, העמידו את המשכן בגלגל ארבע עשרה שנה. ומשם באו לשילה, ל-369 שנה. וכשמת עלי חרב, ובאו לנוב. וכשמת שמואל חרב, ובאו לגבעון. ימי נוב וגבעון יחד 57 שנה, ומגבעון באו לבית המקדש.',
+  'The Ohel Moed that Moshe made in the midbar was at the bamah in Givon, with the Mizbeach of copper that Betzalel made before it. But the aron had been brought up by David from Kiryas Yearim to the tent he pitched for it in Yerushalayim. It had been taken in the days of Eli, and stood in Kiryas Yearim until David brought it up (Shmuel I 4:11, 7:1-2).': 'אוהל מועד שעשה משה במדבר היה בבמה אשר בגבעון, ולפניו מזבח הנחושת שעשה בצלאל. אבל את הארון העלה דוד מקרית יערים אל האוהל שנטה לו בירושלים. הארון נלקח בימי עלי, ועמד בקרית יערים עד שהעלה אותו דוד (שמואל א ד, יא; ז, א-ב).',
 };
 give(HE);
