@@ -58,14 +58,20 @@ export function decorate(THREE, mats, plan) {
   const part = cloth(veil, v0, veil, v1, 0, wall - .05, weave, { deep: .14, wave: 2.4, shift: 2 }); // the middle of the paroches, which gives way to whoever pushes past it
                                     // the paroches
 
+  // In Shiloh the walls were of stone, and the curtains were spread above them (Zevachim 14:6). The size of the stones and the height of the walls are guesses.
+  const stone = m.place === 'shiloh', stoneWalls = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 256; const q = cv.getContext('2d'); q.fillStyle = '#b9ad93'; q.fillRect(0, 0, 256, 256); let sd = 5; const rr = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+    for (let row = 0; row < 4; row++) for (let x = -64 + (row % 2) * 48; x < 256; ) { const w = 70 + rr() * 50, l = 196 + rr() * 26 | 0; q.fillStyle = `rgb(${l},${l - 10},${l - 34})`; q.fillRect(x + 2, row * 64 + 2, w - 4, 60); x += w; }
+    const tex = new THREE.CanvasTexture(cv); tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: .95 }), q0 = new THREE.Group();
+    for (const [x0, x1, z0, z1] of [[ox0 - 1, ox1, oz0 - 1, oz0], [ox0 - 1, ox1, oz1, oz1 + 1], [ox0 - 1, ox0, oz0, oz1]]) { const b = new THREE.BoxGeometry(x1 - x0, wall, z1 - z0), uv = b.attributes.uv, pos = b.attributes.position, nor = b.attributes.normal; for (let i = 0; i < uv.count; i++) { const along = Math.abs(nor.getX(i)) > .5 ? pos.getZ(i) : pos.getX(i), up = Math.abs(nor.getY(i)) > .5 ? pos.getZ(i) : pos.getY(i); uv.setXY(i, along / 4, up / 2.7); }
+      const w = new THREE.Mesh(b, mat); w.position.set((x0 + x1) / 2, wall / 2, (z0 + z1) / 2); w.castShadow = w.receiveShadow = true; q0.add(w); } g.add(q0); return q0; };
   // ---- The Ohel Moed ----
   { // A plank: 1.5 wide and 10 high, an amah thick at the foot. `top` is its thickness at the head. Local x runs along the wall and z points outward.
     const W = 1.47, y0 = 1, tb = m.t(y0), tt = m.t(wall), c = [[0, y0, 0], [W, y0, 0], [W, wall, 0], [0, wall, 0], [0, y0, tb], [W, y0, tb], [W, wall, tt], [0, wall, tt]], P = [], U = [];
     for (const [f, ua, va] of [[[1, 0, 3, 2], 0, 1], [[4, 5, 6, 7], 0, 1], [[0, 4, 7, 3], 2, 1], [[5, 1, 2, 6], 2, 1], [[3, 7, 6, 2], 0, 2], [[0, 1, 5, 4], 0, 2]]) for (const i of [0, 1, 2, 0, 2, 3]) { const q = c[f[i]]; P.push(...q); U.push(q[ua] / 5, q[va] / 5); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.computeVertexNormals();
     const rows = [...Array.from({ length: 20 }, (_, i) => ({ x: ox1 - i * 1.5, z: oz0, r: Math.PI })), ...Array.from({ length: 20 }, (_, i) => ({ x: ox0 + i * 1.5, z: oz1, r: 0 })), ...Array.from({ length: 8 }, (_, i) => ({ x: ox0, z: oz0 - 1 + i * 1.5, r: -Math.PI / 2 }))];
-    const set = (d, e) => { at(d, e); d.rotation.y = e.r; }; parts.planks = many(geo, plank, rows, set);
-    parts.sockets = many(new THREE.BoxGeometry(.7, 1, 1.03).translate(.36, .5, .5), silver, rows.flatMap(e => [e, { ...e, far: 1 }]), (d, e) => { set(d, e); d.translateX(e.far ? .75 : 0); }); // two sockets under each plank
+    const set = (d, e) => { at(d, e); d.rotation.y = e.r; }; parts.planks = stone ? stoneWalls() : many(geo, plank, rows, set);
+    parts.sockets = stone ? add(new THREE.BufferGeometry(), silver) : many(new THREE.BoxGeometry(.7, 1, 1.03).translate(.36, .5, .5), silver, rows.flatMap(e => [e, { ...e, far: 1 }]), (d, e) => { set(d, e); d.translateX(e.far ? .75 : 0); }); // two sockets under each plank
     const door = m.posts.door.map(z => ({ x: ox1 + .45, z })), posts = m.posts.veil.map(z => ({ x: veil - .32, z })), nP = g.children.length;
     many(cyl(.2, wall, 12), gold, [...door, ...posts], at); many(box(.62, .5, .62), copper, door, at); many(box(.6, .5, .6), silver, posts, at);
     many(cyl(.26, .3, 12), gold, [...door, ...posts], (d, e) => d.position.set(e.x, wall - .3, e.z));
@@ -84,12 +90,12 @@ export function decorate(THREE, mats, plan) {
     const side = (30 - (10 + 2 * t)) / 2, back = 44 - 2 - (30 + t), fall = (len) => { const f = Math.min(1, len / slope), y = wall * (1 - f); return { y, o: m.t(y) + .16 }; }, a = fall(side), b = fall(back);
     const nG = g.children.length;
     sheet([xw, Y, zn], [xe, Y, zn], [xe, Y, zs], [xw, Y, zs], goat, { nu: 24, nv: 8, n: [0, 1, 0], soft: .04 });
-    sheet([xw, Y, zn], [xe, Y, zn], [xe, a.y, oz0 - a.o], [ox0 - a.o, a.y, oz0 - a.o], goat, { nu: 40, nv: 6, n: [0, 0, -1], soft: .09 });
-    sheet([xe, Y, zs], [xw, Y, zs], [ox0 - a.o, a.y, oz1 + a.o], [xe, a.y, oz1 + a.o], goat, { nu: 40, nv: 6, n: [0, 0, 1], soft: .09 });
-    sheet([xw, Y, zs], [xw, Y, zn], [ox0 - b.o, b.y, oz0 - b.o], [ox0 - b.o, b.y, oz1 + b.o], goat, { nu: 16, nv: 6, n: [-1, 0, 0], soft: .09 });
-    if (back > slope) sheet([ox0 - b.o, .05, oz0 - b.o], [ox0 - b.o, .05, oz1 + b.o], [ox0 - b.o - (back - slope), .04, oz1 + b.o], [ox0 - b.o - (back - slope), .04, oz0 - b.o], goat, { nu: 14, nv: 2, n: [0, 1, 0], soft: .03 }); // what trails on the ground behind
+    if (!stone) sheet([xw, Y, zn], [xe, Y, zn], [xe, a.y, oz0 - a.o], [ox0 - a.o, a.y, oz0 - a.o], goat, { nu: 40, nv: 6, n: [0, 0, -1], soft: .09 });
+    if (!stone) sheet([xe, Y, zs], [xw, Y, zs], [ox0 - a.o, a.y, oz1 + a.o], [xe, a.y, oz1 + a.o], goat, { nu: 40, nv: 6, n: [0, 0, 1], soft: .09 });
+    if (!stone) sheet([xw, Y, zs], [xw, Y, zn], [ox0 - b.o, b.y, oz0 - b.o], [ox0 - b.o, b.y, oz1 + b.o], goat, { nu: 16, nv: 6, n: [-1, 0, 0], soft: .09 });
+    if (back > slope && !stone) sheet([ox0 - b.o, .05, oz0 - b.o], [ox0 - b.o, .05, oz1 + b.o], [ox0 - b.o - (back - slope), .04, oz1 + b.o], [ox0 - b.o - (back - slope), .04, oz0 - b.o], goat, { nu: 14, nv: 2, n: [0, 1, 0], soft: .03 }); // what trails on the ground behind
     sheet([xe, Y, zn], [xe, Y, zs], [xe + .04, Y - 2, zs], [xe + .04, Y - 2, zn], goat, { nu: 12, nv: 3, n: [1, 0, 0], soft: .05 });    // half of the sixth curtain, folded over the front
-    if (m.taper) for (const e of [-1, 1]) { const z = e < 0 ? oz0 - 1.1 : oz1 + 1.1, zi = e < 0 ? zn : zs, x0 = ox0 - b.o, x1 = ox0 + .05, k = { nu: 2, nv: 4, soft: 0 }; // the end of the western wall stands out past the leaning side wall, so the cloth wraps it. How the corner was closed is a guess
+    if (m.taper && !stone) for (const e of [-1, 1]) { const z = e < 0 ? oz0 - 1.1 : oz1 + 1.1, zi = e < 0 ? zn : zs, x0 = ox0 - b.o, x1 = ox0 + .05, k = { nu: 2, nv: 4, soft: 0 }; // the end of the western wall stands out past the leaning side wall, so the cloth wraps it. How the corner was closed is a guess
       sheet([x0, 0, z], [x1, 0, z], [x1, Y, z], [xw, Y, z], goat, k); sheet([x1, 0, z], [x1, 0, zi], [x1, Y, zi], [x1, Y, z], goat, k); sheet([xw, Y, z], [x1, Y, z], [x1, Y, zi], [xw, Y, zi], goat, k); sheet([x0, 0, z], [x0, 0, e < 0 ? oz0 - b.o : oz1 + b.o], [xw, Y, zi], [xw, Y, z], goat, k); }
     parts.goat = gather(nG);
     const r0 = [ox0, Y + .06, oz0], r1 = [ox1, Y + .06, oz0], r2 = [ox1, Y + .06, oz1], r3 = [ox0, Y + .06, oz1], up = q => [q[0], q[1] + .06, q[2]], midN = [(ox0 + ox1) / 2, Y + .06, oz0], midS = [(ox0 + ox1) / 2, Y + .06, oz1], k = { nu: 20, nv: 6, n: [0, 1, 0], soft: .03, size: 4 };
@@ -139,6 +145,8 @@ export function decorate(THREE, mats, plan) {
     for (let i = 0; i < 70; i++) { const k = i / 70, y = 22 + k * 150 + r() * 8, wide = 16 + k * 46 + r() * 14, p = new THREE.Sprite(mat); p.scale.set(wide, wide * (.55 + r() * .25), 1); p.position.set(-66 + (r() - .5) * (10 + k * 26) + k * 14, y, MID + (r() - .5) * (10 + k * 26)); p.userData.a = r() * 6; p.renderOrder = 5; c.add(p); }
     g.add(c); g.userData.cloud = c; }
 
+  fitLand(m.place);
+  if (stone) { if (bars) { g.remove(bars); bars = null; } if (g.userData.cloud) { g.remove(g.userData.cloud); g.userData.cloud = null; } }
   live = { g, screens, t: 0, covers, bars, bare: m.bare, blaze, part: { q: part, k: 0, x: veil, z0: v0, z1: v1 }, hung: [...hung, part], parts, hid: null };
   return g;
 }
@@ -159,7 +167,10 @@ export function tick(dt, w) {
 }
 
 // Sand, low dunes far off, the tents of the Leviim around the Mishkan, and the four camps of Yisrael 2000 amos away (Rashi, Bamidbar 2:2). All of it is scenery.
-export function land(THREE, mats, plan) {
+// The game builds the land once for a building, and the place can change afterwards. So both lands are built, and decorate() shows the one that fits.
+let lands = null; const fitLand = place => { if (lands) { lands.desert.visible = place !== 'shiloh'; lands.hills.visible = place === 'shiloh'; } };
+export function land(THREE, mats, plan) { const g = new THREE.Group(); lands = { desert: desert(THREE, mats, plan), hills: hills(THREE, mats, plan) }; g.add(lands.desert, lands.hills); fitLand(plan.measures?.place); return g; }
+function desert(THREE, mats, plan) {
   const g = new THREE.Group(), cx = -50, cz = 25; let s = 17; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
   const height = dune;
   const geo = new THREE.PlaneGeometry(9000, 9000, 180, 180).rotateX(-Math.PI / 2), p = geo.attributes.position, col = [], a = new THREE.Color('#dcc494'), b = new THREE.Color('#c8a877'), c = new THREE.Color();
@@ -176,5 +187,28 @@ export function land(THREE, mats, plan) {
   const cloth = new THREE.MeshStandardMaterial({ color: '#4a4038', roughness: 1, side: THREE.DoubleSide }), near = list.filter(e => Math.hypot(e.x - cx, e.z - cz) < 600), tents = new THREE.InstancedMesh(tent, cloth, list.length - near.length), by = new THREE.InstancedMesh(tent, cloth, near.length), d = new THREE.Object3D(), tone = new THREE.Color(); let nn = 0, nf = 0;
   list.forEach((e, i) => { d.position.set(e.x, height(e.x, e.z) - .05, e.z); d.rotation.y = e.turn; d.scale.setScalar(e.k); d.updateMatrix(); const m = near.includes(e) ? by : tents, n = m === by ? nn++ : nf++; m.setMatrixAt(n, d.matrix); m.setColorAt(n, tone.setHSL(.07 + r() * .04, .12 + r() * .12, .5 + r() * .5)); });
   for (const m of [tents, by]) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; g.add(m); } camp = by; // the tents of the Leviim, which a game strikes for a journey
+  return g;
+}
+
+// The hills of Efraim around Shiloh. The ground is level as far as the player can walk, and the hills rise beyond it. Everything here is scenery and a guess:
+// olive trees, the vineyards of Shiloh (Shoftim 21:20-21), and the stone houses of the town to the south.
+export const hill = (x, z) => { const d = Math.hypot(x + 50, z - 25), out = Math.min(1, Math.max(0, (d - 300) / 700)); return -.03 + out * out * (120 + 70 * Math.sin(x * .0031 + 1) * Math.cos(z * .0027) + 34 * Math.sin(x * .009 + z * .007)) + Math.min(1, Math.max(0, (d - 180) / 200)) * 2.2 * Math.sin(x * .021) * Math.cos(z * .018) * 0; };
+function hills(THREE, mats, plan) {
+  const g = new THREE.Group(), cx = -50, cz = 25; let s = 23; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const geo = new THREE.PlaneGeometry(9000, 9000, 200, 200).rotateX(-Math.PI / 2), p = geo.attributes.position, col = [], a = new THREE.Color('#b7a878'), b = new THREE.Color('#8f9560'), k = new THREE.Color('#a39a80'), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i) + cx, z = p.getZ(i) + cz, y = hill(x, z); p.setXYZ(i, x, y, z); c.copy(a).lerp(b, .5 + .5 * Math.sin(x * .013) * Math.cos(z * .011)).lerp(k, Math.min(1, y / 160) * r()); col.push(c.r, c.g, c.b); }
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+  const soil = new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true }), ground = new THREE.Mesh(geo, soil); ground.receiveShadow = true; g.add(ground);
+  const clear = (x, z, by = 14) => x < -100 - by || x > by || z < -by || z > 50 + by, d = new THREE.Object3D(), put = (mesh, list, fn) => { list.forEach((e, i) => { d.position.set(e.x, hill(e.x, e.z), e.z); d.rotation.set(0, e.turn || 0, 0); d.scale.setScalar(e.k || 1); fn?.(d, e); d.updateMatrix(); mesh.setMatrixAt(i, d.matrix); }); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; g.add(mesh); };
+  // olive trees, thicker on the slopes
+  const trees = []; for (let i = 0; i < 9000 && trees.length < 520; i++) { const q = r() * 6.283, dist = 70 + r() * r() * 1500, x = cx + Math.cos(q) * dist, z = cz + Math.sin(q) * dist; if (clear(x, z, 30) && !(x > -60 && x < 120 && Math.abs(z - 25) < 16) && trees.every(e => (e.x - x) ** 2 + (e.z - z) ** 2 > 90)) trees.push({ x, z, k: .8 + r() * .6, turn: r() * 6 }); }
+  put(new THREE.InstancedMesh(new THREE.CylinderGeometry(.35, .5, 3, 7).translate(0, 1.5, 0), new THREE.MeshStandardMaterial({ color: '#6b5a44', roughness: 1 }), trees.length), trees);
+  put(new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3, 1).scale(1.15, .8, 1.15).translate(0, 4.6, 0), new THREE.MeshStandardMaterial({ color: '#7d8a5c', roughness: 1, flatShading: true }), trees.length), trees);
+  // vineyards: rows of low vines in three plots
+  const vines = []; for (const [vx, vz, turn] of [[90, -70, .2], [-230, 110, -.3], [-150, -150, .5]]) for (let i = 0; i < 12; i++) for (let j = 0; j < 16; j++) { const lx = (i - 6) * 5, lz = (j - 8) * 3.2; vines.push({ x: vx + lx * Math.cos(turn) - lz * Math.sin(turn), z: vz + lx * Math.sin(turn) + lz * Math.cos(turn), k: .8 + r() * .4, turn }); }
+  put(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 7, 5).scale(1.1, .9, 1.3).translate(0, .9, 0), new THREE.MeshStandardMaterial({ color: '#5f7a3c', roughness: 1, flatShading: true }), vines.length), vines);
+  // the town: flat-roofed stone houses to the south and south-east
+  const houses = []; for (let i = 0; i < 4000 && houses.length < 90; i++) { const x = -260 + r() * 420, z = 190 + r() * 260; if (houses.every(e => Math.abs(e.x - x) > 13 || Math.abs(e.z - z) > 13)) houses.push({ x, z, turn: (r() - .5) * .5, w: 7 + r() * 5, h: 5 + r() * 3, l: 7 + r() * 6 }); }
+  put(new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), new THREE.MeshStandardMaterial({ color: '#d8cdb4', roughness: 1 }), houses.length), houses, (o, e) => o.scale.set(e.w, e.h, e.l));
   return g;
 }

@@ -12,7 +12,7 @@ export const VESSELS = [
 ];
 export const medal = (wrong, seconds) => !wrong && seconds < 150 ? 'gold' : wrong <= 1 ? 'silver' : wrong <= 4 ? 'bronze' : '';
 export default {
-  id: 'mishkan-cover', name: 'Cover the vessels', what: 'Carry each cloth to its vessel and spread it, before the camp travels', kind: 'skill', role: 'kohen', building: 'mishkan', goal: 'Cover every vessel',
+  id: 'mishkan-cover', prefs: { 'mishkan-place': 'midbar' }, name: 'Cover the vessels', what: 'Carry each cloth to its vessel and spread it, before the camp travels', kind: 'skill', role: 'kohen', building: 'mishkan', goal: 'Cover every vessel',
   start(api) {
     const { THREE, me, plan } = api, veil = plan.spots['mishkan-veil'], total = VESSELS.reduce((n, v) => n + v.layers.length, 0); let carry = null, wrong = 0, laid = 0, time = 0, over = false, was = '';
     api.put(-52.5, 25, Math.PI / 2); api.crowd?.(false); api.walk?.(true);

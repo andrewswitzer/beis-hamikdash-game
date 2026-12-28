@@ -104,3 +104,26 @@ Not done
 - The older ask-style games journey.js and setup.js could be dropped once this is released: it covers both.
 - GUESS: the order in which the sons of Kehas walk (aron, golden Mizbeach, shulchan, menorah, Mizbeach of copper), four bearers to a vessel, and the menorah on two poles like the others (Bamidbar 4:10 has it on a carrying frame).
 - After the halacha check (2026-12-27): the pillars are stood after the bars (Shemos 40:18), Gershon's line names the cords (4:26), Rashi on 10:17 is cited for Kehas setting out later, and the player is told once that the order of setting up is that of the day Moshe first set it up.
+
+## The Mishkan in Shiloh (setting `mishkan-place`)
+
+The Mishkan stood in the midbar, in Gilgal, in Shiloh, in Nov and in Givon. The setting "Where the Mishkan stands" has two values so far: midbar (default) and Shiloh.
+
+In Shiloh
+- Walls of stone in place of the planks, sockets and bars, and the curtains and skins spread above as the roof (Mishnah Zevachim 14:6; Rambam, Beis HaBechirah 1:2). The courtyard, the vessels and the avodah are as in the midbar.
+- No cloud above, no tents of the Leviim and no camps. The land is hills with olive trees, vineyards (Shoftim 21:20-21) and stone houses.
+- `land()` builds both lands once, and `decorate()` shows the one that fits, because the game builds a building's land only once.
+- The game "Where Shiloh is seen" (sight.js): a Yisrael takes his shelamim out and must sit down to eat where Shiloh can be seen. Three of his family call him to places, two of them hidden behind houses or a rise. He finds out by looking back. An activity (mission, story or game) with `prefs: { 'mishkan-place': … }` gets that place for as long as it runs, and the player's own choice stays as it was. The game needs Shiloh, and so do the stories of Chana and of Shmuel. The travels, the covering, the two korbanos of a Yisrael from the camp, and Nadav and Avihu need the midbar.
+
+GUESS
+- The height of the stone walls (10 amos, as the planks), the size of the stones, and that the entrance and the paroches kept their pillars.
+- That the curtains hung down no further than the top of the walls.
+- Everything about the land and the town.
+- What counts as "seeing Shiloh" in the game: a straight line from the eyes to the top of the Mishkan. The Gemara (Zevachim 118a-b) discusses it, and nothing of that is in the game.
+
+RAV
+- Whether the Mizbeach in Shiloh was still the Mizbeach of copper from the midbar, as drawn.
+
+Not done
+- Gilgal, Nov and Givon. The plan for them is linked in the handbook page.
+- The trees are not solid. 

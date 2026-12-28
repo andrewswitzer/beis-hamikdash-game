@@ -24,7 +24,7 @@ export const LOADS = [
 import { look } from './decorate.js'; // the covers are lifted while a question is about what they hide
 export const medal = (right, of, seconds) => right === of && seconds < of * 4 ? 'gold' : right >= of - 2 ? 'silver' : right >= of / 2 ? 'bronze' : '';
 export default {
-  id: 'mishkan-journey', name: 'Who carries each part', what: 'Give each part of the Mishkan to the Leviim who carry it', kind: 'puzzle', role: 'levi', building: 'mishkan', goal: 'Who carries it?',
+  id: 'mishkan-journey', prefs: { 'mishkan-place': 'midbar' }, name: 'Who carries each part', what: 'Give each part of the Mishkan to the Leviim who carry it', kind: 'puzzle', role: 'levi', building: 'mishkan', goal: 'Who carries it?',
   start(api) {
     const n = 10, order = []; { const left = [...LOADS]; while (order.length < n) order.push(left.splice(Math.floor(api.rand() * left.length), 1)[0]); }
     let i = -1, right = 0, time = 0, asking = false; api.walk?.(false); api.crowd?.(false);

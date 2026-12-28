@@ -37,7 +37,7 @@ function stage(w, c) {
 }
 const court = () => aimAt([-6.6, 6.4, 20.5], [-38, 3, 27], [-.2, 0, .05]), near = () => aimAt([-28.8, 3.6, 13.6], [-35, 2.4, 18], [-.1, 0, .05]), ohel = () => aimAt([-20, 6.6, 40.5], [-47, 4, 25], [-.25, 0, -.1]), flames = () => aimAt([-7.4, 5.2, 34], [-30, 8.5, 25], [.1, .1, 0]), two = () => aimAt([-24.5, 5.4, 42.5], [-43, 2.4, 29.5], [-.45, 0, -.3]), quiet = () => aimAt([-27.6, 4.2, 33.5], [-37, 2.2, 23.6], [-.06, 0, -.05]), all = () => aimAt([-19, 5.6, 14], [-7.5, 1.6, 27], [-.08, .05, 0]);
 export default {
-  id: 'story-nadav', kind: 'Tanach', building: 'mishkan', role: 'yisrael', name: 'Nadav and Avihu', what: 'You stand with all Yisrael in the courtyard, on a day of joy that turns to mourning', from: 'Vayikra 9-10',
+  id: 'story-nadav', prefs: { 'mishkan-place': 'midbar' }, kind: 'Tanach', building: 'mishkan', role: 'yisrael', name: 'Nadav and Avihu', what: 'You stand with all Yisrael in the courtyard, on a day of joy that turns to mourning', from: 'Vayikra 9-10',
   make: () => ({
     title: 'Nadav and Avihu', grave: true, finished: 'All Yisrael cried for them', start: 'story-start', hour: 4, crowd: () => false, place, stage, introSrc: [V(9, 1), V(9, 5), R(1)],
     intro: 'It is the eighth day, after the seven days of the miluim. The Mishkan is standing, and today Aharon and his sons begin their avodah. You are one of Yisrael, and you come to stand before Hashem.',

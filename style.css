@@ -179,3 +179,6 @@ body:is([data-level="2"],[data-level="3"],[data-level="4"]) #way{display:none}bo
 /* The last page: what to do next stays in view, and the rest stands under the points. */
 .rest{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-height:500px){#sheet.side{width:min(54%,560px)}.side .twice{display:none}}
+/* A choice under the building, such as where the Mishkan stands */
+#sheet.home fieldset.under{margin-top:-6px;padding-inline-start:12px;border-inline-start:3px solid var(--line)}#sheet.home fieldset.under button{min-height:36px;padding:4px 12px;font-size:15px}
+@media(min-height:501px){#sheet.home .acts.few.three{grid-template-columns:repeat(12,minmax(0,1fr))}#sheet.home .acts.few.three>button{grid-column:span 4}#sheet.home .acts.few.three>button.less{grid-column:span 3}#sheet.home .acts.few.three>button.half{grid-column:span 6}#sheet.home .acts.few.three>button.all{grid-column:1/-1}}

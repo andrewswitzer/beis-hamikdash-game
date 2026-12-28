@@ -47,5 +47,5 @@ export const ALSO = {
   strongmen: [g('Pesachim', '57a')],
   'levi-shir': [m('Tamid', '7.4')], 'levi-gate': [m('Tamid', '3.8')],
   'maamad-days': [m('Taanit', '4.3')],
-  'mishkan-trek': [m('Shabbat', '12.3')],
+  'mishkan-trek': [m('Shabbat', '12.3')], 'mishkan-sight': [m('Zevachim', '14.6'), g('Zevachim', '118a')],
 };

@@ -8,9 +8,8 @@ const S = n => [`Shmuel I 3:${n}`, `https://www.sefaria.org/I_Samuel.3.${n}`], R
 const BED = { x: 13, z: 11 }, ELI = { x: -11, z: 12 };
 let me = null; // whether the boy lies down, and how far
 
-// Shilo had stone walls below and the curtains above, with no planks (Zevachim 118a). The rest stands as in the midbar, which is a guess.
+// The Mishkan stands in Shiloh here, with its stone walls: see `prefs` below, and the setting of the pack mishkan.
 function place(p) {
-  const m = p.measures; for (const [a, b] of [[m.oz0 - 3.4, m.oz0 - 1.9], [m.oz1 + 1.9, m.oz1 + 3.4]]) p.box('stone', m.ox0 - 3.4, m.ox1, 0, m.wall - .6, a, b, { solid: 1 }); p.box('stone', m.ox0 - 3.4, m.ox0 - 1.9, 0, m.wall - .6, m.oz0 - 1.9, m.oz1 + 1.9, { solid: 1 });
   Object.assign(p.spots, { 'story-start': { x: 24, z: 16, yaw: Math.PI / 2 }, 'story-bed': { ...BED, r: 2 }, 'story-eli': { x: ELI.x + 2.4, z: ELI.z + 1.6, r: 2.4 }, 'story-doors': { x: 3.4, z: 25, r: 2.6 }, 'story-morning': { x: 9, z: 20, yaw: Math.PI / 2 } });
   Object.assign(p.aims, { 'story-bed': { ...BED, y: .2 }, 'story-eli': { ...ELI, y: 1.4 }, 'story-doors': { x: 0, y: 2.4, z: 25 } });
   for (const z of p.zones) { if (z.id === 'har') z.name = 'Shilo, outside the courtyard'; if (z.id === 'yisrael') z.name = 'The courtyard in Shilo'; }
@@ -30,7 +29,7 @@ function stage(w, c) {
 const down = async (s, w) => { const b = w.plan.spots['story-bed']; w.put(b.x, b.z, Math.PI / 2); me.down = true; beside(w, true); face(w.body, 'asleep', 3); w.sound.fx('cloth'); await w.wait(1.6); }, up = async (s, w) => { me.down = false; w.sound.fx('cloth'); await w.wait(.9); }, wake = async (s, w) => { s.people.eli.f.rest(false); await w.wait(1); }, rest = async (s, w) => { s.people.eli.f.rest(true); await w.wait(.8); };
 const CALL = [S(4), S(5)], go = (id, title, lines, o) => act(id, 'story-eli', 'Speak to Eli', title, lines, { effect: 'story-set:sleep', ...o }), lie = (id, title, lines, o) => act(id, 'story-bed', 'Lie down', title, lines, { effect: 'story-set:lie', ...o });
 export default {
-  id: 'story-shmuel', kind: 'Tanach', building: 'mishkan', role: 'levi', name: 'Shmuel hears a call', what: 'You are the boy Shmuel, on the night when he became a navi', from: 'Shmuel I 3',
+  id: 'story-shmuel', prefs: { 'mishkan-place': 'shiloh' }, kind: 'Tanach', building: 'mishkan', role: 'levi', name: 'Shmuel hears a call', what: 'You are the boy Shmuel, on the night when he became a navi', from: 'Shmuel I 3',
   make: () => ({
     title: 'Shmuel hears a call', finished: 'All Yisrael knew that Shmuel was a navi', start: 'story-start', hour: -4, crowd: () => false, place, stage, introSrc: [S(1), ref('Zevachim 118a', 'Zevachim.118a')],
     intro: 'You are Shmuel, a boy who serves in the Mishkan in Shilo, under Eli the Kohen Gadol. It is night. Eli is old, and his eyes have grown weak. The place is drawn like the Mishkan of the midbar, with the stone walls that Shilo had.',

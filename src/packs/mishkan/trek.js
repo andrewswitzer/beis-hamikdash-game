@@ -46,7 +46,7 @@ export const RESTS = [.3, .64];
 export const medal = (strikes, seconds) => !strikes && seconds < 600 ? 'gold' : strikes <= 2 ? 'silver' : 'bronze';
 
 export default {
-  id: 'mishkan-trek', name: 'The Mishkan travels', what: 'Take the Mishkan down, travel after the cloud, and set it up again', kind: 'skill', role: 'levi', building: 'mishkan', goal: 'Set the Mishkan up in its new place',
+  id: 'mishkan-trek', prefs: { 'mishkan-place': 'midbar' }, name: 'The Mishkan travels', what: 'Take the Mishkan down, travel after the cloud, and set it up again', kind: 'skill', role: 'levi', building: 'mishkan', goal: 'Set the Mishkan up in its new place',
   start(api) {
     const { THREE, me, plan } = api, mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .9 }), near = (p, r = 2.2) => Math.hypot(me.x - p[0], me.z - p[1]) < r, face = (dx, dz) => Math.atan2(-dx, -dz);
     let fam = null, part = 0, over = false, time = 0, strikes = 0, done = 0, want = null, was = null, T = 0, trip = null, ended = false; const total = DOWN.length + UP.length - 1;

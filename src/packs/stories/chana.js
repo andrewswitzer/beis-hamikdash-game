@@ -35,7 +35,7 @@ const lips = (s, w) => { const h = w.scale; aimAt([HER.x - 3.6 * h, 3.3 * h, HER
 // The last steps are seen from the south, from where nobody can stand in the way, wherever the player came from.
 const her = () => aimAt([HER.x + 1.6, 3.2, HER.z - 5.4], [HER.x + .5, 2.3, HER.z], [-.06, 0, 0]), all = () => aimAt([HER.x + 1.6, 4.3, HER.z - 9], [HER.x + 1.3, 1.9, HER.z], [.08, 0, 0]);
 export default {
-  id: 'story-chana', kind: 'Tanach', building: 'mishkan', role: 'levi', name: 'The tefillah of Chana', what: 'You are Eli the Kohen Gadol. A woman is davening, and you hear nothing', from: 'Shmuel I 1',
+  id: 'story-chana', prefs: { 'mishkan-place': 'shiloh' }, kind: 'Tanach', building: 'mishkan', role: 'levi', name: 'The tefillah of Chana', what: 'You are Eli the Kohen Gadol. A woman is davening, and you hear nothing', from: 'Shmuel I 1',
   make: () => ({
     title: 'The tefillah of Chana', finished: 'Her tefillah was answered', start: 'story-start', hour: 6.5, crowd: () => false, place, stage, introSrc: [S(9), R(9), ref('Radak, Shmuel I 1:9', 'Radak_on_I_Samuel.1.9')],
     intro: 'You are Eli, in the Mishkan in Shilo. On this day you were appointed, and there is a chair for you beside the doorpost. Everybody has eaten, and the courtyard is quiet. Chana, who has no children, has come up with her husband Elkana, as every year.',
