@@ -162,3 +162,23 @@ GUESS
 - A shelamim was chosen and not an olah, because Rav and Rabbi Yochanan disagree whether an olah of a bamah is skinned and cut (120a).
 
 Halacha check, 2026-12-28: read, and its changes are in. The meal beside the bamah is fine, because kodashim kalim were eaten in every city (14:7). Salt and nesachim are not mentioned: no source for the first, a machlokes on the second (111a). The game stays by day, because shechitah at night on a bamah is a machlokes (120a).
+
+## The bread in Nov (nov.js)
+The player is a young kohen who runs for Achimelech. At hand are terumah and the lechem hapanim that was already taken off the shulchan. He brings the second, because it is the lighter issur. Achimelech decides and gives it. The player is never David or Achimelech, and they say nothing that is not in the pesukim.
+
+Sources
+- The story: Shmuel I 21:2-8. David was in danger from hunger: Menachos 95b-96a, Rashi 21:6, Yoma 83b.
+- Nobody goes looking for permitted food in such a danger, what is at hand is given at once: Rambam, Ma'achalos Asuros 14:16. An earlier version had a search through the houses, and the halacha check of 2026-12-28 showed that it taught the opposite.
+- No other bread, because Nov was all kohanim and had terumah: Radak 21:7.
+- After the levonah is burned there is no me'ilah in the bread: Rashi 21:6. The lighter issur first: Yoma 83a. Terumah is the heavier one, because a zar who eats it is chayav misah: Radak 21:7.
+- The shape of the loaf: Rambam, Temidin Umusafin 5:9.
+
+GUESS
+- The houses, the basket of terumah in the courtyard, the wooden table (not a table of the Mishkan) in the courtyard where the removed bread lies, and two loaves in the hand. The pasuk says five "or what is found", and not how many were given.
+- That a young kohen fetched the bread.
+
+Left out on purpose
+- Which day it was: a machlokes in Menachos 95b. The Radak's father holds that it was the bread of a todah; the game follows Rabboseinu.
+- What David said about being sent by the king, the sword of Golyas, and what Shaul did to Nov (only a pointer to chapter 22).
+
+Halacha check, 2026-12-28: read twice, and its changes are in. No source was found for or against terumah standing in the courtyard. The terumah is left where the player stands, because walking back would spend time on a life in danger.

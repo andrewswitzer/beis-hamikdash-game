@@ -262,7 +262,9 @@ export const WORDS = {
   'Asaf': 'אסף', 'shalmei chagigah': 'שלמי חגיגה', 'the singers': 'the משוררים', 'The singers': 'The משוררים', 'levayah': 'לוויה', 'the mitah': 'the מיטה',
   'from a meis': 'from a מת', 'the days of Shmuel HaNavi': 'ימי שמואל הנביא', 'meat of a chagigah': 'meat of a חגיגה', 'Shlomo HaMelech': 'שלמה המלך', 'the house of Shlomo': 'בית שלמה', 'The house of Shlomo': 'בית שלמה',
   'House of the Forest of Lebanon': 'בית יער הלבנון', 'the House of the Forest of Lebanon': 'בית יער הלבנון', 'The House of the Forest of Lebanon': 'בית יער הלבנון', 'almog wood': 'עצי אלמוגים', 'king of Yisrael': 'מלך ישראל', 'Say the bracha': 'Say the ברכה',
-  'kor of fine flour': 'כור of סולת', 'kor of flour': 'כור of flour', 'Even a navi': 'Even a נביא', 'Ir David': 'עיר דוד', 'The Midrash tells': 'The מדרש tells',
+  'kor of fine flour': 'כור of סולת', 'kor of flour': 'כור of flour', 'Even a navi': 'Even a נביא', 'Ir David': 'עיר דוד', 'The Midrash tells': 'The מדרש tells', 'terumah': 'תרומה',
+  'Terumah': 'תרומה', 'Lechem hapanim': 'לחם הפנים', 'issur': 'איסור', 'Shmuel I, chapter 22': 'שמואל א פרק כב', 'Pick a sefer': 'Pick a ספר', 'once in a sefer': 'once in a ספר',
+  'All seforim': 'All ספרים', 'or the Midrash': 'or the מדרש',
 };
 // The names in citations.
 export const BOOKS = {

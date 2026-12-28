@@ -19,5 +19,5 @@ export default { id: 'mishnah', missions, effects: stageEffects, systems: [stage
   home: { text: 'Learn mishnayos', what: 'Read Yoma, Tamid, Middos and parts of Pesachim, Shekalim, Sukkah, Bikkurim, Zevachim, Menachos and Yechezkel with a film beside them', go(w) { back.keep(); view.open(); } },
   start(w) { const css = el('link'); css.rel = 'stylesheet'; css.href = new URL('./mishnah.css', import.meta.url).href; document.head.append(css); view = new View(w, MASECHTOS); back = view.back = new Back(w, view);
     // For a list elsewhere: which mishnayos of a masechta have a film, Map(perek => [mishnah]), and the view at one of them. The masechta goes by its name on Sefaria.
-    const of = book => MASECHTOS.find(b => b.sefaria === `Mishnah_${book}`); w.mishnah = { films: book => new Map(Object.entries(of(book)?.chapters || {}).map(([c, l]) => [+c, Object.keys(l)])), open(book, c, m) { back.keep(); view.open(); view.turn(`${of(book).id}:${c}:${m}`); } }; },
+    const of = book => MASECHTOS.find(b => [book, `Mishnah_${book}`].includes(b.sefaria)); w.mishnah = { films: book => new Map(Object.entries(of(book)?.chapters || {}).map(([c, l]) => [+c, Object.keys(l)])), open(book, c, m) { back.keep(); view.open(); view.turn(`${of(book).id}:${c}:${m}`); } }; },
   tick() { back?.show(); } }] };
