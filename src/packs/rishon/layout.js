@@ -165,7 +165,7 @@ export function layout(prefs) {
   for (const [z, Z, w] of [[h0, h0 + .15, h0 + .4], [h1 - .15, h1, h1 - .4]]) { p.box('goldwall', xD, xI, UL, ceil, z, Z); for (let i = 0; i <= 5; i++) p.box('gold', xI - i * 8 - .45, xI - i * 8 + .45, UL, ceil, Math.min(z, w), Math.max(Z, w)); for (const y of [0, 2.4, 15, 28.6]) p.box('gold', xD, xI, UL + y, UL + y + .6, Math.min(z, w), Math.max(Z, w)); }
   p.box('goldwall', xI - .15, xI, UL, ceil, h0, MID - 5); p.box('goldwall', xI - .15, xI, UL, ceil, MID + 5, h1); p.box('goldwall', xI - .15, xI, UL + 20, ceil, MID - 5, MID + 5); p.box('goldwall', xD, xI, ceil - .4, ceil, h0, h1, { over: 1 });
   p.box('goldwall', xD, xI, UL, UL + .04, h0, h1, { walk: 1, src: 'rishon-house' });
-  p.extra('drape', xD + .35, UL, MID, { w: dw, h: dh });                                   // the one paroches (Divrei Hayamim II 3:14; Rambam 4:2)
+  p.extra('drape', xD + .35, UL, MID, { w: dw, h: dh, near: 3 });                                   // the one paroches (Divrei Hayamim II 3:14; Rambam 4:2)
   // The vessels stand in the inner half (Menachos 98b). Shlomo's ten tables are in two rows in the north, and Moshe's is west of them, between the rows (Menachos 99a). The menoros are the same in the south.
   const moshe = { x: -132, tz: h0 + 4.75, mz: h1 - 4.75 }, bare = [];
   p.extra('shulchan', moshe.x, UL, moshe.tz); p.guard({ x0: moshe.x - 1, x1: moshe.x + 1, z0: moshe.tz - .5, z1: moshe.tz + .5, y0: UL, y1: UL + 3 });

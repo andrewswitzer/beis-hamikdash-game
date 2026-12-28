@@ -264,7 +264,7 @@ export const WORDS = {
   'House of the Forest of Lebanon': 'בית יער הלבנון', 'the House of the Forest of Lebanon': 'בית יער הלבנון', 'The House of the Forest of Lebanon': 'בית יער הלבנון', 'almog wood': 'עצי אלמוגים', 'king of Yisrael': 'מלך ישראל', 'Say the bracha': 'Say the ברכה',
   'kor of fine flour': 'כור of סולת', 'kor of flour': 'כור of flour', 'Even a navi': 'Even a נביא', 'Ir David': 'עיר דוד', 'The Midrash tells': 'The מדרש tells', 'terumah': 'תרומה',
   'Terumah': 'תרומה', 'Lechem hapanim': 'לחם הפנים', 'issur': 'איסור', 'Shmuel I, chapter 22': 'שמואל א פרק כב', 'Pick a sefer': 'Pick a ספר', 'once in a sefer': 'once in a ספר',
-  'All seforim': 'All ספרים', 'or the Midrash': 'or the מדרש', 'new grain is chadash': 'new grain is חדש', 'which is not chadash': 'which is not חדש',
+  'All seforim': 'All ספרים', 'or the Midrash': 'or the מדרש', 'new grain is chadash': 'new grain is חדש', 'which is not chadash': 'which is not חדש', 'This Bayis had': 'This בית had', 'kapos': 'כפות',
 };
 // The names in citations.
 export const BOOKS = {
@@ -314,6 +314,7 @@ export const BOOKS = {
   'Yom Tov': 'יום טוב', 'Yevamos': 'יבמות', 'with Tosafos': 'עם תוספות', 'Bamidbar Rabbah': 'במדבר רבה', 'Yonah': 'יונה', 'Pirkei deRabbi Eliezer': 'פרקי דרבי אליעזר',
   'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל', 'Rambam, Megillah VeChanukah': 'רמב״ם, מגילה וחנוכה', 'Megillah VeChanukah': 'מגילה וחנוכה', 'Esther': 'אסתר',
   'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד', 'with Rashi on': 'עם רש״י על', 'Yeshayahu': 'ישעיה', 'with Radak and Metzudas David': 'עם רד״ק ומצודת דוד', 'Sefer HaChinuch': 'ספר החינוך', 'Yehoshua': 'יהושע',
+  'Rashi on Zevachim': 'רש״י לזבחים',
 };
 
 // ---- how a line is looked up

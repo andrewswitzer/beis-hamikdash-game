@@ -1,9 +1,11 @@
 // The same avodah in another building, in the middle of it. Steps belong together by what they are for, not by their number, so their ids are the same in every building.
 // A building that has no such step says so, and the player goes on from the nearest one. Going back without having done anything there opens the exact place again.
 const PAIRS = [['korban-olah', 'mishkan-kohen-olah'], ['olah', 'rishon-olah', 'mishkan-yisrael-olah', 'shlishi-yisrael-olah']];
+// An avodah of the day has the same name in Bayis Rishon, with "rishon-" in front: 'avodah-dam' and 'rishon-avodah-dam'.
+const day = id => { const q = id.replace(/^rishon-(?=avodah-|gadol-)/, ''); return /^(avodah|gadol)-/.test(q) ? [q, `rishon-${q}`] : null; };
 const plain = id => id.replace(/^mishkan-/, '');
 // Which mission of building `b` is the same avodah as mission `id`, or null.
-export function twin(id, b, missions) { const has = m => m && [m.building].flat().includes(b); if (has(missions.find(m => m.id === id))) return id; return PAIRS.find(l => l.includes(id))?.find(q => has(missions.find(m => m.id === q))) || null; }
+export function twin(id, b, missions) { const has = m => m && [m.building].flat().includes(b); if (has(missions.find(m => m.id === id))) return id; return (PAIRS.find(l => l.includes(id)) || day(id))?.find(q => has(missions.find(m => m.id === q))) || null; }
 // The step of `to` that belongs to step `i` of `from`: the same one, else the next that both have, else the one before.
 export function same(from, i, to) {
   const at = s => to.findIndex(q => plain(q.id) === plain(s.id)), n = at(from[i]); if (n >= 0) return { i: n, exact: true };

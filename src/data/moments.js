@@ -5,6 +5,8 @@
 // Ids are written without the "mishkan-" in front, as in flip.js.
 const owner = { staff: 0, court: 1, semichah: 2, viduy: 2, shechitah: 3, stand: [3.2, 6], leave: 7, out: 8 };
 const kohen = { kiyor: 0, meet: 1, check: 1.2, mizrak: 1.4, semichah: 2, shechitah: 3, kabbalah: 3.2, holachah: 3.4, zerikah: 3.6, zerikah2: 3.7, shirayim: 4, hang: 4.2, flay: 4.4, open: 4.6, emurim: 5, ramp: 5, salt: 5.2, haktarah: 5.4, jug: 5.6, nesachim: 5.8 };
+// The morning tamid. In Bayis Rishon the same missions have "rishon-" in front.
+const tamid = { 'avodah-shechitah': { kiyor: 2, drink: 2.4, shechitah: 3 }, 'avodah-dam': { kiyor: 3.1, catch: 3.2, ne: 3.4, rest: 3.8 }, 'avodah-ketores': { kiyor: 4.8, enter: 5, bow: 5.2 }, 'avodah-toFire': { kiyor: 5.3, take: 5.4 }, 'avodah-wine': { kiyor: 5.9, take: 6 } };
 export const MOMENTS = [
   { id: 'olah', korban: true, lamb: true, missions: { olah: owner, 'rishon-olah': owner, 'mishkan-yisrael-olah': { gate: 0, ...owner }, 'shlishi-yisrael-olah': { gate: 0, ...owner }, 'korban-olah': kohen, 'mishkan-kohen-olah': kohen } },
   { id: 'pesach', korban: true, missions: {
@@ -29,5 +31,6 @@ export const MOMENTS = [
   { id: 'tamid', missions: {
     'maamad-day': { rosh: 0, call: 1, stand: 2, mind: 3, tamid: [3.2, 6.5], read: 8, neilah: 9 },
     'levi-singer': { call: 1, kinor: 1.2, gate: 1.6, crash: 5, duchan: 5.4, signal: 6, shir: 6.5, leave: 7 },
-    'avodah-shechitah': { kiyor: 2, drink: 2.4, shechitah: 3 }, 'avodah-dam': { kiyor: 3.1, catch: 3.2, ne: 3.4, rest: 3.8 }, 'avodah-ketores': { kiyor: 4.8, enter: 5, bow: 5.2 }, 'avodah-toFire': { kiyor: 5.3, take: 5.4 }, 'avodah-wine': { kiyor: 5.9, take: 6 } } },
+    'rishon-shir': { in: 1, duchan: 5, olah: [5.4, 5.9], shir: 6.5, leave: 7 },
+    ...tamid, ...Object.fromEntries(Object.entries(tamid).map(([id, t]) => [`rishon-${id}`, t])) } },
 ];

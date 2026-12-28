@@ -71,6 +71,8 @@ export const LOTS = [
   { id: 'lot3', name: 'The third goral', jobs: ['ketores'], circle: 7, about: 'One kohen wins the ketores. Only those who have never offered it join.', src: [T(4, 7)] },
   { id: 'lot4', name: 'The fourth goral', jobs: ['toFire'], circle: 6, about: 'One kohen brings the limbs from the ramp to the fire.', src: [T(4, 8)] },
 ];
+// Which avodah of the day a mission is, by its id, in every building.
+export const jobOf = id => /^(?:rishon-)?avodah-(.+)$/.exec(id || '')?.[1];
 // What follows in the morning, by Temidin Umusafin 6:1-5. `also` is what may come first or instead. The ash of the golden Mizbeach is cleared during the shechitah, and every limb is carried by a kohen of its own.
 const LIMBS = ['head', 'arms', 'tail', 'chest', 'sides', 'innards'];
 export const NEXT = {

@@ -545,7 +545,8 @@ function indoors(dt) {
   const z = phys.zone(me.x, me.z, me.y)?.id, n = lamps.filter(l => l.visible).length, g = plan.glow.find(q => q.zone === z && (q.before == null || me.x < q.before)), near = g || (plan.glow.length ? plan.glow.at(-1) : null); inside = g || null;
   glow.visible = !!near; if (near) { glow.position.set(near.x, near.y, near.z); glow.intensity = near.power + (near.lamps ? n * near.lamps + (calm ? 0 : Math.sin(t * 9) * 5) : 0); glow.color.set(near.color); }
   for (const f of lamps) f.scale.set(1, calm ? 1 : 1 + Math.sin(t * 11 + f.position.z * 9) * .12, 1);
-  for (const d of meshes.userData.drapes) { const open = mode !== 'home' && Math.abs(me.x - d.x) < 11 && Math.abs(me.z - d.z) < d.w / 2 + 2 ? 1 : 0; d.k += (open - d.k) * Math.min(1, dt * 3.5); for (const h of d.half) { const s = h.userData.s, w = 1 - .78 * d.k; h.scale.z = w; h.position.z = d.z + s * (d.w / 2 - d.w / 4 * w); } }
+  // The paroches before the Kodesh Hakodashim has `near`: it parts only for somebody who goes in, and not for a kohen at the menorah.
+  for (const d of meshes.userData.drapes) { const open = mode !== 'home' && Math.abs(me.x - d.x) < (d.near || 11) && Math.abs(me.z - d.z) < d.w / 2 + 2 ? 1 : 0; d.k += (open - d.k) * Math.min(1, dt * 3.5); for (const h of d.half) { const s = h.userData.s, w = 1 - .78 * d.k; h.scale.z = w; h.position.z = d.z + s * (d.w / 2 - d.w / 4 * w); } }
 }
 // The camera of a scene. It cuts from shot to shot, and comes in closer when a wall is in the way.
 const standing = (c, k) => { const S = acts.S; let r = null; try { r = perf.z.root?.(acts, c, k); } catch {} return { x: r?.x ?? S.x, y: S.y, z: r?.z ?? S.z, face: r?.face ?? S.face }; }; // where he will be at that part of the scene

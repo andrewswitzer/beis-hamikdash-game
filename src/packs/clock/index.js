@@ -1,5 +1,6 @@
 // The clock: the hour, the light that follows it, how fast time goes, and the last moment for what the player is doing.
 import { T } from '../../engine/lang.js';
+import { jobOf } from '../../data/missions/avodos.js';
 import { save } from '../../engine/save.js';
 import { makeLight } from './sky.js';
 import { screen } from './screen.js';
@@ -22,7 +23,7 @@ export const skipTo = at => { c.skip = at; };
 
 function fresh(w, hour) { const had = !!c.day; c.day = { place: place(w), hour, count: 0 }; c.told.clear(); if (had) w.emit('newday'); }
 function begun(w) { // a mission begins. It goes on with the same day when there is still time for it
-  const def = w.def, job = /^avodah-(.+)$/.exec(def.from?.id || '')?.[1], same = c.day?.place === place(w); c.at.clear(); c.skip = null; c.lines.length = 0; c.back = c.gamed = false; if (!same) c.day = null;
+  const def = w.def, job = jobOf(def.from?.id), same = c.day?.place === place(w); c.at.clear(); c.skip = null; c.lines.length = 0; c.back = c.gamed = false; if (!same) c.day = null;
   const bound = def.steps.map(s => limitOf(def, s)).find(Boolean); let hour;
   if (def.hour != null || job) { hour = def.hour ?? STARTS[job] ?? LIMB; if (def.follows && c.day) hour = Math.max(hour, c.day.hour); if (c.day?.hour > hour + .01) fresh(w, hour); }
   else if (bound) { const last = LIMITS[bound].at(w.choice.day.id) - 1.5; if (c.day?.hour > last) { fresh(w, MORNING); say('It was too late in the day for another korban, so this is the next morning.'); } else if (c.day?.count) say(`You have already brought ${c.day.count} today, and there is time for one more.`); hour = Math.max(MORNING, c.day?.hour ?? MORNING); }
@@ -41,7 +42,7 @@ const system = {
     const b = c.box = document.createElement('button'); b.type = 'button'; b.id = 'clock'; b.append(document.createElement('i'), document.createElement('b'), document.createElement('span')); b.onclick = () => w.live && w.open('clock-day'); document.body.append(b);
     w.on('build', () => c.light.built()); w.on('hour', () => { if (c.light) c.light.set(w.hour, gaming()); }); w.on('mission', () => begun(w)); w.on('rewind', () => { c.back = true; c.skip = null; });
     w.on('sleep', () => { c.day ||= {}; fresh(w, DAWN); });
-    w.on('step', ({ step }) => { if (step.id === 'shechitah' && w.def.from?.id === 'avodah-shechitah' && w.hour < 0) w.score(EARLY.points, EARLY.text, EARLY.src); });
+    w.on('step', ({ step }) => { if (step.id === 'shechitah' && jobOf(w.def.from?.id) === 'shechitah' && w.hour < 0) w.score(EARLY.points, EARLY.text, EARLY.src); });
     w.on('end', ({ mission, again }) => { if (!again && c.day && !mission.outcome?.stop && mission.def.steps.some(s => limitOf(mission.def, s)) && c.mission !== mission) { c.mission = mission; c.day.count++; } });
   },
   tick(dt, w) {

@@ -3,7 +3,7 @@ import { Speed, PER_STEP } from './speed.js';
 import { open, cries, comfort, answerFor, cause, other, give, isOwners } from './owner.js';
 import { Card } from './card.js';
 import { any, fresh, mark, begin, met, mayGreet } from './memory.js';
-import { NEXT } from '../../data/missions/avodos.js';
+import { NEXT, jobOf } from '../../data/missions/avodos.js';
 // The mentor: a word of praise or advice while the player works, points for going straight to the next thing, and a last word at the end.
 // It also holds what goes on with the owner of the korban, in owner.js. It only listens to the game, so any mission gets a mentor by itself.
 const speed = new Speed(), card = new Card(); let on = true, talks = 0, praised = 0, at = -9, nothing = 0, helped = false, wept = false, comforted = false, talking = false, hint = 0, spilt = false, lost = false, pending = null, faced = null; // faced: how the talk with the owner went
@@ -14,7 +14,7 @@ const praise = (m, list) => { if (praised >= MOST || m.i - at < APART) return; c
 const hello = w => { const calm = ['chatas', 'asham'].includes(w.def.type) || w.choice.day.id === 'yk'; if (!met()) return later(calm ? L.HELLO[1] : any(L.HELLO), 0); if (mayGreet()) later(fresh(calm ? L.AGAIN.calm : [...L.AGAIN.calm, ...L.AGAIN.light]), 0); };
 const greets = [...L.HELLO, ...L.AGAIN.calm, ...L.AGAIN.light];
 // His last word when nothing went wrong: in full when he hasn't said it lately, and short otherwise.
-function usual(def, key) { const more = !!(def.next || NEXT[/^avodah-(.+)$/.exec(def.from?.id)?.[1]]), t = fresh([L.LAST[key]]) || any(more ? L.SHORT[key] : L.SHORT[key].filter(t => !/\bnext\b|go on|keep going/i.test(t))); if (on) mark(t); return t; }
+function usual(def, key) { const more = !!(def.next || NEXT[jobOf(def.from?.id)]), t = fresh([L.LAST[key]]) || any(more ? L.SHORT[key] : L.SHORT[key].filter(t => !/\bnext\b|go on|keep going/i.test(t))); if (on) mark(t); return t; }
 // The place in the mission that a thing belongs to, so that going back in time lets it happen again.
 const reset = w => { speed.reset(); card.hide(); pending = null; nothing = 0; praised = 0; at = -9; helped = wept = comforted = talking = spilt = lost = false; hint = 0; faced = null; };
 // He makes his jokes beside every activity but one that says it is a grave one (`grave: true`): there he keeps quiet.

@@ -4,6 +4,7 @@
 import { olahNedavah } from '../../data/missions/yisrael-olah.js';
 import { SHIR, WEEKDAYS } from '../levi/shir.js';
 import { choir } from '../levi/place.js';
+import { avodos } from './avodos.js';
 
 const MID = 67.5, s = (book, at) => `https://www.sefaria.org/${book}.${at}`;
 const dh1 = (c, v) => [`Divrei Hayamim I ${c}:${v}`, s('I_Chronicles', `${c}.${v}`)], dh2 = (c, v) => [`Divrei Hayamim II ${c}:${v}`, s('II_Chronicles', `${c}.${v}`)];
@@ -79,6 +80,6 @@ const rinse = {
 
 export const missions = [
   { id: 'rishon-olah', key: 'yisrael-olah', building: 'rishon', role: 'yisrael', day: 'chol', name: 'Bring your olah', what: 'Go up to the Bayis that Shlomo built with your lamb', make: () => olah },
-  shir, rinse,
+  shir, rinse, ...avodos,
 ];
-export const effects = { 'rishon-trumpets'(w) { w.wait(5.6).then(() => w.sound.fx('trumpets')); } };
+export const effects = { 'rishon-trumpets'(w) { w.wait(5.6).then(() => w.sound.fx('trumpets')); }, 'rishon-toot'(w) { w.sound.fx('trumpets'); } };
