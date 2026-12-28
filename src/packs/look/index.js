@@ -11,6 +11,7 @@ const TEXT = {
   real: ['In the Mishkan and the Beis Hamikdash themselves it is not so. There are halachos about who may go in, how far, and when. Only the Kohen Gadol goes into the Kodesh Hakodashim, on Yom Kippur, for the avodah.', 'When you play as a Yisrael, a Levi or a Kohen, those halachos count.'],
   card: 'You only look. You are not a person here',
   kodesh: 'Only the Kohen Gadol goes in here, on Yom Kippur, for the avodah. You are only looking.',
+  empty: 'Nobody goes in here. You are only looking.', // in Nov and Givon, without the aron: no source says that the Kohen Gadol went in there
   heichal: 'A Kohen goes in here for an avodah, or to bow. You are only looking.',
 };
 const guest = w => !!w.def?.guest && !!w.mission && document.body.dataset.mode === 'play', WEST = Math.PI / 2;
@@ -50,7 +51,7 @@ function open(w) {
 
 // ---- the card at the top, for as long as he looks around
 function sign(w) {
-  const on = guest(w), id = on && w.zone, line = INMOST.includes(id) && !(id === 'mishkan-kodesh' && w.choice.building.id !== 'mishkan') ? TEXT.kodesh : id === 'heichal' ? TEXT.heichal : TEXT.card, key = on ? line : ''; document.body.classList.toggle('looking', on);
+  const on = guest(w), id = on && w.zone, line = INMOST.includes(id) && !(id === 'mishkan-kodesh' && w.choice.building.id !== 'mishkan') ? (id === 'mishkan-kodesh' && w.plan.measures?.aron === false ? TEXT.empty : TEXT.kodesh) : id === 'heichal' ? TEXT.heichal : TEXT.card, key = on ? line : ''; document.body.classList.toggle('looking', on);
   if (!on) { if (shown) document.getElementById('goal').hidden = true; shown = ''; return; } const g = document.getElementById('goal'), title = T(TEXT.title); if (key === shown && !g.hidden && document.getElementById('gt').textContent === title && document.getElementById('gh').textContent === T(line)) return;
   shown = key; w.ui.banner(TEXT.title, line);
 }

@@ -145,3 +145,4 @@ RAV
 
 Not done
 - Anything to do that belongs to these places: the first Pesach in Gilgal, David and the lechem hapanim in Nov, Shlomo's thousand olos in Givon, and a private bamah (the owner of the project has not yet said whether a player may offer on one).
+- RAV: did the Kohen Gadol go into the Kodesh HaKodashim on Yom Kippur in Nov and Givon, when the aron was not there? No source was found. In those two places the zone says only "The Kodesh HaKodashim. Nobody goes in here."

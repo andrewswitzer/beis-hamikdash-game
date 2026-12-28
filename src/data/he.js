@@ -17377,5 +17377,8 @@ export const HE = {
   'The Ohel Moed that Moshe made and the Mizbeach of copper, at the great bamah. The aron is not in it': 'אוהל מועד שעשה משה ומזבח הנחושת, בבמה הגדולה. הארון אינו בתוכו',
   'When they came into the land, the Mishkan stood in Gilgal for fourteen years. From there they came to Shiloh, for 369 years. When Eli died it was destroyed, and they came to Nov. When Shmuel died it was destroyed, and they came to Givon. Nov and Givon together were 57 years, and from Givon they came to the Beis Hamikdash.': 'כיוון שנכנסו לארץ, העמידו את המשכן בגלגל ארבע עשרה שנה. ומשם באו לשילה, ל-369 שנה. וכשמת עלי חרב, ובאו לנוב. וכשמת שמואל חרב, ובאו לגבעון. ימי נוב וגבעון יחד 57 שנה, ומגבעון באו לבית המקדש.',
   'The Ohel Moed that Moshe made in the midbar was at the bamah in Givon, with the Mizbeach of copper that Betzalel made before it. But the aron had been brought up by David from Kiryas Yearim to the tent he pitched for it in Yerushalayim. It had been taken in the days of Eli, and stood in Kiryas Yearim until David brought it up (Shmuel I 4:11, 7:1-2).': 'אוהל מועד שעשה משה במדבר היה בבמה אשר בגבעון, ולפניו מזבח הנחושת שעשה בצלאל. אבל את הארון העלה דוד מקרית יערים אל האוהל שנטה לו בירושלים. הארון נלקח בימי עלי, ועמד בקרית יערים עד שהעלה אותו דוד (שמואל א ד, יא; ז, א-ב).',
+  // ---- v94, Kodesh HaKodashim in Nov
+  'The Kodesh HaKodashim. Nobody goes in here.': 'קודש הקודשים. איש אינו נכנס לכאן.',
+  'Nobody goes in here. You are only looking.': 'איש אינו נכנס לכאן. אתה רק מסתכל.',
 };
 give(HE);

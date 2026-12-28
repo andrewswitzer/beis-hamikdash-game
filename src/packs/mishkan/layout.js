@@ -102,7 +102,7 @@ export function layout(prefs = {}) {
 
   // ---- Rules by place. The first match wins, so the inner places come first. ----
   p.zones.push(
-    { id: 'mishkan-kodesh', name: 'Kodesh HaKodashim', x0: ox0 - 1, x1: veil, z0: oz0, z1: oz1, src: ['mishkan-aron', 'mishkan-before', 'mishkan-paroches'], needs: 'never', say: 'Nobody goes in here, except the Kohen Gadol on Yom Kippur.', saySrc: 'mishkan-paroches' },
+    { id: 'mishkan-kodesh', name: 'Kodesh HaKodashim', x0: ox0 - 1, x1: veil, z0: oz0, z1: oz1, src: ['mishkan-aron', 'mishkan-before', 'mishkan-paroches'], needs: 'never', say: aron ? 'Nobody goes in here, except the Kohen Gadol on Yom Kippur.' : 'The Kodesh HaKodashim. Nobody goes in here.', saySrc: 'mishkan-paroches' },
     { id: 'heichal', name: 'Ohel Moed', x0: ox0 - 1.2, x1: ox1 + .2, z0: oz0 - 1.2, z1: oz1 + 1.2, src: ['mishkan-ohel', 'mishkan-planks', 'mishkan-curtains', 'mishkan-vessels'], needs: 'heichal', say: 'Only kohanim, for their avodah, go in here.', saySrc: 'mishkan-ohel' },
     { id: 'between', name: 'Between the Ohel Moed and the Mizbeach', x0: ox1 + .2, x1: a0 - .5, z0: Z0, z1: Z1, src: ['mishkan-kiyor', 'mishkan-between'], needs: 'never', say: 'A Yisrael does not go between the Ohel Moed and the Mizbeach.', saySrc: 'mishkan-between' },
     { id: 'yisrael', name: 'Courtyard of the Mishkan', x0: X0, x1: X1, z0: Z0, z1: Z1, src: ['mishkan-court', 'mishkan-hangings', 'mishkan-altar', 'mishkan-ramp', 'mishkan-karkov', 'mishkan-table', 'mishkan-camps'] },
