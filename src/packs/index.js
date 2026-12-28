@@ -23,6 +23,7 @@ export { default as purim } from './purim/index.js';
 export { default as atzim } from './atzim/index.js';
 export { default as taanis } from './taanis/index.js';
 export { default as sukkos } from './sukkos/index.js';
+export { default as hakhel } from './hakhel/index.js';
 export { default as mishnah } from './mishnah/index.js';
 export { default as viduy } from './viduy/index.js';
 export { default as korbanos } from './korbanos/index.js';

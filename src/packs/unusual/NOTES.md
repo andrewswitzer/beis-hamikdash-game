@@ -1,6 +1,6 @@
 # Korbanos with a story
 
-Eleven missions for the Kohen in Bayis Sheini. Each one is the avodah of a korban with the story of how it came to be brought. The avodah itself is that of the packs `role`, `korbanos` and `yk`; this pack adds the stories, the thoughts that belong to each korban, and what is done nowhere else.
+Twelve missions for the Kohen in Bayis Sheini. Each one is the avodah of a korban with the story of how it came to be brought. The avodah itself is that of the packs `role`, `korbanos` and `yk`; this pack adds the stories, the thoughts that belong to each korban, and what is done nowhere else.
 
 | Mission | Source of the story | Korban |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Eleven missions for the Kohen in Bayis Sheini. Each one is the avodah of a korba
 | `shepherd-nazir` | Nedarim 9b; Rambam, Nezirus 6 | A bird chatas, a bird olah, and a lamb for an asham |
 | `metzora` | Vayikra Rabbah 16:2; Rambam, Mechusrei Kapparah 4:2 | The lamb of the asham, blood and oil |
 | `hidden-omer` | Menachos 64b; Rambam, Temidin Umusafin 7:11-12 | The omer |
+| `captain-olah` | Rambam, Ma'aseh Hakorbanos 3:2-5; Shekalim 7:6; Yonah 1:16; Melachim I 8:41 | A ram, olah, from a goy |
 
 ## Rules
 - Every line on the screen says whether it is "Words of the source", with the place, or "Our words". The Hebrew of the source is quoted, sometimes shortened, and never reworded.
@@ -27,6 +28,7 @@ Eleven missions for the Kohen in Bayis Sheini. Each one is the avodah of a korba
 - Hillel: that he said "a female, for shelamim" is kept, with Rashi's reason, the sake of peace.
 
 ## Guesses
+- `captain-olah`: the captain, his ship and the storm are invented. That he waits at the eastern side of the soreg.
 - `par-helem`: that the elders say viduy aloud. The Rambam gives the viduy of a chatas in general. The village and the challah: the Rambam's example is only that beis din permitted throwing. From one house to another across the street is exempt (Shabbos 13:16), so the challah lands in the road.
 - `choni-bull`: the farmer and his words are invented. That the talk with Choni was in the Azarah; the Gemara says only that the people had gone up to Har Habayis.
 - `shepherd-nazir`: that the talk was on the day of his korbanos, how he became tamei, and the scene of the meal. That he shaved in the Lishkas HaNezirim: he may shave anywhere (Nezirus 6:14). Nobody is shown sitting, because nobody sits in the Azarah but the kings of the house of Dovid (Beis Habechirah 7:6).
@@ -40,6 +42,7 @@ Eleven missions for the Kohen in Bayis Sheini. Each one is the avodah of a korba
 - `nasis-goat`: which mistake it was. The king has no name, because no source tells of a certain one. The guard and the minister. That Rabban Yochanan ben Zakkai said his words on such a day; the Gemara gives them as an explanation of the pasuk.
 
 ## Questions for a rav
+- `captain-olah`: what a wrong thought does to the korban of a goy. The Rambam says that nobody is liable for pigul with it (Pesulei Hamukdashin 18:24), and nothing was found about the korban itself. So only the right thought is offered in this story.
 - `par-helem`, `ezras-goats`: who does the avodah inside. The pasuk speaks of the anointed kohen. The Rambam says that the bull of a kohen mashiach is kosher when an ordinary kohen does it; nothing was found about these. The drops are shown falling in front of the paroches: they did not touch it, and if they did, they did (Yoma 57a).
 - `ezras-goats`: whether these goats have semichah is a machlokes (Menachos 9:7); the game follows the Rambam. They had sinned on purpose, and the chatas was a ruling for that time only (Horayos 6a). The avodah here follows the rule for goats that are brought for a mistake, and is a reconstruction.
 - `choni-bull`: what a par hodaah is. Rashi says that it was for confessing over, and that he brought it as shelamim. The avodah after the semichah is added on that basis.

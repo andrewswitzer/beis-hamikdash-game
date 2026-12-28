@@ -1,6 +1,6 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { fast } from './fast.js';
-import { CM, DRESS, outfit, vestments, dressed, rig, skinned, character, palette, heads, unpack, join, hash } from '../people/figure.js';
+import { CM, DRESS, outfit, vestments, dressed, rig, skinned, character, palette, heads, unpack, join, hash, without } from '../people/figure.js';
 import { move, memory, gesture, face, talk, watch, GESTURES, FACES } from '../people/motion.js';
 // The people as the rest of the game uses them. How they look is in src/people/figure.js, and how they move in src/people/motion.js.
 export { move, gesture, face, talk, watch, GESTURES, FACES };
@@ -11,10 +11,11 @@ const std = (col, r = .8, o = {}) => new THREE.MeshStandardMaterial({ color: col
 // look: {age 0..1, beard, belly, skin, hair, cloth, height, width, jaw, nose, full, lines, young} changes how he looks. `relook` does it later, for the player.
 export function person(kind, i, s, live, look) {
   const c = character(kind, i, live, look), pick = kind === 'gadol' ? vestments(['kesones', 'avnet', 'meil', 'ephod', 'choshen', 'mitznefes', 'tzitz']) : DRESS[kind === 'man' && live ? (look?.young ? 'youth' : 'man') : kind === 'man' ? (hash(i + 2) < .22 ? 'worker' : c.age < .1 ? 'youth' : 'man') : kind] || DRESS.man, bones = rig(heads), mat = dressed(palette(c, kind, i, live)), g = new THREE.Group(), tilt = new THREE.Group();
-  let lods = outfit(...pick), level = live && !fast ? 0 : 1; const mesh = skinned(lods[level], mat, bones, null, 3.4), [hips, spine, head, aL, fL, aR, fR, lL, sL, lR, sR, hL, hR, ftL, ftR, ...fing] = bones; tilt.add(mesh); g.add(tilt); g.scale.setScalar(s * c.height);
+  // Whoever does the avodah is exempt from tefillin, and may wear them if he wants (Klei Hamikdash 10:6), so about half of the kohanim do. The player does.
+  const bare = kind === 'kohen' && !live && hash(i * 7.7 + 5) < .5, own = p => bare ? without(p) : p; let lods = outfit(...own(pick)), level = live && !fast ? 0 : 1; const mesh = skinned(lods[level], mat, bones, null, 3.4), [hips, spine, head, aL, fL, aR, fR, lL, sL, lR, sR, hL, hR, ftL, ftR, ...fing] = bones; tilt.add(mesh); g.add(tilt); g.scale.setScalar(s * c.height);
   const x = mat.userData.u, wide = live || c.child ? 1 : .96 + .1 * hash(i + 7), hs = c.child ? 1.06 + (.8 - c.height) * .55 : c.woman ? 1.03 : 1.06; x.shA.value.set(c.width, c.jaw, c.nose, c.long); x.shB.value.set(c.beard, c.full, c.belly, c.lines ?? c.age); head.scale.set(hs / wide, hs, hs / wide);
   const u = g.userData = { phase: i * 1.7 % 6.283, tilt, mesh, mat, wide, looks: c, act: memory(), bones: { hips, spine, head, aL, fL, aR, fR, lL, sL, lR, sR, hL, hR, ftL, ftR, fing }, walk: i, near(d) { const n = fast ? live || d < 9 ? 1 : 2 : live || d < 11 ? 0 : d < (level === 2 ? 26 : 30) ? 1 : 2; u.act.near = live || d < 40; if (n !== level) { level = n; mesh.geometry = lods[n]; } } }; Object.defineProperty(u, 'fig', { get: () => ({ hi: lods[0], lo: lods[2] }) });
-  u.dress = (body, worn) => { lods = outfit(body, worn); mesh.geometry = lods[level]; }; if (live) u.relook = q => { // another look for the same figure, without making it again
+  u.dress = (body, worn) => { lods = outfit(...own([body, worn])); mesh.geometry = lods[level]; }; if (live) u.relook = q => { // another look for the same figure, without making it again
     u.like = null; const n = character(kind, i, true, q); u.looks = n; palette(n, kind, i, true).forEach((v, k) => x.pal.value[k].copy(v)); x.shA.value.set(n.width, n.jaw, n.nose, n.long); x.shB.value.set(n.beard, n.full, n.belly, n.lines); g.scale.setScalar(s * n.height); if (kind === 'man') u.dress(...DRESS[q?.young ? 'youth' : 'man']); };
   if (kind === 'gadol') u.wear = list => u.dress(...vestments(list));
   if (live && !['levi', 'kohen', 'gadol'].includes(kind)) { // things to be left behind at the bench

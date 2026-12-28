@@ -1,5 +1,5 @@
 // The one jar of oil: Shabbos 21b. The player is a kohen who comes back into the Heichal with the Chashmonaim.
-import { q, ours, hear, act, begin, ref, aimAt, roam } from './tell.js';
+import { q, ours, hear, act, begin, ref, aimAt, roam, remark } from './tell.js';
 import { jar } from './cast.js';
 import { T as say } from '../../engine/lang.js';
 import { T, std, mesh, V, ease } from '../days/kit.js';
@@ -28,7 +28,7 @@ function stage(w, c) {
   return { run: { set: n => set[n]?.() } };
 }
 // The player walks from jar to jar and looks at the seals. Nothing shows the way: he has to look around.
-const search = roam({ places: [...JARS.map(([x, z]) => ({ x, z })), GOOD], goal: JARS.length, near: 2.4, found(i, s, w) { w.sound.fx(i < JARS.length ? 'setdown' : 'chime'); if (i < JARS.length) w.ui.say(BROKEN[i]); } });
+const search = roam({ places: [...JARS.map(([x, z]) => ({ x, z })), GOOD], goal: JARS.length, near: 2.4, found(i, s, w) { w.sound.fx(i < JARS.length ? 'setdown' : 'chime'); if (i < JARS.length) remark(w, BROKEN[i]); } });
 // Eight evenings, one after the other, and the same oil.
 const days = async (s, w, o) => { const { UL } = w.plan.levels, m = w.plan.lamps[3]; aimAt([m.x + 6.5, UL + 5, m.z - 4.6], [m.x, UL + 2.4, m.z], [-.12, 0, .1]); const sign = document.createElement('div'); sign.id = 'storyday'; document.body.append(sign);
   try { for (let i = 1; i <= 8 && !o.off; i++) { sign.textContent = say(`Day ${i}`); w.sound.fx(i === 1 ? 'chime' : 'tick'); w.hour = 12.6; await w.wait(.55); w.hour = 18; await w.wait(.5); if (i < 8) { w.hour = 25; await w.wait(.35); } } } finally { sign.remove(); w.hour = 12.6; } };

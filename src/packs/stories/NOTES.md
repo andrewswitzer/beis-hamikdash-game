@@ -9,6 +9,7 @@ Stories from Tanach, the Gemara and the Midrash. The player is one of the people
 | Dovid HaMelech and the deep | Sukkah 53a-b, with Rashi; Sukkah 49a; Mishnah, Sukkah 5:4 | Bayis Sheini's page, but on the open hill before the Bayis; one of the diggers |
 | Nadav and Avihu | Vayikra 9-10, with Rashi | Mishkan, one of Yisrael |
 | The gates that would not open | Shabbos 30a, with Rashi; Divrei Hayamim II 6:13, 6:42, 7:1; Melachim I 8:3-6 | Bayis Rishon, Shlomo HaMelech |
+| Two exiles before the churban | Melachim II 24; Daniel 1:1-6; Yirmiyahu 24, 27:16-22 and 29:1-10; with Rashi | Bayis Rishon, a Levi of the treasures |
 | The one jar of oil | Shabbos 21b; Menachos 28b; Rambam, Chanukah 3:2 | Bayis Sheini, a kohen |
 | The poor man's two doves | Vayikra Rabbah 3:5 | Bayis Sheini, the poor man and then the Kohen Gadol |
 | Rabbi Chanina's stone | Koheles Rabbah 1:1 | Bayis Sheini, Rabbi Chanina ben Dosa |
@@ -46,7 +47,12 @@ Stories from Tanach, the Gemara and the Midrash. The player is one of the people
 - Nadav and Avihu (Vayikra 9-10): where the people and Moshe stood, the look of the fire, and that the player sees the two go in. The two kohanim are seen only from behind, and what happened inside is told on a dark screen in the words of the pasuk. Mishael and Eltzafan (10:4-5) are left out, and so are the other reasons that Chazal give for the deaths; two are named, as Rashi brings them.
 - Nadav and Avihu is marked `grave: true`: the mentor keeps quiet beside it (src/packs/mentor/index.js).
 
+- Two exiles: that the player counts vessels on tables in the outer court, how many there were and how they looked, that Yehoyachin and the sages went out through this court, and that a Levi gives the messenger the letter. The letter went with Elasah ben Shafan and Gemaryah ben Chilkiyah (Yirmiyahu 29:3); only one of them is seen.
+- Two exiles: the years follow Rashi on Daniel 1:1 and Megillah 11b, so that Yehoyakim's end and the exile of Yehoyachin are three months apart. By the Radak (Melachim II 24:1) Yehoyakim may also have been taken to Bavel, and sent back, years before.
+- Two exiles: left out are how Yehoyakim died, what the pesukim say about the deeds of the kings, that the gold vessels were cut up (24:13), where in Bavel the vessels were put (Daniel 1:2), and that the bad figs are those who stayed. No soldiers and no chains are shown. Yehoyachin's mother is named in the pasuk and not seen. The Name in Daniel 1:2 is written as ה׳. The story is `grave: true`.
+
 ## For a rav (RAV)
+- Two exiles: whether what Yirmiyahu saw in a nevuah, two baskets of figs, may be shown as a picture, and whether Rashi's or the Radak's years should be followed.
 - Dovid: whether Dovid HaMelech and Achisofel may be shown as people and have voices.
 - Nadav and Avihu: whether Moshe and Aharon may be shown, and whether the player may stand there as one of Yisrael and choose to cry with them.
 - Eli's chair: by the Gemara and the Rambam (Beis HaBechirah 7:6) nobody sits in the Azarah except kings of the house of Dovid. May the game seat Eli inside on the other opinion, which the Radak brings, while the story of Shmuel uses the rule of the Gemara? The game says that there are two opinions.

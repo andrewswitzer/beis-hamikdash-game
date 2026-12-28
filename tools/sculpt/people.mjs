@@ -9,7 +9,7 @@ const inHand = (u, v, t) => ARM[2].map((c, i) => c + HAND.X[i] * u + HAND.Y[i] *
 const FING = [inHand(8.4, -.9, 0), inHand(12, -.95, -.9), inHand(8.7, 2.9, 0), inHand(12, 3, -.85), inHand(1.8, 2.5, -.6)];
 export const JOINT = [[0, 92, 0], [-1, 102, 0], [-1.5, 146, 0], ARM[0], ARM[1], flip(ARM[0]), flip(ARM[1]), [0, 88, -9], [1, 47, -9], [0, 88, 9], [1, 47, 9], ARM[2], flip(ARM[2]), [-3, 8, -9.5], [-3, 8, 9.5], ...FING, ...FING.map(flip)].map(p => p.map(v => +v.toFixed(2)));
 export const PARENT = [-1, 0, 1, 1, 3, 1, 5, 0, 7, 0, 9, 4, 6, 8, 10, 11, 15, 11, 17, 11, 12, 20, 12, 22, 12];
-export const MAT = { skin: 0, lip: 1, hair: 2, white: 3, iris: 4, pupil: 5, robe: 6, mantle: 7, belt: 8, belt2: 9, wrap: 10, nail: 11, band: 12, shoe: 13, lid: 14, stache: 15, mouth: 16, gold: 17, blue: 18, weave: 19, stone: 20, glint: 32 };
+export const MAT = { skin: 0, lip: 1, hair: 2, white: 3, iris: 4, pupil: 5, robe: 6, mantle: 7, belt: 8, belt2: 9, wrap: 10, nail: 11, band: 12, shoe: 13, lid: 14, stache: 15, mouth: 16, gold: 17, blue: 18, weave: 19, stone: 20, glint: 32, leather: 33 };
 const HX = 2.5, HY = 160.8; export const EYE = [5.98, .1, 3.25, 1.5]; // the middle of the head, level with the eyes; and where an eye is, seen from there
 const rigid = b => () => [[b, 1]], blend = (a, b, t) => [...a.map(e => [e[0], e[1] * (1 - t)]), ...b.map(e => [e[0], e[1] * t])].reduce((l, e) => { const q = l.find(v => v[0] === e[0]); q ? q[1] += e[1] : l.push([...e]); return l; }, []);
 const H = f => (x, y, z) => f(x - HX, y - HY, z), headBox = (a, b) => [[a[0] + HX, a[1] + HY, a[2]], [b[0] + HX, b[1] + HY, b[2]]];
@@ -32,6 +32,7 @@ const faceF = w => (x, y, z) => { const a = abs(z);
   { const t = .35, qx = x + 1.2, qy = y + 1.2, qz = a - 7.55, rx = qx * cos(t) + qz * sin(t), rz = -qx * sin(t) + qz * cos(t); let q = egg(rx, qy, rz, 0, 0, 0, 1.9, 3.1, .72); q = smax(q, -egg(rx, qy, rz, .4, .3, .75, 1.1, 2.1, .5), .4); q = smin(q, ball(rx, qy, rz, .3, -2.7, .1, .62), .5); d = smin(d, q, .8); } // ears
   d = smin(d, limb(x, y, z, [-2.2, -6, 0], [-4, -21, 0], 5.6 - w * .8, 6.3 - w * 1), 2.5); return smin(d, limb(x, y, a, [-3, -5, 6], [-.5, -18, 1.6], 1, 1.15 - w * .3), 1.8); };
 const strands = (x, y, z, k) => { const a = atan2(z, x - 1); return sin(a * 30 + y * .5 + 6 * noise(x * .3, y * .16, z * .3)) * k + (noise(x * 1.1, y * .3, z * 1.5) - .5) * k * 2.4; };
+const SKULL = (x, y, z) => egg(x, y, z, -1.2, 2.7, 0, 10.15, 9.5, 8.1); // the head with its hair
 export function head(skip = []) {
   const P = [], add = (name, f, lo, hi, h, mat, skin, x = {}) => P.push({ name, f, lo, hi, h, mat, skin, ...x }), man = faceF(0), young = faceF(1);
   const neck = (x, y, z) => blend([[B.spine, 1]], [[B.head, 1]], ss(143, 152, y));
@@ -44,7 +45,8 @@ export function head(skip = []) {
   const brow = w => (x, y, z) => { const a = abs(z), t = clamp((a - 1.2) / 4.2, 0, 1); return limb(x, y, a, [8.45 - w * .4, 2.42 + w * .1, 1.5], [8 - w * .4, 2.85, 3.3], .42 - w * .14, .52 - w * .2) < limb(x, y, a, [8 - w * .4, 2.85, 3.3], [6.35 - w * .3, 2.1, 5.3], .52 - w * .2, .2) ? limb(x, y, a, [8.45 - w * .4, 2.42 + w * .1, 1.5], [8 - w * .4, 2.85, 3.3], .42 - w * .14, .52 - w * .2) + (noise(x * 3, y * 3, z * 1.5) - .5) * .22 * (1 - w * .6) : limb(x, y, a, [8 - w * .4, 2.85, 3.3], [6.35 - w * .3, 2.1, 5.3], .52 - w * .2, .2) + (noise(x * 3, y * 3, z * 1.5) - .5) * .22 * (1 - w * .6) + t * 0; };
   const wind = (x, y, z, n, k) => { const a = atan2(z, x), p = (y + sin(a + 1) * 2.2 + sin(2 * a) * .8) / n, q = (y - sin(a - .8) * 2.6) / n, h = v => Math.sqrt(sin(v * PI) ** 2 + .07); return -k * (h(p) * .8 + h(q) * .4) - (noise(x * .3, y * .6, z * .3) - .5) * .45 - .1 * sin(p * PI * 5 + noise(x * .2, y * .2, z * .2) * 4); };
   const turban = (x, y, z) => { let d = egg(x, y, z, -1.3, 7.3, 0, 11, 6.6, 9.3); d = smin(d, egg(x, y, z, -1.6, 11, 0, 8.4, 5, 7.2), 2.5); d = smax(d, -(y - 3.7 + x * -.11), 1.6); return d + .7 + wind(x, y, z, 4, 1.15); };
-  const migbaas = (x, y, z) => { let d = egg(x, y, z, -1.2, 7, 0, 10.8, 13, 9.2); d = smax(d, -(y - 3.6 + x * -.1), 1.4); return d + .7 + wind(x, y, z, 3.4, 1.05); };
+  const fore = (x, y, z) => smax(smax(SKULL(x, y, z), 1 + x * .62 - y + .3 * sin(z * 1.7), .6), -(x + 6), .6) + strands(x, y, z, .15); // the hair over the forehead
+  const migbaas = (x, y, z) => { let d = egg(x, y, z, -1.2, 7, 0, 10.8, 13, 9.2); d = smax(d, -(y - 3.6 + x * -.1 - 3.9 * ss(-3, 8, x)), 1.4); return d + .7 + wind(x, y, z, 3.4, 1.05); }; // higher in front, where the tefillin shel rosh sits on the hair
   // wound round and round like a bandage, wide and low, high enough in front that some hair shows between it and the tzitz (Klei Hamikdash 10:3)
   const mitznefes = (x, y, z) => { const a = atan2(z, x); let d = egg(x, y, z, -1.6, 11.4, 0, 12.8, 6.2, 11.2); d = smax(d, -(y - 8.4 + x * .02), 1.5); d = smin(d, smax(egg(x, y, z, -1.2, 5.5, 0, 10.4, 9, 8.6), -(y - 7.6 - min(0, x - 2) * .5), 1), 1.5); return d + .5 + wind(x, y, z, 3.2, .8) - .2 * sin(a * 3 + y); };
   const cap = (x, y, z) => { let d = egg(x, y, z, -1.6, 4.4, 0, 10.6, 9.2, 8.7); d = smax(d, -(y - 4.6 - x * .1), .8); return d + .1 - .3 * Math.sqrt(sin(atan2(z, x) * 4) ** 2 + .02) - .1 * sin(y * 5); };
@@ -64,7 +66,8 @@ export function head(skip = []) {
   add('turban', H(turban), ...headBox([-14, 0, -12], [12, 17, 12]), .75, MAT.wrap, rigid(B.head), { keep: 1, lod: { near: .08, mid: .3, far: .9 }, not: ['cap'] });
   add('drape', H(drape), ...headBox([-22, -28, -11], [-4, 6, 11]), 1, MAT.wrap, (x, y, z) => blend([[B.spine, 1]], [[B.head, 1]], ss(132, 156, y)), { sink: 1.5, lod: { near: .08, mid: .3, far: .9 } });
   add('migbaas', H(migbaas), ...headBox([-13, 1, -11], [11, 21, 11]), .75, MAT.wrap, rigid(B.head), { keep: 1, alone: 1, lod: { near: .08, mid: .3, far: .9 } });
-  add('mitznefes', H((x, y, z) => mitznefes(x, y - 1.9 * ss(-9, 4, x), z)), ...headBox([-16, 1, -13], [13, 22, 13]), .75, MAT.wrap, rigid(B.head), { keep: 1, alone: 1, lod: { near: .08, mid: .3, far: .9 } });
+  add('mitznefes', H((x, y, z) => mitznefes(x, y - 3 * ss(-9, 4, x), z)), ...headBox([-16, 1, -13], [13, 22, 13]), .75, MAT.wrap, rigid(B.head), { keep: 1, alone: 1, lod: { near: .08, mid: .3, far: .9 } });
+  add('fore', H(fore), ...headBox([-7, 0, -10], [11, 14, 10]), .6, MAT.hair, rigid(B.head), { lod: { near: .1, mid: .3, far: .8 }, alone: 1, cut: (x, y, z) => y > HY + 12.5 });
   add('cap', H(cap), ...headBox([-13, 2, -10], [10, 14.5, 10]), .7, MAT.wrap, rigid(B.head), { keep: 1, alone: 1, lod: { near: .06, mid: .25, far: .9 } });
   // Eyeballs: rings round the direction of the look, so that the iris and pupil have crisp edges, and a small light in each. Lids: a shell that turns down over the ball, with lashes on its edge.
   const [ex, ey, ez, er] = EYE, eyes = { P: [], N: [], M: [], I: [] }, lids = { P: [], N: [], M: [], I: [] }, ring = [[0, 5], [.3, 5], [.3, 4], [.66, 4], [.66, 3], [1, 3], [1.5, 3]], n = 16;
@@ -164,5 +167,22 @@ export function gadol() {
   const tz = (x, y, z) => { const r = hypot((x + 1.2) / 10.35, z / 8.3), d = (r - 1) * 8.6; return max(abs(d - .35) - .3, abs(y - 5.4 + x * .03) - 1.95); };
   add('tzitz', H((x, y, z) => smax(tz(x, y, z), -(x + 1.5), .2)), ...headBox([-3, 2, -10], [12, 9, 10]), .35, MAT.gold, rigid(B.head), { lod: L(.05, .25, .8) });
   add('cord', H((x, y, z) => { const r = hypot((x + 1.2) / 10.6, z / 8.6), d = (r - 1) * 8.6; return max(hypot(d - .2, y - 5.6) - .5, x + 1); }), ...headBox([-13, 3, -10], [0, 8, 10]), .4, MAT.blue, rigid(B.head), { lod: L(.06, .3, .8) });
+  return P;
+}
+
+// ---- the tefillin shel rosh, after the Rambam, Tefillin 3: a square box on its base, a shin raised on its right and on its left, a black strap round the head, a knot behind, and two ends that hang down in front.
+// They lie where the hair begins over the face (4:1), with the knot at the bottom of the skull.
+export function tefillin() {
+  const P = [], add = (name, f, lo, hi, h, skin, lod) => P.push({ name, f, lo, hi, h, mat: MAT.leather, skin, keep: 1, alone: 1, far: 1, lod }), man = faceF(0), back = [-8.9, -2.8], T = .575, n = [cos(T), sin(T)];
+  const c = [8, 7.9], k = (c[1] - back[1]) / (c[0] - back[0]), l = hypot(1, k), shel = (x, y, z) => {
+    const dx = x - c[0], dy = y - c[1], u = dx * n[0] + dy * n[1], v = -dx * n[1] + dy * n[0], a = abs(z); let d = min(box(u - .2, v - .25, z, .4, 2.15, 1.9, .1), box(u - 1.8, v, z, 1.4, 1.4, 1.4, .08)); // the box stands on its base, which is longer above, where the strap goes through
+    const heads = z > 0 ? [-.8, 0, .8] : [-.9, -.3, .3, .9]; for (const h of heads) d = min(d, limb(u, v, a, [1.1, 0, 1.4], [2.7, h, 1.4], .15)); // three heads on his right, four on his left
+    const s = SKULL(x, y, z); d = min(d, smax(smax(s - .75, -(s + .5), .1), abs((y - back[1] - k * (x - back[0])) / l) - .7, .15)); return min(d, box(x - back[0] + .1, y - back[1], z, 1, 1, 1.1, .3)); };
+  add('tefillin', H(shel), ...headBox([-12, -5, -10], [13, 14, 10]), .25, rigid(B.head), { near: .09, mid: .3 });
+  const tunic = body('kohen').find(p => p.name === 'tunic').f, meil = gadol().find(p => p.name === 'meil').f;
+  // from the knot they go down past the neck to the shoulders, and then lie on the clothes in front: down to the navel or a little above it, which is where the avnet begins (Tefillin 3:12)
+  const way = [[-6.4, 157.5, .7], [-6.2, 154.6, 2.3], [-5.4, 152, 4.8], [-3.3, 150.4, 7.4], [1.8, 149.2, 8.5]], ends = (over, low) => (x, y, z) => { const a = abs(z); let d = 1e9; for (let i = 0; i < 4; i++) d = min(d, limb(x, y, a, way[i], way[i + 1], .55, .55));
+    const s = x < -3 || a > 11 ? 9 : over(x, y, z), c = mix(8.6, 6.6, ss(149, 130, y)); return min(d, smax(smax(smax(s - .5, -(s + .6), .1), abs(a - c) - .65, .12), max(1 - x, low + 2 - y, y - 149), .1)); };
+  const skin = (x, y, z) => trunk(x, y, z); for (const [name, f, low] of [['retzuos', tunic, 114], ['retzuosG', (x, y, z) => min(tunic(x, y, z), meil(x, y, z)), 126]]) add(name, ends(f, low), [-13, low, -11], [24, 160, 11], .35, skin, { near: .2, mid: .5 });
   return P;
 }

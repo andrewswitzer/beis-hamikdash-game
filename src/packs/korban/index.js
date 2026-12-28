@@ -1,3 +1,4 @@
+import tefillin from './tefillin.js';
 import * as THREE from '../../../vendor/three.module.min.js';
 import { scene as shechitah, system as around, blade } from './shechitah.js';
 import { system as row } from './row.js';
@@ -94,4 +95,4 @@ function saltDish(w) { const want = w.mission && w.def?.steps?.some(s => s.show 
   const r = want, s = w.scale, g = dish = new THREE.Group(), x = r.x + .2, z = r.z - 1.05, y = w.phys.floor(x, z, r.y + 2) ?? r.y, bowl = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.24, 0], [.33, .16], [.29, .16], [.2, .05], [0, .05]].map(p => new THREE.Vector2(...p)), 24), new THREE.MeshStandardMaterial({ color: '#b9ab92', roughness: .9, side: THREE.DoubleSide })), heap = new THREE.Mesh(new THREE.SphereGeometry(.28, 24, 10, 0, 7, 0, 1.4), new THREE.MeshStandardMaterial({ color: '#fbfaf6', roughness: .6 })); heap.scale.y = .42; heap.position.y = .09; bowl.castShadow = true; g.add(bowl, heap); g.position.set(x, y + .02, z); g.name = 'salt-dish'; g.userData.heap = heap; g.scale.setScalar(s * 1.1); w.scene.add(g);
 }
 function drop() { if (!K) return; for (const o of [K.h.group, K.pile, K.knife, K.hide, ...K.legs, ...Object.values(K.fly)]) if (o) W.scene.remove(o); K.h.group.traverse(o => o.skeleton?.dispose()); K = null; }
-export default { id: 'korban', scenes, shows, systems: [system, around, row], effects: { korban() {} } };
+export default { id: 'korban', scenes, shows, systems: [system, around, row, tefillin], effects: { korban() {} } };

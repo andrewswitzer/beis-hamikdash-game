@@ -8,7 +8,7 @@ import { hebrew, mixed, missing } from '../src/data/he.js';
 const data = new URL('../src/data/', import.meta.url), all = new Set(), marks = [], file = process.argv.slice(2).find(a => !a.startsWith('--'));
 const TEXT = new Set(['text', 'title', 'verb', 'done', 'during', 'wrongSay', 'ask', 'miss', 'name', 'intro', 'finished', 'note', 'who', 'effect', 'say', 'ref', 'act', 'link', 'opt', 'opts', 'about', 'what', 'hook', 'again', 'lines']);
 const SKIP = new Set(['view', 'at', 'aim', 'show', 'anim', 'id', 'flags', 'codes', 'warn', 'wish', 'holds']);
-const add = s => { for (const t of /\{town\}/.test(s) ? ['Lod', 'Yericho'].map(x => s.replace('{town}', x)) : [s]) if (/[A-Za-z]{2}/.test(t)) all.add(t.trim()); };
+const add = s => { for (const t of /\{town\}/.test(s) ? ['Lod', 'Yericho'].map(x => s.replace('{town}', x).replace('{side}', 'east')) : [s]) if (/[A-Za-z]{2}/.test(t)) all.add(t.trim()); };
 const isStep = o => 'at' in o && 'type' in o; // on a step, `effect` is an instruction to the engine and not a line
 function walk(v, take) {
   if (typeof v === 'string') { if (take) add(v); return; } if (!v || typeof v !== 'object') return; if (Array.isArray(v)) { v.forEach(x => walk(x, take)); return; }

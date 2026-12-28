@@ -1,5 +1,5 @@
 // The poor man's two doves: Vayikra Rabbah 3:5. The player is first the poor man, and then the Kohen Gadol who has to decide.
-import { q, says, ours, hear, act, dark, pause, begin, ref, aimAt, roam } from './tell.js';
+import { q, says, ours, hear, act, dark, pause, begin, ref, aimAt, roam, remark } from './tell.js';
 import { man, crowned } from './cast.js';
 import { T, std, mesh, lathe, seeded } from '../days/kit.js';
 import { animal } from '../../engine/actors.js';
@@ -31,7 +31,7 @@ function stage(w, c) {
   return { run: { set: n => set[n]?.() }, tick(dt, t) { crowned(king.g); herd.forEach((a, i) => { a.userData.near(w.cam.position.distanceTo(a.position)); a.userData.bones[2].rotation.z = .12 * Math.sin(t * .7 + i * 2); }); traps.forEach((g, i) => { if (g.userData.b.rotation.z < 1) g.userData.b.position.y = .03 * Math.max(0, Math.sin(t * 5 + i * 2) * Math.sin(t * .9 + i)); }); } };
 }
 const court = (from, to, slide = [0, 0, 0]) => (s, w) => { const y = w.plan.levels.EY; aimAt([from[0], y + from[1], from[2]], [to[0], y + to[1], to[2]], slide); };
-const gather = (s, w, o) => { let n = 0; return roam({ places: TRAPS.map(t => ({ x: t.x, z: TRAPS.oz + t.z })), show: true, near: 2.2, found(i) { s.catch(i); w.sound.fx('wings'); w.ui.say(['One dove.', 'Two doves.', 'Three doves.', 'Four doves.'][n++]); } })(s, w, o); };
+const gather = (s, w, o) => { let n = 0; return roam({ places: TRAPS.map(t => ({ x: t.x, z: TRAPS.oz + t.z })), show: true, near: 2.2, found(i) { s.catch(i); w.sound.fx('wings'); remark(w, ['One dove.', 'Two doves.', 'Three doves.', 'Four doves.'][n++]); } })(s, w, o); };
 const FOUR = 'ארבעה אני צד בכל יום ואני מקריב שנים ומתפרנס משנים';
 export default {
   id: 'story-doves', kind: 'Midrash', building: 'sheini', role: 'yisrael', name: 'The poor man’s two doves', what: 'King Agrippas wants the whole day for himself. You come with two doves', from: 'Vayikra Rabbah 3:5',

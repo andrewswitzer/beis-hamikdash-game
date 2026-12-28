@@ -57,6 +57,9 @@ export const dark = (change, lines = []) => async (s, w, o) => {
 };
 export const pause = (t, view) => (s, w) => { view?.(s, w); return w.wait(t); };
 
+// A short remark on the screen while the player walks about. The narrator says it too, unless the player only watches.
+export const remark = (w, text) => { const m = w.mission, at = m.i; w.ui.say(text); if (!m.fx.watching?.()) w.sound.narrate?.({ text, still: () => w.mission === m && m.i <= at + 1 }); };
+
 // The player walks from one place to another by himself, and what is at each of them happens when he comes close. It ends at the place number `goal`, or when he has been everywhere.
 // `show` lets the arrows lead him to the nearest one. Without it he has to look around. While the player only watches, he is walked there.
 export const roam = ({ places, goal, near = 2.1, found, show }) => async (s, w, o) => {

@@ -4,6 +4,7 @@ import throng from '../figures/throng.js';
 import { person, animal, trot, move, gesture, watch, face, talk } from '../engine/actors.js';
 import { unpack, join, character, palette, hash, CM } from './figure.js';
 import { fast } from '../engine/fast.js';
+import { folkOf, MOURNER } from '../data/people.js';
 import { BUMP, BUMP_RUN, BUMP_QUIET, FORGIVEN } from './words.js';
 // Everybody who isn't the player or part of his mission. Each is a small record: who he is, where he goes and what he does there.
 // Whoever is near gets a full figure that moves, talks and reacts. The others are drawn together, in one call for each kind of person, by a simple shader.
@@ -36,9 +37,9 @@ export class Crowd {
   get all() { return this.pool.filter(g => g.visible); } get folk() { return this.pool.filter(g => !g.userData.agent.path); } get walkers() { return this.pool.filter(g => g.userData.agent.path); }
   // ---- filling a building. A place in plan.people is [x, z, kind, degrees], and may have { play: 'kinor' | 'nevel' | 'chatzotzrah' | 'tziltzal' } or { sings: 1 } after that.
   build(plan, phys, scale, seed = 1) {
-    this.clear(); Object.assign(this, { plan, phys, scale, seed, todo: [] }); let n = 0; const add = o => { const a = { id: this.people.length, i: o.i ?? this.people.length, k: 0, walk: hash(this.people.length) * 6, v: 0, speed: 2.6, busy: 0, step: 0, act: 0, off: 0, ...o }; const c = a.look = character(a.kind, a.i, false); a.speed *= c.pace; a.y = phys.floor(a.x, a.z, a.y0 ?? 1e5) ?? 0; const p = palette(c, a.kind, a.i, false); a.colors = [0, 2, 6, 7, 10, 8].map(q => new THREE.Color(p[q].x, p[q].y, p[q].z)); a.stub = { userData: { id: a.id, kind: SAME[a.kind] || a.kind }, get position() { return a; } }; this.people.push(a); return a; }; this.add = add;
+    this.clear(); Object.assign(this, { plan, folkHere: folkOf(plan), phys, scale, seed, todo: [] }); let n = 0; const add = o => { const a = { id: this.people.length, i: o.i ?? this.people.length, k: 0, walk: hash(this.people.length) * 6, v: 0, speed: 2.6, busy: 0, step: 0, act: 0, off: 0, ...o }; const c = a.look = character(a.kind, a.i, false); a.speed *= c.pace; a.y = phys.floor(a.x, a.z, a.y0 ?? 1e5) ?? 0; const p = palette(c, a.kind, a.i, false); a.colors = [0, 2, 6, 7, 10, 8].map(q => new THREE.Color(p[q].x, p[q].y, p[q].z)); a.stub = { userData: { id: a.id, kind: SAME[a.kind] || a.kind }, get position() { return a; } }; this.people.push(a); return a; }; this.add = add;
     this.fixed = (plan.people || []).map(([x, z, kind, deg, more], i) => add({ kind, x, z, y0: 60, face: deg * PI / 180, i, home: { x, z, face: deg * PI / 180 }, must: 1, ...more }));
-    (plan.walkers || []).forEach((path, i) => add({ kind: i % 4 === 3 ? 'woman' : 'man', i: i + 3, x: path[0][0], z: path[0][1], face: 0, path, leg: 1, dir: 1, mourner: i === 2, must: 1 }));
+    (plan.walkers || []).forEach((path, i) => add({ kind: i % 4 === 3 ? 'woman' : 'man', i: i + 3, x: path[0][0], z: path[0][1], face: 0, path, leg: 1, dir: 1, mourner: i === 2 && this.folkHere.mourner, must: 1 }));
     // people who stand close together are in one conversation
     for (const a of this.fixed) if (!a.group && !['kohen', 'levi'].includes(a.kind)) { const near = this.fixed.filter(b => b !== a && !b.group && !['kohen', 'levi'].includes(b.kind) && (b.kind === 'woman') === (a.kind === 'woman') && hypot(a.x - b.x, a.z - b.z) < 7); if (near.length) this.chat([a, ...near.slice(0, 3)]); }
     const area = z => (z.x1 - z.x0) * (z.z1 - z.z0), zones = plan.throng || Object.fromEntries((plan.zones || []).filter(z => ['har', 'nashim', 'out'].includes(z.id)).map(z => [z.id, { har: 130, nashim: 26, out: 16 }[z.id]])); void area;
@@ -86,7 +87,7 @@ export class Crowd {
   later(t, f) { this.soon.push({ t, f }); }
   onFoot(w) { return w.live ?? w.me.speed > 0; }
   fixedCount() { return (this.plan.people?.length || 0) + (this.plan.walkers?.length || 0); }
-  dress(a) { const g = a.g = person(a.kind, a.i, this.scale); Object.assign(g.userData, { id: a.id, kind: SAME[a.kind] || a.kind, agent: a, mourner: a.mourner }); if (a.who) g.userData.who = a.who; g.position.set(a.x, a.y, a.z); g.rotation.y = a.face; this.scene.add(g); this.pool.push(g); if (a.load) { gesture(g, a.load, { hold: true }); a.prop = this.sack(); this.group.add(a.prop); } if (a.hand) gesture(g, 'holdhand', { hold: true }); }
+  dress(a) { const g = a.g = person(a.kind, a.i, this.scale); Object.assign(g.userData, { id: a.id, kind: SAME[a.kind] || a.kind, agent: a, mourner: a.mourner === MOURNER, grief: a.mourner, folk: this.folkHere }); if (a.who) g.userData.who = a.who; g.position.set(a.x, a.y, a.z); g.rotation.y = a.face; this.scene.add(g); this.pool.push(g); if (a.load) { gesture(g, a.load, { hold: true }); a.prop = this.sack(); this.group.add(a.prop); } if (a.hand) gesture(g, 'holdhand', { hold: true }); }
   drop(a) { const g = a.g; a.who = g.userData.who; this.scene.remove(g); g.userData.mat.dispose(); g.userData.mesh.skeleton.dispose(); this.pool.splice(this.pool.indexOf(g), 1); a.g = null; if (a.prop) { this.group.remove(a.prop); a.prop = null; } }
   sack() { const m = new THREE.Mesh(this.sackGeo ||= new THREE.SphereGeometry(.42, 14, 10).scale(1.25, .75, .85), this.cloth ||= new THREE.MeshStandardMaterial({ color: '#a5804e', roughness: 1 })); m.castShadow = true; return m; }
   carry(a) { const u = a.g.userData; u.bones.spine.updateWorldMatrix(true, false); a.prop.position.copy(u.bones.spine.localToWorld(V.set(.1, 1.02, .36))); a.prop.rotation.set(0, a.face, .12 + sin(a.walk * 2) * .03 * a.k); a.prop.scale.setScalar(this.scale); }

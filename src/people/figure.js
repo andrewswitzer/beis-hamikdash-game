@@ -10,7 +10,9 @@ import { unpack } from '../figures/unpack.js';
 // One unit is one amah when the scale is 1. The figures are sculpted 172 cm tall, which is 3.35 units. Everyone faces +x.
 export const CM = 1 / 51.3, C = (...l) => l.map(h => new THREE.Color(h));
 export { unpack };
-const parts = new Map(), part = (src, k) => { const id = SRC.indexOf(src) + k; if (!parts.has(id)) parts.set(id, unpack(src.parts[k])); return parts.get(id); }, SRC = [heads, manFig, plainFig, kohenFig, womanFig, gadolFig];
+const parts = new Map(), part = (src, k) => { const id = SRC.indexOf(src) + k; if (!parts.has(id)) parts.set(id, k === 'tefillinG' ? higher(part(src, 'tefillin')) : unpack(src.parts[k])); return parts.get(id); }, SRC = [heads, manFig, plainFig, kohenFig, womanFig, gadolFig];
+// On the Kohen Gadol the tefillin lie a little higher in front, on the hair between the tzitz and the mitznefes (Klei Hamikdash 10:3). Positions are in hundredths of a centimeter.
+const higher = p => { const pos = p.pos.slice(); for (let i = 0; i < p.n; i++) { const t = Math.max(0, Math.min(1, pos[i * 3] / 1300 + .5)); pos[i * 3] -= 50 * t; pos[i * 3 + 1] += 170 * t; } return { ...p, pos }; };
 // Joins parts into three meshes (near, middle, far) that share one set of vertices.
 export function join(list, unit = CM) {
   const n = list.reduce((a, p) => a + p.n, 0), pos = new Float32Array(n * 3), nor = new Int8Array(n * 4), look = new Uint8Array(n * 2), bone = new Uint8Array(n * 4), weight = new Uint8Array(n * 4), start = []; let v = 0;
@@ -18,24 +20,30 @@ export function join(list, unit = CM) {
   const at = { position: new THREE.BufferAttribute(pos, 3), normal: new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(nor, 4), 3, 0, true), look: new THREE.BufferAttribute(look, 2), skinIndex: new THREE.BufferAttribute(bone, 4), skinWeight: new THREE.BufferAttribute(weight, 4, true) };
   return [0, 1, 2].map(l => { const g = new THREE.BufferGeometry(); for (const k in at) g.setAttribute(k, at[k]); const ix = new (n > 65535 ? Uint32Array : Uint16Array)(list.reduce((a, p) => a + p.index[l].length, 0)); let q = 0; list.forEach((p, i) => { for (const e of p.index[l]) ix[q++] = e + start[i]; }); g.setIndex(new THREE.BufferAttribute(ix, 1)); g.userData.keep = true; return g; });
 }
+// The tefillin shel rosh of the kohanim. They are the last part of a figure, so that it can be drawn without them.
+const TEFILLIN = ['tefillin', 'tefillinG', 'retzuos', 'retzuosG']; let bound = true;
+const bind = g => g.setDrawRange(0, bound ? Infinity : g.userData.bare);
+export function tefillin(on) { if (on !== bound) { bound = on; for (const l of made.values()) l.forEach(bind); } return bound; }
 const LIMBS = ['handL', 'handR', 'footL', 'footR'], WEARS = { // part: the file it is in
-  heads: ['face', 'faceB', 'faceY', 'beard', 'stache', 'hair', 'crop', 'brows', 'browsY', 'eyes', 'lids', 'turban', 'drape', 'migbaas', 'mitznefes', 'cap'], gadol: Object.keys(gadolFig.parts) };
+  heads: ['face', 'faceB', 'faceY', 'beard', 'stache', 'hair', 'crop', 'brows', 'browsY', 'eyes', 'lids', 'turban', 'drape', 'migbaas', 'mitznefes', 'cap', 'fore', ...TEFILLIN], gadol: Object.keys(gadolFig.parts) };
 const FILE = { man: manFig, plain: plainFig, kohen: kohenFig, woman: womanFig }, made = new Map();
 // `body` is the file of the clothes, `worn` the list of parts.
-export function outfit(body, worn) { const key = body + ':' + worn.join(); if (!made.has(key)) made.set(key, join(worn.map(k => WEARS.heads.includes(k) ? part(heads, k) : WEARS.gadol.includes(k) ? part(gadolFig, k) : part(LIMBS.includes(k) || k.startsWith('shoe') ? manFig : FILE[body], k)))); return made.get(key); }
+export function outfit(body, worn) { const key = body + ':' + worn.join(); if (!made.has(key)) { const get = k => WEARS.heads.includes(k) ? part(heads, k) : WEARS.gadol.includes(k) ? part(gadolFig, k) : part(LIMBS.includes(k) || k.startsWith('shoe') ? manFig : FILE[body], k), last = k => TEFILLIN.includes(k), list = [...worn.filter(k => !last(k)), ...worn.filter(last)].map(get), rest = worn.filter(last).map(get);
+  const l = join(list); l.forEach((g, i) => { g.userData.bare = rest.reduce((n, p) => n - p.index[i].length, g.index.count); bind(g); }); made.set(key, l); } return made.get(key); }
+export const without = ([body, worn]) => [body, worn.filter(k => !TEFILLIN.includes(k))];
 const FACE = ['face', 'brows', 'eyes', 'lids'], YOUNG = ['faceY', 'browsY', 'eyes', 'lids'], BEARD = ['beard', 'stache', 'hair'];
 export const DRESS = {
   man: ['man', [...FACE, ...BEARD, 'turban', 'drape', 'tunic', 'mantle', 'belt', ...LIMBS]], worker: ['plain', [...FACE, ...BEARD, 'turban', 'tunic', 'belt', ...LIMBS]],
-  levi: ['plain', [...FACE, ...BEARD, 'cap', 'tunic', 'belt', ...LIMBS]], kohen: ['kohen', [...FACE, ...BEARD, 'migbaas', 'tunic', 'belt', ...LIMBS]],
+  levi: ['plain', [...FACE, ...BEARD, 'cap', 'tunic', 'belt', ...LIMBS]], kohen: ['kohen', [...FACE, ...BEARD, 'fore', 'migbaas', 'tunic', 'belt', ...LIMBS, 'tefillin', 'retzuos']],
   woman: ['woman', [...YOUNG, 'veil', 'tunic', 'mantle', ...LIMBS]], girl: ['woman', [...YOUNG, 'veil', 'tunic', 'mantle', ...LIMBS]], boy: ['plain', [...YOUNG, 'crop', 'cap', 'tunic', 'belt', ...LIMBS]], youth: ['man', ['faceB', ...FACE.slice(1), 'hair', 'turban', 'drape', 'tunic', 'mantle', 'belt', ...LIMBS]] };
 const GARMENTS = { avnet: ['belt'], mitznefes: ['mitznefes'], meil: ['meil', 'bells', 'rimonim'], ephod: ['ephod', 'shohamSet', 'shoham'], choshen: ['choshen', 'settings', 'stones'], tzitz: ['tzitz', 'cord'] };
 // What a Kohen Gadol has on. Under the me'il the avnet can't be seen, so it is left out.
-export const vestments = on => { const l = [...FACE, ...BEARD, 'tunic', ...LIMBS]; for (const k in GARMENTS) if (on.includes(k) && !(k === 'avnet' && on.includes('meil'))) l.push(...GARMENTS[k]); if (!on.includes('mitznefes')) l.push(on.includes('migbaas') ? 'migbaas' : 'cap'); return ['kohen', l]; };
+export const vestments = on => { const l = [...FACE, ...BEARD, 'tunic', ...LIMBS]; for (const k in GARMENTS) if (on.includes(k) && !(k === 'avnet' && on.includes('meil'))) l.push(...GARMENTS[k]); if (!on.includes('mitznefes')) l.push(...on.includes('migbaas') ? ['fore', 'migbaas'] : ['cap']); else l.push('fore', ...on.includes('lavan') ? [] /* the linen of Yom Kippur */ : ['tefillinG', on.includes('meil') ? 'retzuosG' : 'retzuos']); return ['kohen', l]; };
 
 const HEAD = [2.5, 160.8], EYE = [5.98, .1, 3.25];
 const GLSL_FACE = `
  vec3 q = position * ${(1 / CM).toFixed(2)}, h = q - vec3(${HEAD[0].toFixed(1)}, ${HEAD[1].toFixed(1)}, 0.); float az = abs(h.z), sz = h.z < 0. ? -1. : 1.; int id = int(look.y + .5);
- bool cloth = (id >= 6 && id <= 9) || id == 12 || id >= 17 && id < 32;
+ bool cloth = (id >= 6 && id <= 9) || id == 12 || id >= 17 && id < 32 || id == 33 && q.y < 143.;
  if (q.y > 128. && !cloth) {
   float hd = smoothstep(144., 152., q.y), front = smoothstep(2., 6., h.x); vec3 e = h - vec3(${EYE[0]}, ${EYE[1]}, sz * ${EYE[2]});
   if (id == 14) { float a = -(exA.x * .98 + exB.w * .22 + clamp(-exB.z, -.3, .5) * .6), c = cos(a), s = sin(a); e.xy = mat2(c, s, -s, c) * e.xy; h.xy = e.xy + vec2(${EYE[0]}, ${EYE[1]}); }
@@ -92,7 +100,7 @@ export function skinned(geo, mat, bones, skeleton, r) { const m = new THREE.Skin
 
 const SKIN = C('#c99a78', '#b98767', '#d3a683', '#a5775a', '#c39274', '#8f6448', '#d9b08f'), HAIR = C('#2a1c13', '#3b2718', '#1d1510', '#5e3f2a', '#7a4326', '#8c8278', '#d9d4ca');
 const CLOTH = [['#e4d8c0', '#8c4a34', '#d9b98a'], ['#d8c7a4', '#46607e', '#e8dcc0'], ['#efe5d0', '#7a7a4c', '#b98a4a'], ['#cdb68c', '#6b3a40', '#e6d2a6'], ['#e9dcc3', '#a77b3f', '#5b3a2a'], ['#d9cbb0', '#4f5a4a', '#c79a56'], ['#efe6d4', '#5c4a6e', '#d9c28a'], ['#dfd0b6', '#2f6a68', '#e2c48c'], ['#e8dfd0', '#9c5f56', '#7a4a34'], ['#cbb594', '#7b8894', '#ece0c6']];
-const IRIS = C('#3a2415', '#3a2415', '#4d3218', '#6a4a22', '#4a5a4c', '#50687c'), SET = C('#9d1f1f', '#4f8f3a', '#e8e0d8', '#6db4e0', '#16204f', '#f4f4f2', '#3f62b8', '#8a8a90', '#b8606c', '#5fb8a4', '#17131a', '#c8783c'), KIND = [0, 0, 2, 3, 3, 3, 1, 1, 1, 1, 1, 0, 1, 3, 0, 2, 3, 5, 1, 6, ...Array(12).fill(3), 3, 3];
+const IRIS = C('#3a2415', '#3a2415', '#4d3218', '#6a4a22', '#4a5a4c', '#50687c'), SET = C('#9d1f1f', '#4f8f3a', '#e8e0d8', '#6db4e0', '#16204f', '#f4f4f2', '#3f62b8', '#8a8a90', '#b8606c', '#5fb8a4', '#17131a', '#c8783c'), KIND = [0, 0, 2, 3, 3, 3, 1, 1, 1, 1, 1, 0, 1, 3, 0, 2, 3, 5, 1, 6, ...Array(12).fill(3), 3, 1];
 export const hash = i => { const v = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return v - Math.floor(v); };
 export { heads, SKIN, HAIR, CLOTH };
 // Who somebody is, from his number: his age, build, face and colors. The same number is always the same person. `look` changes any of it.
@@ -107,6 +115,6 @@ export function palette(c, kind, i, live) {
   const skin = new THREE.Color(c.skin), lip = skin.clone().lerp(new THREE.Color('#9c4a3e'), c.woman ? .5 : .42), pal = [skin, lip, new THREE.Color(c.hair), new THREE.Color('#b9aca0'), c.iris, new THREE.Color('#050302')];
   if (kind === 'kohen' || kind === 'gadol') pal.push(...C('#f7f3ea', '#f7f3ea', '#8f2440', '#33498f', '#fbf8f0')); else if (kind === 'levi') pal.push(...C('#efe9da', '#efe9da', '#b9a26a', '#d2c08c', '#f3eee0'));
   else if (c.woman) pal.push(...C(['#c9b28c', '#a9785c', '#8a93a6', '#c6a4a0'][i % 4], ['#7f5a4a', '#586a86', '#8d7f58', '#7a4a5e', '#4c6e66'][i % 5], '#d8c8a8', '#d8c8a8', ['#e6d9c1', '#b9a07a', '#c4b8a8', '#d9c6b8'][i % 4])); else pal.push(...C(c.cloth[0], c.cloth[1], live && !c.own ? '#c89a4c' : c.cloth[2], c.cloth[2], ['#efe7d6', '#e2d3b4', '#f4eee0', '#d6c29a', '#cfd3cf'][i % 5]));
-  const white = kind === 'kohen' || kind === 'gadol'; pal.push(skin, new THREE.Color(white ? '#f7f3ea' : kind === 'levi' ? '#e4dcc6' : c.cloth[2]), new THREE.Color('#4d2f1b'), skin.clone().multiplyScalar(.97), new THREE.Color(c.hair), new THREE.Color('#2a0c0a'), new THREE.Color('#e8b24a'), new THREE.Color('#1c3f8f'), new THREE.Color('#ffffff'), ...SET, new THREE.Color('#ffffff'), new THREE.Color('#ffffff'));
+  const white = kind === 'kohen' || kind === 'gadol'; pal.push(skin, new THREE.Color(white ? '#f7f3ea' : kind === 'levi' ? '#e4dcc6' : c.cloth[2]), new THREE.Color('#4d2f1b'), skin.clone().multiplyScalar(.97), new THREE.Color(c.hair), new THREE.Color('#2a0c0a'), new THREE.Color('#e8b24a'), new THREE.Color('#1c3f8f'), new THREE.Color('#ffffff'), ...SET, new THREE.Color('#ffffff'), new THREE.Color('#0d0b0a'));
   return pal.map((p, n) => new THREE.Vector4(p.r, p.g, p.b, n === 6 && white ? 1.3 : KIND[n]));
 }

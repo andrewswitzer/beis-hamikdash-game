@@ -26,6 +26,7 @@ export const LINES = {
     'Shalom. I am whispering because everybody else is.': 'Shalom. One speaks quietly here.',
     'I practiced for five years before they let me sing here. My neighbors are very happy that I passed.': 'I practiced for five years before they let me sing here.',
     'May your well never run dry. Three days I dreamed about this cup.': 'May your well never run dry.',
+    'Straight ahead? Thank you. My husband said that he knows the way. That was an hour ago.': 'Straight ahead? Thank you.',
     'Up those steps? Thank you. My husband said that he knows the way. That was an hour ago.': 'Up those steps? Thank you.',
     // src/packs/mentor/lines.js
     'There you are. I am Tuvyah, and I will be watching. Kindly, but I will be watching.': 'Shalom. I am Tuvyah, and I will help you.',
@@ -432,6 +433,10 @@ export const LINES = {
     'He is from Yerushalayim, so he gives directions by who used to live there.': 'Shalom. He is from Yerushalayim, and he knows the way.',
     'Three days on the road with my brother-in-law. I will have plenty to bring a todah for.': 'Shalom. We were three days on the road.',
     'Fifteen steps, my doctor said. Take fifteen steps a day. Here I did it before breakfast.': 'Shalom. There are fifteen steps here, like the fifteen Shir Hamaalos.',
+    'I am from {town}, on the {side} side. It is a mil to walk here, and my brother-in-law says that he knows a shorter way.': 'Shalom. I am from {town}, and we camp on the {side} side.',
+    'All the tents look the same to me. Last night I said good night to somebody else’s family.': 'Shalom. There are many tents here, and I am looking for ours.',
+    'I was born in the midbar. My uncle still packs every evening, to be ready.': 'Shalom. I was born in the midbar, and now we live here.',
+    'Careful, that one is the tent. The other one is the pole that I looked for last time.': 'Thank you. Careful, that one is the tent.',
     'My mother-in-law is saving us a place. I can hear her from here.': 'Shalom. My family is saving us a place.',
     'I packed everything. Bread, olives, more olives. I forgot my cloak.': 'Shalom. I brought bread and olives for the way.',
     'Everybody told me that you cannot miss it. They were right.': 'Shalom. You can see it from far away.',
