@@ -20,6 +20,9 @@ const reset = w => { speed.reset(); card.hide(); pending = null; nothing = 0; pr
 // He makes his jokes beside every activity but one that says it is a grave one (`grave: true`): there he keeps quiet.
 export const inMind = (m, s) => { const p = m.picks.findLast(q => q.step === s.id); return p?.none ? 'nothing' : p ? 'something' : null; };
 
+// Before the Aron and the even hashesiyah nobody talks to the player: there he is silent, and what he had to say there he doesn't say afterward either.
+const inmost = w => !!w.mission?.step?.kodesh || ['kodesh', 'traksin', 'mishkan-kodesh'].includes(w.zone);
+
 const system = {
   id: 'mentor',
   start(w) {
@@ -45,7 +48,7 @@ const system = {
     });
   },
   tick(dt, w) {
-    on = w.mentor && !grave(w); card.tick(dt, w.live); if (!w.live || w.mission?.fx.watching?.() || w.def?.free || w.mission?.open || !w.mission?.step) return;
+    on = w.mentor && !grave(w); if (w.live && inmost(w)) { if (card.shown) { card.hide(); if (talks > 0) w.sound.hush?.(); talks = 0; } pending = null; } card.tick(dt, w.live); if (!w.live || w.mission?.fx.watching?.() || w.def?.free || w.mission?.open || !w.mission?.step) return;
     if (speed.tick(dt, w) && !lost) { lost = true; later(any(L.LOST_WAY)); }
     if (open(w, comforted || talking)) { // he waits for the semichah
       hint += dt; if (!wept && hint > .9 && cries(w.def)) { wept = true; w.owner.pose = 'weep'; w.sound.fx('sniff'); w.ui.say(L.COMFORT.tears); }
