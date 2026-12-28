@@ -1,12 +1,3 @@
-site/src/audio/audio.67bbf26339.js
-site/src/audio/cast.594eaa7917.json
-site/src/audio/clips-99d32b1ab7/index.8b8369e881.json
-site/src/data/feedback.d724853178.js
-site/src/data/gaps.7b0efba03a.js
-site/src/data/he.a5fa9b931e.js
-site/src/data/moments.ace1836364.js
-site/src/data/quotes-en.7c5882e2f7.js
-site/src/data/quotes.6189107db3.js
-site/src/engine/ui.969ae5e844.js
-site/src/packs/pesach/index.2e8dc79ec5.js
-site/src/packs/pesach/yoshiyahu.d5da336005.js
+site/src/data/feedback.21d4fcefe7.js
+site/src/engine/acts.3ac5052278.js
+site/src/engine/mission.edd4749ac3.js
