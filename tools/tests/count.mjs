@@ -14,4 +14,5 @@ hide(false); w.mission.step = { id: 'two' }; every(); heard.mission({ def, going
 hide(false); w.mission.step = null; heard.end({ mission: { def, outcome: { stop: true } } }); hide(true); t('finished and spoiled', last()['finish:a-task'] === 1 && last()['spoil:a-task'] === 1 && last()['stop:a-task/two'] === -1);
 const n = sent.length; win.pagehide(); t('nothing twice', sent.length === n);
 hide(false); w.film = { on: true }; heard.mission({ def }); hide(true); t('a film counts as no task', sent.length === n);
+hide(false); heard.login({ first: true }); heard.login({ first: false }); hide(true); t('logins, only as numbers', JSON.stringify(last()) === '{"login:new":1,"login:back":1}');
 hide(false); navigator.sendBeacon = () => { throw Error('blocked'); }; heard.game({ id: 'g' }); let ok = true; try { hide(true); } catch { ok = false; } t('a failure stays quiet', ok);

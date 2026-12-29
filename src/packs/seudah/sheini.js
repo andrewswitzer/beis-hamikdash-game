@@ -81,6 +81,6 @@ const kohen = () => { let plan; return fix({
   ] }); };
 export const missions = [
   { id: 'seudah-todah', building: 'sheini', role: 'yisrael', day: 'chol', group: 'The meals', name: 'The meal of a todah', what: 'So much bread, and only one day! Invite people from the street', after: ['korban-todah'], make: todah },
-  { id: 'seudah-shelamim', building: 'sheini', role: 'yisrael', day: 'chol', group: 'The meals', name: 'Eat your shelamim', what: 'With your family and a Levi, in a courtyard in Yerushalayim', after: ['korban-shelamim'], make: shelamim },
+  { id: 'seudah-shelamim', building: 'sheini', role: 'yisrael', day: 'chol', group: 'The meals', name: 'Eat your shelamim', what: 'With your family and a Levi, in a courtyard in Yerushalayim', after: ['yisrael-shelamim', 'korban-shelamim'], make: shelamim },
   { id: 'seudah-kohen', building: 'sheini', role: 'kohen', day: 'chol', group: 'The meals', name: 'The meal of a kohen’s family', what: 'The chest and the thigh, at home. Who may eat from it?', after: ['korban-shelamim'], make: kohen }];
 

@@ -38,7 +38,7 @@ function idOf(b) {
   return names.get(b.querySelector('b')?.textContent);
 }
 // A korban can come as a different animal each time, or as flour, so its first screen has no picture. Its button does.
-const VARIES = ['kohen-korban', 'yisrael-olah', 'minchah'];
+const VARIES = ['kohen-korban', 'yisrael-olah', 'yisrael-shelamim', 'minchah'];
 const idFor = d => d.from?.id && d.from.id !== d.id ? (VARIES.includes(d.id) ? '' : d.from.id) : d.id;
 let begins = null; // the mission whose first screen is about to open
 function dress(w, sheet) {

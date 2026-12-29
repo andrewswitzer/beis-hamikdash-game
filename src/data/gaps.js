@@ -17,7 +17,7 @@ const LIKE = Object.fromEntries([
   ['mishkan-gadol-lamps', { [R]: 'rishon-gadol-menorah', [B]: 'gadol-menorah', [H]: 'avodah-menorah' }], ['mishkan-gadol-ketores', { [R]: 'rishon-gadol-ketores', [B]: 'gadol-ketores', [H]: 'avodah-ketores' }],
   ['gadol-menorah', { [M]: 'mishkan-gadol-lamps', [H]: 'avodah-menorah' }], ['gadol-ketores', { [M]: 'mishkan-gadol-ketores', [H]: 'avodah-ketores' }], ['gadol-dam', { [H]: 'avodah-dam' }], ['gadol-ash', { [H]: 'avodah-ash' }], ['gadol-soles', { [H]: 'avodah-soles' }], ['gadol-wine', { [H]: 'avodah-wine' }], ['gadol-chavitin', { [R]: 'rishon-avodah-chavitin', [H]: 'avodah-chavitin' }],
   ...['shelamim', 'todah', 'chatas', 'asham'].flatMap(k => [[`mishkan-kohen-${k}`, { [R]: `korban-${k}`, [B]: `korban-${k}`, [H]: `korban-${k}` }], [`korban-${k}`, { [M]: `mishkan-kohen-${k}` }]]),
-  ['mishkan-yisrael-shelamim', { [R]: 'rishon-olah', [B]: 'seudah-shelamim', [H]: 'shlishi-yisrael-olah' }], ['seudah-mishkan', { [R]: 'seudah-azarah', [B]: 'seudah-azarah', [H]: 'seudah-azarah' }], ['seudah-azarah', { [M]: 'seudah-mishkan' }],
+  ['mishkan-yisrael-shelamim', { [R]: 'rishon-yisrael-shelamim', [B]: 'yisrael-shelamim', [H]: 'shlishi-yisrael-shelamim' }], ['seudah-mishkan', { [R]: 'seudah-azarah', [B]: 'seudah-azarah', [H]: 'seudah-azarah' }], ['seudah-azarah', { [M]: 'seudah-mishkan' }],
   ['levi-singer', { [R]: 'rishon-shir' }], ['rishon-shir', { [B]: 'levi-singer' }], ['levi-gates', { [M]: 'story-shmuel', [H]: 'shlishi-gates' }], ['levi-closing', { [H]: 'shlishi-gates' }], ['shlishi-gates', { [B]: 'levi-gates' }], ['sukkos-lulav', { [H]: 'shlishi-moed' }], ['shlishi-moed', { [B]: 'sukkos-lulav' }], ['pesach-bring', { [R]: 'yoshi-bring' }], ['pesach-kohen', { [R]: 'yoshi-kohen' }], ['pesach-row', { [R]: 'yoshi-kohen' }], ['yoshi-bring', { [B]: 'pesach-bring' }], ['yoshi-kohen', { [B]: 'pesach-kohen' }],
 ]);
 
@@ -31,7 +31,6 @@ export const GAPS = [
   { ids: w('mishkan-kohen-limbs mishkan-kohen-lamps mishkan-gadol-lamps mishkan-gadol-ketores gadol-menorah gadol-ketores gadol-dam gadol-ash gadol-soles gadol-wine gadol-chavitin'), in: [R, B, H], as: 'have', why: 'The same avodah is here as an activity of its own.' },
   // Korbanos
   { ids: w('mishkan-kohen-shelamim mishkan-kohen-todah mishkan-kohen-chatas mishkan-kohen-asham korban-shelamim korban-todah korban-chatas korban-asham seudah-mishkan seudah-azarah'), in: all, as: 'have', why: 'The same avodah is here as an activity of its own.' },
-  { ids: w('mishkan-yisrael-shelamim'), in: [R, B, H], as: 'soon', why: 'A Yisrael could bring a shelamim here too. For now this side of it is only in the Mishkan.', src: [S('Vayikra 3:1-2', 'Leviticus.3.1-2')] },
   { ids: w('bird-olah bird-pair'), in: [M, R, H], as: 'soon', why: 'The Torah lets a person bring a bird. These verses do not limit it to one building.', src: [S('Vayikra 1:14-17', 'Leviticus.1.14-17')] },
   { ids: w('minchah handful-of-flour'), in: [M, R, H], as: 'soon', why: 'The Torah lets a person bring flour. These verses do not limit it to one building.', src: [S('Vayikra 2:1-3', 'Leviticus.2.1-3')] },
   { ids: w('own-chatas'), in: [M, R, H], as: 'soon', why: 'A kohen who sinned by mistake brings a chatas, like anybody else. These verses do not limit it to one building.', src: [S('Vayikra 4:27-31', 'Leviticus.4.27-31')] },

@@ -111,7 +111,7 @@ export class Family {
   cancel() { const w = this.wait; if (!w) return; this.wait = null; w.over = true; clearTimeout(w.timer); try { w.win?.close(); } catch {} }
   // Brings Google's window to the front, or opens a new one when it is gone.
   front() { const w = this.wait?.win; if (w && !w.closed) w.focus(); else if (this.wait) this.google(this.wait.work, this.wait.later); }
-  login() { this.google(async who => { const code = await this.net.codeOf(who), there = code && await this.net.read(code); if (there) return this.open(code, true); if (!store.fid) await this.start(); await this.net.keep(who, store.fid); store.mark(); }, true); }
+  login() { this.google(async who => { const code = await this.net.codeOf(who), there = code && await this.net.read(code); if (there) { const ask = await this.open(code, true); this.on.login?.(false); return ask; } if (!store.fid) await this.start(); await this.net.keep(who, store.fid); store.mark(); this.on.login?.(!code); }, true); }
   // Only takes the players away once everything of theirs is online.
   leave() { this.run(async () => { await this.sync(true); store.unlink(); store.take({ list: [] }, true); this.on.changed(); this.say = 'The players are saved online, and were taken off this device.'; }); }
   erase() {

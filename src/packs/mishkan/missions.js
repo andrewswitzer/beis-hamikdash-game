@@ -19,6 +19,7 @@ export const olah = {
 // A Kohen brings a Yisrael's olah on the Mizbeach of copper. The steps and the thoughts are those of the game's own korban, so the halachos stay in one place.
 // Changed for the midbar: the names of places, no talk about towns, and no nesachim, because it is a machlokes whether an individual brought nesachim in the midbar (Kiddushin 37b).
 import { kohenKorban } from '../../data/missions/kohen-korban.js';
+import { shelamim as ownerSteps, helpers, holds, place } from '../owner/steps.js';
 import { folkOf } from '../../data/people.js';
 import { eatSpots, eatsAt } from '../../data/missions/eating.js';
 const WORDS = [['who is waiting in the Ezras Yisrael', 'who is waiting inside the entrance of the courtyard'], ['Take a mizrak from the silver table', 'Take a mizrak from the table'], ['The vessels for the avodah wait on the silver table, west of the ramp.', 'The vessels of the Mizbeach are bowls, shovels, forks and pans of copper.'],
@@ -70,17 +71,13 @@ export const limbs = (seed, o) => fit(avodah('toFire', seed, o), { def: { title:
   intro: 'One lamb is offered every morning and one toward evening, at the entrance of the Ohel Moed. The limbs of the morning tamid are waiting on the ramp. Bring them up to the fire.' },
   steps: { burn: { done: 'It goes up on the Mizbeach, a fire that is never put out (Vayikra 6:6).' } } });
 
-// A Yisrael brings a shelamim. It may be slaughtered anywhere in the courtyard, he does not say viduy, and he waves the chest and the thigh with the kohen.
-const MK9 = n => ['Rambam, Maaseh HaKorbanos 9:' + n, S + 'Mishneh_Torah%2C_Sacrificial_Procedure.9.' + n];
+// A Yisrael brings a shelamim. It may be slaughtered anywhere in the courtyard, he does not say viduy, and he waves the chest and the thigh with the kohen. The steps are those of the Batei Mikdash (src/packs/owner/steps.js), in the words of the Mishkan.
+const semichah = { src: [['Vayikra 3:8', S + 'Leviticus.3.8'], MK(13), MK(15), ['Zevachim 5:7', S + 'Mishnah_Zevachim.5.7']], title: 'Stand by your lamb in the courtyard, and lean on its head with all your strength', done: 'With both hands on its head, and nothing in between. A shelamim may stand anywhere in the courtyard for this.' };
 export const shelamim = {
-  id: 'mishkan-yisrael-shelamim', title: 'Bring a shelamim to the Mishkan', finished: 'Your shelamim has been offered',
+  id: 'mishkan-yisrael-shelamim', type: 'shelamim', sheep: 'follow', title: 'Bring a shelamim to the Mishkan', finished: 'Your shelamim has been offered', helpers, holds: holds(x => `mishkan-${x}`), place,
   intro: 'You are bringing a lamb as a shelamim. Part of it goes up on the Mizbeach, part is for the kohanim, and the rest you eat with your family in the camp.',
-  introSrc: [['Vayikra 3:6-11', S + 'Leviticus.3.6-11'], ['Vayikra 7:11-34', S + 'Leviticus.7.28-34']],
-  steps: [
-    { ...olah.steps[0] }, { ...olah.steps[1] },
-    { id: 'mishkan-semichah', type: 'do', points: 20, title: 'Stand by your lamb in the courtyard, and lean on its head with all your strength', at: 'lambSide', effect0: 'lambNorth', verb: 'Lean with both hands', hold: 3, anim: 'lean', show: 'lean', face: 'west', src: [['Vayikra 3:8', S + 'Leviticus.3.8'], MK(13), MK(15), ['Zevachim 5:7', S + 'Mishnah_Zevachim.5.7']], done: 'A shelamim may be slaughtered anywhere in the courtyard, and he leans on it there. The Rambam writes that it seems to him that over a shelamim he does not say viduy, and says words of praise.' },
-    { id: 'mishkan-shechitah', type: 'do', points: 10, title: 'The shechitah is right here and right away. Call the kohen to do it', at: 'lambSide', verb: 'Call the kohen', hold: .8, show: 'wave', face: 'west', effect: 'offered', src: [MK(12), ['Zevachim 5:7', S + 'Mishnah_Zevachim.5.7'], ['Rambam, Maaseh HaKorbanos 5:1', S + 'Mishneh_Torah%2C_Sacrificial_Procedure.5.1']], done: 'The owner may do the shechitah himself, and here a kohen does it. The kohen throws the blood on the Mizbeach, two throws that reach all four sides.' },
-    { id: 'mishkan-tenufah', type: 'do', points: 20, title: 'Wave the fats, the chest and the thigh, east of the Mizbeach', at: 'tenufah', verb: 'Wave it', hold: 3, anim: 'reach', show: 'tenufah', aim: 'east', src: [['Vayikra 7:29-30', S + 'Leviticus.7.29-30'], MK9(6), MK9(7)], done: 'Your own hands bring it. The kohen puts his hand under yours, and you wave it out and back, up and down. The fats go up on the Mizbeach, and the chest and the thigh are for the kohanim.' },
-    { id: 'mishkan-leave', type: 'reach', points: 10, title: 'Take your part out by the entrance in the east', at: 'mishkan-leave', src: [['Zevachim 14:4', S + 'Mishnah_Zevachim.14.4'], ['Zevachim 5:7', S + 'Mishnah_Zevachim.5.7'], ['Vayikra 7:16-18', S + 'Leviticus.7.16-18']], done: 'Kodashim kalim are eaten anywhere in the camp of Yisrael, for two days and the night between them. What is left on the third day is burned.' },
-  ],
+  introSrc: [['Vayikra 3:6-11', S + 'Leviticus.3.6-11'], ['Vayikra 7:28-34', S + 'Leviticus.7.28-34']],
+  steps: reword(ownerSteps(olah.steps, { id: x => `mishkan-${x}`, at: 'mishkan-stand', yard: 'your place', out: false, by: { semichah,
+    stand: { title: 'Step back and stand by your korban' },
+    leave: { title: 'Take your part out by the entrance in the east', src: [['Zevachim 14:4', S + 'Mishnah_Zevachim.14.4'], ['Zevachim 5:7', S + 'Mishnah_Zevachim.5.7'], ['Vayikra 7:16-18', S + 'Leviticus.7.16-18']], done: 'Kodashim kalim are eaten anywhere in the camp of Yisrael, for two days and the night between them. What is left on the third day is burned.' } } })),
 };

@@ -12,8 +12,11 @@ const yk = {
     'yk-yisrael': { room: 0, see1: 1, bow1: 1, see2: [2, 2.1], bow2: [2.1, 2.9], in: [3, 3.9], long: [3, 3.9], see3: [4, 5.9], see4: 7, bow3: [7, 8.8], nashim: 9, read: 10, sefer: 10.2, home: [11, 13] },
     'yk-bull': { wash1: 0, viduy1: 1, lots: 2, wool: 2.1, viduy2: 2.4, dam: 2.6, coals: 3, daven: 3.8, leave: 4 }, 'yk-blood': { take: 5, pour: 5.8 }, 'yk-goat': { viduy3: 7, send: 8, wait: 8.8, nashim: 9, sefer: 9.8, read: 10 }, 'yk-end': { gold1: 11, nashim: 12.8, home: 13 },
     'yk-lead': { take: 8, gate: 8.1, push: 8.2, wool: 8.7, signal: 8.8, dark: [9, 12] } };
+// A shelamim is not finished when it is on the fire: its owner is called for the tenufah, and afterward he gets his meat.
+const guest = { gate: 0, staff: 0, court: 1, semichah: 2, praise: 2, shechitah: 3, wait: [3.2, 4.8], tenufah: 5, stand: [5.2, 5.9], part: 7, leave: 8, out: 9 }, host = { ...kohen, emurim: 4.8, tenufah: 5, measure: 5.6, minchah: 5.7, share: 6, give: 7 };
 export const MOMENTS = [
   { id: 'olah', korban: true, lamb: true, missions: { olah: owner, 'rishon-olah': owner, 'mishkan-yisrael-olah': { gate: 0, ...owner }, 'shlishi-yisrael-olah': { gate: 0, ...owner }, 'korban-olah': kohen, 'mishkan-kohen-olah': kohen } },
+  { id: 'shelamim', korban: true, lamb: true, missions: { 'yisrael-shelamim': guest, 'rishon-yisrael-shelamim': guest, 'mishkan-yisrael-shelamim': guest, 'shlishi-yisrael-shelamim': guest, 'korban-shelamim': host, 'mishkan-kohen-shelamim': host } },
   { id: 'pesach', korban: true, missions: {
     'pesach-bring': { chametz: 0, group: 0, in: 1, blow: 1.2, place: 2, shecht: 3, row: [3.2, 3.9], sticks: [4, 4.9], give: 5, out: 7, roast: 8 },
     'pesach-kohen': { kiyor: 0, meet: 2, stand: 3, catch: 3.2, hand: 3.4, pour: 3.6, hang: 4, flay: 4.2, open: 4.4, emurim: 5, burn: 5.2, back: 6 },

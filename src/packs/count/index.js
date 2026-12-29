@@ -35,6 +35,7 @@ export default { id: 'count', systems: [{ id: 'count', start: quiet(w => {
   }));
   w.on('end', quiet(({ mission, again }) => { const id = idOf(mission.def); if (again || !id || film() || mission.def.free) return; open.delete(id); add('finish', id); if (mission.outcome?.stop || mission.outcome?.points < 0) add('spoil', id); }));
   w.on('game', quiet(({ id }) => add('play', id))); w.on('gameover', quiet(({ id }) => add('played', id)));
+  w.on('login', quiet(({ first }) => add('login', first ? 'new' : 'back'))); // that somebody logged in with Google, never who
   setTimeout(send, 10e3); addEventListener('pagehide', send);
   document.addEventListener('visibilitychange', quiet(() => { if (document.hidden) { hid = performance.now(); return send(); } last = was = performance.now(); if (hid && last - hid > AWAY * 1000) fresh(); })); // back after half an hour: a new visit
 }) }] };

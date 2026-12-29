@@ -29,7 +29,7 @@ export const SHEETS = [['covers.webp', [
 ]], ['covers2.webp', [ // korbanos, the avodos of the day and the rooms
   'korban-todah mishkan-kohen-todah',
   'korban-olah olah rishon-olah shlishi-yisrael-olah',
-  'korban-shelamim',
+  'korban-shelamim yisrael-shelamim rishon-yisrael-shelamim shlishi-yisrael-shelamim',
   'korban-asham',
   'own-chatas korban-chatas+',
   'mishkan-yisrael-olah mishkan-kohen-olah mishkan-yisrael-shelamim mishkan-kohen-shelamim mishkan-kohen-chatas mishkan-kohen-asham+',
