@@ -115,3 +115,14 @@ Three activities in `src/packs/sukkos/rishon.js`: the water and the aravos for a
 - GUESS: that the Shiloach is where they drew the water here too. The place itself is in Yeshayahu 8:6.
 - The Mizbeach is four amos smaller on the west and on the south: `shift` in `src/packs/sukkos/place.js` moves the cups, the aravos and the way around.
 - Left out: the nights of the Simchas Beis Hashoevah. The Mishnah tells how they looked in Bayis Sheini (Sukkah 5:1-4), and we did not find how it was here. src/data/gaps.js says so.
+
+## Rosh Chodesh and Shavuos (29 December 2026)
+Four activities, in `src/packs/chodesh/rishon.js` and `src/packs/shavuos/rishon.js`. They reuse the steps and scenes of Bayis Sheini, with the same step ids. `change` in `src/packs/rishon/change.js` holds what they share with Sukkos.
+- **The musaf of Rosh Chodesh** (`rishon-chodesh-musaf`): Bamidbar 28:11-15, Divrei Hayamim II 2:3 and 8:12-13. The trumpets: Bamidbar 10:10. The order of the blood and the limbs on top of the Mizbeach are by the Rambam (Temidin Umusafin 6:3, 9:5). Not found: when the song of Rosh Chodesh began, and the game says so.
+- **The two loaves** (`rishon-shavuos-bake`, `rishon-shavuos-wave`): Vayikra 23:16-20, Divrei Hayamim II 8:13. A Levi has the sacks of wheat, because Leviim were in charge of the flour (Divrei Hayamim I 9:29). That he gave out the wheat is a guess. The twenty-four mishmaros: Divrei Hayamim I 24.
+- **The bikkurim** (`rishon-shavuos-bikkurim`): Devarim 26:1-11, Rambam, Bikkurim 3-4. He reads the pesukim by himself, because beis din decided only later that they are read out for everybody (Mishnah Bikkurim 3:7). When that was, we did not find, and the game says so. King Agrippas is left out, since he lived in the time of Bayis Sheini.
+- GUESS: the twelve sieves, the kneading outside and the baking inside, and the way up with the ox and the flutes, as the Mishnah tells about Bayis Sheini. The game says so in the introductions.
+- GUESS: the place of the oven. It stands a little farther west than in Bayis Sheini, because of the building in the corner.
+- The two tables beside the ramp are taken away during the bikkurim. They fill the way to the corner, and the game doesn't let him walk around them in the west. That strip counts here as between the Ulam and the Mizbeach. We know no source that closes it to him so far south, so this is our own caution.
+- Left out: the witnesses of the new moon. It is a mitzvah to question them (Rambam, Kiddush Hachodesh 1:7). Only after the Baitusim hired false witnesses did beis din take nobody but witnesses whom they knew (2:2). We did not find how the testimony was heard in this Bayis. src/data/gaps.js says so.
+- The words on the screen while the wine is poured said “onto the yesod” and “two narrow holes” in this building too. They now say that it goes down beside the Mizbeach (`rishonBeats` in `src/engine/scenes.js`).

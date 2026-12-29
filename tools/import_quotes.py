@@ -42,7 +42,7 @@ def short(t): # The Mishna by R. Silverstein has the Bartenura in brackets insid
             if not d: out+=q if len(q)<=70 else ''; q=''
     return re.sub(r'\s+([,.;:?!)])',r'\1',re.sub(r'\s+',' ',out+q))
 def english(t):
-    t=plain(t).replace('\u200e','').replace('\u200f',''); t=re.sub(r'\bthe (LORD|Lord)( (GOD|God))?(?=\W|$)','Hashem',t); t=re.sub(r'\bO (LORD|Lord)\b','Hashem',t); t=re.sub(r'\bThe (LORD|Lord)\b','Hashem',t); t=re.sub(r'(?<=You, )Lord\b|(?<=lease, )Lord\b','Hashem',t); t=re.sub(r'\b[Tt]he L-rd\b|\bL-rd\b|\bAdonoy\b|\bLORD\b','Hashem',t); t=re.sub(r'\bG d\b','G-d',t); t=re.sub(r'\bG(od|OD)\b','G-d',t); return re.sub(r'\s+',' ',t).strip()
+    t=plain(t).replace('\u200e','').replace('\u200f',''); t=re.sub(r'\bthe (LORD|Lord)( (GOD|God))?(?=\W|$)','Hashem',t); t=re.sub(r'\bO (LORD|Lord)\b','Hashem',t); t=re.sub(r'\bThe (LORD|Lord)\b','Hashem',t); t=re.sub(r'(?<=You, )Lord\b|(?<=lease, )Lord\b','Hashem',t); t=re.sub(r'\b[Tt]he L[- ]rd\b|\bL[- ]rd\b|\bAdonoy\b|\bLORD\b','Hashem',t); t=re.sub(r'\bG d\b','G-d',t); t=re.sub(r'\bG(od|OD)\b','G-d',t); return re.sub(r'\s+',' ',t).strip()
 def ours(ref): # a range is put together from its halachos
     if ref in own: return own[ref]
     m=re.fullmatch(r'(.+\.\d+\.)(\d+)(?:-(\d+))?',ref.replace('Those_who_Serve','Those_Who_Serve'))

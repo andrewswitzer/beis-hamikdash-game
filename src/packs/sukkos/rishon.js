@@ -2,11 +2,10 @@
 // They are the missions of Bayis Sheini with the same step ids, so that a player can change between the buildings in the middle. Only the lines that differ are here.
 // What differs by the sources: nobody calls “Raise your hand!” yet, the water runs down beside the Mizbeach, and the gates of Bayis Sheini (Chuldah, Shaar HaMayim) are not named.
 // The guesses: that the way up with the water, the cups, the trumpets and the walk around the Mizbeach were as the Mishnah tells about Bayis Sheini. The game says so in the introductions.
+import { change, SAME } from '../rishon/change.js';
 import { R, M, G } from '../days/kit.js';
 const L = R.lulav, W = R.tem, s = (book, at) => `https://www.sefaria.org/${book}.${at}`;
 const CHAG = ['Divrei Hayamim II 7:8-9', s('II_Chronicles', '7.8-9')], THREE = ['Divrei Hayamim II 8:12-13', s('II_Chronicles', '8.12-13')], SHILOACH = ['Yeshayahu 8:6', s('Isaiah', '8.6')], JOY = ['Yeshayahu 12:3', s('Isaiah', '12.3')], PIT = ['Zevachim 61b', s('Zevachim', '61b')], RASHI_PIT = ['Rashi on Zevachim 61b', s('Rashi_on_Zevachim', '61b.10.1')], YAM = ['Divrei Hayamim II 4:6', s('II_Chronicles', '4.6')], SEVEN = ['Vayikra 23:40', s('Leviticus', '23.40')];
-const change = (steps, by, out = []) => { for (const id of [...Object.keys(by), ...out]) if (!steps.some(q => q.id === id)) throw Error(`No step ${id}`); return steps.filter(q => !out.includes(q.id)).map(q => by[q.id] ? { ...q, ...by[q.id] } : q); };
-const SAME = 'How it was done we know only from the Mishnah, which tells about Bayis Sheini.';
 const GARMENTS = 'Here you put on bigdei kehunah. They are not worn outside, in the city.';
 
 const water = d => ({ ...d, introSrc: [W(10, 6), W(10, 7), SHILOACH],

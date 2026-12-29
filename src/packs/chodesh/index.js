@@ -1,6 +1,8 @@
 // Rosh Chodesh in Bayis Sheini: the witnesses of the new moon in Beis Yaazek, and the musaf. After the Rambam, Kiddush Hachodesh 2 and Temidin Umusafin 6, 7 and 9. What is a guess stands in NOTES.md.
 import { R, M, act, go, watch, wash, day, look, T, V, std, mesh, trumpets, ease } from '../days/kit.js';
 import { kh, rh, gem, man, talk as say, seat, chat, table, bench, herd, blower, hush, gesture } from '../days/more.js';
+import { shift } from '../sukkos/place.js';
+import { chodeshRishon } from './rishon.js';
 const YARD = { x0: 17, x1: 58, z0: 406, z1: 449, door: 431 }, JZ = 426, MOON = { x: -420, y: 118, far: 380 }, PI = Math.PI;
 const see = (id, at, title, show, aim, o) => ({ id, type: 'watch', quiet: true, points: 5, title, at, show, aim, ...o });
 const talk = (...a) => say(act, ...a);
@@ -55,8 +57,8 @@ const moon = r => {
 
 // ---- the musaf
 function musafPlaces(p) {
-  const { EK, AZ } = p.levels, top = p.spots.fireSide.y; void AZ;
-  Object.assign(p.spots, { 'chodesh-top': { x: -27.4, z: 87, r: 1.6, y: top }, 'chodesh-first': { x: -46, z: 52, r: 2.4, y: EK } }); Object.assign(p.aims, { 'chodesh-top': { x: -24.6, y: top + .1, z: 87.3 }, 'chodesh-rings': { x: -38, y: EK + 1, z: 36 }, 'chodesh-people': { x: -12, y: EK, z: 80 } });
+  const { EK, AZ } = p.levels, top = p.spots.fireSide.y, s = shift(p); void AZ;
+  Object.assign(p.spots, { 'chodesh-top': { x: -27.4, z: 87 + s.z, r: 1.6, y: top }, 'chodesh-first': { x: -46, z: 52, r: 2.4, y: EK } }); Object.assign(p.aims, { 'chodesh-top': { x: -24.6, y: top + .1, z: 87.3 + s.z }, 'chodesh-rings': { x: -38, y: EK + 1, z: 36 }, 'chodesh-people': { x: -12, y: EK, z: 80 } });
 }
 function musafStage(w, c) {
   const { EK, EY } = w.plan.levels, beasts = herd(w, c, [['bull', -30, 32.6, PI / 2], ['bull', -34, 32.6, PI / 2], ['ram', -38, 38, PI / 2], ...[0, 1, 2, 3, 4, 5, 6].map(i => ['lamb', -28.4 - i * 2.3, 44, PI / 2]), ['goat', -44, 38, PI / 2]]), row = [0, 1].map(i => blower(c.add('kohen', 40 + i, -56 + i * 2.6, 110, PI / 2, EK)));
@@ -65,7 +67,7 @@ function musafStage(w, c) {
 }
 const four = [['southeast', 0], ['northeast', 1], ['northwest', 2], ['southwest', 3]];
 const musaf = () => ({
-  title: 'Bring the musaf of Rosh Chodesh', finished: 'Everybody can see that it is Rosh Chodesh', sheep: 'lying', hour: 2.2, place: musafPlaces, stage: musafStage, introSrc: [R.tem(7, 1), R.tem(7, 2), R.tem(6, 3)],
+  title: 'Bring the musaf of Rosh Chodesh', finished: 'Everybody can see that it is Rosh Chodesh', sheep: 'lying', beast: 'goat', hour: 2.2, place: musafPlaces, stage: musafStage, introSrc: [R.tem(7, 1), R.tem(7, 2), R.tem(6, 3)],
   intro: 'Beis din said “Mekudash” this morning, and now it is Rosh Chodesh. After the morning tamid comes the musaf: two bulls, a ram and seven lambs as olos, and a goat as a chatas. A lot of kohanim are busy with it, and you are one of them.',
   steps: [
     wash({ points: 5 }),
@@ -92,4 +94,5 @@ export default day('chodesh', { sources: { 'chodesh-yaazek': { ref: 'Mishnah Ros
   missions: [
     { id: 'chodesh-witness', role: 'yisrael', name: 'Tell beis din that you saw the new moon', what: 'A thin moon, a man with a pouch, and three questions', make: moon },
     { id: 'chodesh-musaf', role: 'kohen', name: 'Bring the musaf', what: 'A goat, two bulls, and limbs that everybody can see', make: musaf },
+    ...chodeshRishon({ musaf }),
   ] });

@@ -6,6 +6,8 @@ import { trot } from '../../engine/actors.js';
 import { CARRY, GRIPS } from '../../people/hold.js';
 import { props as things, loaf, sieve, trough, lump, oven, FLOUR } from './things.js';
 import { basket, ox, plays } from '../mishnah/bikkurim-film.js';
+import { shift } from '../sukkos/place.js';
+import { shavuosRishon } from './rishon.js';
 const PI = Math.PI, NORTH = PI / 2, WEST = PI, MH = (c, h) => [`Rambam, Maaseh Hakorbanos ${c}:${h}`, `https://www.sefaria.org/Mishneh_Torah%2C_Sacrificial_Procedure.${c}.${h}`];
 const talk = (...a) => say(act, ...a), S = {}; const fresh = () => { for (const k in S) delete S[k]; };
 const BIK = { ...things, 'shavuos-basket': () => basket('wicker', ['fig'], ['grape', 'rimon', 'date']) };
@@ -14,15 +16,15 @@ CARRY['shavuos-basket'] = { at: [.05, 2.95, .74], size: .82 }; GRIPS['shavuos-ba
 for (const k of ['shavuos-raw', 'shavuos-loaves', 'shavuos-tray']) { const z = k === 'shavuos-tray' ? 1.1 : .72; CARRY[k] = { at: [.98, 1.92, 0], size: k === 'shavuos-tray' ? .8 : .85 }; GRIPS[k] = { L: { p: [-.1, 0, -z], n: [0, 1, .1], d: [1, 0, .2], curl: .2 }, R: { p: [-.1, 0, z], n: [0, 1, -.1], d: [1, 0, -.2], curl: .2 } }; }
 
 // ---- the day before: flour, dough and the oven
-const TB = { x: 70, z: 100 }, OV = { x: -18, z: 124 };
+const TB = { x: 70, z: 100 }, ovenOf = p => p.rishon ? { x: -23.6, z: 125 } : { x: -18, z: 124 }; // in Bayis Rishon a building stands in that corner
 function bakery(p) {
-  const { EN, EK: EY } = p.levels;
+  const { EN, EK: EY } = p.levels, OV = ovenOf(p);
   Object.assign(p.spots, { 'shavuos-bake0': { x: 88, z: 92, yaw: PI / 2, y: EN }, 'shavuos-corn': { x: 80, z: 95, r: 1.9, y: EN }, 'shavuos-cornAt': { x: 77.4, z: 95, y: EN }, 'shavuos-knead': { x: TB.x, z: TB.z + 2.1, r: 1.6, y: EN }, 'shavuos-oven': { x: OV.x + -4.2, z: OV.z, r: 1.7, y: EY }, 'shavuos-mate': { x: -26, z: 117, r: 1.8, y: EY }, 'shavuos-mateAt': { x: -26, z: 114.4, y: EY }, 'shavuos-rest': { x: -30, z: 127.6, r: 1.8, y: EY } });
   Object.assign(p.aims, { 'shavuos-cornAt': { x: 77.4, y: EN, z: 95 }, 'shavuos-knead': { x: TB.x, y: EN + 1.6, z: TB.z + .1 }, 'shavuos-oven': { x: OV.x - 1.9, y: EY + 1.05, z: OV.z }, 'shavuos-mateAt': { x: -26, y: EY, z: 114.4 }, 'shavuos-rest': { x: -30, y: EY + 1.6, z: 130 } });
   p.guard({ x0: TB.x - 4, x1: TB.x + 4, z0: TB.z - 1, z1: TB.z + 1, y0: EN, y1: EN + 3 }); p.guard({ x0: OV.x - 1.8, x1: OV.x + 1.8, z0: OV.z - 1.8, z1: OV.z + 1.8, y0: EY, y1: EY + 5 }); p.guard({ x0: -33, x1: -27, z0: 129, z1: 131, y0: EY, y1: EY + 3 });
 }
 function baking(w, c) {
-  fresh(); const { EN, EK: EY } = w.plan.levels, y = EN + 1.5; table(c, TB.x, EN, TB.z, 8, 2); table(c, -30, EY, 130, 6, 1.8, 1.5, '#d9d2c4'); const t = c.thing(trough(), TB.x, y, TB.z - .1), side = c.thing(trough(), TB.x + 2.6, y, TB.z), sv = c.thing(sieve(), TB.x - 1.6, y, TB.z); S.trough = t; S.sieve = sv; t.userData.flour.scale.y = .1; side.scale.setScalar(.8);
+  fresh(); const { EN, EK: EY } = w.plan.levels, OV = ovenOf(w.plan), y = EN + 1.5; table(c, TB.x, EN, TB.z, 8, 2); table(c, -30, EY, 130, 6, 1.8, 1.5, '#d9d2c4'); const t = c.thing(trough(), TB.x, y, TB.z - .1), side = c.thing(trough(), TB.x + 2.6, y, TB.z), sv = c.thing(sieve(), TB.x - 1.6, y, TB.z); S.trough = t; S.sieve = sv; t.userData.flour.scale.y = .1; side.scale.setScalar(.8);
   for (let i = 0; i < 11; i++) c.thing(sieve(), TB.x - 3 + (i % 2) * .05, y + i * .12, TB.z).scale.setScalar(.9); const sack = (x, z) => { const q = c.thing(PROPS.sack(), x, EN, z); q.scale.setScalar(1.6); }; for (let i = 0; i < 3; i++) sack(76 + i * 1.5, 91.6 + (i % 2) * .5);
   const dough = [0, 1].map(i => { const q = c.thing(lump(), TB.x - .1 + (i ? 1.1 : 0), y, TB.z); q.visible = false; return q; }), raw = [0, 1].map(i => { const q = c.thing(loaf(true), TB.x - .7 + i * 1.5, y, TB.z, PI / 2); q.visible = false; return q; }); S.dough = dough; S.raw = raw; const O = c.thing(oven(), OV.x, EY, OV.z); S.oven = O; const glow = new T.PointLight('#ff8a30', 16, 11, 1.6); glow.position.set(OV.x - 2.6, EY + 1.8, OV.z); c.group.add(glow);
   for (let i = 0; i < 3; i++) chat(c, c.add('kohen', 60 + i, TB.x - 5.6 - i * 1.4, TB.z - 1 + i * 2, .2, EN)); for (let i = 0; i < 3; i++) chat(c, c.add('kohen', 66 + i, -17 - i * 1.4, 108 + i * 1.8, WEST, EY));
@@ -76,9 +78,10 @@ const wave = () => ({
   ] });
 
 // ---- bikkurim
-const CORNER = { x: -52.6, z: 95 };
+const cornerOf = p => { const s = shift(p); return { x: -52.6 + s.x, z: 95 + s.z }; };
 function road(p) {
-  const { EY, EK } = p.levels; Object.assign(p.spots, { 'shavuos-start': { x: -18, z: 446, yaw: 0 }, 'shavuos-fix': { x: -12, z: 440, r: 1.9 }, 'shavuos-shop': { x: 0, z: 424.6, r: 2 }, 'shavuos-shopAt': { x: 2.6, z: 424.6 }, 'shavuos-son': { x: 10, z: 366, r: 2.4, y: 0 }, 'shavuos-sonAt': { x: 12.6, z: 366, y: 0 }, 'shavuos-court': { x: -5, z: 72, r: 2.6, y: EY }, 'shavuos-shy': { x: -5, z: 84, r: 1.9, y: EY }, 'shavuos-shyAt': { x: -5, z: 86.6, y: EY }, 'shavuos-corner': { x: CORNER.x, z: CORNER.z + 1.5, r: 2, y: EK }, 'shavuos-kohenAt': { x: -20.1, z: 76.5, y: EK }, 'shavuos-last': { x: 20, z: 62, r: 2.2, y: p.levels.EN }, 'shavuos-lastAt': { x: 22.6, z: 62, y: p.levels.EN } });
+  const { EY, EK } = p.levels, CORNER = cornerOf(p); Object.assign(p.spots, { 'shavuos-start': { x: -18, z: 446, yaw: 0 }, 'shavuos-fix': { x: -12, z: 440, r: 1.9 }, 'shavuos-shop': { x: 0, z: 424.6, r: 2 }, 'shavuos-shopAt': { x: 2.6, z: 424.6 }, 'shavuos-son': { x: 10, z: 366, r: 2.4, y: 0 }, 'shavuos-sonAt': { x: 12.6, z: 366, y: 0 }, 'shavuos-court': { x: -5, z: 72, r: 2.6, y: EY }, 'shavuos-shy': { x: -5, z: 84, r: 1.9, y: EY }, 'shavuos-shyAt': { x: -5, z: 86.6, y: EY }, 'shavuos-corner': { x: CORNER.x, z: CORNER.z + 1.5, r: 2, y: EK }, 'shavuos-kohenAt': { x: -20.1, z: 76.5, y: EK }, 'shavuos-last': { x: 20, z: 62, r: 2.2, y: p.levels.EN }, 'shavuos-lastAt': { x: 22.6, z: 62, y: p.levels.EN } });
+  if (p.rishon) { const table = b => b.x0 > CORNER.x - .5 && b.x1 < CORNER.x + 2.2 && b.z0 > CORNER.z + 4 && b.z1 < CORNER.z + 14 && b.y1 < EK + 3; for (const k of ['boxes', 'solid']) p[k] = p[k].filter(b => !table(b)); } // the two tables beside the ramp fill the way to the corner, and he may not go around them in the west
   const A = (id, y) => { p.aims[id] = { x: p.spots[id].x, y, z: p.spots[id].z }; }; A('shavuos-shopAt', 0); A('shavuos-sonAt', 0); A('shavuos-shyAt', EY); A('shavuos-kohenAt', EK); A('shavuos-lastAt', p.levels.EN); Object.assign(p.aims, { 'shavuos-fix': { x: -12, y: 1.5, z: 437.4 }, 'shavuos-down': { x: CORNER.x - .3, y: EK + .1, z: CORNER.z - 1 }, 'shavuos-duchan': { x: -13, y: EY + 3, z: 72 } });
   const south = p.zones.find(q => q.id === 'south'); if (south) p.zones.unshift({ ...south, needs: 'avodah' }); /* the bikkurim are put down on this side */ p.guard({ x0: -14.6, x1: -9.4, z0: 436.6, z1: 438.2, y0: 0, y1: 2.6 });
 }
@@ -89,7 +92,7 @@ function people(w, c) {
   const crowd = Array.from({ length: 9 }, (_, i) => { const f = c.add('man', 104 + i, -5 + (i % 3) * 3, 444 + Math.floor(i / 3) * 1.9, NORTH, 0), b = basket(i === 4 ? 'silver' : 'wicker', [['fig'], ['grape'], ['rimon'], ['green'], ['date', 'olive']][i % 5], i % 2 ? ['fig', 'grape'] : null, i % 4 === 1 ? 3 : 0); f.hold(b, .98, 1.95, 0); f.each = () => { f.reach('R', f.at(.98, 2.1, .44), 1); f.reach('L', f.at(.98, 2.1, -.44), 1); }; f.o = [(i % 3) * 3 - 3, Math.floor(i / 3) * 2.2]; return f; });
   for (let i = 0; i < 8; i++) { const s = i % 2 ? 1 : -1, f = c.add(i % 3 ? 'worker' : 'man', 170 + i, 10 + s * 6.4, 419 - Math.floor(i / 2) * 4, s > 0 ? WEST : 0, 0); chat(c, f, 5, ['greet', 'wave', 'greet', 'cheer']); }
   const choir = Array.from({ length: 12 }, (_, i) => c.add('levi', 90 + i, -13 - (i % 2) * 1.2, 62 + i * 1.9, 0)); for (let i = 0; i < 6; i++) if (i !== 3) { const f = c.add('man', 120 + i, -7.4 + (i % 2) * 2.6, 56 + i * 7.5, WEST, EY); const b = basket('wicker', [['fig'], ['green'], ['rimon']][i % 3], ['fig', 'grape']); f.hold(b, .02, 2.92, .8); b.scale.setScalar(.82); f.each = () => f.reach('R', f.at(.36, 3.1, .86), 1); }
-  const mine = c.thing(BIK['shavuos-basket'](), CORNER.x - .3, EK + .05, CORNER.z - 1); mine.visible = false; S.mine = mine; let moving = false, y = 0; const boyLoad = BIK['shavuos-basket']();
+  const CORNER = cornerOf(w.plan), mine = c.thing(BIK['shavuos-basket'](), CORNER.x - .3, EK + .05, CORNER.z - 1); mine.visible = false; S.mine = mine; let moving = false, y = 0; const boyLoad = BIK['shavuos-basket']();
   return { run: { packed() { box.visible = false; full.visible = true; }, off() { full.visible = false; w.carry = ''; S.son = true; moving = true; const to = (f, dx, dz, speed) => f.go([[10 + dx, 418 + dz, 0], [10 + dx, 401 + dz, 0, NORTH]], speed); crowd.forEach(f => to(f, f.o[0], f.o[1] + 4, 4)); flutes.forEach((f, i) => to(f, i ? 1.3 : -1.3, 1, 4)); }, mine() { S.son = false; w.carry = 'shavuos-basket'; }, song() { if (!c.jump) { w.sound.song(); choir.forEach(f => gesture(f.g, 'sing', { hold: true })); } }, put() { w.carry = ''; mine.visible = true; } },
     tick(dt, t) { ticks.forEach(f => f(t, dt)); if (moving && y < 1) { y = c.jump ? 1 : Math.min(1, y + dt / 10); const u = Math.min(1, y * 1.8), v = Math.max(0, (y - .45) / .55); beast.position.set(-2 + 12 * u, 0, 436 - 14 * u - 26 * v); beast.rotation.y = v > 0 ? NORTH : NORTH - .7 * Math.sin(u * PI); beast.userData.walk += dt * 2.6; trot(beast, .8, t); } else trot(beast, 0, t);
       const son = w.helper('son'); if (son) { if (S.son && boyLoad.parent !== son.g) { son.g.add(boyLoad); boyLoad.position.set(.8, 1.75, 0); boyLoad.scale.setScalar(.8); } boyLoad.visible = !!S.son; if (S.son) son.pose('reach', .8); else son.pose(null); } }, end() { boyLoad.removeFromParent(); } };
@@ -151,4 +154,5 @@ export default day('shavuos', { props: BIK, shows, scenes, cues, stageEffects: [
     { id: 'shavuos-bake', role: 'kohen', name: 'Bake the two loaves', what: 'The day before: new wheat, twelve sieves, and one oven', make: bake },
     { id: 'shavuos-wave', role: 'kohen', name: 'Wave the two loaves', what: 'Two lambs, two loaves, and one pair of arms', make: wave },
     { id: 'shavuos-bikkurim', role: 'yisrael', name: 'Bring your bikkurim', what: 'After Shavuos: a basket, an ox with golden horns, and flutes', make: fruits },
+    ...shavuosRishon({ bake, wave, fruits }),
   ] });
