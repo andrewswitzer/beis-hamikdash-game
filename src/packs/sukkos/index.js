@@ -1,14 +1,16 @@
-// Sukkos in Bayis Sheini: the water, the aravos, the lulav and the Simchas Beis Hashoevah. After the Rambam, Temidin Umusafin 10 and Lulav 7 and 8, with details from the Mishnah and Gemara.
+// Sukkos in Bayis Sheini (what differs in Bayis Rishon is in ./rishon.js): the water, the aravos, the lulav and the Simchas Beis Hashoevah. After the Rambam, Temidin Umusafin 10 and Lulav 7 and 8, with details from the Mishnah and Gemara.
 import { R, M, G, act, go, watch, wash, day } from '../days/kit.js';
 import { water, aravos, lulavs, night, visit, young, outside } from './place.js';
 import * as stage from './stage.js';
 import { hands } from './dance.js';
 import { props, shows, scenes, cues } from './scenes.js';
+import { sukkosRishon } from './rishon.js';
 const L = R.lulav, W = R.tem, HOUR = 13.4;
 const look = (id, at, title, show, aim, o) => ({ id, type: 'watch', quiet: true, points: 5, title, at, show, aim, ...o });
 const talk = (id, at, title, who, o) => act(id, at, title, 'Listen to him', 'shalom', `${at}At`, { with: who, hold: 1, ...o });
 const man = (id, at, name, face, o) => ({ id, kind: 'man', at, face, name, ...o });
 
+// `direct`: the arrows go straight there. Without it they would follow the way that a korban's step with the same id (gate, stand, out) takes through this building.
 const pour = () => ({
   title: 'Bring the water to the Mizbeach', finished: 'The water and the wine ran out together', start: 'sukkos-start', place: water, crowd: outside, stage: stage.water, hour: .6, introSrc: [W(10, 6), W(10, 7), M.suk(4, 9)],
   intro: 'It is a morning of Chol Hamoed Sukkos, and half of Yerushalayim followed you down to the Shiloach. You hold a golden flask. Together with the wine of the morning tamid, water is poured on the Mizbeach all seven days.',
@@ -17,7 +19,7 @@ const pour = () => ({
     act('fill', 'sukkos-pool', 'Fill the golden flask at the Shiloach', 'Fill it', 'sukkos-fill', 'sukkos-pool', { points: 15, hold: 0, perform: 6, src: [W(10, 7), M.suk(4, 9)], effect: 'sukkos-fill', done: 'Three lug. The people start to sing before you have even stood up.' }),
     talk('boy', 'sukkos-boy', 'Somebody wants to help you', 'boy', { points: 10, src: [W(10, 7)], ask: '“My son says he can carry it for you. He is five, and he is very careful.”', choices: [{ text: '“Let him walk next to me, all the way.”', id: null }, { text: '“Here. Catch!”', mark: ['Catch'], miss: 'It is gold, it is full, and he is five. Let him walk next to you.' }], effect: 'sukkos-follow', done: 'Now you have three children with you.' }),
     go('har', 'sukkos-har', 'Go up to Har Habayis through the Chuldah gate', { points: 5, src: [M.mid(1, 3)], done: 'They stand on both sides with their lulavim, to see the water go by.' }),
-    go('gate', 'sukkos-gate', 'Go into the Azarah through Shaar HaMayim', { points: 10, src: [W(10, 7), M.shek(6, 3), G('Yoma', '69a')], effect: 'sukkos-robe', done: 'Some say that it is called the water gate because of this flask. Here you put on bigdei kehunah. They are not worn outside, in the city.' }),
+    go('gate', 'sukkos-gate', 'Go into the Azarah through Shaar HaMayim', { direct: 1, points: 10, src: [W(10, 7), M.shek(6, 3), G('Yoma', '69a')], effect: 'sukkos-robe', done: 'Some say that it is called the water gate because of this flask. Here you put on bigdei kehunah. They are not worn outside, in the city.' }),
     look('toot', 'sukkos-gate', 'Stop for the trumpets', 'sukkos-toot', 'sukkos-trumpets', { points: 10, src: [W(10, 7), M.suk(4, 9)], during: 'A tekiah, a teruah and a tekiah, for the water.', done: 'The children behind you are holding their ears.' }),
     wash({ effect0: 'sukkos-holdIt', effect: 'sukkos-back', done: 'Your friend held the flask for you, with both hands, and didn’t breathe.' }),
     go('ramp', 'sukkos-top', 'Go up the ramp', { points: 10, src: [W(10, 7)], done: 'You are at the top.' }),
@@ -33,9 +35,9 @@ const willow = () => ({
   steps: [
     act('cut', 'sukkos-willow', 'Pick a branch at the water', 'Cut it', 'sukkos-cut', 'sukkos-willow', { hold: 0, perform: 4.4, points: 15, src: [M.suk(4, 5), L(7, 3), L(7, 4)], ask: 'Which one?', choices: [{ text: 'A long one, with a red stem and long smooth leaves', id: null }, { text: 'The one with round leaves, and teeth like a saw', mark: ['round leaves', 'teeth like a saw'], miss: 'That is a tzaftzafah. It looks like an aravah, and it is not.' }], effect: 'sukkos-cut', done: 'Eleven amos long.' }),
     talk('call', 'sukkos-call', 'Somebody is calling you', 'call', { points: 10, src: [G('Sukkah', '45a')], ask: '“Hey! Over here! Behind you!”', choices: [{ text: 'Answer him without turning around', id: null }, { text: 'Turn around quickly', mark: ['Turn around quickly'], miss: 'When you turn around, eleven amos of aravah turn around too. Three people are looking for their turbans.' }], done: '“I only wanted to say, be careful with that thing.”' }),
-    go('gate', 'sukkos-gate', 'Bring it into the Azarah', { points: 5, effect: 'sukkos-robe', src: [L(7, 21), M.mid(2, 3), G('Yoma', '69a')], done: 'It fits through the gate. The gate is twenty amos high. Here you put on bigdei kehunah. They are not worn outside, in the city.' }),
+    go('gate', 'sukkos-gate', 'Bring it into the Azarah', { direct: 1, points: 5, effect: 'sukkos-robe', src: [L(7, 21), M.mid(2, 3), G('Yoma', '69a')], done: 'It fits through the gate. The gate is twenty amos high. Here you put on bigdei kehunah. They are not worn outside, in the city.' }),
     wash({ done: 'Your friend held the branch while you washed. Or the branch held him.' }),
-    act('stand', 'sukkos-stand', 'Stand it up at the side of the Mizbeach', 'Stand it up', 'sukkos-stand', 'sukkos-stand', { hold: 0, perform: 6, points: 25, src: [L(7, 21), M.suk(4, 5), G('Sukkah', '45a')], ask: 'How does it stand?', choices: [{ text: 'With its head bent over the Mizbeach', id: null }, { text: 'With its head leaning away from the Mizbeach', mark: ['away from the Mizbeach'], miss: 'The heads lean over the top of the Mizbeach, by about an amah. This is why the branches are so long.' }], effect: 'sukkos-stand', done: 'A tekiah, a teruah and a tekiah, while they are put in place.' }),
+    act('stand', 'sukkos-stand', 'Stand it up at the side of the Mizbeach', 'Stand it up', 'sukkos-stand', 'sukkos-stand', { direct: 1, hold: 0, perform: 6, points: 25, src: [L(7, 21), M.suk(4, 5), G('Sukkah', '45a')], ask: 'How does it stand?', choices: [{ text: 'With its head bent over the Mizbeach', id: null }, { text: 'With its head leaning away from the Mizbeach', mark: ['away from the Mizbeach'], miss: 'The heads lean over the top of the Mizbeach, by about an amah. This is why the branches are so long.' }], effect: 'sukkos-stand', done: 'A tekiah, a teruah and a tekiah, while they are put in place.' }),
     act('take', 'sukkos-lulav', 'Take your lulav', 'Take it', 'sukkos-take', 'sukkos-lulav', { points: 5, src: [L(7, 23), G('Sukkah', '43b')], effect: 'sukkos-take', done: 'The Rambam says that they walk around with their lulavim. In the Gemara there is also a view that they walk with aravos.' }),
     go('south', 'sukkos-south', 'Go around the Mizbeach with them', { points: 5, src: [L(7, 23), M.suk(4, 5)], done: '“Ana Hashem, hoshia na!”' }),
     go('east', 'sukkos-east', 'Keep going, on the east side', { points: 5, src: [L(7, 23)], done: '“Ana Hashem, hatzlicha na!”' }),
@@ -56,7 +58,7 @@ const taking = () => ({
     act('hallel', 'sukkos-court', 'The Leviim have started Hallel', 'Shake the lulav', 'sukkos-shake', 'sukkos-ahead', { hold: 0, perform: 9, points: 25, effect0: 'sukkos-hallel', src: [L(7, 10), ['Rashi, Arachin 10a', 'https://www.sefaria.org/Arakhin.10a']], ask: 'When do you shake it?', choices: [{ text: 'At “Hodu laHashem ki tov” and at “Ana Hashem hoshia na”', id: null }, { text: 'All through Hallel, to be safe', mark: ['All through Hallel'], miss: 'There are places in Hallel for it: “Hodu laHashem ki tov”, at the beginning and at the end, and “Ana Hashem hoshia na”.' }], effect: 'sukkos-kohen', done: 'It sounded like rain.' }),
     talk('next', 'sukkos-next', 'A Kohen goes up the ramp with a golden flask', 'next', { points: 10, src: [W(10, 8), M.suk(4, 9)], ask: '“The water! Should I throw my esrog at him now?”', choices: [{ text: '“Not at him. Just call out: raise your hand!”', id: null }, { text: '“Yes, quickly, before he pours!”', mark: ['Yes, quickly'], miss: 'That was one time, when a man poured the water on his feet because he didn’t believe in it, and all the people threw their esrogim. This Kohen didn’t do anything. And you need your esrog tomorrow.' }], done: 'He puts the esrog back into its cloth.' }),
     look('water', 'sukkos-court', 'Watch him pour', 'sukkos-watchPour', 'sukkos-corner', { points: 10, src: [W(10, 7), W(10, 8)], during: '“Raise your hand!”', done: 'You saw it. Everybody saw it.' }),
-    talk('out', 'sukkos-out', 'On the way out, a guest stops you', 'out', { points: 15, src: [L(7, 24)], ask: '“You are going home, and still holding your lulav?”', choices: [{ text: '“Of course. This is how we do it in Yerushalayim.”', id: null }, { text: '“You are right. I will leave it here in a corner.”', mark: ['leave it here in a corner'], miss: 'In Yerushalayim a man went out of his house with his lulav in his hand, came to shul with it, davened with it, and visited the sick with it.' }], done: '“To shul? To visit the sick?” “Everywhere,” you say. He goes to get his own.' }),
+    talk('out', 'sukkos-out', 'On the way out, a guest stops you', 'out', { direct: 1, points: 15, src: [L(7, 24)], ask: '“You are going home, and still holding your lulav?”', choices: [{ text: '“Of course. This is how we do it in Yerushalayim.”', id: null }, { text: '“You are right. I will leave it here in a corner.”', mark: ['leave it here in a corner'], miss: 'In Yerushalayim a man went out of his house with his lulav in his hand, came to shul with it, davened with it, and visited the sick with it.' }], done: '“To shul? To visit the sick?” “Everywhere,” you say. He goes to get his own.' }),
   ] });
 
 const base = { place: night, crowd: outside, hour: HOUR };
@@ -115,6 +117,7 @@ const levi = () => ({ ...base,
 const pack = day('sukkos', { props, shows, scenes, cues, stageEffects: ['robe', 'fill', 'follow', 'holdIt', 'back', 'done', 'cut', 'stand', 'take', 'rest', 'hallel', 'kohen', 'song', 'dawn', 'west', 'wicks', 'oil', 'lit', 'noCarry', 'tenth', 'floor', 'east', 'kinnor'],
   days: [{ id: 'sukkos', name: 'Sukkos', ready: true, hour: 1 }],
   missions: [
+    ...sukkosRishon({ water: pour, aravos: willow, lulav: taking }),
     { id: 'sukkos-water', role: 'kohen', name: 'Pour the water', what: 'From the Shiloach up to the Mizbeach, with half the city behind you', make: pour },
     { id: 'sukkos-aravos', role: 'kohen', name: 'Stand up the aravos', what: 'Eleven amos of branch, and seven times around', make: willow },
     { id: 'sukkos-lights', group: 'Simchas Beis Hashoevah', role: 'kohen', name: 'Light the great menorahs', what: 'A ladder of fifty amos, a jar of oil, and a trumpet at dawn', make: lamps },

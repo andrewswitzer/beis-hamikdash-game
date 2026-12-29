@@ -30,6 +30,7 @@ export const MOMENTS = [
     'sukkos-lights': { wicks: 0, climb: 2, kindle: 3, down: 3.8, nikanor: [4, 7], one: 7.2, two: 7.4, three: 7.6, east: 8, west: 9 },
     'sukkos-steps': { pick: 0, step: 2, play: 4, dance: 4.2, loud: 5, again: [5.2, 6.9], path: 7.2, end: [8, 9] } } },
   { id: 'water', missions: { 'sukkos-lulav': { friend: 0, court: 1, next: 2, water: 3, out: 4 }, 'sukkos-water': { fill: 0, toot: 1, ramp: 2, raise: 3 } } },
+  { id: 'rishon-water', missions: { 'rishon-sukkos-lulav': { friend: 0, court: 1, next: 2, water: 3, out: 4 }, 'rishon-sukkos-water': { fill: 0, toot: 1, ramp: 2, pour: 3 } } },
   { id: 'tamid', missions: {
     'maamad-day': { rosh: 0, call: 1, stand: 2, mind: 3, tamid: [3.2, 6.5], read: 8, neilah: 9 },
     'levi-singer': { call: 1, kinor: 1.2, gate: 1.6, crash: 5, duchan: 5.4, signal: 6, shir: 6.5, leave: 7 },

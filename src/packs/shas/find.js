@@ -55,14 +55,14 @@ function gather(games, goralos, { places, also, not, runs, whole }) {
     const row = { ...r, role }, first = [...r.in.values()][0]; if (first.walk || first.look) continue; /* no activity, only a place */ const found = new Map();
     for (const o of new Set([...r.in.values()].map(o => o.mission || o.game || (o.goral && 'goral')))) for (const [a, step] of [...r.in.values()].some(v => v.mission === o) ? named(o, also, not) : (also[o] || []).map(([a]) => [a, {}])) for (const p of places(a)) {
       (who.get(row) || who.set(row, new Set()).get(row)).add(`${p.book} ${o}`);
-      const key = [p.book, p.perek, p.mishnah, p.order].join(); if (!found.has(key) || !found.get(key).step.step && step.step) found.set(key, { p, step: { ...step, mission: o } });
+      const key = [p.book, p.perek, p.mishnah, p.order].join(); const all = found.get(key)?.all || found.set(key, { p, all: new Map() }).get(key).all; if (!all.get(o)?.step) all.set(o, { ...step, mission: o }); // the same activity can be another mission in another building
     }
     if (!found.size) { rest.push(row); continue; } many.set(row, found.size);
-    for (const [key, { p, step }] of found) {
+    for (const [key, { p, all }] of found) {
       const book = books.get(p.book) || books.set(p.book, new Map()).get(p.book), part = whole ? 0 : p.perek, perek = book.get(part) || book.set(part, []).get(part);
       let one = perek.find(o => o.rows.includes(row)); // an activity stands once in a perek, or in the whole book, with all its places there
       if (!one) { one = perek.find(o => idOf(o.rows[0]) === idOf(row) && !o.rows.some(q => [...q.in.keys()].some(b => row.in.has(b)))); one ? one.rows.push(row) : perek.push(one = { rows: [row], at: new Map() }); } // the same korban in the Mishkan is one line with it
-      const at = one.at.get(key) || one.at.set(key, { ...p, steps: [] }).get(key); at.steps.push({ row, step });
+      const at = one.at.get(key) || one.at.set(key, { ...p, steps: [] }).get(key); for (const step of [...all.values()].sort((a, b) => !a.step - !b.step)) at.steps.push({ row, step });
     }
   }
   const out = new Map(), count = new Map(), sort = (a, b) => a.perek - b.perek || a.mishnah - b.mishnah || a.order - b.order;

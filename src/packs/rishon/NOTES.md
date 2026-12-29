@@ -104,3 +104,14 @@ Five activities in `src/packs/yk/rishon.js`: four parts for the Kohen Gadol and 
 - GUESS: the two golden stands for the bowls and their place; that the reading, the walk home and the signs from the desert were as the Mishnah tells about Bayis Sheini. The game says so in the introduction.
 - Left out: the road with the ten booths (`yk-lead`), since the Mishnah says that the raised way was made because of the Bavliyim (Yoma 6:4); the seven days before, the night and the feast. Nothing is shown of the Shechinah: the only cloud is the smoke of the ketores (Vayikra 16:13).
 - The mentor is silent before the Aron and at the even hashesiyah, and what he had to say there is dropped (`inmost` in `src/packs/mentor/index.js`). In the ketores game the floor is of gold plates here (Melachim I 6:30).
+
+## Sukkos (28 December 2026)
+Three activities in `src/packs/sukkos/rishon.js`: the water and the aravos for a kohen, and the lulav for a Yisrael. They reuse the steps and scenes of Bayis Sheini, with the same step ids.
+- **The water** is a halacha that Moshe received at Sinai (Rambam, Temidin Umusafin 10:6), so it belongs here. It runs down beside the Mizbeach into the pit, like the wine (Zevachim 61b with Rashi, one opinion there).
+- **“Raise your hand!”** isn't here (the step `raise`). It began after a Tzeduki poured the water on his feet (Rambam 10:8; Sukkah 48b), and the Tzedukim were in the time of Bayis Sheini. The game says so at the end.
+- **The aravos** are a halacha that Moshe received at Sinai too (Rambam, Lulav 7:20). The Mizbeach was ten amos high here as well (Divrei Hayamim II 4:1), so eleven amos of aravah lean one amah over it (Sukkah 45a).
+- **The lulav** is taken in the Mikdash on all seven days (Vayikra 23:40; Rambam, Lulav 7:13). Shlomo kept Sukkos here with all of Yisrael (Divrei Hayamim II 7:8-9).
+- GUESS: that the way up with the water, the two silver cups, the trumpets, the walk around the Mizbeach and the words at the end were as the Mishnah tells about Bayis Sheini. The game says so in the introductions of the water and of the aravos.
+- GUESS: that the Shiloach is where they drew the water here too. The place itself is in Yeshayahu 8:6.
+- The Mizbeach is four amos smaller on the west and on the south: `shift` in `src/packs/sukkos/place.js` moves the cups, the aravos and the way around.
+- Left out: the nights of the Simchas Beis Hashoevah. The Mishnah tells how they looked in Bayis Sheini (Sukkah 5:1-4), and we did not find how it was here. src/data/gaps.js says so.

@@ -18,12 +18,14 @@ function place(at) {
 }
 export const number = n => T(n === 1 ? '1 activity' : `${n} activities`);
 export const presser = el => (cls, text, go) => { const b = el('button', cls, text); b.type = 'button'; b.onclick = go; return b; };
+// The step of a place as it is in one building, where the same activity can be another mission.
+const there = (p, b) => { const l = p.steps.filter(o => { const q = o.row.in.get(b); return q && (!q.mission || q.mission === o.step.mission); }); return l.find(o => o.step.step) || l[0]; };
 // Gives what writes one activity. `place` says in words where it stands, and `back` opens the page again. src/packs/tanach/ uses it too.
 export function liner(w, el, place, back) {
   const button = presser(el);
   // One activity: what it is, for whom, and a button for each building where it can be done. `at` are its places in this perek, each with the step that speaks of it.
   return ({ row: r, at = [] }) => {
-    const steps = new Map(); for (const p of at) { const { step } = p.steps.find(o => o.row.in.has(w.choice.building.id)) || p.steps[0]; if (step.title) (steps.get(step.step) || steps.set(step.step, { step, at: [] }).get(step.step)).at.push(p); } // in the building that he picked, when it can be done there
+    const steps = new Map(); for (const p of at) { const { step } = there(p, w.choice.building.id) || there(p, 'sheini') || p.steps[0]; if (step.title) (steps.get(step.step) || steps.set(step.step, { step, at: [] }).get(step.step)).at.push(p); } // in the building that he picked, when it can be done there
     const step = steps.size === 1 ? [...steps.values()][0].step : null, start = s => () => w.places.at(s.mission, s.step, undefined, s.seed);
     const box = el('div', 'one'), says = el('div'), who = [r.role?.name, r.day && r.day.id !== 'chol' ? r.day.name : '', r.day ? '' : 'Game'].filter(Boolean).map(T).join(' · '), go = el('div', 'go2');
     says.append(el('b', '', r.name), plain(el, 'small', '', who)); if (step?.title) says.append(plain(el, 'span', '', `${T('Here')}: ${T(step.title)}`)); else if (!steps.size && r.what) says.append(el('span', '', r.what));

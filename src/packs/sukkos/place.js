@@ -1,10 +1,14 @@
 // Where everything of Sukkos stands. Coordinates in amos, as in the building.
-export const MID = 67.5, POOL = { x0: -98, x1: -78, z0: 426, z1: 446 }, BROOK = { x: 40, z: 436 }, CUPS = [{ x: -51.1, z: 90.6 }, { x: -49.7, z: 90.6 }], LIGHTS = [{ x: 72, z: 28 }, { x: 72, z: 107 }], DANCE = { x: 66, z: MID };
+export const MID = 67.5, POOL = { x0: -98, x1: -78, z0: 426, z1: 446 }, BROOK = { x: 40, z: 436 }, LIGHTS = [{ x: 72, z: 28 }, { x: 72, z: 107 }], DANCE = { x: 66, z: MID };
+// The Mizbeach of Bayis Rishon was four amos smaller on the west and on the south, so everything that touches it stands closer in.
+export const shift = p => p.rishon ? { x: 4, z: -4, mid: 2 } : { x: 0, z: 0, mid: 0 };
+export const cupsOf = (p, s = shift(p)) => [{ x: -51.1 + s.x, z: 90.6 + s.z }, { x: -49.7 + s.x, z: 90.6 + s.z }];
+export const CUPS = cupsOf({}); // Bayis Sheini, for src/games/carry-the-water.js
 export const waterGate = p => p.doors.filter(d => d.axis !== 'z' && d.z > 134 && d.z < 142).sort((a, b) => Math.abs(a.x + 38) - Math.abs(b.x + 38))[0]; // Shaar HaMayim, in the south
 const kohenPlaces = p => {
-  const { EK } = p.levels, g = waterGate(p), top = p.spots.fireSide.y;
-  Object.assign(p.spots, { 'sukkos-har': { x: 10, z: 372, r: 6, y: 0 }, 'sukkos-gate': { x: g.x, z: 128, r: 3.4, y: EK }, 'sukkos-holdAt': { x: -58, z: 100, y: EK }, 'sukkos-top': { x: -38, z: 88.6, r: 2, y: top }, 'sukkos-cups': { x: -50.4, z: 88.5, r: 1.4, y: top }, 'sukkos-wineAt': { x: -48.6, z: 88.7, y: top } });
-  Object.assign(p.aims, { 'sukkos-cups': { x: CUPS[0].x, y: top + .5, z: CUPS[0].z }, 'sukkos-wineAt': { x: -48.6, y: top, z: 88.7 }, 'sukkos-holdAt': { x: -58, y: EK, z: 100 }, 'sukkos-trumpets': { x: g.x, y: EK + 3, z: 131.6 } });
+  const { EK } = p.levels, g = waterGate(p), top = p.spots.fireSide.y, s = shift(p), CUPS = cupsOf(p);
+  Object.assign(p.spots, { 'sukkos-har': { x: 10, z: 372, r: 6, y: 0 }, 'sukkos-gate': { x: g.x, z: 128, r: 3.4, y: EK }, 'sukkos-holdAt': { x: -58, z: 100, y: EK }, 'sukkos-top': { x: -38 + s.mid, z: 88.6 + s.z, r: 2, y: top }, 'sukkos-cups': { x: -50.4 + s.x, z: 88.5 + s.z, r: 1.4, y: top }, 'sukkos-wineAt': { x: -48.6 + s.x, z: 88.7 + s.z, y: top } });
+  Object.assign(p.aims, { 'sukkos-cups': { x: CUPS[0].x, y: top + .5, z: CUPS[0].z }, 'sukkos-wineAt': { x: -48.6 + s.x, y: top, z: 88.7 + s.z }, 'sukkos-holdAt': { x: -58, y: EK, z: 100 }, 'sukkos-trumpets': { x: g.x, y: EK + 3, z: 131.6 } });
 };
 export const water = p => {
   kohenPlaces(p); const { x0, x1, z0, z1 } = POOL, cz = (z0 + z1) / 2;
@@ -15,10 +19,13 @@ export const aravos = p => {
   kohenPlaces(p); const { EK } = p.levels, { x, z } = BROOK;
   Object.assign(p.spots, { 'sukkos-start': { x: x - 20, z: z + 1, yaw: -Math.PI / 2 }, 'sukkos-willow': { x: x - 3.6, z, r: 1.8 }, 'sukkos-callAt': { x: 14, z: 405 }, 'sukkos-call': { x: 11, z: 402, r: 2.4 }, 'sukkos-stand': { x: -57, z: 76, r: 1.8, y: EK }, 'sukkos-lulav': { x: -60.6, z: 101, r: 2, y: EK }, 'sukkos-east': { x: -17.6, z: 84, r: 3.2, y: EK }, 'sukkos-north': { x: -38, z: 54.6, r: 3.2, y: EK }, 'sukkos-west': { x: -60, z: 74, r: 3.2, y: EK }, 'sukkos-south': { x: -38, z: 130.4, r: 3.2, y: EK }, 'sukkos-friendAt': { x: -63, z: 103, y: EK } });
   Object.assign(p.aims, { 'sukkos-willow': { x: x - .6, y: 3.4, z }, 'sukkos-callAt': { x: 14, y: 0, z: 405 }, 'sukkos-stand': { x: -53.9, y: EK + .85, z: 76 }, 'sukkos-lulav': { x: -63, y: EK + 1.8, z: 101 }, 'sukkos-mizbeach': { x: -38, y: EK + 6, z: 76.5 } });
+  if (!p.rishon) return; // the Yam and the kiyor stand closer to the way around
+  Object.assign(p.spots, { 'sukkos-stand': { x: -53, z: 72, r: 1.8, y: EK }, 'sukkos-lulav': { x: -55.6, z: 101, r: 1.8, y: EK }, 'sukkos-west': { x: -55, z: 74, r: 3, y: EK }, 'sukkos-south': { x: -36, z: 126.4, r: 3.2, y: EK }, 'sukkos-friendAt': { x: -59, z: 104.6, y: EK } });
+  Object.assign(p.aims, { 'sukkos-stand': { x: -49.9, y: EK + .85, z: 72 }, 'sukkos-lulav': { x: -58, y: EK + 1.8, z: 101 }, 'sukkos-mizbeach': { x: -36, y: EK + 6, z: 74.5 } });
 };
-export const RING = [[-60, 101], [-60, 131], [-38, 131], [-17, 131], [-17, 100], [-17, 74], [-17, 54.5], [-38, 54.5], [-60, 54.5], [-60, 76]]; // all around the Mizbeach and its ramp, to the right
+export const ringOf = (p, w = p.rishon ? -55 : -60, s = p.rishon ? 127 : 131) => [[w, 101], [w, s], [-38, s], [-17, s], [-17, 100], [-17, 74], [-17, 54.5], [-38, 54.5], [w, 54.5], [w, 76]]; // all around the Mizbeach and its ramp, to the right
 export const lulavs = p => {
-  const { EY, EN, EK } = p.levels, top = p.spots.fireSide.y;
+  const { EY, EN, EK } = p.levels, top = p.spots.fireSide.y, CUPS = cupsOf(p);
   Object.assign(p.spots, { 'sukkos-start': { x: 60, z: 70, yaw: Math.PI / 2, y: EN }, 'sukkos-friendAt': { x: 40, z: 70.6, y: EN }, 'sukkos-friend': { x: 42.6, z: 70.6, r: 1.9, y: EN }, 'sukkos-court': { x: -9, z: 84, r: 2, y: EY }, 'sukkos-next': { x: -9, z: 84, r: 2, y: EY }, 'sukkos-nextAt': { x: -9, z: 87, y: EY }, 'sukkos-out': { x: 20, z: 64, r: 2.2, y: EN }, 'sukkos-outAt': { x: 22.8, z: 64, y: EN } });
   Object.assign(p.aims, { 'sukkos-friendAt': { x: 40, y: EN, z: 70.6 }, 'sukkos-nextAt': { x: -9, y: EY, z: 87 }, 'sukkos-ahead': { x: -15, y: EK, z: 84 }, 'sukkos-corner': { x: CUPS[0].x, y: top + 1, z: CUPS[0].z }, 'sukkos-outAt': { x: 22.8, y: EN, z: 64 } });
 };

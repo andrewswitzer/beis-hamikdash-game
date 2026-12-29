@@ -2,7 +2,7 @@
 import { T, V, std, mesh, ease, trumpets } from '../days/kit.js';
 import { lulav, esrog, aravah, flask, jar, trumpet, cup, kinnor, cymbal, torch, flicker, candle, basket, rnd } from './things.js';
 import { dance } from './dance.js';
-import { MID, POOL, BROOK, CUPS, LIGHTS, DANCE, RING, waterGate } from './place.js';
+import { MID, POOL, BROOK, LIGHTS, DANCE, cupsOf, ringOf, shift, waterGate } from './place.js';
 const PI = Math.PI;
 export const S = {}; // what the scenes need from the stage that stands now
 const fresh = () => { for (const k in S) delete S[k]; };
@@ -15,10 +15,10 @@ const blower = f => { const h = trumpet(); f.g.add(h); f.blow = 0; f.each = () =
 const kid = (c, i, x, z, face) => c.add(i % 3 === 2 ? 'girl' : 'boy', 40 + i, x, z, face);
 // The water comes in with trumpets, through the gate that is named after it.
 const gate = (w, c, kinds = 'kohen') => { const g = waterGate(w.plan), { EK } = w.plan.levels, two = [-1, 1].map((s, i) => blower(c.add(kinds, 60 + i, g.x + s * 5.6, 131.6, -PI / 2 - s * .5, EK))); w.door(g.x, g.z)?.open(1); return { g, toot() { if (c.jump) return; two.forEach(f => f.toot()); trumpets(w); } }; };
-const cups = (w, c) => { const y = w.plan.spots.fireSide.y; return CUPS.map((q, i) => { const g = cup(); g.scale.setScalar(1.15); return c.thing(g, q.x, y, q.z, i ? .5 : -.5); }); };
+const cups = (w, c) => { const y = w.plan.spots.fireSide.y; S.cups = cupsOf(w.plan); return S.cups.map((q, i) => { const g = cup(); g.scale.setScalar(1.15); return c.thing(g, q.x, y, q.z, i ? .5 : -.5); }); };
 
 // The thin streams that run out of the two cups and down to the holes in the yesod.
-const spouts = (w, c) => { const y = w.plan.spots.fireSide.y, d = w.plan.drain; return CUPS.map((q, i) => { const h = d.holes[i], a = V(q.x + (i ? -.2 : -.35), y + .3, q.z + .75), b = V(h[0], d.y, h[1]), g = new T.TubeGeometry(new T.CatmullRomCurve3([a, a.clone().add(V(-.3, -.35, .45)), V((a.x + b.x) / 2 - .5, y - 3.4, a.z + .9), b]), 24, .05, 6), m = mesh(g, std(i ? '#7a0f2c' : '#a9d8ea', { roughness: .08, transparent: true, opacity: .88 })); m.visible = false; c.group.add(m); return m; }); };
+const spouts = (w, c) => { const y = w.plan.spots.fireSide.y, d = w.plan.drain; return cupsOf(w.plan).map((q, i) => { const h = d.holes[i], a = V(q.x + (i ? -.2 : -.35), y + .3, q.z + .75), b = V(h[0], d.y, h[1]), g = new T.TubeGeometry(new T.CatmullRomCurve3([a, a.clone().add(V(-.3, -.35, .45)), V((a.x + b.x) / 2 - .5, y - 3.4, a.z + .9), b]), 24, .05, 6), m = mesh(g, std(i ? '#7a0f2c' : '#a9d8ea', { roughness: .08, transparent: true, opacity: .88 })); m.visible = false; c.group.add(m); return m; }); };
 
 // ---- the pouring of the water
 export function water(w, c) {
@@ -36,28 +36,28 @@ export function water(w, c) {
 
 // ---- the aravos
 export function willows(w, c) {
-  fresh(); const dress = robe(w, c); const { EK } = w.plan.levels, G = gate(w, c), { x, z } = BROOK, y0 = EK + .84, ax0 = -53.7;
+  fresh(); const dress = robe(w, c); const { EK } = w.plan.levels, G = gate(w, c), { x, z } = BROOK, y0 = EK + .84, d = shift(w.plan), ax0 = S.ax0 = -53.7 + d.x, n = d.x ? 10 : 11, at = w.plan.aims['sukkos-stand'].z, table = w.plan.aims['sukkos-lulav'].x, RING = ringOf(w.plan);
   const brook = mesh(new T.PlaneGeometry(7, 34).rotateX(-PI / 2), std('#4f9aa8', { transparent: true, opacity: .85, roughness: .06, metalness: .2 })); c.thing(brook, x + 6, .05, z);
   for (let i = 0; i < 26; i++) { const a = aravah(), s = .5 + rnd(i) * .55; a.scale.setScalar(s); c.thing(a, x + 1 + rnd(i + 3) * 1.6 + (i % 5 === 0 ? 9 : 0), 0, z - 15 + i * 1.2, rnd(i + 7) * 6.3); }
   for (const [i, dx, dz] of [[0, -5, 7], [1, -3, -8], [2, -7, -11]]) { const f = c.add('man', 60 + i + 5, x + dx, z + dz, 0, 0); f.act('reach', .8); f.each = (q, t) => { f.amt = .5 + Math.sin(t * 2 + i) * .4; }; }
   // The aravos stand on the yesod, and their tops lean over the Mizbeach. A few kohanim set up the last ones.
-  const row = []; for (let i = 0; i < 11; i++) if (i !== 5) row.push(c.thing(aravah(), ax0, y0, 63.2 + i * 2.56, 0)); for (let i = 0; i < 11; i++) row.push(c.thing(aravah(), -51 + i * 2.6, y0, 60.9, -PI / 2)); row.forEach((g, i) => { g.scale.y = .96 + rnd(i) * .08; });
-  const mine = c.thing(aravah(), ax0, y0, 76, 0); mine.visible = false; S.mine = mine; const load = aravah(); load.rotation.set(0, 0, 1.22); load.position.set(3.1, 1.25, .55); load.visible = false; w.body.add(load); S.load = load; const k0 = 1 / w.body.scale.x; load.scale.setScalar(k0);
-  const lean = c.thing(aravah(), -62.4, EK, 103.8, 1); lean.visible = false; // his friend holds it while he washes
+  const row = []; for (let i = 0; i < n; i++) if (Math.abs(63.2 + i * 2.56 - at) > 1.2) row.push(c.thing(aravah(), ax0, y0, 63.2 + i * 2.56, 0)); for (let i = 0; i < n; i++) row.push(c.thing(aravah(), -51 + d.x + i * 2.6, y0, 60.9, -PI / 2)); row.forEach((g, i) => { g.scale.y = .96 + rnd(i) * .08; });
+  const mine = c.thing(aravah(), ax0, y0, at, 0); mine.visible = false; S.mine = mine; const load = aravah(); load.rotation.set(0, 0, 1.22); load.position.set(3.1, 1.25, .55); load.visible = false; w.body.add(load); S.load = load; const k0 = 1 / w.body.scale.x; load.scale.setScalar(k0);
+  const lean = c.thing(aravah(), table + .6, EK, 103.8, 1); lean.visible = false; // his friend holds it while he washes
   const ring = []; { const seg = RING.map((q, i) => { const n = RING[(i + 1) % RING.length]; return Math.hypot(n[0] - q[0], n[1] - q[1]); }), L = seg.reduce((a, b) => a + b); S.ring = s => { s = (s % 1 + 1) % 1 * L; let i = 0; while (s > seg[i]) s -= seg[i++]; const a = RING[i], b = RING[(i + 1) % RING.length], u = s / seg[i]; return { x: a[0] + (b[0] - a[0]) * u, z: a[1] + (b[1] - a[1]) * u, face: Math.atan2(-(b[1] - a[1]), b[0] - a[0]) }; }; }
   for (let i = 0; i < 32; i++) { const f = withLulav(c.add('kohen', 60 + i, 0, 0, 0, EK), i); f.o = i / 32; f.side = (i % 2 ? 1 : -1) * 1.4; ring.push(f); } let turn = 0, speed = 0, want = 0;
-  S.speed = v => { want = v; }; S.turn = () => turn; const lay = c.thing(lulav(), -63, EK + 1.9, 101); lay.rotation.z = 1.4; c.thing(mesh(new T.BoxGeometry(1.6, .14, 3), std('#cfc6b4'), 0, 0, 0), -63, EK + 1.55, 101); for (const s of [-1, 1]) c.thing(mesh(new T.BoxGeometry(1.2, 1.5, .3), std('#bdb39f')), -63, EK + .75, 101 + s * 1.1); const eggs = [0, 1, 2, 3].map(i => c.thing(esrog(), -62.7, EK + 1.78, 99.9 + i * .4)); eggs.forEach(e => { e.rotation.z = 1.5; });
+  S.speed = v => { want = v; }; S.turn = () => turn; const lay = c.thing(lulav(), table, EK + 1.9, 101); lay.rotation.z = 1.4; c.thing(mesh(new T.BoxGeometry(1.6, .14, 3), std('#cfc6b4'), 0, 0, 0), table, EK + 1.55, 101); for (const s of [-1, 1]) c.thing(mesh(new T.BoxGeometry(1.2, 1.5, .3), std('#bdb39f')), table, EK + .75, 101 + s * 1.1); const eggs = [0, 1, 2, 3].map(i => c.thing(esrog(), table + .3, EK + 1.78, 99.9 + i * .4)); eggs.forEach(e => { e.rotation.z = 1.5; });
   return { run: { robe: dress, cut() { S.has = true; }, toot() { G.toot(); }, stand() { S.has = false; mine.visible = true; if (!c.jump) trumpets(w); }, take() { lay.visible = eggs[0].visible = false; w.carry = 'sukkos-lulav'; want = .011; }, rest() { want = 0; w.carry = ''; ring.forEach(f => { f.turn = Math.atan2(-(76 - f.g.position.z), -38 - f.g.position.x); f.still = true; }); } },
-    tick(dt, t) { speed += (want - speed) * Math.min(1, dt * 2); turn += speed * dt; ring.forEach(f => { if (f.still) return; const q = S.ring(turn + f.o), nx = Math.sin(q.face), nz = Math.cos(q.face), p = f.g.position; p.set(q.x + nx * f.side, w.phys.floor(q.x + nx * f.side, q.z + nz * f.side, EK + 2) ?? EK, q.z + nz * f.side); f.turn = q.face; f.stride = Math.min(1, speed * 60); f.g.userData.walk += speed * dt * 330; }); { const at = w.mission?.step?.id, near = at === 'kiyor' && Math.hypot(w.me.x + 61, w.me.z - 97) < 9; if (load.parent !== w.body) w.body.add(load); load.visible = !!S.has && !near && !(at === 'stand' && w.acts.name === 'sukkos-stand'); lean.visible = !!S.has && near; load.rotation.z = 1.22 + Math.sin(t * 5) * .015; } }, end() { load.removeFromParent(); } };
+    tick(dt, t) { speed += (want - speed) * Math.min(1, dt * 2); turn += speed * dt; ring.forEach(f => { if (f.still) return; const q = S.ring(turn + f.o), nx = Math.sin(q.face), nz = Math.cos(q.face), p = f.g.position; p.set(q.x + nx * f.side, w.phys.floor(q.x + nx * f.side, q.z + nz * f.side, EK + 2) ?? EK, q.z + nz * f.side); f.turn = q.face; f.stride = Math.min(1, speed * 60); f.g.userData.walk += speed * dt * 330; }); { const at = w.mission?.step?.id, near = at === 'kiyor' && Math.hypot(w.me.x - w.plan.spots.kiyor.x, w.me.z - w.plan.spots.kiyor.z) < 9; if (load.parent !== w.body) w.body.add(load); load.visible = !!S.has && !near && !(at === 'stand' && w.acts.name === 'sukkos-stand'); lean.visible = !!S.has && near; load.rotation.z = 1.22 + Math.sin(t * 5) * .015; } }, end() { load.removeFromParent(); } };
 }
 
 // ---- a Yisrael with his lulav in the Azarah
 export function morning(w, c) {
-  fresh(); const { EK, EY, EN } = w.plan.levels, spot = w.plan.spots['sukkos-court']; cups(w, c); gate(w, c);
+  fresh(); const { EK, EY, EN } = w.plan.levels, spot = w.plan.spots['sukkos-court'], d = shift(w.plan); cups(w, c); gate(w, c);
   for (let i = 0; i < 30; i++) { const x = -8 + (i % 3) * 4.4 + rnd(i), z = 40 + Math.floor(i / 3) * 6.4 + rnd(i + 4) * 2; if (Math.hypot(x - spot.x, z - spot.z) < 3.6 || Math.abs(z - 87) < 1.7 && x < -5) continue; withLulav(c.add('man', 70 + i, x, z, PI + (rnd(i) - .5) * .3, EY), i); } for (let i = 0; i < 8; i++) withLulav(c.add('man', 110 + i, 18 + rnd(i) * 26, 52 + i * 5, PI, EN), i);
   for (let i = 0; i < 8; i++) { const f = c.add('levi', 90 + i, -12.8, 62 + i * 2.4, 0); const k = kinnor(); f.hold(k, .75, 1.75, 0); f.each = (q, t) => { f.reach('R', f.at(.85, 2.1 + Math.sin(t * 6 + i) * .2, .2), .9); f.reach('L', f.at(.8, 1.9, -.45), .9); }; }
-  const y = w.plan.spots.fireSide.y, k = c.add('kohen', 99, -40, 122, PI / 2, EK); S.pourer = k; w.carry ||= 'sukkos-lulav'; const j = flask(); k.g.add(j); k.pour = 0; k.up = 0; k.each = () => { const q = k.pour, u = k.up; j.position.set(.9, 2.05 + 1.5 * u - .6 * q, 0); j.rotation.set(0, 0, -1.7 * q); const v = j.position; k.reach('R', k.at(v.x, v.y + .3, .22), .95); k.reach('L', k.at(v.x, v.y + .3, -.22), .95); }; const wine = c.add('kohen', 140, w.plan.spots.wineCorner.x + 2.8, 88.7, -PI / 2, y);
-  return { run: { hallel() { if (!c.jump) w.sound.song(); }, kohen() { k.go([[-38, 122], [-38, 104], [-38, 89], [-46, 88.4, y], [-51, 88.4, y, -PI / 2]], c.jump ? 9 : 9); } }, tick() {} };
+  const y = w.plan.spots.fireSide.y, k = c.add('kohen', 99, -40, 122, PI / 2, EK); S.pourer = k; w.carry ||= 'sukkos-lulav'; const j = flask(); k.g.add(j); k.pour = 0; k.up = 0; k.each = () => { const q = k.pour, u = k.up; j.position.set(.9, 2.05 + 1.5 * u - .6 * q, 0); j.rotation.set(0, 0, -1.7 * q); const v = j.position; k.reach('R', k.at(v.x, v.y + .3, .22), .95); k.reach('L', k.at(v.x, v.y + .3, -.22), .95); }; const wine = c.add('kohen', 140, w.plan.spots.wineCorner.x + 2.8, 88.7 + d.z, -PI / 2, y);
+  return { run: { hallel() { if (!c.jump) w.sound.song(); }, kohen() { k.go([[-38 + d.mid, 122], [-38 + d.mid, 104], [-38 + d.mid, 89 + d.z], [-46 + d.x, 88.4 + d.z, y], [-51 + d.x, 88.4 + d.z, y, -PI / 2]], c.jump ? 9 : 9); } }, tick() {} };
 }
 
 // ---- the Ezras Nashim at night

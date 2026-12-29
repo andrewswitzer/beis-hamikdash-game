@@ -1,7 +1,6 @@
 import { V, ease, on, bell, lift, step, look } from '../days/kit.js';
 import { S } from './stage.js';
 import { flask, lulav, esrog, jar, wicks, trumpet, kinnor, torch, flame } from './things.js';
-import { CUPS } from './place.js';
 const rnd = a => (Math.random() - .5) * 2 * a, WATER = '#9fd0e2', WINE = '#7a0f2c';
 export const props = { 'sukkos-flask': flask, 'sukkos-lulav': lulav, 'sukkos-esrog': esrog, 'sukkos-jar': jar, 'sukkos-wicks': wicks, 'sukkos-trumpet': trumpet, 'sukkos-kinnor': kinnor, 'sukkos-torch': torch, 'sukkos-dark': () => torch(false), 'sukkos-flame': () => flame(.7) };
 const two = (a, p, w = .26) => ({ L: p.clone().addScaledVector(a.right, -w), R: p.clone().addScaledVector(a.right, w) });
@@ -16,13 +15,13 @@ export const shows = {
   'sukkos-raise': { run(a, c) { a.hold('sukkos-flask', a.B(.62, 2.1 + 1.45 * ease((c.k - .1) / .2), 0), { size: 1.15 }); a.at(.32, 'x', () => a.sound.fx('cheer')); } },
   // Water into the western cup and wine into the eastern one. They run out together, down to the shitin.
   'sukkos-pour': { run(a, c, dt) {
-    const k = c.k, p = V(CUPS[0].x, c.aim.y + 1.55, CUPS[0].z).addScaledVector(a.fwd, -.75), at = a.B(.95, 2.2, 0).lerp(p, ease((k - .02) / .1)), tip = -1.75 * ease((k - .1) * 9) * (1 - ease((k - .5) / .05)); a.hold('sukkos-flask', at, { size: 1.15, tip }); if (S.wine) S.wine.pour = ease((k - .1) * 8) * (1 - ease((k - .5) / .05));
+    const CUPS = S.cups, k = c.k, p = V(CUPS[0].x, c.aim.y + 1.55, CUPS[0].z).addScaledVector(a.fwd, -.75), at = a.B(.95, 2.2, 0).lerp(p, ease((k - .02) / .1)), tip = -1.75 * ease((k - .1) * 9) * (1 - ease((k - .5) / .05)); a.hold('sukkos-flask', at, { size: 1.15, tip }); if (S.wine) S.wine.pour = ease((k - .1) * 8) * (1 - ease((k - .5) / .05));
     if (k > .17 && k < .5) { const s = at.clone().addScaledVector(a.fwd, .5).add(V(0, .02, 0)), to = V(CUPS[0].x, c.aim.y, CUPS[0].z), D = Math.sqrt(2 * Math.max(.05, s.y - to.y) / 26); const e = a.flow(0, s, V((to.x - s.x) / D, 0, (to.z - s.z) / D), to.y, .05, WATER, true); a.splash(e, '#d6eef6', 40, dt, .02, 1.1); const w = V(CUPS[1].x, c.aim.y + 1.15, CUPS[1].z - .2); a.flow(1, w, V(0, 0, .8), to.y, .055, WINE, false); a.sound.water?.(); }
     S.spouts?.forEach(q => { q.visible = k > .2 && k < .72; }); if (k > .24) { const h = c.drain.holes; a.mark('runs', V(h[0][0], c.drain.y, h[0][1]), V(0, 1, 0), '#8c4a62', 1.1, { opacity: .5, stay: 30 }); } } },
   'sukkos-shake': { run: shake }, 'sukkos-hold': { run(a) { const p = a.B(.95, 2.4, 0); a.hold('sukkos-lulav', p.clone().addScaledVector(a.right, .2), { size: 1.05 }); a.hold('sukkos-esrog', p.addScaledVector(a.right, -.2), { size: 1.05 }); } },
   'sukkos-watchPour': { run(a, c) { const q = S.pourer; if (!q) return; q.up = on(c.k, .22, .5, .08); q.pour = on(c.k, .56, .9, .06); a.at(.24, 'x', () => a.sound.fx('cheer')); if (c.k > .6 && c.k < .88) { const p = q.at(1.35, 2.2, 0); a.flow(0, p, V(0, 0, 1), c.aim.y - .4, .05, WATER, true); } } },
   'sukkos-cut': { run(a, c) { a.at(.55, 'x', () => { a.sound.fx('tap'); for (let i = 0; i < 16; i++) a.drop(V(c.aim.x, c.aim.y + 2, c.aim.z), V(rnd(2), 1, rnd(2)), '#8fae62', .06, { floor: a.y, life: 2.4 }); }); } },
-  'sukkos-stand': { run(a, c) { const up = ease((c.k - .1) / .5), f = 1.25 * (1 - up); if (S.mine) { S.mine.visible = c.k > .06; S.mine.rotation.z = f; S.mine.position.x = -53.7 - 1.6 * (1 - up); } a.at(.64, 'x', () => a.sound.fx('trumpets')); } },
+  'sukkos-stand': { run(a, c) { const up = ease((c.k - .1) / .5), f = 1.25 * (1 - up); if (S.mine) { S.mine.visible = c.k > .06; S.mine.rotation.z = f; S.mine.position.x = S.ax0 - 1.6 * (1 - up); } a.at(.64, 'x', () => a.sound.fx('trumpets')); } },
   'sukkos-take': take.show,
   'sukkos-rounds': { run(a, c) { S.speed?.(.05); a.at(.08, 'x', () => a.sound.fx('cheer')); a.at(.5, 'y', () => a.sound.fx('cheer')); const p = a.B(.9, 2.5 + .4 * Math.sin(a.t * 5), 0); a.hold('sukkos-lulav', p.clone().addScaledVector(a.right, .16), { size: 1.05 }); a.hold('sukkos-esrog', p.addScaledVector(a.right, -.16), { size: 1.05 }); } },
   'sukkos-see': {}, 'sukkos-lamps': {}, 'sukkos-juggle': {}, 'sukkos-band': {}, 'sukkos-city': {}, 'sukkos-play': { run(a) { const g = a.hold('sukkos-kinnor', a.B(.72, 1.85, -.05), { size: 1.05 }); g.rotation.y += .2; a.at(.04, 'x', () => a.sound.song()); a.at(.5, 'y', () => a.sound.song()); } },
@@ -59,4 +58,7 @@ export const scenes = {
   'sukkos-blow': { len: 6, pose: () => null, shots: [[0, [3.8, 3.2, 2.6], [.4, 2.7, 0], { to: [3.4, 3, 1.6], free: 1 }]], beats: [[.1, 'Tekiah'], [.36, 'Teruah'], [.64, 'Tekiah']], hands: (a, c, k) => { const q = blowAt(a, k); return { R: a.B(.95, 1.8 + 1.25 * q, .12), L: a.B(1.25, 1.65 + 1.5 * q, -.12), k: on(k, .01, .99, .04) }; } },
   'sukkos-turn': { len: 7, pose: () => null, root: (a, c, k) => ({ x: a.S.x, z: a.S.z, face: a.S.face + Math.PI * (1 - ease((k - .1) / .2)) }), shots: [[0, [6, 3.4, 4], [0, 2.6, 0], { to: [5, 3.2, 3], free: 1 }], [.42, [-8, 6.4, 4], [20, 4, 0], { to: [-10, 8, 3], free: 1 }]], beats: [[.35, '“And we, our eyes are to Hashem”']] },
 };
+// In Bayis Rishon the water runs down beside the Mizbeach, and nobody calls “Raise your hand!” yet.
+shows['sukkos-pourBeside'] = shows['sukkos-pour']; scenes['sukkos-pourBeside'] = { ...scenes['sukkos-pour'], beats: [...scenes['sukkos-pour'].beats.slice(0, 2), [.62, 'And down beside the Mizbeach, as Rashi explains it']] };
+shows['sukkos-watchHim'] = shows['sukkos-watchPour']; scenes['sukkos-watchHim'] = { ...scenes['sukkos-watchPour'], beats: [[.03, 'He goes up, and turns left'], [.56, 'The water']] };
 export const cues = { 'sukkos-fill': [[.26, 'splash'], [.66, 'drops']], 'sukkos-shake': [[.05, 'rustle'], [.3, 'rustle'], [.55, 'rustle'], [.8, 'rustle']], 'sukkos-hold': [[.2, 'rustle']], 'sukkos-cut': [[.3, 'rustle']], 'sukkos-stand': [[.2, 'rustle'], [.55, 'setdown']], 'sukkos-take': [[.4, 'rustle']], 'sukkos-climb': [[.2, 'tap'], [.3, 'tap'], [.4, 'tap'], [.5, 'tap'], [.6, 'tap'], [.7, 'tap'], [.8, 'tap']], 'sukkos-oil': [[.25, 'pour']], 'sukkos-kinnor': [[.5, 'tap']], 'sukkos-jar': [[.5, 'tap']], 'sukkos-wicks': [[.4, 'cloth']] };
