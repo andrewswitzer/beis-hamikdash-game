@@ -73,12 +73,12 @@ export const BYE = {
 
 // Who comes to each building or place: the names, where they come from, and what fits there out of everything above and out of TANGENTS, by id.
 //   only: nothing else is said there    not: all but these    few: what a kohen is called where there are only a few, whom everybody knows. They have no made-up names, and answer only shalom or what they do
-//   mourner: what the mourner says there, and what is said about him. Without it there is none    guest: what a woman is called    gate: where she asks the way to    levi: a levi's home, for where the others are from a shevet
+//   mourner: what the mourner says there, and what is said about him. Without it there is none    guest: what a woman is called    gate: where she asks the way to    unsaid: the lines of people/words.js that don't fit (it is no mountain, and nobody carries olives in the midbar)    levi: a levi's home, for where the others are from a shevet
 const SIDES = { east: ['Yehudah', 'Yissachar', 'Zevulun'], south: ['Reuven', 'Shimon', 'Gad'], west: ['Efraim', 'Menashe', 'Binyamin'], north: ['Dan', 'Asher', 'Naftali'] }; // Bamidbar 2
 const SHEVATIM = Object.entries(SIDES).flatMap(([side, l]) => l.map(name => ({ name, side }))), EARLY = ['Natan', 'Elisha', 'Gamliel', 'Menachem', 'Ovadya', 'Baruch', 'Nachum'];
 const CAMP = ['crowd-9', 'crowd-14', 'camp-2', 'quiet-1', 'quiet-3', 'way-2', 'load-3', 'thanks-2', 'tent'];
-const camp = (more, few) => ({ names: EARLY, from: SHEVATIM.map(s => ({ town: `shevet ${s.name}`, side: s.side })), only: [...CAMP, ...more], few, levi: 'shevet Levi', guest: 'A woman of the camp', gate: 'the gate' });
-const land = place => ({ names: EARLY, from: SHEVATIM.map(s => ({ town: `the land of ${s.name}` })), levi: 'a city of the Leviim', guest: `A visitor to ${place}`, gate: 'the gate',
+const camp = (more, few) => ({ names: EARLY, from: SHEVATIM.map(s => ({ town: `shevet ${s.name}`, side: s.side })), only: [...CAMP, ...more], few, unsaid: ['bump-4', 'bump-5'], levi: 'shevet Levi', guest: 'A woman of the camp', gate: 'the gate' });
+const land = place => ({ names: EARLY, from: SHEVATIM.map(s => ({ town: `the land of ${s.name}` })), unsaid: ['bump-4'], levi: 'a city of the Leviim', guest: `A visitor to ${place}`, gate: 'the gate',
   only: ['crowd-1', 'crowd-2', 'crowd-3', 'crowd-9', 'crowd-11', 'crowd-12', 'crowd-13', 'crowd-14', 'quiet-1', 'quiet-2', 'quiet-3', 'duty-1', 'duty-3', 'levi-2', 'way-1', 'way-2', 'way-3', 'water-1', 'water-2', 'load-1', 'load-2', 'thanks-2', 'donkey', 'wedding', 'cousins'] });
 const ELSEWHERE = ['camp-1', 'camp-2', 'camp-3', 'duty-4', 'load-3', 'tent'], towns = l => l.map(town => ({ town }));
 export const FOLK = {
@@ -88,5 +88,7 @@ export const FOLK = {
   rishon: { names: NAMES, from: towns(['Chevron', 'Yericho', 'Beis Lechem', 'Teko’a', 'Ein Gedi']), not: [...ELSEWHERE, 'crowd-10', 'thanks-1', 'ladder'], mourner: MOURNERS_GATE, guest: 'A visitor to Yerushalayim', gate: 'the gate' },
   other: { names: NAMES, from: towns(TOWNS), not: [...ELSEWHERE, 'thanks-2'], mourner: MOURNER, guest: 'A visitor to Yerushalayim', gate: 'the Ezras Nashim' },
 };
-export const folkOf = plan => FOLK[plan?.measures?.place] || (plan?.rishon ? FOLK.rishon : FOLK.other);
+// The camp of Yisrael around the Mishkan. There everybody is from the shevet whose camp he stands in.
+FOLK.machane = { ...camp([], 'One of the sons of Aharon'), gate: 'the Mishkan' };
+export const folkOf = plan => plan?.machane ? FOLK.machane : FOLK[plan?.measures?.place] || (plan?.rishon ? FOLK.rishon : FOLK.other);
 export const suits = (folk, l) => folk.only ? folk.only.includes(l.id) : !folk.not.includes(l.id);

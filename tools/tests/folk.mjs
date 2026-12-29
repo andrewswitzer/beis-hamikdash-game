@@ -6,7 +6,7 @@ let bad = 0; const is = (what, ok, more = '') => { if (!ok) bad++; console.log(o
 const LATE = /Yerushalayim|Har Habayis|steps|Lod\b|Tzippori|Yavneh|Usha|Modi|Yericho|Ein Gedi|Ezras Nashim|mountain|inn\b/, CAMP = /olive|town|street|roof|bak|market|oil|\b(the|your) well\b|house|door/;
 const ids = new Set([D.LINES, D.QUIET, D.KOHEN, D.LEVI, D.WAY, ...Object.values(D.THANKS), D.GEO, TANGENTS].flat().map(l => l.id));
 for (const [k, f] of Object.entries(D.FOLK)) is(`${k}: every id is a line that exists`, (f.only || f.not).every(id => ids.has(id)), (f.only || f.not).filter(id => !ids.has(id)).join(' '));
-is('the building picks its people', D.folkOf({ measures: { place: 'nov' } }) === D.FOLK.nov && D.folkOf({ rishon: {} }) === D.FOLK.rishon && D.folkOf({ measures: {} }) === D.FOLK.other);
+is('the building picks its people', D.folkOf({ machane: {} }) === D.FOLK.machane && D.folkOf({ measures: { place: 'nov' } }) === D.FOLK.nov && D.folkOf({ rishon: {} }) === D.FOLK.rishon && D.folkOf({ measures: {} }) === D.FOLK.other);
 for (const place of Object.keys(D.FOLK)) {
   const said = new Set(), homes = new Set(), opts = {}; let zone = 'har', pick = 0;
   const ui = { ask: (t, x, o, note, src) => { for (const q of [t, x, ...[note].flat(), ...o.map(b => b.text)]) if (q) said.add(q); }, say: t => said.add(t), choose: (t, x, l) => { said.add(t); now = l; for (const b of l) said.add(b.text); } }; let now = [];
@@ -20,7 +20,7 @@ for (const place of Object.keys(D.FOLK)) {
   is(`${place}: nothing is left open in a line`, !low.length, low.join(' | ')); is(`${place}: all of it has Hebrew`, !noHe.length, noHe.join(' | '));
   if (!['other', 'rishon'].includes(place)) { is(`${place}: no Yerushalayim, no later town`, !late.length, late.join(' | ')); is(`${place}: everybody has a shevet`, homes.size === 12, [...homes].join(', ')); }
   else is(`${place}: homes`, place === 'other' || !['Lod', 'Yavneh', 'Tzippori', 'Usha', "Modi'in"].some(t => homes.has(t) || l.some(q => q.includes(t))), [...homes].join(', '));
-  if (['midbar', 'gilgal'].includes(place)) { const no = l.filter(t => CAMP.test(t)); is(`${place}: no olives, roofs or streets`, !no.length, no.join(' | ')); is(`${place}: the few kohanim only answer`, opts.kohen.size === (place === 'midbar' ? 1 : 2), [...opts.kohen].join(' | ')); }
+  if (['midbar', 'machane', 'gilgal'].includes(place)) { const no = l.filter(t => CAMP.test(t)); is(`${place}: no olives, roofs or streets`, !no.length, no.join(' | ')); is(`${place}: the few kohanim only answer`, opts.kohen.size === (place === 'gilgal' ? 2 : 1), [...opts.kohen].join(' | ')); }
   if (show) console.log(`\n${place}\n` + l.map(t => '   ' + t).join('\n') + '\n');
 }
 const side = D.FOLK.midbar.from.map(q => `${q.town.slice(7)} ${q.side}`).join(', '); is('the camps', side === 'Yehudah east, Yissachar east, Zevulun east, Reuven south, Shimon south, Gad south, Efraim west, Menashe west, Binyamin west, Dan north, Asher north, Naftali north', side);

@@ -1,7 +1,8 @@
 // What people say when the player bumps into them, and when he says that he is sorry. Spoken kindly, or at least without meanness.
+// `at` lists the zones where a line fits, and FOLK.unsaid in data/people.js the lines that don't fit in a building or place.
 // `run` is for a player who came running. In the holy places everybody speaks softly. The women have no lines, because nobody bumps into them: the player stops before that.
 export const BUMP = {
-  man: [{ id: 'bump-1', text: 'Hey, watch where you’re going!' }, { id: 'bump-2', text: 'Easy, my friend. There is room here for everybody.' }, { id: 'bump-3', text: 'My foot! I walked four days on that foot.' }, { id: 'bump-4', text: 'There is a whole mountain here, and you needed this spot?' }, { id: 'bump-5', text: 'Careful, please. I am carrying olives. I am always carrying olives.' }],
+  man: [{ id: 'bump-1', text: 'Hey, watch where you’re going!' }, { id: 'bump-2', text: 'Easy, my friend. There is room here for everybody.' }, { id: 'bump-3', text: 'My foot! I walked four days on that foot.' }, { id: 'bump-4', at: ['har', 'cheil', 'nashim'], text: 'There is a whole mountain here, and you needed this spot?' }, { id: 'bump-5', text: 'Careful, please. I am carrying olives. I am always carrying olives.' }],
   worker: [{ id: 'bump-6', text: 'Hey, hands full here!' }, { id: 'bump-7', text: 'Watch it! If I drop this, we both pick it up.' }],
   old: [{ id: 'bump-8', text: 'Slowly, young man. I have been standing since before you were born.' }, { id: 'bump-9', text: 'Oy. At my age, I fall in installments.' }],
   boy: [{ id: 'bump-10', text: 'Hey! I was here first!' }, { id: 'bump-11', text: 'Abba! He bumped into me!' }, { id: 'bump-12', text: 'Do it again!' }],

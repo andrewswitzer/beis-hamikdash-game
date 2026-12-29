@@ -14,14 +14,16 @@ export class People {
   folk(p) { return p?.userData.folk || FOLK.other; }
   fit(p, list) { return list.filter(l => suits(this.folk(p), l)); }
   few(p) { return p.userData.kind === 'kohen' && !!this.folk(p).few; }
+  // In the camp of Yisrael people talk as they do just outside the Mishkan.
+  place() { const z = this.on.zone(); return z?.startsWith('machane') ? 'har' : z; }
   // Everyone has a name and a home, and keeps them.
-  who(p) { const u = p.userData, i = u.id, { names, from, levi } = this.folk(p); return u.who ||= { name: names[(i * (names.length % 7 ? 7 : 5) + 3) % names.length], ...(levi && u.kind === 'levi' ? { town: levi } : from[(i * 7 + 1) % from.length]) }; }
+  who(p) { const u = p.userData, i = u.id, { names, from, levi } = this.folk(p); return u.who ||= { name: names[(i * (names.length % 7 ? 7 : 5) + 3) % names.length], ...(levi && u.kind === 'levi' ? { town: levi } : u.camp && from.find(q => q.town.toLowerCase().endsWith(` ${u.camp}`)) || from[(i * 7 + 1) % from.length]) }; }
   title(p) { const w = this.who(p); if (this.few(p)) return this.folk(p).few; return { woman: this.folk(p).guest, kohen: `${w.name}, a kohen on duty`, levi: `${w.name}, a levi` }[p.userData.kind] || `${w.name}, from ${w.town}`; }
   // What he may say, with his home filled in. A line about the side of the camp is only for those who camp on one, so not for the leviim.
-  lines(p) { const z = this.on.zone(), w = this.who(p); if (this.few(p)) return [{ id: 'shalom', text: 'Shalom.' }]; if (p.userData.grief) return [p.userData.grief.line]; return this.fit(p, p.userData.kind === 'kohen' || ['yisrael', 'kohanim', 'south', 'between'].includes(z) ? QUIET : LINES.filter(l => l.at.includes(z) && (w.side || !l.text.includes('{side}')))).map(l => ({ ...l, text: fill(l.text, w) })); }
+  lines(p) { const z = this.place(), w = this.who(p); if (this.few(p)) return [{ id: 'shalom', text: 'Shalom.' }]; if (p.userData.grief) return [p.userData.grief.line]; return this.fit(p, p.userData.kind === 'kohen' || ['yisrael', 'kohanim', 'south', 'between'].includes(z) ? QUIET : LINES.filter(l => l.at.includes(z) && (w.side || !l.text.includes('{side}')))).map(l => ({ ...l, text: fill(l.text, w) })); }
   say(p, line, src) { const w = this.who(p), text = fill(line.text, w); this.speak(p, w.name, text); this.ui.ask(this.title(p), text, [{ text: 'Go on', esc: true, go: () => {} }], null, src); }
   menu(p) {
-    const k = p.userData.kind, z = this.on.zone(), inside = this.on.quietly(), open = ['har', 'out', 'nashim', 'cheil'].includes(z), on = this.on, few = this.few(p), list = [], add = (text, go) => list.push({ text, go });
+    const k = p.userData.kind, z = this.place(), inside = this.on.quietly(), open = ['har', 'out', 'nashim', 'cheil'].includes(z), on = this.on, few = this.few(p), list = [], add = (text, go) => list.push({ text, go });
     if (p.userData.bumped != null && on.forgive) add('Say you are sorry', () => { on.answer(SORRY.text); on.scene('shalom', p, () => { on.bonus('sorry', 5, 'Said sorry'); this.say(p, on.forgive(p)); }); });
     if (k === 'woman') add(`Point out the way to ${this.folk(p).gate}`, () => on.scene('showway', p, () => { on.bonus('way', 5, 'Showed someone the way'); this.say(p, this.next(this.fit(p, THANKS.way)), SRC.way); }));
     else {

@@ -18746,6 +18746,7 @@ export const HE = {
   'A visitor to Shiloh': 'עולת רגל לשילה',
   'A visitor to Nov': 'אורחת בנוב',
   'A visitor to Givon': 'אורחת בגבעון',
+  'Point out the way to the Mishkan': 'להראות לה את הדרך אל המשכן',
   'Point out the way to the gate': 'להראות לה את הדרך אל השער',
   'a city of the Leviim': 'אחת מערי הלוויים',
   'Shalom. I am from {town}, and we camp on the {side} side.': 'שלום. אני מ{town}, ואנחנו חונים בצד {side}.',
