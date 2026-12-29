@@ -2,7 +2,7 @@
 import { T, V, std, metal, lathe, mesh, ease } from '../days/kit.js';
 import { beast } from './beasts.js';
 import { reachTo } from '../../engine/actors.js';
-import { MID, BULL, STANDS, SHEET, READ, north, kalpiOf } from './place.js';
+import { MID, BULL, standsOf, SHEET, READ, north, kalpiOf } from './place.js';
 import { Way, W, X, D, WAY, POSTS, boothAt, land } from './way.js';
 import { mood } from './goat.js';
 export const LEAVE = 4;
@@ -12,6 +12,7 @@ export const S = {}; // what the scenes need from the stage that stands now
 export const bowl = (color = '#dfe3ea') => { const g = lathe([[0, 0], [.06, .02], [.24, .14], [.33, .3], [.36, .31], [.3, .29], [.2, .16], [0, .05]], metal(color)); g.add(mesh(new T.CircleGeometry(.28, 20).rotateX(-PI / 2), std('#8e1410', { roughness: .08 }), 0, .24, 0)); return g; };
 export const kalpi = () => { const g = new T.Group(), m = std('#8a5a32'); g.add(lathe([[0, 0], [.4, 0], [.46, .1], [.46, .62], [.5, .7], [.42, .7], [.38, .1], [0, .08]], m)); return g; };
 export const lot = () => mesh(new T.BoxGeometry(.24, .07, .16), metal());
+export const boxwood = () => mesh(new T.BoxGeometry(.24, .07, .16), std('#c99a5b', { roughness: .7 })); // the lots of eshkroa, before Ben Gamla made golden ones (Mishnah Yoma 3:9)
 export const kiton = () => { const g = lathe([[0, 0], [.18, 0], [.26, .16], [.24, .42], [.12, .62], [.16, .76], [.13, .76], [.09, .62]], metal()); g.add(mesh(new T.TorusGeometry(.17, .03, 8, 16), metal(), .26, .42, 0)); return g; };
 export const sefer = () => { const g = new T.Group(), page = std('#ead9b4', { side: T.DoubleSide }), wood = std('#6b4222'); for (const s of [-1, 1]) { g.add(mesh(new T.CylinderGeometry(.13, .13, 1.05, 14), page, 0, .1, s * .3), mesh(new T.CylinderGeometry(.035, .035, 1.6, 8), wood, 0, .1, s * .3)); } g.add(mesh(new T.BoxGeometry(.02, 1, .5), page, .1, .1, 0)); return g; };
 export const rope = () => { const g = mesh(new T.TorusGeometry(.2, .05, 8, 18).rotateX(PI / 2), std('#c9ab72', { roughness: 1 })); return g; };
@@ -19,6 +20,7 @@ export const rope = () => { const g = mesh(new T.TorusGeometry(.2, .05, 8, 18).r
 export function yard(w, c, o = {}) {
   const { EK, EY, EN, UL } = w.plan.levels, KALPI = kalpiOf(w.plan), N = z => north(w.plan, z), s = w.scale, beasts = [], put = (kind, i, x, z, turn) => { const b = beast(kind, s, i); b.put(x, c.floor(x, z), z, turn); c.group.add(b.g); beasts.push(b); return b; }, r = i => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); };
   for (const k in S) delete S[k];
+  S.lot = w.plan.rishon ? 'yk-wood' : 'yk-lot';
   const gild = v => w.acts.props?.get('pan')?.traverse(q => { const m = q.material; if (m?.metalness > .5) m.color.set(v ? '#ffc04a' : '#e4e6ea'); }); // today's pan is a golden one
   const people = [], kohanim = [], add = (list, kind, i, x, z, face) => { const f = c.add(kind, i, x, z, face); list.push(f); return f; }; S.people = people; S.kohanim = kohanim;
   for (let i = 0; i < 13; i++) if (!o.watch || Math.abs((i % 7) * 7.6 + 24 + (i > 6 ? 3 : 0) - 53) > 6) add(people, 'man', 70 + i, -6.5 + (i > 6 ? 5.4 : 0) + r(i), 24 + (i % 7) * 7.6 + (i > 6 ? 3 : 0) + r(i + 3) * 2, PI + (r(i) - .5) * .6);
@@ -30,8 +32,8 @@ export function yard(w, c, o = {}) {
   const extra = o.lamb ? put(o.lamb.kind || 'lamb', 0, o.lamb.x, N(o.lamb.z), -PI / 2) : null; // the animal of a korban of its own, in the north
   const table = c.thing(new T.Group(), KALPI.x, EK, KALPI.z); table.visible = o.table !== false; const k0 = kalpi(); k0.position.y = 1.2; table.add(k0); { const leg = std('#7b5230'); table.add(mesh(new T.BoxGeometry(.9, .1, .9), leg, 0, 1.15, 0)); for (const a of [-.35, .35]) for (const b of [-.35, .35]) table.add(mesh(new T.BoxGeometry(.1, 1.1, .1), leg, a, .55, b)); } const wall = { x0: KALPI.x - .5, x1: KALPI.x + .5, z0: KALPI.z - .5, z1: KALPI.z + .5, y0: EK, y1: o.table === false ? EK - 1 : EK + 2 }, bar = { x0: BULL.x - .8, x1: BULL.x + .8, z0: BULL.z - 2.2, z1: BULL.z + 1, y0: bull ? EK : -99, y1: bull ? EK + 3 : -99 }; w.phys.solid.push(wall, bar);
   // ---- the linen sheet
-  const SH = o.sheet || SHEET(w.plan), way1 = o.sheet ? 1 : w.plan.parvah.o; const sheet = c.thing(new T.Group(), SH.x, SH.y, SH.z), cloth = mesh(new T.PlaneGeometry(6, 3.7, 24, 6), std('#fbf7ec', { side: T.DoubleSide, roughness: 1 }), 0, 0, 0); cloth.geometry.translate(0, 1.85, 0); sheet.add(cloth); S.sheet = { up: 0, k: 0 }; const hold = [-1, 1].map((d, i) => c.add('kohen', 54 + i, SH.x + d * 3.35, SH.z, way1 * PI / 2, SH.y)); hold.forEach((f, i) => { f.each = () => { const y = SH.y + .3 + 3.3 * S.sheet.k; for (const [h, u] of [['L', 0], ['R', .3]]) f.reach(h, V(f.g.position.x + (i ? -.35 : .35), Math.min(y + u, SH.y + 3.5), SH.z - .15 * way1), .9); }; });
-  const bowls = STANDS.map(q => { const b = c.thing(bowl(), q.x, UL + 1.6, q.z); b.visible = false; return b; }); S.bowls = bowls;
+  const SH = o.sheet || SHEET(w.plan), way1 = o.sheet ? 1 : (w.plan.parvah || w.plan.bath).o; const sheet = c.thing(new T.Group(), SH.x, SH.y, SH.z), cloth = mesh(new T.PlaneGeometry(6, 3.7, 24, 6), std('#fbf7ec', { side: T.DoubleSide, roughness: 1 }), 0, 0, 0); cloth.geometry.translate(0, 1.85, 0); sheet.add(cloth); S.sheet = { up: 0, k: 0 }; const hold = [-1, 1].map((d, i) => c.add('kohen', 54 + i, SH.x + d * 3.35, SH.z, way1 * PI / 2, SH.y)); hold.forEach((f, i) => { f.each = () => { const y = SH.y + .3 + 3.3 * S.sheet.k; for (const [h, u] of [['L', 0], ['R', .3]]) f.reach(h, V(f.g.position.x + (i ? -.35 : .35), Math.min(y + u, SH.y + 3.5), SH.z - .15 * way1), .9); }; });
+  const bowls = standsOf(w.plan).map(q => { const b = c.thing(bowl(), q.x, UL + 1.6, q.z); b.visible = false; return b; }); S.bowls = bowls;
   let lay = 0;
   // ---- everybody falls on his face, and gets up again
   const all = () => [...people, ...kohanim]; S.fall = () => { S.low = 1; c.after(4.6, () => { S.low = 0; }); all().forEach((f, i) => c.after(r(i) * .5, () => { f.fall = 1; })); c.after(4.6, () => all().forEach(f => { f.fall = 0; })); };
@@ -41,8 +43,8 @@ export function yard(w, c, o = {}) {
     wool() { if (!S.azazel.wool) S.azazel.tie(); if (S.goat && !S.goat.wool) S.goat.tie(true); }, lots() { table.visible = false; wall.y0 = wall.y1 = -99; const A = S.azazel, G = S.goat; A.speed = G.speed = 7; if (c.jump) { A.put(-19.5, EK, 56.5, 0); G.put(-30, EK, N(44.2), -PI / 2); } else { A.path = [[-15.8, 53.4, EK], [-17, 56.6, EK], [-19.4, 56.5, EK, 0]]; G.path = [[-15.8, N(46), EK], [-24, N(44), EK], [-30, N(42.4), EK], [-30, N(44.2), EK, -PI / 2]]; } },
     noBull() { gone(bull); bar.y0 = bar.y1 = -99; }, noGoat() { gone(S.goat); }, bowl(i) { bowls[+i].visible = true; }, noBowl(i) { bowls[+i].visible = false; }, put(i) { bowls[+i].visible = true; w.carry = ''; }, takeUp(i) { bowls[+i].visible = false; if (!(w.mission?.step?.id === 'mix' && i === '0')) bowls[1 - i].visible = true; w.carry = 'bowl'; }, both() { bowls.forEach(b => { b.visible = true; }); w.carry = ''; },
     tookBull() { run.noBull(); w.carry = 'bowl'; }, tookGoat() { run.noGoat(); w.carry = 'bowl'; }, tookLamb() { gone(extra); w.carry = 'bowl'; }, tookMusaf() { gone(extra); },
-    // His pan waits on the floor while he fills the kaf.
-    panDown() { w.carry = ''; if (!S.pan) { const g = mesh(new T.BoxGeometry(.8, .16, .7), metal()); g.add(mesh(new T.BoxGeometry(.6, .1, .5), std('#c4401c', { emissive: '#ff5a1c', emissiveIntensity: .8 }), 0, .06, 0), mesh(new T.CylinderGeometry(.05, .05, 1.3, 8).rotateZ(PI / 2), metal(), 1, 0, 0)); S.pan = c.thing(g, -62.6, EK + .1, 71.4, .4); } S.pan.visible = true; }, panUp() { if (S.pan) S.pan.visible = false; w.carry = 'pan'; },
+    // His pan waits on the floor while he fills the kaf. When the player jumps to a later step, the pan already stands inside.
+    panDown() { w.carry = ''; if (!S.pan) { const g = mesh(new T.BoxGeometry(.8, .16, .7), metal()); g.add(mesh(new T.BoxGeometry(.6, .1, .5), std('#c4401c', { emissive: '#ff5a1c', emissiveIntensity: .8 }), 0, .06, 0), mesh(new T.CylinderGeometry(.05, .05, 1.3, 8).rotateZ(PI / 2), metal(), 1, 0, 0)); S.pan = c.thing(g, -62.6, EK + .1, 71.4, .4); } S.pan.visible = true; }, panUp() { if (S.pan) S.pan.visible = false; if (!c.jump || ['in', 'between', 'shesiyah'].includes(w.mission?.step?.id)) w.carry = 'pan'; },
     // The man who was prepared for it leads the goat out through Nikanor.
     send() { const h = w.helper('ish'), A = S.azazel; if (c.jump) { gone(A); h?.hide(); return; } A.speed = 6; A.path = [[-13, 63, null], [-8, 66, null], [0, 67.5, null], [12, 67.5, null], [40, 67.5, null], [120, 67.5, null]]; h?.go([[-10, 64], [2, 67.5], [14, 67.5], [42, 67.5], [122, 67.5]], 6.2); c.after(24, () => { gone(A); h?.hide(); }); },
     party() { party(w, c); },

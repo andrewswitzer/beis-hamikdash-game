@@ -1,8 +1,8 @@
 // The same avodah in another building, in the middle of it. Steps belong together by what they are for, not by their number, so their ids are the same in every building.
 // A building that has no such step says so, and the player goes on from the nearest one. Going back without having done anything there opens the exact place again.
 const PAIRS = [['korban-olah', 'mishkan-kohen-olah'], ['olah', 'rishon-olah', 'mishkan-yisrael-olah', 'shlishi-yisrael-olah']];
-// An avodah of the day, and of Shabbos, has the same name in Bayis Rishon, with "rishon-" in front: 'avodah-dam' and 'rishon-avodah-dam'.
-const day = id => { const q = id.replace(/^rishon-(?=avodah-|gadol-|shabbos-)/, ''); return /^(avodah|gadol|shabbos)-/.test(q) ? [q, `rishon-${q}`] : null; };
+// An avodah of the day, of Shabbos and of Yom Kippur has the same name in Bayis Rishon, with "rishon-" in front: 'avodah-dam' and 'rishon-avodah-dam'.
+const day = id => { const q = id.replace(/^rishon-(?=avodah-|gadol-|shabbos-|yk-)/, ''); return /^(avodah|gadol|shabbos|yk)-/.test(q) ? [q, `rishon-${q}`] : null; };
 const plain = id => id.replace(/^mishkan-/, '');
 // Which mission of building `b` is the same avodah as mission `id`, or null.
 export function twin(id, b, missions) { const has = m => m && [m.building].flat().includes(b); if (has(missions.find(m => m.id === id))) return id; return (PAIRS.find(l => l.includes(id)) || day(id))?.find(q => has(missions.find(m => m.id === q))) || null; }

@@ -1,16 +1,20 @@
 // Where everything of Yom Kippur stands. Coordinates in amos, as in the building.
-export const MID = 67.5, BULL = { x: -64, z: 39.6 }, STANDS = [{ x: -131.8, z: 71.8 }, { x: -130, z: 71.8 }], READ = { x: 64, z: MID };
+export const MID = 67.5, BULL = { x: -64, z: 39.6 }, READ = { x: 64, z: MID };
 // What is done north of the Mizbeach moves with it: by the shita that the Mizbeach itself is all in the north, it stands where these places would be.
 export const north = (p, z) => Math.min(z, z + p.levels.AZ - 51.5, p.levels.AZ - 2.5);
 export const kalpiOf = p => ({ x: -20.6, z: north(p, 53) - 3 }); // the lots, in the east of the Azarah and north of the Mizbeach (Mishnah Yoma 3:9)
 // The linen sheet is held up on the roof of Lishkas HaParvah, in front of the place of immersion (Mishnah Yoma 3:3 and 3:6, Rambam 2:3). A winding stair leads up from the chamber beside it.
-export const SHEET = ({ parvah: q }) => ({ ...q.sheet, z: q.sheet.z - .5 * q.o }); // half an amah in front of its place, so that he has room to stand between it and the water
+// In Bayis Rishon the place of immersion is a chamber on the floor of the court (`p.bath`, ./rishon-place.js).
+export const SHEET = ({ parvah, bath }, q = parvah || bath) => ({ ...q.sheet, z: q.sheet.z - .5 * q.o }); // half an amah in front of its place, so that he has room to stand between it and the water
+// The two golden stands for the bowls. Where in the Heichal they stood is a guess.
+export const standsOf = p => p.rishon ? [{ x: -135.6, z: 73.2 }, { x: -133.8, z: 73.2 }] : [{ x: -131.8, z: 71.8 }, { x: -130, z: 71.8 }];
 export const climb = (p, up, down) => {
+  if (!p.parvah) return;
   const { up: rise, down: fall } = p.parvah, [foot, door] = fall.slice(-3), back = [...fall.slice(0, -2), { ...foot, x: foot.x + (door.x - foot.x) * .6, z: foot.z - .2 * p.parvah.o }, ...fall.slice(-2)]; // one more turn at the foot of the stair, or he walks into the corner of its second flight
   for (const id of up) p.routes[id] = rise; for (const id of down) p.routes[id] = back;
 };
 export function places(p) {
-  const { EN, EK, UL } = p.levels, KALPI = kalpiOf(p), q = p.parvah, roof = SHEET(p), mate = q.mid + (q.o > 0 ? 5 : -1.8), /* he pours where he is not in front of the camera at the sheet */ bull = { x: BULL.x, z: BULL.z + 1.6 };
+  const { EN, EK, UL } = p.levels, KALPI = kalpiOf(p), q = p.parvah || p.bath, roof = SHEET(p), mate = q.mid + (q.o > 0 ? 5 : -1.8), /* he pours where he is not in front of the camera at the sheet */ bull = { x: BULL.x, z: BULL.z + 1.6 };
   Object.assign(p.spots, {
     'yk-start': { x: -61, z: 112, yaw: 0, y: EK }, 'yk-startStir': { x: -66, z: 98, yaw: 0, y: EK }, 'yk-startGoat': { x: -28, z: north(p, 53), yaw: -Math.PI / 2, y: EK },
     'yk-sheet': { x: roof.x, z: roof.z - 2.3 * q.o, r: 1.9, y: q.y, near: 2.2 }, 'yk-pourAt': { x: mate, z: q.Z(5.4), y: q.y }, 'yk-pour': { x: mate - 3.2, z: q.Z(5.4), r: 1.8, y: q.y, near: 2.2 }, 'yk-bull': { x: bull.x + 2.5, z: bull.z, r: 1.5, y: EK }, 'yk-lots': { x: KALPI.x - 2, z: KALPI.z, r: 1.4, y: EK },
@@ -20,7 +24,14 @@ export function places(p) {
   Object.assign(p.aims, { 'yk-sheet': { x: roof.x, y: q.y + 2, z: roof.z + 1.3 * q.o }, 'yk-bull': { x: bull.x, y: EK + 2.6, z: bull.z }, 'yk-lots': { x: KALPI.x, y: EK + 1.9, z: KALPI.z }, 'yk-azazel': { x: -18.8, y: EK + 1.9, z: 56.5 }, 'yk-goat': { x: -30, y: EK + 1.4, z: north(p, 45) }, 'yk-stirAt': { x: -74.4, y: UL, z: 63.6 }, 'yk-paroches': { x: -138, y: UL + 2.6, z: MID - 1.6 },
     'yk-stand': { x: -130.9, y: UL + 1.65, z: 71.8 }, 'yk-kafAt': { x: -61, y: EK, z: 74.2 }, 'yk-partsAt': { x: -61.5, y: EK, z: 42.2 }, 'yk-gold': { x: -114.5, y: UL + 2.1, z: MID }, 'yk-west': { x: -53.7, y: EK + .8, z: 90.4 }, 'yk-ishAt': { x: -15.8, y: EK, z: 61.2 }, 'yk-pourAt': { x: mate, y: q.y, z: q.Z(5.4) }, 'yk-seferAt': { x: READ.x + .2, y: EN, z: READ.z - 3 }, 'yk-people': { x: READ.x + 12, y: EN + 2, z: READ.z } });
   p.aims['yk-menorah'] = { ...p.aims.menorah5, lamps: [...p.aims.menorah5.lamps, ...p.aims.menorah2.lamps] };
-  for (const s of STANDS) { p.box('gold', s.x - .12, s.x + .12, UL, UL + 1.45, s.z - .12, s.z + .12); p.box('gold', s.x - .4, s.x + .4, UL + 1.45, UL + 1.6, s.z - .4, s.z + .4); p.guard({ x0: s.x - .4, x1: s.x + .4, z0: s.z - .4, z1: s.z + .4, y0: UL, y1: UL + 2 }); } // the two golden stands for the bowls. Where in the Heichal they stood is a guess
+  if (p.rishon) moved(p);
+  for (const s of standsOf(p)) { p.box('gold', s.x - .12, s.x + .12, UL, UL + 1.45, s.z - .12, s.z + .12); p.box('gold', s.x - .4, s.x + .4, UL + 1.45, UL + 1.6, s.z - .4, s.z + .4); p.guard({ x0: s.x - .4, x1: s.x + .4, z0: s.z - .4, z1: s.z + .4, y0: UL, y1: UL + 2 }); }
+}
+// Where Bayis Rishon is built differently: the Yam and the kiyor stand in the way, Moshe's menorah stands where the bowls would be, there is one paroches, and the Mizbeach is four amos smaller on the west and on the south.
+function moved(p) {
+  const { EK, UL, AZ } = p.levels, west = AZ + 25.9;
+  Object.assign(p.spots, { 'yk-start': { x: -78, z: 105, yaw: 0, y: EK }, 'yk-startStir': { x: -58, z: 101, yaw: 0, y: EK }, 'yk-stand': { x: -134.7, z: 71.1, r: 1.2, y: UL, near: 1.6 }, 'yk-paroches': { x: -133.7, z: MID, r: 1.4, y: UL, near: 1.6 }, 'yk-west': { x: -52.3, z: west, r: 1.7, y: EK } });
+  Object.assign(p.aims, { 'yk-stand': { x: -134.7, y: UL + 1.65, z: 73.2 }, 'yk-paroches': { x: -136.5, y: UL + 2.6, z: MID }, 'yk-west': { x: -49.7, y: EK + .8, z: west } });
 }
 export const court = p => { places(p); const { EK, EY, EN, UL } = p.levels;
   Object.assign(p.spots, { 'yk-court': { x: -6.6, z: 52, r: 1.6, yaw: Math.PI / 2, y: EY }, 'yk-friendAt': { x: -6.4, z: 55, y: EY }, 'yk-listen': { x: READ.x + 11.6, z: READ.z + 1, r: 1.8, y: EN }, 'yk-friend2At': { x: READ.x + 12.4, z: READ.z + 4, y: EN } });

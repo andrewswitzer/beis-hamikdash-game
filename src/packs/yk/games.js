@@ -46,3 +46,4 @@ export const awake = {
 };
 // The same avodah that the elders taught him, now with nobody beside him. The pan already stands on the stone and the ketores is in the kaf, so only the three parts in between are left.
 export const ketores = { ...lesson, id: 'yk-ketores', what: 'From the kaf back into your own two hands, and onto the coals', role: 'gadol', hidden: true, start: api => lesson.start(Object.create(api, { today: { value: true } })) };
+export const beforeAron = { ...ketores, id: 'yk-ketores-aron', start: api => lesson.start(Object.create(api, { today: { value: 'aron' } })) }; // in Bayis Rishon

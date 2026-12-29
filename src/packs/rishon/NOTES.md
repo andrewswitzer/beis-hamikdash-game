@@ -94,3 +94,13 @@ Three activities in `src/packs/shabbos/rishon.js`. The two of the kohen reuse th
 - **The shir** (`rishon-shabbos-shir`), a Levi on the last morning of his week. Divrei Hayamim I 23:30-31, Rosh Hashanah 31a, Sukkah 56b.
 - GUESS: where the mishmaros meet and divide the loaves; the size and exact place of the two tables in the Ulam; how many Leviim come in together. Not found: when the order of the shir of Shabbos began, and the game says so.
 - Left out: the piece the size of a bean (Yoma 39a), which is told about Bayis Sheini after Shimon Hatzaddik.
+
+## Yom Kippur (28 December 2026)
+Five activities in `src/packs/yk/rishon.js`: four parts for the Kohen Gadol and one for a Yisrael in the Azarah. They reuse the steps and scenes of Bayis Sheini, with the same step ids.
+- **The Aron.** The pan stands between its two poles, and the ketores is heaped near the Aron (Rambam, Avodas Yom Hakippurim 4:1). He sprinkles between the poles, close to the kapores (3:5), toward its thickness and not on top of it, and the blood falls on the floor (Yoma 55a with Rashi; the Rambam doesn't bring that part). In Bayis Sheini he put the pan on the even hashesiyah instead. The Aron stands on that stone (Beis Habechirah 4:1), so the stone isn't seen here.
+- **One paroches** and a wall of one amah (Beis Habechirah 4:2). The game follows the Rambam here. The Gemara asks whether there was a paroches in Bayis Rishon (Yoma 52b), and the pesukim tell of doors of olive wood at the Devir (Melachim I 6:31-32) and of a paroches (Divrei Hayamim II 3:14). It opens for him, and hangs closed while he sprinkles toward it from the Heichal. The view inside stays behind him or beside him, and never looks out from the place of the Aron.
+- **Lots of boxwood**, until Ben Gamla made golden ones (Mishnah Yoma 3:9).
+- GUESS: the chamber by the southern wall where he immerses. The Torah says "in a holy place" (Vayikra 16:24), and we did not find where that was here. The Yam isn't used for it (see RAV above).
+- GUESS: the two golden stands for the bowls and their place; that the reading, the walk home and the signs from the desert were as the Mishnah tells about Bayis Sheini. The game says so in the introduction.
+- Left out: the road with the ten booths (`yk-lead`), since the Mishnah says that the raised way was made because of the Bavliyim (Yoma 6:4); the seven days before, the night and the feast. Nothing is shown of the Shechinah: the only cloud is the smoke of the ketores (Vayikra 16:13).
+- The mentor is silent before the Aron and at the even hashesiyah, and what he had to say there is dropped (`inmost` in `src/packs/mentor/index.js`). In the ketores game the floor is of gold plates here (Melachim I 6:30).
