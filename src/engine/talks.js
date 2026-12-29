@@ -5,9 +5,9 @@ import { face, gesture } from '../people/motion.js';
 const MOST = 15;
 // The answers in another order each time, but the same one for the same mission.
 const mixed = (l, n) => { const o = [...l]; for (let i = o.length - 1; i > 0; i--) { n = (n * 16807 + 11) % 2147483647; const j = n % (i + 1); [o[i], o[j]] = [o[j], o[i]]; } return o; };
-// `on` gives {ui, speak(text), answer(text), allowed(), wrong(rule, then), score(points, text, src), last(), told(id), bye()}. `back` goes on with the korban.
+// `on` gives {ui, speak(text), answer(text), allowed(), wrong(rule, then), score(points, text, src), last(), where(), told(id), bye()}. `back` goes on with the korban.
 export function ask(def, person, on, back) {
-  const t = talkFor(def.type, def.sin, def.seed || 1, on.last()); if (!t) return back(); on.told(t.id); let sum = 0, turn = 0, was = 'start';
+  const t = talkFor(def.type, def.sin, def.seed || 1, on.last(), on.where?.()); if (!t) return back(); on.told(t.id); let sum = 0, turn = 0, was = 'start';
   const give = (n, src) => { const to = Math.max(-MOST, Math.min(MOST, sum + n)), got = to - sum; sum = to; if (got) on.score(got, got > 0 ? 'Kind words to the owner' : 'Cold words to the owner', src); };
   const at = key => {
     const q = { sorry: SORRY, forgiven: FORGIVEN }[key] || t[key]; if (!['sorry', 'forgiven'].includes(key)) was = key; turn++;

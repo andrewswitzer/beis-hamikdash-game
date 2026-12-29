@@ -19,17 +19,36 @@ export const olah = {
 // A Kohen brings a Yisrael's olah on the Mizbeach of copper. The steps and the thoughts are those of the game's own korban, so the halachos stay in one place.
 // Changed for the midbar: the names of places, no talk about towns, and no nesachim, because it is a machlokes whether an individual brought nesachim in the midbar (Kiddushin 37b).
 import { kohenKorban } from '../../data/missions/kohen-korban.js';
-import { eatSpots } from '../../data/missions/eating.js';
+import { folkOf } from '../../data/people.js';
+import { eatSpots, eatsAt } from '../../data/missions/eating.js';
 const WORDS = [['who is waiting in the Ezras Yisrael', 'who is waiting inside the entrance of the courtyard'], ['Take a mizrak from the silver table', 'Take a mizrak from the table'], ['The vessels for the avodah wait on the silver table, west of the ramp.', 'The vessels of the Mizbeach are bowls, shovels, forks and pans of copper.'],
   ['from the marble table', 'from the table'], ['The marble table next to the ramp is for the pieces, and the silver one is for the vessels.', 'Now carry them up the ramp.'], ['outside the Azarah', 'outside the courtyard'], ['outside Yerushalayim', 'outside the camp'], ['the Azarah', 'the courtyard'], ['the marble table', 'the table'], ['anywhere in Yerushalayim', 'anywhere in the camp of Yisrael'], ['Anywhere in Yerushalayim', 'Anywhere in the camp of Yisrael']];
 const reword = v => typeof v === 'string' ? WORDS.reduce((t, [a, b]) => t.split(a).join(b), v) : Array.isArray(v) ? v.map(reword) : v && typeof v === 'object' && typeof v !== 'function' ? Object.fromEntries(Object.entries(v).map(([k, q]) => [k, typeof q === 'function' ? q : reword(q)])) : v;
 const WORDS2 = [['Go up the ramp, turn right onto the sovev, and put blood on the southeast corner', 'Go up the ramp, turn right, and put blood on the southeast horn'], ['Hang the animal on the iron hooks', 'Hang the animal'], ['Go into the Heichal', 'Go into the Ohel Moed'], ['Leave the Heichal', 'Leave the Ohel Moed'], ['the Heichal', 'the Ohel Moed']];
 const reword2 = v => reword(typeof v === 'string' ? WORDS2.reduce((t, [a, b]) => t.split(a).join(b), v) : Array.isArray(v) ? v.map(reword2) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, q]) => [k, typeof q === 'function' ? q : reword2(q)])) : v);
-// Any of the game's korbanos of a Yisrael, brought by a Kohen in the Mishkan. Kodashim kalim are eaten in all of Machaneh Yisrael (Zevachim 14:4).
+// Where kodashim kalim were eaten while the Mishkan stood in each place (Mishnah Zevachim 14:4-7). The texts above are those of the midbar, "anywhere in the camp of Yisrael".
+export const EATEN = { midbar: { at: 4 }, gilgal: { at: 5, where: 'anywhere' }, shiloh: { at: 6, where: 'anywhere that Shiloh can be seen', out: 'where Shiloh is not seen' }, nov: { at: 7, where: 'in any city of Yisrael' }, givon: { at: 7, where: 'in any city of Yisrael' } };
+const LONG = 'for as long as it lasts', CAMP = 'anywhere in the camp of Yisrael', cap = t => t[0].toUpperCase() + t.slice(1);
+// One choice of a step, for the place where he is. In Shiloh bamos were assur, and kodashim kalim had a border.
+// In Gilgal, Nov and Givon a private bamah was allowed outside, and no source was found on whether a thought of doing it outside makes a korban pasul there. So those thoughts become one about time, which is the same everywhere (Mishnah Zevachim 14:10).
+// A chatas and an asham were eaten only inside the hangings in every place, so for them the thought is about eating outside.
+const LATE = { olah: ['time_burn', 'I will burn its meat tomorrow, after dawn', 'tomorrow, after dawn'], light: ['time_eat', 'I will eat of it after its time is over', 'after its time is over'], inside: ['place_eat', 'I will eat of it outside the courtyard', 'outside the courtyard'] };
+function eatenIn(e, c, type) {
+  if (!e.where) return c;
+  const out = 'outside the camp', swap = (id, text, mark) => ({ ...c, id, text: c.text.replace(/I will [^.]*\.”$/, `${text}.”`), mark: [mark] });
+  if (c.id?.startsWith('place_')) return !e.out ? swap(...LATE[type === 'olah' ? 'olah' : eatsAt(type) === 'home' ? 'light' : 'inside']) : c.text.includes(out) ? type === 'olah' ? swap('place_eat', 'I will eat of it outside the courtyard', 'outside the courtyard') : swap('place_eat', `I will eat of it ${e.out}`, e.out) : c;
+  if (c.text.includes('even outside the camp')) return e.out ? { ...c, text: `“Anywhere you like, even ${e.out}, ${LONG}.”`, mark: [`even ${e.out}`, LONG], miss: `It may not be eaten ${e.out}. When its time is over, what is left of it is burned.` } : { ...c, text: `“${cap(e.where)}, ${LONG}.”`, mark: [LONG], miss: 'The place is right, but it has a time. When its time is over, what is left of it is burned.' };
+  return { ...c, text: c.text.replace(cap(CAMP), cap(e.where)), ...(c.miss && { miss: c.miss.replace(CAMP, e.where) }) };
+}
+// Any of the game's korbanos of a Yisrael, brought by a Kohen in the Mishkan.
 export function kohenHere(seed, type = 'olah', o = {}) {
   const d = kohenKorban(seed, type, o), steps = d.steps.filter(s => !['jug', 'nesachim'].includes(s.id)).map(s => { s = reword2(s); if (s.talk) { s.talk = { ...s.talk, geo: false }; delete s.talk.town; } if (s.id === 'mizrak' || s.id === 'emurim') s.src = [['Shemos 27:3', S + 'Exodus.27.3']]; return s; });
   if (type !== 'chatas') steps.splice(steps.findIndex(s => s.id === 'salt'), 0, { id: 'mishkan-ramp', type: 'reach', points: 5, title: 'Go around to the foot of the ramp, on the south', at: 'mishkan-rampOn', src: [['Rashi, Shemos 27:5', S + 'Rashi_on_Exodus.27.5']], done: 'The ramp is smooth, without steps, and its foot comes close to the southern hangings.' });
-  return { ...d, steps, place(plan) { eatSpots(plan); if (!plan.hooks) for (const id of ['hang', 'flay', 'open']) { const i = steps.findIndex(s => s.id === id); if (i >= 0) steps.splice(i, 1); } }, intro: reword2(d.intro), settle: picks => reword2(d.settle(picks)) };
+  const first = steps.map(s => ({ choices: s.choices, done: s.done, src: s.src })), light = eatsAt(type) === 'home'; // as in the midbar, so that a change of place always starts from here
+  const eaten = place => { const e = EATEN[place] || EATEN.midbar; steps.forEach((s, i) => { const f = first[i]; if (f.choices) s.choices = f.choices.map(c => eatenIn(e, c, type)).filter((c, n, l) => !c.id || l.findIndex(q => q.id === c.id) === n);
+    if (s.id === 'give' && light) { s.src = [['Zevachim 14:' + e.at, S + 'Mishnah_Zevachim.14.' + e.at], ...f.src]; s.done = e.where ? f.done.replace(CAMP, e.where) : f.done; } }); };
+  return { ...d, steps, place(plan) { eatSpots(plan); eaten(plan.measures?.place); const m = steps.find(s => s.id === 'meet'); if (m && ['camp', 'gilgal'].includes(folkOf(plan).talks)) { m.talk = { ...m.talk, text: m.talk.text.replace('I came home safely from a journey at sea', 'I was sick, and I am well again') }; } // there was no sea to cross in the camp. Whoever was sick and got well brings a todah too (Rambam, Berachos 10:8)
+     if (!plan.hooks) for (const id of ['hang', 'flay', 'open']) { const i = steps.findIndex(s => s.id === id); if (i >= 0) steps.splice(i, 1); } }, intro: reword2(d.intro), settle: picks => reword2(d.settle(picks)) };
 }
 export const kohenOlah = (seed, o) => kohenHere(seed, 'olah', o);
 

@@ -3,6 +3,7 @@
 // A new funny line gets a row here in the same change. tools/tests/tone.mjs finds rows whose line no longer exists.
 export const LINES = {
   warm: {
+    'The old man in the next tent! And the widow behind us. And you, when your work is done. Then there will surely not be enough, and I will be happy.': 'The old man in the next tent! And the widow behind us. And you, when your work is done.',
     // src/packs/seudah
     'He gets up so quickly that he forgets his staff, and goes back for it. Now you are five.': 'He gets up and comes along. Now you are five.',
     '“First eat, then walk,” he says. “My mother says that too.” Now you are nineteen, and one more is coming tonight.': '“First eat, then walk,” he says. Now you are nineteen, and one more is coming tonight.',
@@ -312,6 +313,10 @@ export const LINES = {
     'He runs. When he comes back, he has no coins, and five guests.': 'He runs. When he comes back, he has given away all the coins, and brings five guests.',
   },
   joke: {
+    'Look for the loudest tent. If you are not sure whether it is ours, it is not ours.': 'Ask for our tent. Everybody here knows it.',
+    'Look for the loudest house here. If you are not sure whether it is ours, it is not ours.': 'Ask for our house. Everybody here knows it.',
+    'Close the tent? With my uncle standing in it? No. And my mother would never allow it. There is an old man in the next tent who eats by himself.': 'Close the tent? No. My mother would never allow it. There is an old man in the next tent who eats by himself.',
+    'Eleven children, my parents, and an uncle. I am not sure whose uncle he is. He came for supper.': 'Eleven children, my parents, and an uncle.',
     // src/packs/rooms/worms.js
     'Forty years I look at wood. My wife says I look at her cooking the same way.': 'I have been looking at wood for forty years.',
     'My grandson asked what I do all day. I said: I look for something and hope that I don’t find it.': 'Look well at every side.',
@@ -917,6 +922,12 @@ export const LINES = {
     'My nose itches.': '',
   },
   tender: {
+    'I ask the kohen, and then I ask the boy. The boy is stricter.': 'Now I always ask a kohen first.',
+    'A week later. A kohen was explaining it to a boy of about eight. The boy got it right. I stood there, and I felt very small.': 'A week later. A kohen was explaining it to a boy. I stood there, and I felt very small.',
+    'Now I have tied a string to everything that is mine. My brother-in-law says that he now has a lot of string.': 'Now I have marked everything that is mine.',
+    "I needed an axe, and there was an axe, leaning on a pole. I thought that it was my brother-in-law's. Everything that is lying around is usually my brother-in-law's. I chopped wood with it all morning.": "I needed an axe, and there was an axe, leaning on a pole. I thought that it was my brother-in-law's. I chopped wood with it all morning.",
+    'Paying was not enough. I had to ask him. The first time he closed the tent. The second time he closed it slowly. The third time he said: come in already, you are letting the sand in.': 'Paying was not enough. I had to ask him to forgive me. I came to him three times, and the third time he let me in.',
+    'He believed me. That was the worst part. He apologized to me for asking! Nobody could prove a thing. After a month I could not look at his tent, and it is right behind mine.': 'He believed me, and he apologized to me for asking. Nobody could prove a thing. After a month I could not look at his tent.',
     // src/packs/mentor/lines.js
     'I am sorry. I told myself that I would not cry. I also told that to my wife, and she gave me a cloth to take along.': 'I am sorry. I told myself that I would not cry.',
     // src/data/conversations.js

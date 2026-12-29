@@ -105,7 +105,7 @@ export class Mission {
   // What else he can talk about with the owner, each of them once.
   asks(s, done) {
     const back = () => this.talkAgain(s, done), list = [], asked = this.kind?.has('asked');
-    if (s.talk.story && !asked) list.push({ text: s.talk.story, go: () => { (this.kind ||= new Set()).add('asked'); this.fx.ask(s.talk, back); } });
+    if (s.talk.story && !asked && this.fx.tells?.(s.talk) !== false) list.push({ text: s.talk.story, go: () => { (this.kind ||= new Set()).add('asked'); this.fx.ask(s.talk, back); } });
     if (s.talk.geo && !this.met) list.push({ text: 'Play Jewish geography', go: () => { this.met = true; this.fx.geo(s.talk, back); } });
     return list;
   }

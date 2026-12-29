@@ -11,7 +11,9 @@ export class People {
   speak(p, name, text) { if (p?.userData.kind === 'woman') return; if (p?.userData.act) { const secs = Math.min(7, 1 + text.length * .06); talk(p, secs); gesture(p, ['talk', 'explain', 'talk'][text.length % 3], { len: secs }); } this.on.speak(name, text); } // only the men have voices
   next(list) { return list[this.n++ % list.length]; }
   // What fits the building or the place he is in (FOLK). The crowd tells it to everybody in it.
-  folk(p) { return p?.userData.folk || FOLK.other; }
+  folk(p) { return p?.userData.folk || this.on.folk?.() || FOLK.other; }
+  // The town of a mission, when people come from there to this building. Otherwise another one that stays the same for him.
+  home(p, town, n) { const { from } = this.folk(p); return from.some(q => q.town === town) ? town : from[Math.abs(n || 0) % from.length].town; }
   fit(p, list) { return list.filter(l => suits(this.folk(p), l)); }
   few(p) { return p.userData.kind === 'kohen' && !!this.folk(p).few; }
   // In the camp of Yisrael people talk as they do just outside the Mishkan.

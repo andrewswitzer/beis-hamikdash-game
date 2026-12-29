@@ -11,7 +11,7 @@ import sight from './sight.js';
 import bamah from './bamah.js';
 import nov from './nov.js';
 import gilgal from './gilgal.js';
-const KORBANOS = [['olah', "A Yisrael's olah", 'Receive the blood, throw it on the Mizbeach of copper, and burn the olah'], ['shelamim', 'Shelamim', 'Part for the Mizbeach, part for the kohanim, and the rest for him and his family in the camp'], ['todah', 'A todah', 'To give thanks, with forty loaves'], ['chatas', 'A chatas', 'For an aveirah that was done by mistake, with blood on the four horns'], ['asham', 'An asham', 'He took what was not his, and he has come to put it right']];
+const KORBANOS = [['olah', "A Yisrael's olah", 'Receive the blood, throw it on the Mizbeach of copper, and burn the olah'], ['shelamim', 'Shelamim', 'Part for the Mizbeach, part for the kohanim, and the rest for him and his family'], ['todah', 'A todah', 'To give thanks, with forty loaves'], ['chatas', 'A chatas', 'For an aveirah that was done by mistake, with blood on the four horns'], ['asham', 'An asham', 'He took what was not his, and he has come to put it right']];
 export default {
   id: 'mishkan',
   buildings: [{ id: 'mishkan', name: 'Mishkan', ready: true, layout, settings, defaults, materials, decorate, land, tick, sources }],

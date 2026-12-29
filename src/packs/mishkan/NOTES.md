@@ -200,3 +200,8 @@ Left out on purpose
 - The day of the week, the milah in Gilgal (Yehoshua 5:2-9), and whether chadash applied before the land was divided (Kiddushin 37b).
 
 Halacha check, 2026-12-28: read, nothing wrong, and its small changes are in. The field is not called the family's own planting, because that omer came from grain of the land (Rosh Hashanah 13a).
+
+## Where a Kohen's korbanos are eaten, by place (`EATEN` in missions.js)
+- Kodashim kalim: anywhere in the camp of Yisrael in the midbar, anywhere in Gilgal, wherever Shiloh can be seen, and in every city of Yisrael in the time of Nov and Givon (Mishnah Zevachim 14:4-7). Kodshei kodashim were eaten inside the hangings in every place.
+- Wrong thoughts about place: in Shiloh as in the midbar, with "where Shiloh is not seen" for eating (Pesulei Hamukdashin 13:1). In Gilgal, Nov and Givon a private bamah was allowed outside, and no source was found on whether a thought of eating or burning outside makes a korban pasul there. So an olah, shelamim and todah have only thoughts about time there, which are the same everywhere (Mishnah Zevachim 14:10). A chatas and an asham keep the thought of eating outside the hangings.
+- The texts change when the place does. A Yisrael's own olah and shelamim always run in the midbar.
