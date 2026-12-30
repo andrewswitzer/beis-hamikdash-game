@@ -21,6 +21,8 @@ export const olah = {
 import { kohenKorban } from '../../data/missions/kohen-korban.js';
 import { shelamim as ownerSteps, todah as todahSteps, sickIntro, todahSrc, helpers, holds, place } from '../owner/steps.js';
 import * as flour from '../owner/minchah.js';
+import * as sin from '../owner/chatas.js';
+import { PESACH, aveirah } from '../../data/missions/aveiros.js';
 import { folkOf } from '../../data/people.js';
 import { eatSpots, eatsAt } from '../../data/missions/eating.js';
 const WORDS = [['who is waiting in the Ezras Yisrael', 'who is waiting inside the entrance of the courtyard'], ['Take a mizrak from the silver table', 'Take a mizrak from the table'], ['The vessels for the avodah wait on the silver table, west of the ramp.', 'The vessels of the Mizbeach are bowls, shovels, forks and pans of copper.'],
@@ -44,7 +46,7 @@ function eatenIn(e, c, type) {
 }
 // Any of the game's korbanos of a Yisrael, brought by a Kohen in the Mishkan.
 export function kohenHere(seed, type = 'olah', o = {}) {
-  const d = kohenKorban(seed, type, o), steps = d.steps.filter(s => !['jug', 'nesachim'].includes(s.id)).map(s => { s = reword2(s); if (s.talk) { s.talk = { ...s.talk, geo: false }; delete s.talk.town; } if (s.id === 'mizrak' || s.id === 'emurim') s.src = [['Shemos 27:3', S + 'Exodus.27.3']]; return s; });
+  const d = kohenKorban(seed, type, { ...o, not: [PESACH] }), steps = d.steps.filter(s => !['jug', 'nesachim'].includes(s.id)).map(s => { s = reword2(s); if (s.talk) { s.talk = { ...s.talk, geo: false }; delete s.talk.town; } if (s.id === 'mizrak' || s.id === 'emurim') s.src = [['Shemos 27:3', S + 'Exodus.27.3']]; return s; });
   if (type !== 'chatas') steps.splice(steps.findIndex(s => s.id === 'salt'), 0, { id: 'mishkan-ramp', type: 'reach', points: 5, title: 'Go around to the foot of the ramp, on the south', at: 'mishkan-rampOn', src: [['Rashi, Shemos 27:5', S + 'Rashi_on_Exodus.27.5']], done: 'The ramp is smooth, without steps, and its foot comes close to the southern hangings.' });
   const first = steps.map(s => ({ choices: s.choices, done: s.done, src: s.src })), light = eatsAt(type) === 'home'; // as in the midbar, so that a change of place always starts from here
   const eaten = place => { const e = EATEN[place] || EATEN.midbar; steps.forEach((s, i) => { const f = first[i]; if (f.choices) s.choices = f.choices.map(c => eatenIn(e, c, type)).filter((c, n, l) => !c.id || l.findIndex(q => q.id === c.id) === n);
@@ -85,6 +87,12 @@ export const shelamim = {
 // His minchah of flour.
 export const minchah = { id: 'mishkan-yisrael-minchah', type: 'minchah', minchah: 'soles', owns: true, sheep: 'away', title: 'Bring a minchah to the Mishkan', finished: 'Your minchah has been offered', helpers: flour.helpers, holds: flour.holds, place: flour.place, intro: `${flour.intro} The Mishkan stands in the middle of the camp.`, introSrc: flour.introSrc,
   steps: reword(flour.minchah([{ ...olah.steps[0], title: 'Bring your flour to the entrance of the courtyard, in the east' }, ...olah.steps.slice(1)], { yard: 'your place', inside: 'From the entrance of the courtyard inward is Machaneh Shechinah. Here you can prepare your minchah.' })) };
+// His chatas. He picks from aveiros that need no word about how they ate meat in the midbar, which is a machlokes. When he comes over from the Kohen's side, it can also be one of the others.
+export const NOT_HERE = [PESACH, 'eating chelev', 'eating blood'];
+export function chatas(seed, o = {}) {
+  const a = sin.sinOf(seed, o, aveirah(o?.sin) ? [PESACH] : NOT_HERE), x = q => `mishkan-${q}`;
+  return { ...sin.base, id: 'mishkan-yisrael-chatas', sin: a.id, title: 'Bring a chatas to the Mishkan', holds: sin.holds(x), place: sin.place, intro: `${sin.introOf(a)} The Mishkan stands in the middle of the camp.`, introSrc: sin.srcOf(a), steps: reword(sin.chatas(olah.steps, { id: x, yard: 'your place', sin: a, by: { stand: { title: 'Step back to your place, and wait' } } })) };
+}
 // His todah, with the breads. In the midbar there was no sea to cross, so he was sick and got well (Rambam, Berachos 10:8).
 export const todah = { ...shelamim, id: 'mishkan-yisrael-todah', type: 'todah', title: 'Bring a todah to the Mishkan', finished: 'Your todah has been offered', intro: `${sickIntro} You will eat it with your family and your guests in the camp.`, introSrc: todahSrc,
   steps: reword(todahSteps(olah.steps, { id: x => `mishkan-${x}`, at: 'mishkan-stand', yard: 'your place', out: false, by: { semichah: { ...semichah, done: 'With both hands on its head, and nothing in between. A todah may stand anywhere in the courtyard for this.', src: [...semichah.src.slice(0, 3), ['Zevachim 5:6', S + 'Mishnah_Zevachim.5.6']] },

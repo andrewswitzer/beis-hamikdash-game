@@ -318,7 +318,7 @@ export const BOOKS = {
   'Yom Tov': 'יום טוב', 'Yevamos': 'יבמות', 'with Tosafos': 'עם תוספות', 'Bamidbar Rabbah': 'במדבר רבה', 'Yonah': 'יונה', 'Pirkei deRabbi Eliezer': 'פרקי דרבי אליעזר',
   'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל', 'Rambam, Megillah VeChanukah': 'רמב״ם, מגילה וחנוכה', 'Megillah VeChanukah': 'מגילה וחנוכה', 'Esther': 'אסתר',
   'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד', 'with Rashi on': 'עם רש״י על', 'Yeshayahu': 'ישעיה', 'with Radak and Metzudas David': 'עם רד״ק ומצודת דוד', 'Sefer HaChinuch': 'ספר החינוך', 'Yehoshua': 'יהושע',
-  'Rashi on Zevachim': 'רש״י לזבחים', 'Radak on Melachim II': 'רד״ק למלכים ב', 'Rashi on Yoma': 'רש״י ליומא',
+  'Rashi on Zevachim': 'רש״י לזבחים', 'Radak on Melachim II': 'רד״ק למלכים ב', 'Rashi on Yoma': 'רש״י ליומא', "Chametz U'Matzah": 'חמץ ומצה',
 };
 
 // ---- how a line is looked up

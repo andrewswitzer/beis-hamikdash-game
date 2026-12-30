@@ -5,6 +5,7 @@ import { system } from './tears.js';
 // On shelamim and a todah there is no viduy. He gives praise.
 const DID = {
   'eating chelev': ['ואכלתי חֵלֶב בשגגה', 'I ate forbidden fats by mistake'], 'eating blood': ['ואכלתי דם בשגגה', 'I ate blood by mistake'], 'using hekdesh': ['ונהניתי מן ההקדש בשגגה', 'I used something holy, which belonged to the Beis Hamikdash, by mistake'], 'a false oath about money': ['ונשבעתי לשקר על ממון', 'I swore falsely about money'], 'melachah on Shabbos': ['ועשיתי מלאכה בשבת בשגגה', 'I did melachah on Shabbos by mistake'],
+  'eating chametz on Pesach': ['ואכלתי חמץ בפסח בשגגה', 'I ate chametz on Pesach by mistake'], 'eating on Yom Kippur': ['ואכלתי ביום הכפורים בשגגה', 'I ate on Yom Kippur by mistake'], 'eating nosar': ['ואכלתי נותר בשגגה', 'I ate meat of a korban after its time, by mistake'],
   olah: ['ולא קיימתי מצות עשה', 'There was a mitzvah that I had to do, and I did not do it'],
 };
 const PRAISE = [['בואו שעריו בתודה, חצרותיו בתהילה', 'Come into His gates with thanks, into His courtyards with praise']];

@@ -25,8 +25,8 @@ const INTRO = 'You are a kohen, tahor and in your four garments, and today you a
 const MEET = 'Meet your brother in the Ezras Yisrael. He has come with what you need';
 
 function animal(seed, id) {
-  const d = kohenKorban(seed, 'chatas', { animal: id, eat: false }), dd = dice(seed * 13 + 5), sin = dd.pick(Object.keys(SINS)), first = d.owner.split(' ')[0], was = d.sin, other = was === 'eating blood' ? 'eating chelev' : 'eating blood', word = id === 'nanny' ? 'goat' : 'lamb', to = other === sin ? was : other, me = mine(first);
-  const text = t => me(t).replaceAll(was, '\0').replaceAll(other, to).replaceAll('\0', sin), steps = d.steps.map(s => each(s, text)), at = i => steps.findIndex(s => s.id === i), put = (i, ...l) => steps.splice(at(i), 1, ...l);
+  const sin = dice(seed * 13 + 5).pick(Object.keys(SINS)), d = kohenKorban(seed, 'chatas', { animal: id, eat: false, sin }), first = d.owner.split(' ')[0], word = id === 'nanny' ? 'goat' : 'lamb', me = mine(first);
+  const steps = d.steps.map(s => each(s, me)), at = i => steps.findIndex(s => s.id === i), put = (i, ...l) => steps.splice(at(i), 1, ...l);
   put('meet', brother(d, MEET, SINS[sin].text(word), [KLEI(4, 7), ...SINS[sin].src], `It is yours, so you do everything yourself, from the semichah to the fire. It follows you.`, { effect: 'own-follow' }),
     { id: 'lead', type: 'reach', points: 5, title: `Lead your ${word} to the north of the Mizbeach`, at: 'kohenSide', src: [MO(5, 2)], effect: 'lambNorth', done: 'A chatas is shechted in the north of the Azarah.' });
   put('semichah', { id: 'semichah', type: 'watch', script: 'viduy', points: 10, title: 'Lean on it with both hands, and say the viduy', at: 'lambSide', aim: 'lamb', src: [MO(3, 6), MO(3, 8), MO(3, 12), MO(3, 13), MO(3, 14), MO(3, 15)], done: 'Nobody can do the semichah for its owner. The shechitah comes right after it.' });

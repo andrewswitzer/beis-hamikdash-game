@@ -1,15 +1,17 @@
 import { KORBAN } from '../rules.js';
 import { ANIMALS, ALLOWED, NESACHIM, measures } from './animals.js';
+import { AVEIROS } from './aveiros.js';
 import { drawMum, mumSteps } from './mumim.js';
 import { eatSteps, eatsAt, eatHolds, eatSpots, EATER, NOT_EATEN } from './eating.js';
 // A Kohen brings a Yisrael's korban. Each time it is played, the korban, its owner and (for a chatas or asham) the sin are drawn again.
 // `o.animal` is one of ALLOWED in animals.js, or 'any' to draw one. Without it he brings the usual animal, as in every korban that was saved before there was a choice.
 // `o.mum` is 'maybe' when the animal may have a mum, or the name of one from mumim.js.
+// `o.sin` is the aveirah when it is already known, as after changing over from its owner, and `o.not` lists those that can't be here.
 // `o.eat` false leaves out who eats it and where, for a mission that has its own ending.
 // The four steps with `mind` are the ones where a thought counts. What a thought does comes from KORBAN.thoughts.
 const OWNERS = ['Elazar ben Shimon', 'Yehuda ben Levi', 'Chananya ben Yosef', 'Matisyahu ben Dan'];
 const CASES = { olah: { animal: 'a male lamb', why: { neder: 'I made a neder to bring one.', nedavah: 'I looked at this lamb and said: this one is for the Mizbeach.' } }, shelamim: { animal: 'a lamb', why: { neder: 'I made a neder to bring them, and my whole family came along to eat.', nedavah: 'I set this lamb aside for it, and I want to eat of it with my family.' } }, todah: { animal: 'a lamb, with its forty breads', why: { neder: 'I came home safely from a journey at sea, and I made a neder to bring one.', nedavah: 'I came home safely from a journey at sea, and I set this lamb aside for it.' } },
-  chatas: { animal: 'a female lamb', sins: ['eating chelev', 'eating blood'], tell: s => `I must bring it for ${s} by mistake.` }, asham: { animal: 'a ram', sins: ['using hekdesh', 'a false oath about money'], tell: s => s === 'using hekdesh' ? 'I must bring it because I used hekdesh by mistake.' : 'I must bring it for a false oath about money, and I have paid the money back.' } };
+  chatas: { animal: 'a female lamb', sins: AVEIROS.map(a => a.id), tell: s => `I must bring it for ${s} by mistake.` }, asham: { animal: 'a ram', sins: ['using hekdesh', 'a false oath about money'], tell: s => s === 'using hekdesh' ? 'I must bring it because I used hekdesh by mistake.' : 'I must bring it for a false oath about money, and I have paid the money back.' } };
 const SWAP = { olah: 'shelamim', shelamim: 'olah', todah: 'olah', chatas: 'olah', asham: 'shelamim' };
 const shuffle = (l, r) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 const SHITIN = [["Rambam, Ma'aseh Hakorbanos 2:1", 'https://www.sefaria.org/Mishneh_Torah%2C_Sacrificial_Procedure.2.1'], ['Sukkah 49a', 'https://www.sefaria.org/Sukkah.49a']];
@@ -20,7 +22,7 @@ const ORDER = ['Rambam, Maaseh Hakorbanos 5:10', 'https://www.sefaria.org/Mishne
 const TURN = 'This corner was not the next one. He goes southeast, northeast, northwest, southwest. It is still valid, because after the fact even one corner is enough (Rambam, Pesulei Hamukdashin 2:1).';
 export function kohenKorban(seed, want, o = {}) {
   let s = seed % 2147483646 + 1; const r = () => (s = s * 16807 % 2147483647) / 2147483647, pick = l => l[Math.floor(r() * l.length)]; r();
-  const type = want || pick(Object.keys(CASES)), k = KORBAN.types[type], old = CASES[type], owner = pick(OWNERS), other = pick(OWNERS.filter(o => o !== owner)), sin = old.sins && pick(old.sins), wrongSin = old.sins?.find(x => x !== sin), first = owner.split(' ')[0], kind = type, corners = type === 'chatas', vow = old.sins ? null : seed * 7919 % 13 < 7 ? 'neder' : 'nedavah';
+  const type = want || pick(Object.keys(CASES)), k = KORBAN.types[type], old = CASES[type], sins = old.sins?.filter(x => !o?.not?.includes(x)), owner = pick(OWNERS), other = pick(OWNERS.filter(o => o !== owner)), drawn = sins && pick(sins), sin = sins?.includes(o?.sin) ? o.sin : drawn, others = sins?.filter(x => x !== sin), wrongSin = others?.[seed % others.length], first = owner.split(' ')[0], kind = type, corners = type === 'chatas', vow = old.sins ? null : seed * 7919 % 13 < 7 ? 'neder' : 'nedavah';
   const right = `“This is ${first}'s ${kind}${sin ? `, for ${sin}` : ''}. I do it for Hashem.”`, base = `“This is ${first}'s ${kind}. `;
   const wrong = { other_korban: `“This is ${first}'s ${SWAP[type]}. I do it for Hashem.”`, other_owner: type === 'chatas' ? `${base}I do it for ${other.split(' ')[0]}, who also owes a chatas.”` : `${base}I will throw its blood for ${other.split(' ')[0]}.”`, other_sin: type === 'chatas' && `“This is ${first}'s ${kind}, for ${wrongSin}. I do it for Hashem.”`,
     time_blood: base + 'I will put its blood on the Mizbeach after sunset.”', place_blood: base + 'I will put its blood outside the Azarah.”', time_rest: base + 'I will pour the rest of the blood on the yesod tomorrow.”', time_burn: `${base}I will burn ${type === 'olah' ? 'its meat' : 'its emurim'} tomorrow, after dawn.”`, place_burn: `${base}I will burn ${type === 'olah' ? 'its meat' : 'its emurim'} outside the Azarah.”`,
