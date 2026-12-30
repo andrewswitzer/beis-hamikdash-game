@@ -7,8 +7,8 @@ const IDLE = 300, AWAY = 1800, ACTIVE = ['pointerdown', 'pointermove', 'keydown'
 const SPANS = [[60, '0-1'], [300, '1-5'], [900, '5-15'], [1800, '15-30'], [3600, '30-60'], [Infinity, '60-more']]; // minutes
 const quiet = fn => (...a) => { try { return fn(...a); } catch { /* a visit that isn't counted is fine */ } };
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-let sums, sent, open, secs, day, last, hid = 0;
-const fresh = () => { sums = {}; sent = {}; open = new Map(); secs = 0; day = today(); last = performance.now(); };
+let sums, sent, open, secs, day, last, hid = 0, real = false; // `real`: somebody touched or pressed something. Programs that scan websites open the page and don't, so until then nothing is sent
+const fresh = () => { sums = {}; sent = {}; open = new Map(); secs = 0; real = false; day = today(); last = performance.now(); };
 const add = (kind, name) => { const k = `${kind}:${name}`; sums[k] = (sums[k] || 0) + 1; };
 const idOf = def => def?.from?.id || def?.id;
 // The whole visit until now, as totals.
@@ -17,6 +17,7 @@ function tally() {
   for (const [id, step] of open) all[`stop:${id}/${step}`] = 1; return all;
 }
 const send = quiet(() => {
+  if (!real) return;
   const now = tally(), diff = {}; for (const k of new Set([...Object.keys(now), ...Object.keys(sent)])) { const n = (now[k] || 0) - (sent[k] || 0); if (n) diff[k] = n; }
   if (Object.keys(diff).length && navigator.sendBeacon(COUNT.path, JSON.stringify({ day, add: diff }))) sent = now;
 });
@@ -24,6 +25,7 @@ const allowed = () => COUNT.hosts.includes(location.hostname) && !navigator.glob
 export default { id: 'count', systems: [{ id: 'count', start: quiet(w => {
   if (!allowed()) return; fresh(); let was = performance.now(), film = () => w.film?.on;
   for (const n of ACTIVE) addEventListener(n, () => { last = performance.now(); }, { passive: true, capture: true });
+  for (const n of ['pointerdown', 'keydown', 'touchstart']) addEventListener(n, quiet(e => { if (real || !e.isTrusted) return; real = true; setTimeout(send, 10e3); }), { passive: true, capture: true });
   // Once a second: the time that he is really here, and the step he is at.
   setInterval(quiet(() => {
     const now = performance.now(), dt = Math.min(5, (now - was) / 1000); was = now; if (document.hidden) return; if (now - last < IDLE * 1000) secs += dt;
@@ -36,6 +38,6 @@ export default { id: 'count', systems: [{ id: 'count', start: quiet(w => {
   w.on('end', quiet(({ mission, again }) => { const id = idOf(mission.def); if (again || !id || film() || mission.def.free) return; open.delete(id); add('finish', id); if (mission.outcome?.stop || mission.outcome?.points < 0) add('spoil', id); }));
   w.on('game', quiet(({ id }) => add('play', id))); w.on('gameover', quiet(({ id }) => add('played', id)));
   w.on('login', quiet(({ first }) => add('login', first ? 'new' : 'back'))); // that somebody logged in with Google, never who
-  setTimeout(send, 10e3); addEventListener('pagehide', send);
+  addEventListener('pagehide', send);
   document.addEventListener('visibilitychange', quiet(() => { if (document.hidden) { hid = performance.now(); return send(); } last = was = performance.now(); if (hid && last - hid > AWAY * 1000) fresh(); })); // back after half an hour: a new visit
 }) }] };

@@ -15,8 +15,8 @@ const face = w => { const o = w.owner.g, me = w.me, f = Math.atan2(me.x - o.posi
 // ---- comforting
 // He can be spoken to from when he has told about his korban until the semichah.
 export const open = (w, done) => { if (done || !isOwners(w) || !SIN.includes(w.def.type) || !w.mission?.step) return false; const l = w.def.steps, i = w.mission.i, p = w.owner.g.position; return i > l.findIndex(s => s.id === 'meet') && i < l.findIndex(s => s.id === 'semichah') && Math.hypot(p.x - w.me.x, p.z - w.me.z) < 14; };
-// The owner of a chatas always has tears (see viduy/tears.js), and the owner of an asham in three of five.
-export const cries = def => def?.type === 'chatas' || SIN.includes(def?.type) && def.seed % 5 < 3;
+// The owner of a chatas or an asham has tears (see viduy/tears.js).
+export const cries = def => SIN.includes(def?.type);
 export async function comfort(w, crying) {
   const m = w.mission, seed = w.def.seed, who = w.def.owner, pick = l => l[seed % l.length], way = w.owner.path; w.owner.path = []; face(w); // he stops, and goes on afterwards
   const one = await ask(w, who, says(w, pick(crying ? COMFORT.cry : COMFORT.calm)), mixed(COMFORT.first, seed)); await w.answer(one.text); if (w.mission !== m) return false;

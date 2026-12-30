@@ -4,8 +4,10 @@ import { system } from './tears.js';
 // The viduy over the korban, heard in full. The words are those of the Rambam (Maaseh HaKorbanos 3:14-15): the owner names what he did, says that he has done teshuvah, and that this is his kaparah.
 // On shelamim and a todah there is no viduy. He gives praise.
 const DID = {
-  'eating chelev': ['ואכלתי חֵלֶב בשגגה', 'I ate forbidden fats by mistake'], 'eating blood': ['ואכלתי דם בשגגה', 'I ate blood by mistake'], 'using hekdesh': ['ונהניתי מן ההקדש בשגגה', 'I used something holy, which belonged to the Beis Hamikdash, by mistake'], 'a false oath about money': ['ונשבעתי לשקר על ממון', 'I swore falsely about money'], 'melachah on Shabbos': ['ועשיתי מלאכה בשבת בשגגה', 'I did melachah on Shabbos by mistake'],
+  'eating chelev': ['ואכלתי חֵלֶב בשגגה', 'I ate forbidden fats by mistake'], 'eating blood': ['ואכלתי דם בשגגה', 'I ate blood by mistake'], 'melachah on Shabbos': ['ועשיתי מלאכה בשבת בשגגה', 'I did melachah on Shabbos by mistake'],
   'eating chametz on Pesach': ['ואכלתי חמץ בפסח בשגגה', 'I ate chametz on Pesach by mistake'], 'eating on Yom Kippur': ['ואכלתי ביום הכפורים בשגגה', 'I ate on Yom Kippur by mistake'], 'eating nosar': ['ואכלתי נותר בשגגה', 'I ate meat of a korban after its time, by mistake'],
+  'a false oath about a deposit': ['ונשבעתי לשקר על פיקדון', 'I swore falsely about something that was left with me'], 'a false oath about a worker’s wages': ['ונשבעתי לשקר על שכר פועל', 'I swore falsely about a worker’s wages'], 'a false oath about a lost pouch': ['ונשבעתי לשקר על אבדה', 'I swore falsely about something lost that I had found'],
+  'using an axe of hekdesh': ['ונהניתי מקורדום של הקדש בשגגה', 'I used an axe of hekdesh by mistake'], 'riding a donkey of hekdesh': ['ורכבתי על חמור של הקדש בשגגה', 'I rode a donkey of hekdesh by mistake'], 'eating figs of hekdesh': ['ואכלתי תאנים של הקדש בשגגה', 'I ate figs of hekdesh by mistake'],
   olah: ['ולא קיימתי מצות עשה', 'There was a mitzvah that I had to do, and I did not do it'],
 };
 const PRAISE = [['בואו שעריו בתודה, חצרותיו בתהילה', 'Come into His gates with thanks, into His courtyards with praise']];

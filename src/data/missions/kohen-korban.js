@@ -1,6 +1,7 @@
 import { KORBAN } from '../rules.js';
 import { ANIMALS, ALLOWED, NESACHIM, measures } from './animals.js';
 import { AVEIROS } from './aveiros.js';
+import { ASHAMOS, asham } from './ashamos.js';
 import { drawMum, mumSteps } from './mumim.js';
 import { eatSteps, eatsAt, eatHolds, eatSpots, EATER, NOT_EATEN } from './eating.js';
 // A Kohen brings a Yisrael's korban. Each time it is played, the korban, its owner and (for a chatas or asham) the sin are drawn again.
@@ -11,7 +12,7 @@ import { eatSteps, eatsAt, eatHolds, eatSpots, EATER, NOT_EATEN } from './eating
 // The four steps with `mind` are the ones where a thought counts. What a thought does comes from KORBAN.thoughts.
 const OWNERS = ['Elazar ben Shimon', 'Yehuda ben Levi', 'Chananya ben Yosef', 'Matisyahu ben Dan'];
 const CASES = { olah: { animal: 'a male lamb', why: { neder: 'I made a neder to bring one.', nedavah: 'I looked at this lamb and said: this one is for the Mizbeach.' } }, shelamim: { animal: 'a lamb', why: { neder: 'I made a neder to bring them, and my whole family came along to eat.', nedavah: 'I set this lamb aside for it, and I want to eat of it with my family.' } }, todah: { animal: 'a lamb, with its forty breads', why: { neder: 'I came home safely from a journey at sea, and I made a neder to bring one.', nedavah: 'I came home safely from a journey at sea, and I set this lamb aside for it.' } },
-  chatas: { animal: 'a female lamb', sins: AVEIROS.map(a => a.id), tell: s => `I must bring it for ${s} by mistake.` }, asham: { animal: 'a ram', sins: ['using hekdesh', 'a false oath about money'], tell: s => s === 'using hekdesh' ? 'I must bring it because I used hekdesh by mistake.' : 'I must bring it for a false oath about money, and I have paid the money back.' } };
+  chatas: { animal: 'a female lamb', sins: AVEIROS.map(a => a.id), tell: s => `I must bring it for ${s} by mistake.` }, asham: { animal: 'a ram', sins: ASHAMOS.map(a => a.id), tell: s => asham(s).kind === 'hekdesh' ? `I must bring it for ${s} by mistake.` : `I must bring it for ${s}, and I have paid the money back.` } };
 const SWAP = { olah: 'shelamim', shelamim: 'olah', todah: 'olah', chatas: 'olah', asham: 'shelamim' };
 const shuffle = (l, r) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 const SHITIN = [["Rambam, Ma'aseh Hakorbanos 2:1", 'https://www.sefaria.org/Mishneh_Torah%2C_Sacrificial_Procedure.2.1'], ['Sukkah 49a', 'https://www.sefaria.org/Sukkah.49a']];

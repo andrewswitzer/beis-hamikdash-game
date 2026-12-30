@@ -22,6 +22,8 @@ import { kohenKorban } from '../../data/missions/kohen-korban.js';
 import { shelamim as ownerSteps, todah as todahSteps, sickIntro, todahSrc, helpers, holds, place } from '../owner/steps.js';
 import * as flour from '../owner/minchah.js';
 import * as sin from '../owner/chatas.js';
+import * as debt from '../owner/asham.js';
+import { WAGES, FIGS } from '../../data/missions/ashamos.js';
 import { PESACH, aveirah } from '../../data/missions/aveiros.js';
 import { folkOf } from '../../data/people.js';
 import { eatSpots, eatsAt } from '../../data/missions/eating.js';
@@ -46,7 +48,7 @@ function eatenIn(e, c, type) {
 }
 // Any of the game's korbanos of a Yisrael, brought by a Kohen in the Mishkan.
 export function kohenHere(seed, type = 'olah', o = {}) {
-  const d = kohenKorban(seed, type, { ...o, not: [PESACH] }), steps = d.steps.filter(s => !['jug', 'nesachim'].includes(s.id)).map(s => { s = reword2(s); if (s.talk) { s.talk = { ...s.talk, geo: false }; delete s.talk.town; } if (s.id === 'mizrak' || s.id === 'emurim') s.src = [['Shemos 27:3', S + 'Exodus.27.3']]; return s; });
+  const d = kohenKorban(seed, type, { ...o, not: [PESACH, WAGES, FIGS] }), steps = d.steps.filter(s => !['jug', 'nesachim'].includes(s.id)).map(s => { s = reword2(s); if (s.talk) { s.talk = { ...s.talk, geo: false }; delete s.talk.town; } if (s.id === 'mizrak' || s.id === 'emurim') s.src = [['Shemos 27:3', S + 'Exodus.27.3']]; return s; });
   if (type !== 'chatas') steps.splice(steps.findIndex(s => s.id === 'salt'), 0, { id: 'mishkan-ramp', type: 'reach', points: 5, title: 'Go around to the foot of the ramp, on the south', at: 'mishkan-rampOn', src: [['Rashi, Shemos 27:5', S + 'Rashi_on_Exodus.27.5']], done: 'The ramp is smooth, without steps, and its foot comes close to the southern hangings.' });
   const first = steps.map(s => ({ choices: s.choices, done: s.done, src: s.src })), light = eatsAt(type) === 'home'; // as in the midbar, so that a change of place always starts from here
   const eaten = place => { const e = EATEN[place] || EATEN.midbar; steps.forEach((s, i) => { const f = first[i]; if (f.choices) s.choices = f.choices.map(c => eatenIn(e, c, type)).filter((c, n, l) => !c.id || l.findIndex(q => q.id === c.id) === n);
@@ -92,6 +94,12 @@ export const NOT_HERE = [PESACH, 'eating chelev', 'eating blood'];
 export function chatas(seed, o = {}) {
   const a = sin.sinOf(seed, o, aveirah(o?.sin) ? [PESACH] : NOT_HERE), x = q => `mishkan-${q}`;
   return { ...sin.base, id: 'mishkan-yisrael-chatas', sin: a.id, title: 'Bring a chatas to the Mishkan', holds: sin.holds(x), place: sin.place, intro: `${sin.introOf(a)} The Mishkan stands in the middle of the camp.`, introSrc: sin.srcOf(a), steps: reword(sin.chatas(olah.steps, { id: x, yard: 'your place', sin: a, by: { stand: { title: 'Step back to your place, and wait' } } })) };
+}
+// His asham. In the midbar he doesn't pay a worker for a wall, and nobody works for hekdesh there and eats figs.
+export const NO_ASHAM = [WAGES, FIGS];
+export function asham(seed, o = {}) {
+  const a = debt.sinOf(seed, o, NO_ASHAM), x = q => `mishkan-${q}`;
+  return { ...debt.base, id: 'mishkan-yisrael-asham', sin: a.id, title: 'Bring an asham to the Mishkan', helpers: debt.helpersOf(a), holds: sin.holds(x), place: debt.place, intro: `${debt.introOf(a)} The Mishkan stands in the middle of the camp.`, introSrc: debt.srcOf(a), steps: reword(debt.asham(olah.steps, { id: x, yard: 'your place', sin: a, by: { stand: { title: 'Step back to your place, and wait' } } })) };
 }
 // His todah, with the breads. In the midbar there was no sea to cross, so he was sick and got well (Rambam, Berachos 10:8).
 export const todah = { ...shelamim, id: 'mishkan-yisrael-todah', type: 'todah', title: 'Bring a todah to the Mishkan', finished: 'Your todah has been offered', intro: `${sickIntro} You will eat it with your family and your guests in the camp.`, introSrc: todahSrc,

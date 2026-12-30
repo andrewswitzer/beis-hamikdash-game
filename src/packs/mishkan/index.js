@@ -3,8 +3,9 @@ import { layout } from './layout.js';
 import { decorate, tick, land } from './decorate.js';
 import { settings, defaults, materials } from './settings.js';
 import { sources } from './sources.js';
+import { chooseAsham } from '../../data/missions/ashamos.js';
 import { chooseAveirah } from '../../data/missions/aveiros.js';
-import { olah, shelamim, todah, minchah, chatas, NOT_HERE, kohenHere, lamps, ketores, limbs } from './missions.js';
+import { olah, shelamim, todah, minchah, chatas, NOT_HERE, asham, NO_ASHAM, kohenHere, lamps, ketores, limbs } from './missions.js';
 import journey from './journey.js';
 import cover from './cover.js';
 import trek from './trek.js';
@@ -21,6 +22,7 @@ export default {
     { id: 'mishkan-yisrael-todah', prefs: { 'mishkan-place': 'midbar' }, building: 'mishkan', role: 'yisrael', day: 'chol', name: 'Bring a todah', what: 'You were sick, and you are well again. Give thanks, with a lamb and forty breads', make: () => todah },
     { id: 'mishkan-yisrael-minchah', prefs: { 'mishkan-place': 'midbar' }, building: 'mishkan', role: 'yisrael', day: 'chol', name: 'Bring a minchah', what: 'Only flour, oil and levonah, and you prepare it yourself', make: () => minchah },
     { id: 'mishkan-yisrael-chatas', prefs: { 'mishkan-place': 'midbar' }, building: 'mishkan', role: 'yisrael', day: 'chol', name: 'Bring a chatas', what: 'You did something by mistake, and you want to put it right', choose: chooseAveirah(NOT_HERE), make: (seed, o) => chatas(seed, o) },
+    { id: 'mishkan-yisrael-asham', prefs: { 'mishkan-place': 'midbar' }, building: 'mishkan', role: 'yisrael', day: 'chol', name: 'Bring an asham', what: 'First you give back what you took, and then you bring a ram', choose: chooseAsham(NO_ASHAM), make: (seed, o) => asham(seed, o) },
     ...KORBANOS.map(([type, name, what]) => ({ id: `mishkan-kohen-${type}`, building: 'mishkan', role: 'kohen', day: 'chol', group: "A Yisrael's korban", again: 'Bring another korban', name, what, make: (seed, o) => kohenHere(seed, type, o) })),
     { id: 'mishkan-kohen-limbs', building: 'mishkan', role: 'kohen', day: 'chol', group: 'An avodah of the day', name: 'The limbs of the tamid', what: 'Bring them from the ramp up to the fire', make: (seed, o) => limbs(seed, o) },
     { id: 'mishkan-kohen-lamps', building: 'mishkan', role: 'kohen', day: 'chol', group: 'An avodah of the day', name: 'The lamps of the menorah', what: 'Prepare the lamps in the Ohel Moed', make: (seed, o) => lamps(seed, o) },

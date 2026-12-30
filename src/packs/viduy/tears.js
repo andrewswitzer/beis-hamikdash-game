@@ -17,9 +17,9 @@ function make(g) {
   head.add(all); return { g, all, drops, t: 0 };
 }
 const drop = () => { if (wet) { wet.all?.removeFromParent(); wet.all?.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); wet = null; } };
-// Who has tears now: the owner of a chatas until the shechitah, and whoever brings his own chatas, while he says the viduy (a Yisrael already when he leans on it).
+// Who has tears now: the owner of a chatas or an asham until the shechitah, and whoever brings his own, while he says the viduy (a Yisrael already when he leans on it).
 export function crying(w) {
-  const d = w.def, m = w.mission; if (d?.type !== 'chatas' || !m?.step) return null; const at = d.steps.findIndex(s => s.script === 'viduy'); if (at < 0) return null;
+  const d = w.def, m = w.mission; if (!['chatas', 'asham'].includes(d?.type) || !m?.step) return null; const at = d.steps.findIndex(s => s.script === 'viduy'); if (at < 0) return null;
   return d.owner ? m.i <= at && w.owner?.g.visible ? w.owner.g : null : m.i <= at && m.i >= Math.min(at, d.gives ? d.steps.findIndex(s => s.show === 'lean') : at) ? w.body : null;
 }
 export const system = { id: 'tears', tick(dt, w) {

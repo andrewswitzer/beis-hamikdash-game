@@ -21,10 +21,10 @@ export function chatas(steps, { id = x => x, yard = 'the Ezras Yisrael', by = {}
   for (const k of Object.keys(by)) own[k] = { ...own[k], ...by[k] };
   const purpose = { id: id('purpose'), type: 'do', points: 15, title: 'Go to the kohen who is waiting for you', ...give, verb: 'Speak to him', perform: .4, src: [SHESH, MO(4, 11), TE(2, 5)], ask: '“Shalom. You don’t have to tell me the story. I only need to know what the korban is for.”',
     choices: [{ text: `“A chatas. ${sin.did}.”`, id: null }, { text: '“An olah. I just wanted to bring something.”', mark: ['An olah'], miss: 'It has to be brought as a chatas, for the aveirah for which it comes. So the kohen has to know. He doesn’t tell anyone.' }, { text: '“A chatas, but I would rather not say for what.”', mark: ['rather not say for what'], miss: 'At the shechitah of a chatas one has in mind the aveirah for which it comes. He only needs to know which one, and nothing more.' }],
-    done: 'He nods. He has nothing more to ask.' };
+    done: 'He nods. He has nothing more to ask.', ...by.purpose };
   const heart = s => ({ id: id('heart'), type: 'do', points: 15, title: 'Stand behind your lamb, in the north of the Azarah', at: 'lambSide', face: s.face, grant: s.grant, effect0: s.effect0, verb: 'Stand there for a moment', hold: 0, perform: .4, src: [VY(6, 18), SOTAH, TE(1, 1), MO(3, 14)], ask: 'What makes this korban bring kaparah?',
     choices: [{ text: 'My teshuvah and my viduy, together with the korban', id: null }, { text: 'The korban does it by itself', mark: ['by itself'], miss: 'Whoever brings a chatas has no kaparah through his korban until he does teshuvah and says viduy.' }],
-    done: 'An olah stands in this same place. Whoever sees you here can’t tell which of the two you brought. The Torah gave them one place, so that nobody is put to shame.' });
+    done: 'An olah stands in this same place. Whoever sees you here can’t tell which of the two you brought. The Torah gave them one place, so that nobody is put to shame.', ...by.heart });
   const told = { id: id('told'), type: 'do', points: 15, title: 'The kohen is coming back to you', ...give, verb: 'Listen to him', perform: 3, show: 'owner-heart', effect0: 'rise', src: [VY(4, 35), VY(6, '18-19'), MO(10, 3), MO(10, 7)], ask: '“Your chatas has been offered. Do you know who eats the meat?”',
     choices: [{ text: '“Male kohanim, here in the Azarah.”', id: null }, { text: '“My family and I.”', mark: ['My family and I'], miss: 'So it is with the meat of shelamim. The owner doesn’t eat from his chatas. It is for male kohanim, in the Azarah.' }],
     done: '“The kohen shall bring kaparah for him, for the aveirah that he did, and he will be forgiven.”' };
@@ -44,11 +44,13 @@ export const base = { id: 'yisrael-chatas', type: 'chatas', beast: 'ewe', grave:
 // ---- where the two kohanim are follows from the step, so going back in time and skipping both work
 let seen = null;
 export const system = { id: 'owner-chatas', tick(dt, w) {
-  const m = w.mission, d = w.def, k = w.helper('kohen'), b = w.helper('blood'); if (!m || !d?.gives || !k || !b) { seen = null; return; }
+  const m = w.mission, d = w.def, olah = d?.type === 'asham' /* its blood is thrown like that of an olah */, k = w.helper('kohen'), b = w.helper('blood'); if (!m || !d?.gives || !k || !b) { seen = null; return; }
   if (seen?.m === m && seen.i === m.i) return; const was = seen; seen = { m, i: m.i }; const at = id => d.steps.findIndex(s => s.id.replace(/^mishkan-/, '') === id), P = w.plan.spots, i = m.i, g = P['owner-giveAt'], t = P.tenufah, stand = at('stand'), told = at('told');
   // He has gone around to the ramp while the owner walked back. He goes up, and to the four corners, always to the right.
   if (i === stand || i === told && was?.i !== stand) { b.pose(null); b.hide(); }
-  if (i === stand) { const now = () => seen?.m === m && (seen.i === stand || seen.i === told), way = [P.rampFoot, P.corner0, P.corner1, P.corner2, P.corner3] /* the sovev is too narrow for the map of ways, so from corner to corner he goes straight */; b.put(P.rampFoot.x, P.rampFoot.z, 90, P.rampFoot.y); b.show();
+  if (i === stand && olah) { const now = () => seen?.m === m && (seen.i === stand || seen.i === told), a = P.kohenSide, ne = P.neCorner, sw = P.swCorner, north = [sw.x, Math.min(ne.z, a.z)], fling = () => { b.pose('reach'); w.sound.fx('swish'); return w.wait(.6).then(() => b.pose(null)); };
+    b.put(a.x, a.z, 0, a.y); b.show(); b.go([[ne.x, ne.z]], 6).then(() => now() && fling().then(() => now() && b.go([north, [sw.x, sw.z]], 9).then(() => now() && fling()))); }
+  else if (i === stand) { const now = () => seen?.m === m && (seen.i === stand || seen.i === told), way = [P.rampFoot, P.corner0, P.corner1, P.corner2, P.corner3] /* the sovev is too narrow for the map of ways, so from corner to corner he goes straight */; b.put(P.rampFoot.x, P.rampFoot.z, 90, P.rampFoot.y); b.show();
     (async () => { for (let n = 1; n < way.length; n++) { const p = way[n - 1], q = way[n]; await b.go(n === 1 ? [...w.pick.path({ x: p.x, z: p.z, y: p.y }, q), q] : [q], 9.5); if (!now()) return; b.faceTo({ x: (P.corner0.x + P.corner2.x) / 2, z: (P.corner0.z + P.corner2.z) / 2 }); b.pose('reach'); await w.wait(.8); b.pose(null); if (!now()) return; } })(); }
   if (i > told || i < stand) b.hide();
   if (i <= at('purpose')) { k.put(g.x, g.z, 0, g.y); k.show(); }
