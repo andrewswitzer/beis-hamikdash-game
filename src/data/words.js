@@ -266,7 +266,7 @@ export const WORDS = {
   'Terumah': 'תרומה', 'Lechem hapanim': 'לחם הפנים', 'issur': 'איסור', 'Shmuel I, chapter 22': 'שמואל א פרק כב', 'Pick a sefer': 'Pick a ספר', 'once in a sefer': 'once in a ספר',
   'All seforim': 'All ספרים', 'or the Midrash': 'or the מדרש', 'new grain is chadash': 'new grain is חדש', 'which is not chadash': 'which is not חדש', 'This Bayis had': 'This בית had', 'kapos': 'כפות',
   'Leviim of Kehas': 'לוויים of קהת', 'its wine is about': 'its יין is about', 'its own shir': 'its own שיר', 'with the sefer Torah': 'with the ספר תורה', 'kept this chag': 'kept this חג', 'Roshei Chodesh': 'ראשי חודש',
-  'chanukah of the Bayis': 'חנוכת הבית',
+  'chanukah of the Bayis': 'חנוכת הבית', 'rekikin': 'רקיקין', 'revuchah': 'רבוכה', 'matzos': 'מַצּוֹת',
 };
 // The names in citations.
 export const BOOKS = {

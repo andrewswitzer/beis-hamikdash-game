@@ -4,9 +4,13 @@ What a Yisrael does himself with a korban of his from which he eats. The first o
 - `index.js` has the scene of the tenufah, the two kohanim and what they hold. Where they are follows from the step, so skipping and going back work.
 - Changing to the Kohen in the middle: the group `shelamim` in src/data/moments.js. Changing the building: PAIRS in src/engine/flip.js.
 
+- `todah` in steps.js is the shelamim with two more steps, and its own tenufah (`owner-tenufah4`). The stand with the forty breads is made by the system `owner-breads`; `PLACES` says where each one lies.
+
 ## Sources
 - Semichah and shechitah anywhere in the Azarah, no viduy but words of praise: Rambam, Maaseh Hakorbanos 3:12-15, 5:4. He writes the last one with "it seems to me".
 - The tenufah: Vayikra 7:30, Maaseh Hakorbanos 9:6-8. When the kohanim get the chest and the thigh: 9:11. Where and until when it is eaten: 10:4-6. The hide: 5:19.
+
+- The todah: Vayikra 7:12-15, Maaseh Hakorbanos 9:5-8, 9:12, 9:17-24 and 10:7-8. When the breads become kodesh: Pesulei Hamukdashin 12:16-17. Who brings one: Rashi, Vayikra 7:12.
 
 ## Guesses and choices
 - The Rambam doesn't give the words of praise. Tehillim 100:4 is the game's choice, as on the Kohen's side.
@@ -15,3 +19,10 @@ What a Yisrael does himself with a korban of his from which he eats. The first o
 - Which kohen brings him the meat, and where, wasn't found. A second kohen cuts it up, which isn't shown.
 - In Bayis Shlishi and in the Mishkan the staff, the shoes and the money are left behind before the activity begins (Beis HaBechirah 7:2, Berachos 54a). For the Mishkan no source says so. It is inferred from the camp of the Leviim being like Har Habayis.
 - No dish at the tenufah: the Rambam puts it all on the hands of the owner (9:8), and no source for a vessel was found.
+- The kohen asks for the breads before the semichah. The Rambam gives no such talk. It can't be later, because the shechitah follows the semichah at once.
+- The brothers of the owner keep the breads outside the Azarah until the shechitah, and then they are brought in. The stand of wood is the game's own. No source says where the breads lie.
+- The kohen lays the four breads on the hands of the owner one after the other, and the order among the four is a choice.
+- When the four breads belong to the kohanim isn't said, only that they do.
+- In the Mishkan the owner was sick, because nobody crossed the sea there, and for the breads the wall of Beis Pagi isn't mentioned.
+- That an individual brought a todah with forty breads in the midbar is the game's assumption. Nothing was found against it, and nothing that says it. The game says nothing about where the flour came from.
+- All forty are brought into the Azarah, which is the game's choice. Only the four have to come to the tenufah.

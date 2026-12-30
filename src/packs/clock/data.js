@@ -21,7 +21,7 @@ export const events = day => [
 ];
 
 // The korbanos that individuals bring, by the id of the mission's data, and which steps have a last moment.
-export const PRIVATE = ['kohen-korban', 'yisrael-olah', 'mishkan-yisrael-olah', 'yisrael-shelamim', 'mishkan-yisrael-shelamim'];
+export const PRIVATE = ['kohen-korban', 'yisrael-olah', 'mishkan-yisrael-olah', 'yisrael-shelamim', 'mishkan-yisrael-shelamim', 'yisrael-todah', 'mishkan-yisrael-todah'];
 const before = 'shechitah', blood = 'blood';
 const STEPS = { shechitah: before, 'mishkan-shechitah': before, kabbalah: blood, holachah: blood, zerikah: blood, zerikah2: blood };
 export const LIMITS = {

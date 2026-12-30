@@ -19,7 +19,7 @@ export const olah = {
 // A Kohen brings a Yisrael's olah on the Mizbeach of copper. The steps and the thoughts are those of the game's own korban, so the halachos stay in one place.
 // Changed for the midbar: the names of places, no talk about towns, and no nesachim, because it is a machlokes whether an individual brought nesachim in the midbar (Kiddushin 37b).
 import { kohenKorban } from '../../data/missions/kohen-korban.js';
-import { shelamim as ownerSteps, helpers, holds, place } from '../owner/steps.js';
+import { shelamim as ownerSteps, todah as todahSteps, sickIntro, todahSrc, helpers, holds, place } from '../owner/steps.js';
 import { folkOf } from '../../data/people.js';
 import { eatSpots, eatsAt } from '../../data/missions/eating.js';
 const WORDS = [['who is waiting in the Ezras Yisrael', 'who is waiting inside the entrance of the courtyard'], ['Take a mizrak from the silver table', 'Take a mizrak from the table'], ['The vessels for the avodah wait on the silver table, west of the ramp.', 'The vessels of the Mizbeach are bowls, shovels, forks and pans of copper.'],
@@ -81,3 +81,8 @@ export const shelamim = {
     stand: { title: 'Step back and stand by your korban' },
     leave: { title: 'Take your part out by the entrance in the east', src: [['Zevachim 14:4', S + 'Mishnah_Zevachim.14.4'], ['Zevachim 5:7', S + 'Mishnah_Zevachim.5.7'], ['Vayikra 7:16-18', S + 'Leviticus.7.16-18']], done: 'Kodashim kalim are eaten anywhere in the camp of Yisrael, for two days and the night between them. What is left on the third day is burned.' } } })),
 };
+// His todah, with the breads. In the midbar there was no sea to cross, so he was sick and got well (Rambam, Berachos 10:8).
+export const todah = { ...shelamim, id: 'mishkan-yisrael-todah', type: 'todah', title: 'Bring a todah to the Mishkan', finished: 'Your todah has been offered', intro: `${sickIntro} You will eat it with your family and your guests in the camp.`, introSrc: todahSrc,
+  steps: reword(todahSteps(olah.steps, { id: x => `mishkan-${x}`, at: 'mishkan-stand', yard: 'your place', out: false, by: { semichah: { ...semichah, done: 'With both hands on its head, and nothing in between. A todah may stand anywhere in the courtyard for this.', src: [...semichah.src.slice(0, 3), ['Zevachim 5:6', S + 'Mishnah_Zevachim.5.6']] },
+    stand: { title: 'Step back and stand by your korban' },
+    leave: { title: 'Take your part out by the entrance in the east', src: [['Zevachim 14:4', S + 'Mishnah_Zevachim.14.4'], ['Zevachim 5:6', S + 'Mishnah_Zevachim.5.6'], ['Vayikra 7:15', S + 'Leviticus.7.15']], done: 'Kodashim kalim are eaten anywhere in the camp of Yisrael. A todah has only this day and the night after it.' } } })) };

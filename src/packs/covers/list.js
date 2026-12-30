@@ -27,7 +27,7 @@ export const SHEETS = [['covers.webp', [
   'nasis-goat',
   'ezras-goats*',
 ]], ['covers2.webp', [ // korbanos, the avodos of the day and the rooms
-  'korban-todah mishkan-kohen-todah',
+  'korban-todah mishkan-kohen-todah yisrael-todah rishon-yisrael-todah shlishi-yisrael-todah mishkan-yisrael-todah',
   'korban-olah olah rishon-olah shlishi-yisrael-olah',
   'korban-shelamim yisrael-shelamim rishon-yisrael-shelamim shlishi-yisrael-shelamim',
   'korban-asham',

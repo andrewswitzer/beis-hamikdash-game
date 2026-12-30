@@ -80,7 +80,7 @@ const kohen = () => { let plan; return fix({
     act('keep', S('in'), 'There is one piece left over', 'Look at it', null, S('in'), { effect0: 'seudah-late', perform: .4, hold: 0, points: 20, ask: '“May I have it tomorrow?” asks your little boy, with his eyes half closed.', choices: [ok('“Yes. It came from shelamim, so it may be eaten until sunset tomorrow.”'), no('“No, the kohanim have only until midnight.”', 'only until midnight', 'The kohanim have as much time for their part as the owner has for his. From shelamim that is until sunset of the next day.')], src: [mo(10, 6), zev(5, 7)], done: 'He falls asleep at the table. Your wife puts the piece away for him, where nobody tamei can touch it.' }),
   ] }); };
 export const missions = [
-  { id: 'seudah-todah', building: 'sheini', role: 'yisrael', day: 'chol', group: 'The meals', name: 'The meal of a todah', what: 'So much bread, and only one day! Invite people from the street', after: ['korban-todah'], make: todah },
+  { id: 'seudah-todah', building: 'sheini', role: 'yisrael', day: 'chol', group: 'The meals', name: 'The meal of a todah', what: 'So much bread, and only one day! Invite people from the street', after: ['yisrael-todah', 'korban-todah'], make: todah },
   { id: 'seudah-shelamim', building: 'sheini', role: 'yisrael', day: 'chol', group: 'The meals', name: 'Eat your shelamim', what: 'With your family and a Levi, in a courtyard in Yerushalayim', after: ['yisrael-shelamim', 'korban-shelamim'], make: shelamim },
   { id: 'seudah-kohen', building: 'sheini', role: 'kohen', day: 'chol', group: 'The meals', name: 'The meal of a kohen’s family', what: 'The chest and the thigh, at home. Who may eat from it?', after: ['korban-shelamim'], make: kohen }];
 
