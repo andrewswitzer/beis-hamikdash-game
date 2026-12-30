@@ -18056,6 +18056,7 @@ export const HE = {
   'Playing': 'משחק',
   'Sound and helpers': 'קול ועזרה',
   'A good one to start with. {what}': 'טוב להתחיל בזה. {what}',
+  'Drag here to walk': 'גרור כאן כדי ללכת',
   'Drag on the left of the screen to walk and on the right to look around. The blue button does what it says. Press ? any time to see all the controls.': 'גרור בצד שמאל של המסך כדי ללכת, ובצד ימין כדי להביט סביב. הכפתור הכחול עושה מה שכתוב עליו. לחץ ? בכל רגע כדי לראות את כל הפקדים.',
   'The harder levels everywhere': 'הרמות הקשות בכל מקום',
   'So far they work for a Yisrael’s olah': 'בינתיים הן פועלות בעולה של ישראל',

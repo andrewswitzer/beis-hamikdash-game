@@ -86,7 +86,7 @@ function pointers(w, dom) {
 let label = null; function sign(w, p) {
   if (!label) { label = document.createElement('button'); label.type = 'button'; label.id = 'hail'; label.append(document.createElement('kbd'), document.createElement('span')); label.firstChild.textContent = 'E'; label.onclick = () => label.who && w.live && talk(w, label.who); document.body.append(label); }
   label.who = p; const q = p && onScreen(w, p); label.hidden = !q; if (!q) return; const text = T('Talk to him'); if (label.lastChild.textContent !== text) label.lastChild.textContent = text; label.firstChild.hidden = touch();
-  const a = label.offsetWidth / 2 + 8, b = label.offsetHeight, side = innerWidth <= 760 ? 100 : 0; /* beside the button "What do I do now?" */ label.style.transform = `translate(${Math.round(Math.max(a + side, Math.min(innerWidth - a, q.x)) - a + 8)}px,${Math.round(Math.max(innerHeight * .2, Math.min(innerHeight * .62, q.top + (q.foot - q.top) * .34)) - b / 2)}px)`;
+  const a = label.offsetWidth / 2 + 8, b = label.offsetHeight, side = 0; label.style.transform = `translate(${Math.round(Math.max(a + side, Math.min(innerWidth - a, q.x)) - a + 8)}px,${Math.round(Math.max(innerHeight * .2, Math.min(innerHeight * .62, q.top + (q.foot - q.top) * .34)) - b / 2)}px)`;
 }
 
 const system = {
