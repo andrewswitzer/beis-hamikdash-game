@@ -1,5 +1,6 @@
 // What only a phone needs: at the first steps a ring shows where the thumb goes to walk, and phone.css gives everything its own place on a small screen.
 import { T } from '../../engine/lang.js';
+import { calm, menu } from './calm.js';
 const DONE = 'beis-hamikdash-walked', known = () => { try { return !!localStorage.getItem(DONE); } catch { return false; } };
 let ring = null, over = known(), from = null;
 const system = {
@@ -16,4 +17,4 @@ const system = {
     if (!thumb) from = null; else if (!from) from = { x: w.me.x, z: w.me.z }; else if (Math.hypot(w.me.x - from.x, w.me.z - from.z) > 3) { over = true; ring.remove(); try { localStorage.setItem(DONE, '1'); } catch {} }
   },
 };
-export default { id: 'phone', systems: [system] };
+export default { id: 'phone', screens: { 'phone-menu': menu }, systems: [system, calm] };

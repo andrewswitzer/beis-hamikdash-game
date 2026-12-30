@@ -781,7 +781,7 @@ export const HE = {
   'Left side': 'צד שמאל',
   'Drag to walk. Drag all the way to run': 'גרור כדי ללכת. גרור עד הסוף כדי לרוץ',
   'Jump, Crouch': 'קפיצה, כריעה',
-  'The two buttons at the bottom. Press Crouch again to stand up': 'שני הכפתורים שלמטה. לחץ שוב על כריעה כדי לקום',
+  'The two buttons at the bottom, or in the ☰ menu on a phone. Press Crouch again to stand up': 'שני הכפתורים שלמטה, ובטלפון גם בתפריט ☰. לחץ שוב על כריעה כדי לקום',
   'Right side': 'צד ימין',
   'Drag to look around': 'גרור כדי להביט סביב',
   'Pinch to zoom in and out': 'צבוט כדי לקרב ולהרחיק',
@@ -6822,6 +6822,9 @@ export const HE = {
   'The emurim are on the fire. Only now do the chest and the right thigh belong to the kohanim. The four breads are for them too.': 'האימורים על האש. רק עכשיו זוכים הכהנים בחזה ובשוק הימין. גם ארבעת הלחמים להם.',
   'Your brothers have the other thirty-six breads. So much meat and bread, and only until midnight! Invite many guests. Everyone who eats from it must be tahor. The hide is yours too.': 'שלושים ושישה הלחמים האחרים אצל האחים שלך. כל כך הרבה בשר ולחם, ורק עד חצות! הזמן הרבה אורחים. כל האוכל ממנו צריך להיות טהור. גם העור שלך.',
   'Kodashim kalim are eaten anywhere in the camp of Yisrael. A todah has only this day and the night after it.': 'קודשים קלים נאכלים בכל מחנה ישראל. לתודה יש רק היום הזה והלילה שאחריו.',
+  'Change': 'שינוי',
+  'Back to the game': 'חזרה למשחק',
+  'Ready': 'מוכן',
   'Drag here to walk': 'גרור כאן כדי ללכת',
   // ---- v114, from main
   'Chananyah the Levi': 'חנניה הלוי',
@@ -7162,6 +7165,7 @@ export const HE = {
   'We will finish this another time': 'נסיים את זה בפעם אחרת',
   'We will. My aunt has plenty more cousins.': 'נסיים. לדודה שלי יש עוד הרבה בני דודים.',
   'Main menu. Your place is kept': 'תפריט ראשי. מקומך נשמר',
+  'Main menu. Your place is kept. On a phone it also has your points, the clock, Skip and Watch': 'תפריט ראשי. מקומך נשמר. בטלפון יש שם גם הנקודות, השעון, דילוג וצפייה',
   // ---- v12, people you bump into
   'Hey, watch where you’re going!': 'היי, תסתכל לאן אתה הולך!',
   'Easy, my friend. There is room here for everybody.': 'לאט, ידידי. יש כאן מקום לכולם.',
