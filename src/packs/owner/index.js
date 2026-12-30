@@ -1,4 +1,4 @@
-// The Yisrael's side of the korbanos that a Kohen brings for him. The shelamim and the todah, in all three Batei Mikdash. The Mishkan has them too, in its own pack.
+// The Yisrael's side of the korbanos that a Kohen brings for him. The shelamim, the todah and the minchah, in all three Batei Mikdash. The Mishkan has them too, in its own pack.
 import * as THREE from '../../../vendor/three.module.min.js';
 import { CARRY, GRIPS } from '../../people/hold.js';
 import { eimurim, gift } from '../../people/korban.js';
@@ -8,20 +8,22 @@ import { missions as rishon } from '../rishon/missions.js';
 import { missions as shlishi } from '../shlishi/missions.js';
 import { ease, on, give } from '../days/kit.js';
 import { LOAVES } from '../seudah/things.js';
+import * as flour from './minchah.js';
 import { shelamim, todah, todahIntro, todahSrc, helpers, holds, place, intro, introSrc } from './steps.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), { sin, PI } = Math;
-WHERE['yisrael-shelamim'] = WHERE['yisrael-todah'] = WHERE['yisrael-olah']; // the same way up, with the same stray thoughts
+WHERE['yisrael-shelamim'] = WHERE['yisrael-todah'] = WHERE['yisrael-minchah'] = WHERE['yisrael-olah']; // the same way up, with the same stray thoughts
 
 const KIND = { shelamim: { steps: shelamim, intro, base: { id: 'yisrael-shelamim', type: 'shelamim', title: 'Bring your shelamim', finished: 'Your shelamim has been offered', introSrc } },
   todah: { steps: todah, intro: todahIntro, base: { id: 'yisrael-todah', type: 'todah', title: 'Bring your todah', finished: 'Your todah has been offered', introSrc: todahSrc } } };
 for (const k of Object.values(KIND)) Object.assign(k.base, { sheep: 'follow', helpers, holds: holds() });
+KIND.minchah = { steps: flour.minchah, way: { gate: { title: 'Bring your flour up to the northern gate of the outer court' } }, intro: flour.intro, inside: 'This is the inner court. Here you can prepare your minchah.', place: flour.place, base: { id: 'yisrael-minchah', type: 'minchah', minchah: 'soles', owns: true, title: 'Bring your minchah', finished: 'Your minchah has been offered', introSrc: flour.introSrc, sheep: 'away', helpers: flour.helpers, holds: flour.holds } };
 const ready = k => `${k.intro} You have immersed, and the morning tamid has been offered. Follow the arrows and do each thing you are told.`, CARRIED = { lamb: { source: null, also: null, src: [['Zevachim 5:7', 'https://www.sefaria.org/Mishnah_Zevachim.5.7']], done: 'He takes it into the Azarah for you. You will meet it inside.' } };
 const of = (list, id) => list.find(m => m.id === id).make();
-const sheini = k => () => ({ ...k.base, intro: ready(k), steps: k.steps(olahNedavah.steps, { by: CARRIED }), place });
-const first = k => () => ({ ...k.base, intro: `${ready(k)} This is the Bayis that Shlomo built.`, steps: k.steps(of(rishon, 'rishon-olah').steps, { yard: 'your place', by: CARRIED }), place });
+const sheini = k => () => ({ ...k.base, intro: ready(k), steps: k.steps(olahNedavah.steps, { by: CARRIED }), place: k.place || place });
+const first = k => () => ({ ...k.base, intro: `${ready(k)} This is the Bayis that Shlomo built.`, steps: k.steps(of(rishon, 'rishon-olah').steps, { yard: 'your place', by: CARRIED, inside: k.inside }), place: k.place || place });
 const third = k => () => {
-  const olah = of(shlishi, 'shlishi-yisrael-olah'), steps = k.steps(olah.steps, { yard: 'Yisrael’s part of the court', out: false });
-  return { ...k.base, id: `shlishi-${k.base.id}`, intro: `${k.intro} Follow the arrows, and do each thing you are told.`, steps, place(p, w) { olah.place(p, w); for (const id of ['court', 'out']) { const s = steps.find(q => q.id === id), o = olah.steps.find(q => q.id === id); s.grant = o.grant; s.revoke = o.revoke; } place(p); } }; // which gate is open decides where he goes in
+  const olah = of(shlishi, 'shlishi-yisrael-olah'), steps = k.steps(olah.steps, { yard: 'Yisrael’s part of the court', out: false, inside: k.inside, by: k.way });
+  return { ...k.base, id: `shlishi-${k.base.id}`, intro: `${k.intro} Follow the arrows, and do each thing you are told.`, steps, place(p, w) { olah.place(p, w); for (const id of ['court', 'out']) { const s = steps.find(q => q.id === id), o = olah.steps.find(q => q.id === id); s.grant = o.grant; s.revoke = o.revoke; } (k.place || place)(p); } }; // which gate is open decides where he goes in
 };
 
 // ---- the tenufah of two people: it comes onto his hands, and the hands of the kohen stay underneath
@@ -84,13 +86,16 @@ const system = { id: 'owner-kohanim', tick(dt, w) {
 } };
 
 // Where the way up doesn't begin with the bench outside, he has already left his staff, his shoes and his money there: nobody goes up with them (Rambam, Beis HaBechirah 7:2, Berachos 54a).
-const bare = { id: 'owner-bare', tick(dt, w) { const d = w.def, k = w.body.userData.kit; if (!k || !w.mission || !/yisrael-(olah|shelamim|todah)$/.test(d?.id || '') || d.steps.some(s => s.id === 'staff')) return; k.staff.visible = k.pouch.visible = false; for (const s of k.shoes) s.visible = false; } };
+const bare = { id: 'owner-bare', tick(dt, w) { const d = w.def, k = w.body.userData.kit; if (!k || !w.mission || !/yisrael-(olah|shelamim|todah|minchah)$/.test(d?.id || '') || d.steps.some(s => s.id === 'staff')) return; k.staff.visible = k.pouch.visible = false; for (const s of k.shoes) s.visible = false; } };
 
 const M = (id, building, make, name, what, o) => ({ id, building, role: 'yisrael', day: 'chol', name, what, make, ...o });
-export default { id: 'owner', props: { 'owner-gifts': gifts, ...Object.fromEntries(FOUR.map(k => [`owner-${k}`, () => one(k)])) }, scenes, shows, cues, systems: [system, breads, bare], missions: [
+export default { id: 'owner', props: { 'owner-gifts': gifts, ...Object.fromEntries(FOUR.map(k => [`owner-${k}`, () => one(k)])) }, scenes: { ...scenes, ...flour.scenes }, shows: { ...shows, ...flour.shows }, cues, systems: [system, breads, flour.system, bare], missions: [
   M('yisrael-shelamim', 'sheini', sheini(KIND.shelamim), 'Bring your shelamim', 'Lean on it, do the tenufah together with a kohen, and take home your meat', { key: 'yisrael-shelamim' }),
   M('rishon-yisrael-shelamim', 'rishon', first(KIND.shelamim), 'Bring your shelamim', 'Part for the Mizbeach, part for the kohanim, and the rest for you and your family', { key: 'yisrael-shelamim' }),
   M('shlishi-yisrael-shelamim', 'shlishi', third(KIND.shelamim), 'Bring your shelamim', 'Your hands, with the hands of a kohen under them'),
   M('yisrael-todah', 'sheini', sheini(KIND.todah), 'Bring your todah', 'You came home safely from the sea. Give thanks, with a lamb and forty breads', { key: 'yisrael-todah' }),
   M('rishon-yisrael-todah', 'rishon', first(KIND.todah), 'Bring your todah', 'A lamb and forty breads, of four kinds. Which of them are for the kohen?', { key: 'yisrael-todah' }),
-  M('shlishi-yisrael-todah', 'shlishi', third(KIND.todah), 'Bring your todah', 'Forty breads, one evening, and many guests')] };
+  M('shlishi-yisrael-todah', 'shlishi', third(KIND.todah), 'Bring your todah', 'Forty breads, one evening, and many guests'),
+  M('yisrael-minchah', 'sheini', sheini(KIND.minchah), 'Bring your minchah', 'Only flour, oil and levonah. You prepare it with your own hands', { key: 'yisrael-minchah' }),
+  M('rishon-yisrael-minchah', 'rishon', first(KIND.minchah), 'Bring your minchah', 'You can’t afford a lamb. Mix the oil into the flour yourself', { key: 'yisrael-minchah' }),
+  M('shlishi-yisrael-minchah', 'shlishi', third(KIND.minchah), 'Bring your minchah', 'One gives much, and another gives little')] };

@@ -34,7 +34,7 @@ export const SHEETS = [['covers.webp', [
   'own-chatas korban-chatas+',
   'mishkan-yisrael-olah mishkan-kohen-olah mishkan-yisrael-shelamim mishkan-kohen-shelamim mishkan-kohen-chatas mishkan-kohen-asham+',
   'bird-olah bird-pair+',
-  'minchah',
+  'minchah', // a cake from the pan, so not for a Yisrael's own minchah, which is flour
   'avodah-deshen rishon-avodah-deshen+',
   'avodah-shechitah rishon-avodah-shechitah~',
   'avodah-dam rishon-avodah-dam gadol-dam rishon-gadol-dam yk-blood rishon-yk-blood',

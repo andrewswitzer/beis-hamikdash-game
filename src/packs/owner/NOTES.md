@@ -6,13 +6,20 @@ What a Yisrael does himself with a korban of his from which he eats. The first o
 
 - `todah` in steps.js is the shelamim with two more steps, and its own tenufah (`owner-tenufah4`). The stand with the forty breads is made by the system `owner-breads`; `PLACES` says where each one lies.
 
+- `minchah.js` is the minchah of fine flour, with its own table, dish and kohen. The scenes of the oil and the levonah are the Kohen's (korbanos/minchahscenes.js). Only a minchah of flour can change over to the Kohen, and only in Bayis Sheini, because the Kohen's minchah is only there.
+
 ## Sources
+- The minchah: Vayikra 2:1-3, Maaseh Hakorbanos 12:5-14, 13:5, 13:12, 14:2, 17:2. The owner may pour and mix: Rashi, Vayikra 2:1 (Toras Kohanim), Maaseh Hakorbanos 12:23 and 13:12, and Pesulei Hamukdashin 11:7. Bias Hamikdash 9:5 reads otherwise: it lists pouring and mixing among what a zar is warned about. That is a known difficulty in the Rambam, and the game follows 12:23 and 13:12. He stands where a Yisrael may stand: Rashi, Vayikra 2:2. The mixing is inside the Azarah: 11:6. Who eats the rest, where and until when: 10:3, 10:7-8.
 - Semichah and shechitah anywhere in the Azarah, no viduy but words of praise: Rambam, Maaseh Hakorbanos 3:12-15, 5:4. He writes the last one with "it seems to me".
 - The tenufah: Vayikra 7:30, Maaseh Hakorbanos 9:6-8. When the kohanim get the chest and the thigh: 9:11. Where and until when it is eaten: 10:4-6. The hide: 5:19.
 
 - The todah: Vayikra 7:12-15, Maaseh Hakorbanos 9:5-8, 9:12, 9:17-24 and 10:7-8. When the breads become kodesh: Pesulei Hamukdashin 12:16-17. Who brings one: Rashi, Vayikra 7:12.
 
 ## Guesses and choices
+- By 13:5 some of the oil is in the dish before the flour. The game says so, but shows only the second and the third pouring.
+- The table for the minchah stands in the part of the court where he may be. No source says where the owners prepared it. That the kohen measures it there before he begins is the game's choice too.
+- The dish waits on the bench of the staffs, so that his hands are free for the shoes and the feet.
+- The questions of the kohen are the game's own. The hagashah, the kemitzah and the burning are told and not shown on this side.
 - The Rambam doesn't give the words of praise. Tehillim 100:4 is the game's choice, as on the Kohen's side.
 - The lamb stands in the north, as on the Kohen's side, though a shelamim may stand anywhere. That is where the rings are.
 - He waits in the Ezras Yisrael between the shechitah and the tenufah. The source is only that he goes further in when he is needed (Kelim 1:8).

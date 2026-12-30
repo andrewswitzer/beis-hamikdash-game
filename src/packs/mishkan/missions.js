@@ -20,6 +20,7 @@ export const olah = {
 // Changed for the midbar: the names of places, no talk about towns, and no nesachim, because it is a machlokes whether an individual brought nesachim in the midbar (Kiddushin 37b).
 import { kohenKorban } from '../../data/missions/kohen-korban.js';
 import { shelamim as ownerSteps, todah as todahSteps, sickIntro, todahSrc, helpers, holds, place } from '../owner/steps.js';
+import * as flour from '../owner/minchah.js';
 import { folkOf } from '../../data/people.js';
 import { eatSpots, eatsAt } from '../../data/missions/eating.js';
 const WORDS = [['who is waiting in the Ezras Yisrael', 'who is waiting inside the entrance of the courtyard'], ['Take a mizrak from the silver table', 'Take a mizrak from the table'], ['The vessels for the avodah wait on the silver table, west of the ramp.', 'The vessels of the Mizbeach are bowls, shovels, forks and pans of copper.'],
@@ -81,6 +82,9 @@ export const shelamim = {
     stand: { title: 'Step back and stand by your korban' },
     leave: { title: 'Take your part out by the entrance in the east', src: [['Zevachim 14:4', S + 'Mishnah_Zevachim.14.4'], ['Zevachim 5:7', S + 'Mishnah_Zevachim.5.7'], ['Vayikra 7:16-18', S + 'Leviticus.7.16-18']], done: 'Kodashim kalim are eaten anywhere in the camp of Yisrael, for two days and the night between them. What is left on the third day is burned.' } } })),
 };
+// His minchah of flour.
+export const minchah = { id: 'mishkan-yisrael-minchah', type: 'minchah', minchah: 'soles', owns: true, sheep: 'away', title: 'Bring a minchah to the Mishkan', finished: 'Your minchah has been offered', helpers: flour.helpers, holds: flour.holds, place: flour.place, intro: `${flour.intro} The Mishkan stands in the middle of the camp.`, introSrc: flour.introSrc,
+  steps: reword(flour.minchah([{ ...olah.steps[0], title: 'Bring your flour to the entrance of the courtyard, in the east' }, ...olah.steps.slice(1)], { yard: 'your place', inside: 'From the entrance of the courtyard inward is Machaneh Shechinah. Here you can prepare your minchah.' })) };
 // His todah, with the breads. In the midbar there was no sea to cross, so he was sick and got well (Rambam, Berachos 10:8).
 export const todah = { ...shelamim, id: 'mishkan-yisrael-todah', type: 'todah', title: 'Bring a todah to the Mishkan', finished: 'Your todah has been offered', intro: `${sickIntro} You will eat it with your family and your guests in the camp.`, introSrc: todahSrc,
   steps: reword(todahSteps(olah.steps, { id: x => `mishkan-${x}`, at: 'mishkan-stand', yard: 'your place', out: false, by: { semichah: { ...semichah, done: 'With both hands on its head, and nothing in between. A todah may stand anywhere in the courtyard for this.', src: [...semichah.src.slice(0, 3), ['Zevachim 5:6', S + 'Mishnah_Zevachim.5.6']] },
