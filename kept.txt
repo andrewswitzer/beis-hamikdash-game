@@ -1,3 +1,2 @@
-site/src/data/feedback.fcc6036f38.js
-site/src/packs/mentor/owner.26f815edc0.js
-site/src/packs/viduy/index.daaae7a8b5.js
+site/src/packs/mentor/card.10989dfbd8.js
+site/src/packs/mentor/mentor.92786b8360.css
