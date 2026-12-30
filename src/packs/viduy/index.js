@@ -1,5 +1,6 @@
 import { face, talk } from '../../people/motion.js';
 import { cries } from '../mentor/owner.js';
+import { system } from './tears.js';
 // The viduy over the korban, heard in full. The words are those of the Rambam (Maaseh HaKorbanos 3:14-15): the owner names what he did, says that he has done teshuvah, and that this is his kaparah.
 // On shelamim and a todah there is no viduy. He gives praise.
 const DID = {
@@ -26,4 +27,4 @@ async function viduy(w, step, o) {
   if (o.off) return;
   if (over) { w.sound.hush?.(); w.ui.words(null); } else { o.end(); await shown; } w.sound.under?.(1); if (!own) face(owner.g, 'calm', 1);
 }
-export default { id: 'viduy', scenes, scripts: { viduy } };
+export default { id: 'viduy', scenes, scripts: { viduy }, systems: [system] };
