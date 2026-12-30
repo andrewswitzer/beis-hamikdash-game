@@ -1,0 +1,12 @@
+#sheet.menu:has(.every){width:min(820px,calc(100% - 24px));height:calc(100% - 32px);grid-auto-rows:max-content}
+.every{font-size:16px;line-height:1.3}.every th{text-align:start;font-weight:400;padding:7px 0;border-top:1px solid var(--line)}.every td,.every thead th:not(:first-child){width:84px;text-align:center;padding:4px}
+.every thead th{position:sticky;top:-26px;z-index:1;background:var(--linen);border-top:0;font-weight:700;padding-block:12px 8px!important;vertical-align:bottom;box-shadow:0 1px 0 var(--line)}
+.every small:empty{display:none!important}.every small{display:block;color:var(--soft);font-size:14px}.every b{font-weight:600}
+.every .role>*{border-top:0;padding-top:26px;font:700 21px/1.2 "Frank Ruhl Libre",Georgia,serif}.every .role td{color:var(--tech);padding-bottom:7px}.every .role .none{color:var(--soft)}
+.every .under th{color:var(--soft);font-weight:700;font-size:15px;padding-top:14px}
+.every .yes{width:44px;padding:0;color:var(--tech);background:#e3ebfa;font-size:19px}.every .no{width:44px;padding:0;color:#5d6472;background:none;border-color:transparent;font-size:19px}.every .no.soon,.every .no.have{color:var(--tech)}.every .no:hover,.every .no:focus-visible{border-color:var(--line)}
+#sheet .keys{display:flex;flex-wrap:wrap;gap:4px 18px}#sheet .keys b{display:inline-block;min-width:1.1em;font-size:19px;color:var(--ink,inherit)}#sheet .sub{font-weight:700;color:var(--tech)}
+#sheet:has(.every) .who{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px) and (min-height:501px),(max-width:500px){.every td,.every thead th:not(:first-child){width:50px;padding:3px 2px}.every thead th:not(:first-child){font-size:13px}.every small{display:none}.every{font-size:15px}#sheet:has(.every) .who{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#sheet:has(.every) .who button{flex:none}}
+.every [hidden],.every[hidden]{display:none!important}.every.found small{display:block}
+#sheet:has(.every) input[type=search]{font:inherit;width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:inherit}
