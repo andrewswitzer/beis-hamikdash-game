@@ -58,7 +58,7 @@ export const DOING = {
   'Take them': [['Taking the pieces from the table...', 'נוטלים את הנתחים מן השולחן...']],
   'Give the brachah from the steps of the Ulam': [['Lifting up his hands, for the brachah.', 'נושאים את הכפיים לברכה.']],
   'Hand him the bowl': [['Handing him the bowl...', 'מושיטים לו את המגיס...']],
-  'Put it in': [['Lowering it into the oven...', 'מורידים אותו אל תוך התנור...']],
+  'Put it in the oven': [['Lowering it into the oven...', 'מורידים אותו אל תוך התנור...']],
   'Pass the bowls': [['A full one in, an empty one back.', 'מקבלים את המלא, ומחזירים את הריקן.']],
   'Keep passing': [['And another. And another.', 'ועוד אחד. ועוד אחד.']],
   'Stop up the channel': [['Stopping up the channel, and letting the water rise.', 'פוקקים את האמה, והמים עולים.']],

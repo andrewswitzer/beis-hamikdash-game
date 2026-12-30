@@ -266,7 +266,9 @@ export const WORDS = {
   'Terumah': 'תרומה', 'Lechem hapanim': 'לחם הפנים', 'issur': 'איסור', 'Shmuel I, chapter 22': 'שמואל א פרק כב', 'Pick a sefer': 'Pick a ספר', 'once in a sefer': 'once in a ספר',
   'All seforim': 'All ספרים', 'or the Midrash': 'or the מדרש', 'new grain is chadash': 'new grain is חדש', 'which is not chadash': 'which is not חדש', 'This Bayis had': 'This בית had', 'kapos': 'כפות',
   'Leviim of Kehas': 'לוויים of קהת', 'its wine is about': 'its יין is about', 'its own shir': 'its own שיר', 'with the sefer Torah': 'with the ספר תורה', 'kept this chag': 'kept this חג', 'Roshei Chodesh': 'ראשי חודש',
-  'chanukah of the Bayis': 'חנוכת הבית', 'rekikin': 'רקיקין', 'revuchah': 'רבוכה', 'matzos': 'מַצּוֹת',
+  'chanukah of the Bayis': 'חנוכת הבית', 'rekikin': 'רקיקין', 'revuchah': 'רבוכה', 'matzos': 'מַצּוֹת', 'baked in a pan': 'baked in a מחבת', 'fine wheat flour': 'סולת חיטים',
+  'a minchah of flour': 'a מנחת סולת', 'flat pan': 'מחבת', 'deep pan': 'מרחשת', 'In a pan': 'In a מחבת', 'made in a pan': 'made in a מחבת', 'the pan is deep and has a rim': 'the pan is deep and has a rim',
+  'marcheshes: a deep pan': 'מרחשת: a deep pan',
 };
 // The names in citations.
 export const BOOKS = {
