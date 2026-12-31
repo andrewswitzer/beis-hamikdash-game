@@ -29,5 +29,7 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /numbers
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/news/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 /numbers*
   X-Robots-Tag: noindex
