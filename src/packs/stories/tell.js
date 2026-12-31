@@ -45,10 +45,11 @@ async function line(w, l) {
   if (telling.seen) look(w, l); show(l); const p = l.who && body(w, l.who), hold = reading(l), who = l.who === 'me' ? s?.mine || 'me' : s?.people?.[l.who]?.voice || 'narrator'; if (p) { talk(p, hold * .8); if (!l.still) gesture(p, l.move || 'talk', { len: Math.min(4, hold) }); }
   await Promise.race([new Promise(ok => { next = ok; }), over(), Promise.all([w.wait(hold), Promise.race([Promise.resolve(w.sound.say({ who, text: l.he || l.text, lang: l.he ? 'he' : 'en' })).catch(() => {}), w.wait(40)])])]); w.sound.hush?.();
 }
+// `step.toward` is an aim that he turns to during the lines, when it is not the one of the step. From an aim right beside him he would step back.
 // `step.walk` leaves the player free to walk about while the lines go on. Otherwise the view follows the story.
 export async function story(w, step, o) {
   const me = telling = { m: w.mission, id: step.id }, gone = () => o.off || telling !== me || me.over; if (!step.lines.length) { telling = null; return; }
-  if (!step.walk) { eye.aim.set(w.me.x - Math.sin(w.me.face) * 5, w.me.y, w.me.z - Math.cos(w.me.face) * 5); { const a = w.plan.aims[step.aim]; if (a) eye.aim.set(a.x, w.me.y, a.z); } beside(w, s?.down?.()); me.seen = {}; me.seen.done = w.perform('story-see', { long: 3000, aim: eye.aim }).then(() => { me.over = true; }); }
+  if (!step.walk) { eye.aim.set(w.me.x - Math.sin(w.me.face) * 5, w.me.y, w.me.z - Math.cos(w.me.face) * 5); { const a = w.plan.aims[step.toward || step.aim]; if (a) eye.aim.set(a.x, w.me.y, a.z); } beside(w, s?.down?.()); me.seen = {}; me.seen.done = w.perform('story-see', { long: 3000, aim: eye.aim }).then(() => { me.over = true; }); }
   try { for (const l of step.lines) { if (gone()) break; if (typeof l === 'function') { hush(); await Promise.race([l(s, w, o), over()]); } else await line(w, l); } if (me.seen && !gone()) { o.end(); hush(); await me.seen.done; } } finally { if (telling === me) { telling = null; hush(); veil.className = ''; } }
 }
 // The picture goes dark, `change` happens, and it comes back. Words may be read while it is dark.

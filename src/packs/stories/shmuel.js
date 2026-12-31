@@ -11,7 +11,7 @@ let me = null; // whether the boy lies down, and how far
 // The Mishkan stands in Shiloh here, with its stone walls: see `prefs` below, and the setting of the pack mishkan.
 function place(p) {
   Object.assign(p.spots, { 'story-start': { x: 24, z: 16, yaw: Math.PI / 2 }, 'story-bed': { ...BED, r: 2 }, 'story-eli': { x: ELI.x + 2.4, z: ELI.z + 1.6, r: 2.4 }, 'story-doors': { x: 3.4, z: 25, r: 2.6 }, 'story-morning': { x: 9, z: 20, yaw: Math.PI / 2 } });
-  Object.assign(p.aims, { 'story-bed': { ...BED, y: .2 }, 'story-eli': { ...ELI, y: 1.4 }, 'story-doors': { x: 0, y: 2.4, z: 25 } });
+  Object.assign(p.aims, { 'story-bed': { ...BED, y: .2 }, 'story-feet': { x: BED.x - 5, y: .2, z: BED.z }, 'story-eli': { ...ELI, y: 1.4 }, 'story-doors': { x: 0, y: 2.4, z: 25 } });
   for (const z of p.zones) { if (z.id === 'har') z.name = 'Shilo, outside the courtyard'; if (z.id === 'yisrael') z.name = 'The courtyard in Shilo'; }
 }
 function stage(w, c) {
@@ -23,11 +23,11 @@ function stage(w, c) {
     night() { eli.rest(true, c.jump); eli.put(ELI.x, ELI.z, 0); me.down = false; if (w.hour > -1) w.hour = -4; }, lie() { me.down = true; }, up() { me.down = false; }, wake() { eli.rest(false, c.jump); eli.act(null); }, sleep() { eli.rest(true, c.jump); },
     morning() { me.down = false; me.k = 0; eli.rest(false, true); eli.put(ELI.x, ELI.z, 0); w.hour = .6; } };
   return { run: { set: n => set[n]?.() }, tick(dt, t) {
-    const g = w.body; if (g.userData.looks.kind !== 'boy') return; me.k += Math.sign((me.down ? 1 : 0) - me.k) * Math.min(Math.abs((me.down ? 1 : 0) - me.k), dt * 1.5); if (w.me.v > .5 && w.live) me.down = false; l.intensity = w.hour > 0 ? 0 : 26 + 2 * Math.sin(t * 9); n.intensity = w.hour > 0 ? 0 : 30;
-    if (!eli.down) { const d = Math.atan2(-(w.me.z - eli.g.position.z), w.me.x - eli.g.position.x); eli.turn = d; } }, end() { eye.body = null; lying(w.body, 0); } };
+    const g = w.body; if (g.userData.looks.kind !== 'boy') return; me.k += Math.sign((me.down ? 1 : 0) - me.k) * Math.min(Math.abs((me.down ? 1 : 0) - me.k), dt * 1.5); if (w.me.v > .5 && w.live) me.down = false; if (me.down) { w.me.x = BED.x; w.me.z = BED.z; w.me.face = Math.PI / 2; eye.aim.set(BED.x - 5, 0, BED.z); } /* along the mat, with his head on the pillow. He would turn to the bed itself otherwise, on which he lies */ l.intensity = w.hour > 0 ? 0 : 26 + 2 * Math.sin(t * 9); n.intensity = w.hour > 0 ? 0 : 30;
+    eli.turn = eli.down ? 0 : Math.atan2(-(w.me.z - eli.g.position.z), w.me.x - eli.g.position.x); }, end() { eye.body = null; lying(w.body, 0); } };
 }
 const down = async (s, w) => { const b = w.plan.spots['story-bed']; w.put(b.x, b.z, Math.PI / 2); me.down = true; beside(w, true); face(w.body, 'asleep', 3); w.sound.fx('cloth'); await w.wait(1.6); }, up = async (s, w) => { me.down = false; w.sound.fx('cloth'); await w.wait(.9); }, wake = async (s, w) => { s.people.eli.f.rest(false); await w.wait(1); }, rest = async (s, w) => { s.people.eli.f.rest(true); await w.wait(.8); };
-const CALL = [S(4), S(5)], go = (id, title, lines, o) => act(id, 'story-eli', 'Speak to Eli', title, lines, { effect: 'story-set:sleep', ...o }), lie = (id, title, lines, o) => act(id, 'story-bed', 'Lie down', title, lines, { effect: 'story-set:lie', ...o });
+const CALL = [S(4), S(5)], go = (id, title, lines, o) => act(id, 'story-eli', 'Speak to Eli', title, lines, { effect: 'story-set:sleep', ...o }), lie = (id, title, lines, o) => act(id, 'story-bed', 'Lie down', title, lines, { effect: 'story-set:lie', toward: 'story-feet', ...o });
 export default {
   id: 'story-shmuel', prefs: { 'mishkan-place': 'shiloh' }, kind: 'Tanach', building: 'mishkan', role: 'levi', name: 'Shmuel hears a call', what: 'You are the boy Shmuel, on the night when he became a navi', from: 'Shmuel I 3',
   make: () => ({
