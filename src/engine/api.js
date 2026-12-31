@@ -57,5 +57,5 @@ export function startSystems(w, systems, keys) {
     if (s.button) { const b = document.createElement('button'); b.type = 'button'; if (s.button.cls) b.className = s.button.cls; b.onclick = () => w.live && s.button.go(w); box.append(b); shown.push([b, s.button]); }
     s.start?.(w);
   }
-  return T => { for (const [b, o] of shown) { b.hidden = !w.live || o.when?.(w) === false; const text = T(typeof o.text === 'function' ? o.text(w) : o.text); if (b.textContent !== text) b.textContent = text; } };
+  return T => { for (const [b, o] of shown) { b.hidden = !w.live || !!o.when && !o.when(w); /* undefined hides it too */ const text = T(typeof o.text === 'function' ? o.text(w) : o.text); if (b.textContent !== text) b.textContent = text; } };
 }

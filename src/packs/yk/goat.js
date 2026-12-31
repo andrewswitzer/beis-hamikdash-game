@@ -59,13 +59,13 @@ export function mood(w, S, dt) {
 }
 const quiet = () => { talking.busy = false; document.body.classList.remove('goat-talk'); };
 // bleat1 calm, 2 asking, 3 complaining, 4 close to his ear, 5 short and soft (src/audio/SOUNDS.md)
-const bleat = w => w.sound.fx(S.held ? 'bleat4' : mem.calm > .75 ? ['bleat1', 'bleat5'][Math.random() * 2 | 0] : ['bleat2', 'bleat3'][Math.random() * 2 | 0]), close = () => S.azazel?.g.visible && (S.led || S.held);
+const bleat = w => w.sound.fx(S.held ? 'bleat4' : mem.calm > .75 ? ['bleat1', 'bleat5'][Math.random() * 2 | 0] : ['bleat2', 'bleat3'][Math.random() * 2 | 0]), close = () => !!S.azazel?.g.visible && !!(S.led || S.held), beside = w => !!S.held || Math.hypot(S.azazel.g.position.x - w.me.x, S.azazel.g.position.z - w.me.z) < 14;
 
 export const talking = { id: 'yk-goat-talk', save: () => ({ said: [...mem.said], calm: mem.calm, told: mem.told }), load(v) { mem = { said: [...(v.said || [])], calm: v.calm ?? .3, told: v.told || 0 }; act = null; turn++; quiet(); },
   start(w) { const css = document.createElement('style'); css.textContent = '.goat-talk #words p{font-size:clamp(1rem,1.9vw,1.35rem);display:inline-block;max-width:30em;margin:0 auto;padding:.45em .9em;border-radius:.6em;background:#1a1510b8;text-shadow:none}'; document.head.append(css); // smaller than a line of the avodah, so the goat stays in view
     w.on('mission', () => { mem = { said: [], calm: .3, told: 0 }; act = null; wait = 12; turn++; quiet(); }); },
-  keys: { KeyY: ['Talk to the goat (on the way to the desert)', w => talking.can(w) && talking.open(w)] }, button: { text: 'Talk to the goat', when: w => talking.can(w), go: w => talking.can(w) && talking.open(w) },
-  can: w => !!S.way && close() && !!PLACE[w.mission?.step?.id] && !w.mission.busy && !talking.busy,
+  keys: { KeyO: ['Talk to the goat (on the way to the desert)', w => talking.can(w) && talking.open(w)] }, button: { text: 'Talk to the goat', when: w => talking.can(w), go: w => talking.can(w) && talking.open(w) },
+  can: w => !!(S.way && w.def?.id === 'yk-lead' && close() && beside(w) && PLACE[w.mission?.step?.id] && !w.mission.busy && !talking.busy), // only while he leads or carries it, and always true or false, since a button stays when this is undefined
   open(w) {
     const place = S.held ? 'carry' : PLACE[w.mission.step.id] === 'carry' ? 'desert' : PLACE[w.mission.step.id], left = TALK[place].filter(q => !mem.said.includes(q.say)).slice(0, 3), go = q => () => talking.say(w, q);
     w.ask('What do you say to the goat?', '', [...left.map(q => ({ text: q.say === '…' ? 'Say nothing' : `“${q.say}”`, go: go(q) })), ...(left.length < 3 && !S.held && place !== 'alone' || !left.length ? [{ text: PAT.text, go: go(PAT) }] : [])]);
