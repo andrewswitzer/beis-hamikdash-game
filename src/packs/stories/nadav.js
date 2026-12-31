@@ -3,7 +3,7 @@
 import { q, ours, hear, act, dark, pause, begin, ref, aimAt } from './tell.js';
 import { man, fire } from './cast.js';
 import { eye } from './view.js';
-import { T, std, mesh, metal, ease } from '../days/kit.js';
+import { T, std, mesh, metal } from '../days/kit.js';
 import { face, gesture } from '../../engine/actors.js';
 const V = (c, n) => ref(`Vayikra ${c}:${n}`, `Leviticus.${c}.${n}`), at = (c, n) => `Vayikra ${c}:${n}`, R = n => ref(`Rashi, Vayikra 10:${n}`, `Rashi_on_Leviticus.10.${n}`);
 const ME = { x: -8.5, z: 25 }, DOOR = -49.25, MID = 25;
@@ -28,12 +28,12 @@ function stage(w, c) {
     start() { shown(true); on = hands = 0; fall(0); me.down = false; two.forEach((f, i) => { f.hold(null); f.act(null); f.put(-34, 37.5 + i * 2, 0, 0); }); moshe.put(-38, 31, 0, 0); aharon.put(-34, 17.5, 0, 0); }, fallen() { on = 0; if (c.jump) me.k = 0; }, stand() { me.down = false; fall(0); on = 0; },
     after() { two.forEach(f => { f.hold(null); f.g.visible = false; }); on = 0; me.down = false; fall(0); moshe.put(-37, 21.6, -Math.PI / 2, 0); aharon.put(-37, 25, Math.PI / 2, 0); left.forEach((f, i) => f.put(-34 + i * 2, 38, Math.PI / 2, 0)); for (const f of [...people, aharon, ...left]) face(f.g, 'sad', 1e9); },
     weep() { set.after(); people.forEach((f, i) => { face(f.g, 'cry', 1e9); gesture(f.g, i % 3 ? 'weep' : 'cry', { hold: true }); }); } };
-  eye.room = { x0: -48, x1: -1.6, z0: 1.6, z1: 48.4 }; eye.body = () => { const g = w.body, k = ease(me.k); g.userData.tilt.rotation.z = -1.42 * k; g.userData.tilt.position.set(-1.6 * k, .42 * k, 0); };
+  eye.room = { x0: -48, x1: -1.6, z0: 1.6, z1: 48.4 }; eye.pose = () => me.down ? 'bow' : null;
   s.weep = () => set.weep();
   return { run: { set: n => set[n]?.() }, tick(dt, t) {
     me.k += Math.sign((me.down ? 1 : 0) - me.k) * Math.min(Math.abs((me.down ? 1 : 0) - me.k), dt * 1.3); if (w.live && w.me.v > .5) me.down = false; beam.userData.up(dt, t, on); top.userData.up(dt, t, on); up += (hands - up) * Math.min(1, dt * 2.5);
     if (up > .02) { const b = aharon.g.userData.bones; for (const a of [b.aL, b.aR]) a.rotation.z += 1.75 * up; for (const f of [b.fL, b.fR]) f.rotation.z += .5 * up; }
-  }, end() { eye.body = eye.room = null; w.body.userData.tilt.rotation.z = 0; w.body.userData.tilt.position.set(0, 0, 0); } };
+  }, end() { eye.pose = eye.room = null; } };
 }
 const court = () => aimAt([-6.6, 6.4, 20.5], [-38, 3, 27], [-.2, 0, .05]), near = () => aimAt([-28.8, 3.6, 13.6], [-35, 2.4, 18], [-.1, 0, .05]), ohel = () => aimAt([-20, 6.6, 40.5], [-47, 4, 25], [-.25, 0, -.1]), flames = () => aimAt([-7.4, 5.2, 34], [-30, 8.5, 25], [.1, .1, 0]), two = () => aimAt([-24.5, 5.4, 42.5], [-43, 2.4, 29.5], [-.45, 0, -.3]), quiet = () => aimAt([-27.6, 4.2, 33.5], [-37, 2.2, 23.6], [-.06, 0, -.05]), all = () => aimAt([-19, 5.6, 14], [-7.5, 1.6, 27], [-.08, .05, 0]);
 export default {

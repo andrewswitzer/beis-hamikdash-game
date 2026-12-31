@@ -7,6 +7,7 @@
 // Hashem is never voiced or shown. Where the source tells what He said, the narrator reads that, and nobody speaks it.
 import { T, mode } from '../../engine/lang.js';
 import { gesture, talk } from '../../engine/actors.js';
+import { page } from '../sources/page.js';
 import { eye, aimAt, speaker, beside, moveEye } from './view.js';
 export { aimAt, beside };
 // Each may end with {view: (s, w) => {...}}, which moves the view with aimAt(), or {to: id}, the one who is spoken to.
@@ -14,22 +15,28 @@ export const q = (he, en, ref, o) => ({ he, en, ref, ...o }), says = (who, he, e
 // Words are read, or heard, at the player's own pace: a line stays as long as reading it takes, and "Next" goes on at once.
 const reading = l => 1.5 + (l.he && mode() !== 'he' ? l.he.length * .035 + l.en.length * .045 : (l.he || l.text).length * .06);
 
-let s = null, last = null, box = null, veil = null, telling = null, next = null;
+let s = null, last = null, box = null, veil = null, telling = null, next = null, stay = false, drop = null; // stay: the player reads the source, and the line waits for "Next"
 export const begin = o => { s = o; return o; }; // {people: {id: {f, name, voice, body}}, mine: the player's own voice, ...}
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = T(text); return e; };
 export function setUp() {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('./stories.css', import.meta.url).href; document.head.append(css);
   box = el('div'); box.id = 'story'; box.hidden = true; box.setAttribute('role', 'status'); veil = el('div'); veil.id = 'storyveil'; document.body.append(veil, box);
   addEventListener('keydown', e => { if (e.code === 'KeyE' && !e.repeat && next) next(); });
+  addEventListener('keydown', e => { const a = e.code === 'Semicolon' && !e.repeat && !e.ctrlKey && !e.metaKey && !box.hidden && document.getElementById('sheet').hidden && box.querySelector('cite a'); if (a) { e.stopImmediatePropagation(); a.click(); } }, true); // before the source of a message, which has the same key
 }
-const hush = () => { box.hidden = true; next = null; };
+const hush = () => { box.hidden = true; next = null; drop?.(); drop = null; };
 export const tick = (dt, w) => { watchOver(w); if (telling?.seen) moveEye(dt); };
 // The story is left, or the step was skipped: its words go too.
 function watchOver(w) { if (telling && (w.mission !== telling.m || w.mission.step?.id !== telling.id)) { telling = null; hush(); w.sound.hush?.(); veil.className = ''; } }
 
+// The place of the words. A click on it, or the key ;, opens the whole perek or daf in a new tab, and then the line stays until "Next".
+function cite(ref) {
+  const url = page(ref), c = el('cite'); if (!url) { c.textContent = T(ref); return c; }
+  const a = el('a', '', ref), k = el('kbd'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.tabIndex = -1; a.title = T('Opens the whole source in a new tab'); a.onclick = () => { stay = true; }; k.textContent = ';'; a.append(k); c.append(a); return c;
+}
 const nameOf = who => who === 'me' ? s?.me || 'You' : s?.people?.[who]?.name || '';
 function show(l) {
-  const from = !!l.he, top = el('div', 'from'), who = l.who && el('b', '', nameOf(l.who)); top.append(el('span', '', from ? 'Words of the source' : 'Our words')); if (l.ref) { const c = el('cite', '', l.ref); top.append(c); }
+  const from = !!l.he, top = el('div', 'from'), who = l.who && el('b', '', nameOf(l.who)); top.append(el('span', '', from ? 'Words of the source' : 'Our words')); if (l.ref) top.append(cite(l.ref));
   box.className = from ? 'source' : 'ours'; box.replaceChildren(top); if (who) box.append(who);
   if (from) { const p = el('p', 'he'); p.lang = 'he'; p.dir = 'rtl'; p.textContent = l.he; box.append(p); if (mode() !== 'he') box.append(el('p', 'en', l.en)); } else box.append(el('p', '', l.text));
   const b = el('button', '', 'Next'); b.type = 'button'; b.tabIndex = -1; b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); next?.(); }); box.append(b); box.hidden = false;
@@ -42,8 +49,8 @@ function look(w, l) {
 }
 const over = () => telling?.seen?.done || new Promise(() => {}); // the player left the scene with "Skip"
 async function line(w, l) {
-  if (telling.seen) look(w, l); show(l); const p = l.who && body(w, l.who), hold = reading(l), who = l.who === 'me' ? s?.mine || 'me' : s?.people?.[l.who]?.voice || 'narrator'; if (p) { talk(p, hold * .8); if (!l.still) gesture(p, l.move || 'talk', { len: Math.min(4, hold) }); }
-  await Promise.race([new Promise(ok => { next = ok; }), over(), Promise.all([w.wait(hold), Promise.race([Promise.resolve(w.sound.say({ who, text: l.he || l.text, lang: l.he ? 'he' : 'en' })).catch(() => {}), w.wait(40)])])]); w.sound.hush?.();
+  if (telling.seen) look(w, l); stay = false; show(l); const p = l.who && body(w, l.who), hold = reading(l), who = l.who === 'me' ? s?.mine || 'me' : s?.people?.[l.who]?.voice || 'narrator'; if (p) { talk(p, hold * .8); if (!l.still) gesture(p, l.move || 'talk', { len: Math.min(4, hold) }); }
+  await Promise.race([new Promise(ok => { next = ok; }), over(), Promise.all([w.wait(hold), Promise.race([Promise.resolve(w.sound.say({ who, text: l.he || l.text, lang: l.he ? 'he' : 'en' })).catch(() => {}), w.wait(40)])]).then(() => stay && new Promise(ok => { drop = ok; }))]); w.sound.hush?.();
 }
 // `step.toward` is an aim that he turns to during the lines, when it is not the one of the step. From an aim right beside him he would step back.
 // `step.walk` leaves the player free to walk about while the lines go on. Otherwise the view follows the story.

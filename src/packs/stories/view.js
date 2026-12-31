@@ -24,4 +24,5 @@ export function beside(w, down, far = 1) {
 export function moveEye(dt) { eye.t += dt; const g = eye.goal.clone().addScaledVector(eye.slide, eye.t); if (eye.cut) { eye.pos.copy(g); eye.look.copy(eye.at); eye.cut = false; } else { const q = Math.min(1, dt * 1.6); eye.pos.lerp(g, q); eye.look.lerp(eye.at, q); } }
 // While this scene plays the player stands still, and the story moves the view.
 // `eye.body` may bend the player's own body, after he has been drawn standing.
-export const seeing = { len: 9, pose: () => null, limbs: (b, k, t, q) => eye.body?.(b, t, q), shots: [[0, [0, 0, 0], [1, 0, 0], { of: v => (v[0] ? eye.look : eye.pos).clone(), free: 1 }]] };
+// `eye.pose` names a pose for him, such as 'bow'.
+export const seeing = { len: 9, pose: () => eye.pose?.() || null, limbs: (b, k, t, q) => eye.body?.(b, t, q), shots: [[0, [0, 0, 0], [1, 0, 0], { of: v => (v[0] ? eye.look : eye.pos).clone(), free: 1 }]] };

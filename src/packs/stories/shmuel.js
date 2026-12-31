@@ -1,16 +1,19 @@
 // Shmuel hears a call: Shmuel I 3. The player is the boy, in Shilo.
 import { q, says, ours, hear, act, dark, pause, begin, ref, beside, aimAt } from './tell.js';
+import { RISE } from '../../people/rising.js';
 import { man, sleeper, lying, mat, flame, lamp } from './cast.js';
 import { eye } from './view.js';
 import { ease } from '../days/kit.js';
 import { face } from '../../engine/actors.js';
 const S = n => [`Shmuel I 3:${n}`, `https://www.sefaria.org/I_Samuel.3.${n}`], R = n => ref(`Rashi, Shmuel I 3:${n}`, `Rashi_on_I_Samuel.3.${n}`), at = n => `Shmuel I 3:${n}`;
-const BED = { x: 13, z: 11 }, ELI = { x: -11, z: 12 };
+const KID = ref('Kiddushin 78b', 'Kiddushin.78b.2'), PLACE = [KID, ref('Rashi, Kiddushin 78b', 'Rashi_on_Kiddushin.78b.2.2'), R(3), ref('Targum Yonasan, Shmuel I 3:3', 'Targum_Jonathan_on_I_Samuel.3.3'), ref('Radak, Shmuel I 3:3', 'Radak_on_I_Samuel.3.3.2')], KOHANIM = ref('Radak, Shmuel I 3:2', 'Radak_on_I_Samuel.3.2.2');
+// Both sleep outside the courtyard, whose gate is at x 0: by the Gemara nobody but the kings of the house of Dovid may even sit in the Azarah. Eli lies closer to it, by the Radak.
+const BED = { x: 27, z: 8 }, ELI = { x: 9, z: 11 };
 let me = null; // whether the boy lies down, and how far
 
 // The Mishkan stands in Shiloh here, with its stone walls: see `prefs` below, and the setting of the pack mishkan.
 function place(p) {
-  Object.assign(p.spots, { 'story-start': { x: 24, z: 16, yaw: Math.PI / 2 }, 'story-bed': { ...BED, r: 2 }, 'story-eli': { x: ELI.x + 2.4, z: ELI.z + 1.6, r: 2.4 }, 'story-doors': { x: 3.4, z: 25, r: 2.6 }, 'story-morning': { x: 9, z: 20, yaw: Math.PI / 2 } });
+  Object.assign(p.spots, { 'story-start': { x: 38, z: 15, yaw: Math.PI / 2 }, 'story-bed': { ...BED, r: 2 }, 'story-eli': { x: ELI.x + 2.4, z: ELI.z + 1.6, r: 2.4 }, 'story-doors': { x: 3.4, z: 25, r: 2.6 }, 'story-morning': { x: 9, z: 20, yaw: Math.PI / 2 } });
   Object.assign(p.aims, { 'story-bed': { ...BED, y: .2 }, 'story-feet': { x: BED.x - 5, y: .2, z: BED.z }, 'story-eli': { ...ELI, y: 1.4 }, 'story-doors': { x: 0, y: 2.4, z: 25 } });
   for (const z of p.zones) { if (z.id === 'har') z.name = 'Shilo, outside the courtyard'; if (z.id === 'yisrael') z.name = 'The courtyard in Shilo'; }
 }
@@ -23,10 +26,10 @@ function stage(w, c) {
     night() { eli.rest(true, c.jump); eli.put(ELI.x, ELI.z, 0); me.down = false; if (w.hour > -1) w.hour = -4; }, lie() { me.down = true; }, up() { me.down = false; }, wake() { eli.rest(false, c.jump); eli.act(null); }, sleep() { eli.rest(true, c.jump); },
     morning() { me.down = false; me.k = 0; eli.rest(false, true); eli.put(ELI.x, ELI.z, 0); w.hour = .6; } };
   return { run: { set: n => set[n]?.() }, tick(dt, t) {
-    const g = w.body; if (g.userData.looks.kind !== 'boy') return; me.k += Math.sign((me.down ? 1 : 0) - me.k) * Math.min(Math.abs((me.down ? 1 : 0) - me.k), dt * 1.5); if (w.me.v > .5 && w.live) me.down = false; if (me.down) { w.me.x = BED.x; w.me.z = BED.z; w.me.face = Math.PI / 2; eye.aim.set(BED.x - 5, 0, BED.z); } /* along the mat, with his head on the pillow. He would turn to the bed itself otherwise, on which he lies */ l.intensity = w.hour > 0 ? 0 : 26 + 2 * Math.sin(t * 9); n.intensity = w.hour > 0 ? 0 : 30;
-    eli.turn = eli.down ? 0 : Math.atan2(-(w.me.z - eli.g.position.z), w.me.x - eli.g.position.x); }, end() { eye.body = null; lying(w.body, 0); } };
+    const g = w.body; if (g.userData.looks.kind !== 'boy') return; me.k += Math.sign((me.down ? 1 : 0) - me.k) * Math.min(Math.abs((me.down ? 1 : 0) - me.k), dt / RISE * (w.live && w.me.v > .5 ? 2.5 : 1)); if (w.me.v > .5 && w.live) me.down = false; if (me.down) { w.me.x = BED.x; w.me.z = BED.z; w.me.face = Math.PI / 2; eye.aim.set(BED.x - 5, 0, BED.z); } /* along the mat, with his head on the pillow. He would turn to the bed itself otherwise, on which he lies */ l.intensity = w.hour > 0 ? 0 : 26 + 2 * Math.sin(t * 9); n.intensity = w.hour > 0 ? 0 : 30;
+    eli.turn = eli.down || eli.lies > .4 ? 0 : Math.atan2(-(w.me.z - eli.g.position.z), w.me.x - eli.g.position.x); }, end() { eye.body = null; lying(w.body, 0); } };
 }
-const down = async (s, w) => { const b = w.plan.spots['story-bed']; w.put(b.x, b.z, Math.PI / 2); me.down = true; beside(w, true); face(w.body, 'asleep', 3); w.sound.fx('cloth'); await w.wait(1.6); }, up = async (s, w) => { me.down = false; w.sound.fx('cloth'); await w.wait(.9); }, wake = async (s, w) => { s.people.eli.f.rest(false); await w.wait(1); }, rest = async (s, w) => { s.people.eli.f.rest(true); await w.wait(.8); };
+const down = async (s, w) => { const b = w.plan.spots['story-bed']; w.put(b.x, b.z, Math.PI / 2); me.down = true; beside(w, true); face(w.body, 'asleep', 3); w.sound.fx('cloth'); await w.wait(RISE); }, up = async (s, w) => { me.down = false; w.sound.fx('cloth'); await w.wait(RISE); }, wake = async (s, w) => { s.people.eli.f.rest(false); await w.wait(s.people.eli.f.gets); }, rest = async (s, w) => { s.people.eli.f.rest(true); await w.wait(s.people.eli.f.gets * .6); };
 const CALL = [S(4), S(5)], go = (id, title, lines, o) => act(id, 'story-eli', 'Speak to Eli', title, lines, { effect: 'story-set:sleep', ...o }), lie = (id, title, lines, o) => act(id, 'story-bed', 'Lie down', title, lines, { effect: 'story-set:lie', toward: 'story-feet', ...o });
 export default {
   id: 'story-shmuel', prefs: { 'mishkan-place': 'shiloh' }, kind: 'Tanach', building: 'mishkan', role: 'levi', name: 'Shmuel hears a call', what: 'You are the boy Shmuel, on the night when he became a navi', from: 'Shmuel I 3',
@@ -34,9 +37,9 @@ export default {
     title: 'Shmuel hears a call', finished: 'All Yisrael knew that Shmuel was a navi', start: 'story-start', hour: -4, crowd: () => false, place, stage, introSrc: [S(1), ref('Zevachim 118a', 'Zevachim.118a')],
     intro: 'You are Shmuel, a boy who serves in the Mishkan in Shilo, under Eli the Kohen Gadol. It is night. Eli is old, and his eyes have grown weak. The place is drawn like the Mishkan of the midbar, with the stone walls that Shilo had.',
     steps: [
-      lie('lie', 'Go to your place and lie down', [q('והנער שמואל משרת את ה׳ לפני עלי', 'The boy Shmuel was serving Hashem before Eli', at(1)), q('ונר אלקים טרם יכבה ושמואל שכב', 'The lamp of G-d had not yet gone out, and Shmuel was lying down', at(3)), down], { effect0: 'story-set:night', src: [S(1), S(3), R(3)], done: 'Rashi explains that he lay in the courtyard of the Leviim, who guard there.' }),
+      lie('lie', 'Go to your place and lie down', [q('והנער שמואל משרת את ה׳ לפני עלי', 'The boy Shmuel was serving Hashem before Eli', at(1)), down, q('ונר אלקים טרם יכבה ושמואל שכב', 'The lamp of G-d had not yet gone out, and Shmuel was lying down', at(3)), ours('The pasuk goes on “in the Heichal of Hashem”, as if he slept there. The Gemara says that it can’t mean that, because only kings of the house of Dovid may even sit in the Azarah.'), q('נר אלקים טרם יכבה בהיכל ה׳ ושמואל שוכב במקומו', '“The lamp of G-d had not yet gone out” in the Heichal of Hashem, “and Shmuel was lying down” in his place', 'Kiddushin 78b')], { effect0: 'story-set:night', src: [S(1), S(3), ...PLACE], done: 'Rashi explains that “his place” was the guardhouse of the Leviim, who guarded the Bayis. The Targum calls it the Ezras Leviim. In the game it is outside the courtyard.' }),
       hear('call1', 'story-bed', 'It is quiet', [pause(2.2), q('ויקרא ה׳ אל שמואל ויאמר הנני', 'Hashem called to Shmuel, and he said: “Here I am”', at(4)), up, ours('He called me. I am going to Eli!', 'me')], { effect: 'story-set:up', src: [S(4)] }),
-      go('eli1', 'Run to Eli', [says('me', 'הנני כי קראת לי', 'Here I am, for you called me', at(5)), wake, says('eli', 'לא קראתי שוב שכב', 'I did not call. Go back and lie down', at(5)), rest], { src: CALL, done: 'The pasuk says that he ran.' }),
+      go('eli1', 'Run to Eli', [says('me', 'הנני כי קראת לי', 'Here I am, for you called me', at(5)), wake, says('eli', 'לא קראתי שוב שכב', 'I did not call. Go back and lie down', at(5)), rest], { src: [...CALL, S(2), KOHANIM, KID], done: 'The pasuk says that he ran. The Radak says that Eli lay where the kohanim sleep, further in than the Leviim. Where that was is a guess here. By the rule of the Gemara it is outside the courtyard too.' }),
       lie('lie2', 'Go back and lie down', [down, pause(1), q('ויסף ה׳ קרא עוד שמואל', 'And Hashem called Shmuel again', at(6))], { points: 5, src: [S(5), S(6)] }),
       act('again', 'story-bed', 'Decide', 'You heard your name again', [up], { effect: 'story-set:up', ask: 'Eli said that he didn’t call. What do you do?', choices: [{ text: 'Get up and go to him again', id: null }, { text: 'Stay in bed. He already said that it wasn’t him', mark: ['Stay in bed'], miss: 'Shmuel got up again and went to Eli, because he thought that Eli had called him.' }], src: [S(6)] }),
       go('eli2', 'Go to Eli again', [says('me', 'הנני כי קראת לי', 'Here I am, for you called me', at(6)), wake, says('eli', 'לא קראתי בני שוב שכב', 'I did not call, my son. Go back and lie down', at(6)), rest], { src: [S(6)], done: 'This time Eli calls him “my son”.' }),

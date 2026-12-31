@@ -3,11 +3,12 @@ import { T, std, metal, lathe, mesh, ease } from '../days/kit.js';
 import { character, hash, palette } from '../../people/figure.js';
 import { seated } from '../court/seats.js';
 import { face } from '../../engine/actors.js';
+import { rise, RISE } from '../../people/rising.js';
 // The first number from `i` on whose man is old, or not. A number is always the same person.
 export const man = (i, old = false, clean = 1) => { for (let n = i; n < i + 200; n++) if (hash(n + 2) >= .22) { const a = character('man', n).age; if (old ? a > .8 : a > .15 && a < .6 * clean) return n; } return i; };
 // Lies on his back on the floor, or gets up again, a little at a time. `f` is somebody of the cast.
-export const lying = (g, k) => { const t = g.userData.tilt; t.rotation.z = 1.5 * k; t.position.set(1.2 * k, .34 * k, 0); };
-export function sleeper(f) { let k = f.down ? 1 : 0; f.each = (_, t, dt) => { k += Math.sign((f.down ? 1 : 0) - k) * Math.min(Math.abs((f.down ? 1 : 0) - k), dt * 1.3); lying(f.g, ease(k)); }; f.rest = (on, now) => { f.down = on; if (now) k = on ? 1 : 0; face(f.g, on ? 'asleep' : 'calm', 1e9); return f; }; return f; }
+export const lying = rise;
+export function sleeper(f) { const secs = RISE * (f.g.userData.looks.age > .6 ? 1.25 : 1); let k = f.down ? 1 : 0; f.gets = secs; f.each = (_, t, dt) => { k += Math.sign((f.down ? 1 : 0) - k) * Math.min(Math.abs((f.down ? 1 : 0) - k), dt / secs); lying(f.g, ease(k)); f.lies = k; }; f.rest = (on, now) => { f.down = on; if (now) k = on ? 1 : 0; face(f.g, on ? 'asleep' : 'calm', 1e9); return f; }; return f; }
 export function crown() {
   const g = new T.Group(), gold = metal('#ffc64f', .22), r = .245; g.add(mesh(new T.CylinderGeometry(r, r * .96, .09, 32, 1, true), gold)); g.children[0].material = gold;
   for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, p = mesh(new T.ConeGeometry(.045, .15, 4), gold, Math.cos(a) * r, .11, Math.sin(a) * r), s = mesh(new T.SphereGeometry(.022, 8, 6), std(i % 2 ? '#2a55b8' : '#b3202c', { roughness: .2 }), Math.cos(a + .39) * r * 1.02, 0, Math.sin(a + .39) * r * 1.02); g.add(p, s); }

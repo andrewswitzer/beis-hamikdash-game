@@ -1,6 +1,7 @@
 import * as THREE from '../../../vendor/three.module.min.js';
 import { GRIPS, CARRY } from '../../people/hold.js';
 import { face } from '../../engine/actors.js';
+import { rise } from '../../people/rising.js';
 import { life, keys, mold, BREAD, PLACES } from './life.js';
 // How the actions of the night are staged. The shapes are those of SCENES and SHOWS in the engine: places are [forward, up, right] in amos.
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, on = (k, a, b, s = .06) => ease((k - a) / s) * ease((b - k) / s), sin = Math.sin;
@@ -39,9 +40,9 @@ export const scenes = {
   'rooms-fold': { len: 4.6, pose: k => k > .6 && k < .9 ? 'wash' : null, shots: [[0, [-.9, 3.3, 3.6], [.6, 1.8, 0]], [.36, [.4, 2.2, 2.7], [1.3, .3, 0], { to: [.6, 1.6, 2.2] }]], tick(a, c, k) { veil(a, k, .04, .46); a.at(.2, 'c', () => a.sound.fx?.('cloth')); life.folded = k > .4 && k < .98; } },
   'rooms-dress': { len: 3.6, pose: () => null, shots: [[0, [2.8, 3, 1.8], [0, 2.2, 0], { to: [2.6, 2.9, 1.5] }]], tick(a, c, k) { veil(a, k, .04, .62); a.at(.2, 'c', () => a.sound.fx?.('cloth')); } },
   // He lies down over the slab, with nothing under him but the cloth. The night goes by.
-  'rooms-sleep': { len: 8.5, pose: () => null, shots: [[0, [1.6, 2.6, 3.4], [.6, .8, 0], { to: [1.8, 2, 3] }], [.3, [-1.6, 3.4, 5.4], [.6, .6, 0], { to: [-1.9, 4.6, 6.4] }], [.88, [2.6, 2.6, 2.2], [.8, 1.4, 0]]],
-    root: (a, c, k) => { const q = ease(k / .1), f = c.aim; return { x: a.S.x + (f.x - a.S.x) * q, z: a.S.z + (f.z - a.S.z) * q, face: Math.PI / 2 }; }, limbs(b, k, t, q, a) { const d = on(k, .08, .9, .08), u = a.c.body.userData; u.tilt.rotation.z = 1.5 * d; u.tilt.position.set(1.2 * d, .34 * d, 0); },
-    tick(a, c, k) { const w = life.w; if (k > .12 && k < .86) face(c.body, 'asleep', 1); a.at(.06, 'c', () => a.sound.fx?.('cloth')); if (k > .3) { const h = 12.7 + 8.6 * ease((k - .3) / .5); if (w.hour < h) w.hour = h; } veil(a, k, .46, .78); } },
+  'rooms-sleep': { len: 12, pose: () => null, shots: [[0, [1, 2.8, 4.2], [-.5, .9, 0], { to: [.8, 2.5, 4.1] }], [.3, [-1.6, 3.4, 5.4], [.6, .6, 0], { to: [-1.9, 4.6, 6.4] }], [.76, [1.6, 2.8, 4], [-.4, 1.2, 0]]],
+    root: (a, c, k) => { const q = ease(k / .1), f = c.aim; return { x: a.S.x + (f.x - a.S.x) * q, z: a.S.z + (f.z - a.S.z) * q, face: Math.PI / 2 }; }, limbs(b, k, t, q, a) { rise(a.c.body, ease((k - .05) / .2) * ease((.99 - k) / .21)); },
+    tick(a, c, k) { const w = life.w; if (k > .24 && k < .79) face(c.body, 'asleep', 1); a.at(.06, 'c', () => a.sound.fx?.('cloth')); if (k > .3) { const h = 12.7 + 8.6 * ease((k - .3) / .5); if (w.hour < h) w.hour = h; } veil(a, k, .46, .76); } },
   // He goes down the steps, and the picture turns away until he is out again.
   'rooms-immerse': { len: 6, behind: 1, pose: () => null, shots: [[0, [-3.4, 3.6, 2.2], [3, 1, 0], { to: [-2.6, 3.4, 1.8] }]], tick(a, c, k) { veil(a, k, .16, .8); a.at(.3, 's', () => a.sound.fx?.('splash')); a.at(.62, 'd', () => a.sound.fx?.('drops')); } },
   'rooms-warm': { len: 4, pose: () => null, shots: [[0, [1, 2.9, 3.6], [.9, 1.9, 0], { to: [.8, 2.6, 2.9] }]], hands: (a, c, k) => ({ L: a.B(1, 2.05 + .05 * sin(a.t * 5), -.3), R: a.B(1, 2.05 - .05 * sin(a.t * 5), .3), k: on(k, .08, .92) }), limbs(b, k, t, q) { b.spine.rotation.z -= .12 * on(k, .1, .9) * q; } },
