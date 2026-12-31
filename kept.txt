@@ -1,3 +1,14 @@
-site/src/data/feedback.e53c07fe6b.js
-site/src/packs/stories/shmuel.cd6386a5af.js
-site/src/packs/stories/tell.72d6a3ac3f.js
+site/src/audio/audio.bb5676260f.js
+site/src/audio/clips-99d32b1ab7/index.7165cd6fa0.json
+site/src/data/feedback.2a3afc0ebf.js
+site/src/data/he.f5ceb0cbee.js
+site/src/data/quotes-en.161859b6a1.js
+site/src/data/quotes.a3a4466655.js
+site/src/engine/help.334fb57d30.js
+site/src/packs/rooms/scenes.6d836f4cca.js
+site/src/packs/stories/cast.118eb2202d.js
+site/src/packs/stories/nadav.c7ed62c506.js
+site/src/packs/stories/shmuel.1786a9d371.js
+site/src/packs/stories/stories.3b01bda067.css
+site/src/packs/stories/tell.85b16849c2.js
+site/src/packs/stories/view.bcd45cfea7.js
