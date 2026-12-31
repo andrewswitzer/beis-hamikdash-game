@@ -1,7 +1,7 @@
 // pages.mjs [phone]: opens every page that the packs bring, from the first screen and in the middle of an activity, in all three languages. A page that throws or stays empty is BAD. Run it before every release.
 import { open } from './play.mjs';
 // These open only from their own activity, or only while playing.
-const OWN = ['mentor-verdict', 'regel-pack', 'now'];
+const OWN = ['mentor-verdict', 'owner-err', 'regel-pack', 'now'];
 const { b, p } = await open(...(process.argv.includes('phone') ? [390, 800, true] : [1280, 760])); let bad = 0; const say = (ok, t, v = '') => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'BAD ', t, v); }; p.on('pageerror', e => say(false, 'error', e.message));
 for (const lang of ['en', 'mixed', 'he']) {
   const got = await p.evaluate(async lang => {

@@ -36,7 +36,7 @@ const parts = {
       in2: { title: 'Carry it in, to the paroches' },
       go2: { title: IN, src: [M.yoma(5, 4), Y(3, 5)] },
       inside2: { title: 'Sprinkle eight times before the kapores', show: 'yk-kapores', src: [torah('15'), Y(3, 5), M.yoma(5, 4)] },
-      veil1: { src: [torah('16'), Y(3, 5), M.yoma(5, 4)], done: 'Twenty-four. You stand outside, opposite the Aron.' },
+      veil1: { src: [torah('16'), Y(3, 5), M.yoma(5, 4), G('Yoma', '57a')], done: 'Twenty-four. You stand outside, opposite the Aron.' },
       pour: { done: 'That was the last of the blood.' },
     }) }),
   goat: d => ({ ...d, introSrc: [torah('20-22'), Y(3, 7), Y(3, 10)],

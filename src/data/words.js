@@ -268,7 +268,7 @@ export const WORDS = {
   'Leviim of Kehas': 'לוויים of קהת', 'its wine is about': 'its יין is about', 'its own shir': 'its own שיר', 'with the sefer Torah': 'with the ספר תורה', 'kept this chag': 'kept this חג', 'Roshei Chodesh': 'ראשי חודש',
   'chanukah of the Bayis': 'חנוכת הבית', 'rekikin': 'רקיקין', 'revuchah': 'רבוכה', 'matzos': 'מַצּוֹת', 'baked in a pan': 'baked in a מחבת', 'fine wheat flour': 'סולת חיטים',
   'a minchah of flour': 'a מנחת סולת', 'flat pan': 'מחבת', 'deep pan': 'מרחשת', 'In a pan': 'In a מחבת', 'made in a pan': 'made in a מחבת', 'the pan is deep and has a rim': 'the pan is deep and has a rim',
-  'marcheshes: a deep pan': 'מרחשת: a deep pan',
+  'marcheshes: a deep pan': 'מרחשת: a deep pan', 'Mishneh LaMelech': 'משנה למלך',
 };
 // The names in citations.
 export const BOOKS = {
@@ -318,7 +318,7 @@ export const BOOKS = {
   'Yom Tov': 'יום טוב', 'Yevamos': 'יבמות', 'with Tosafos': 'עם תוספות', 'Bamidbar Rabbah': 'במדבר רבה', 'Yonah': 'יונה', 'Pirkei deRabbi Eliezer': 'פרקי דרבי אליעזר',
   'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל', 'Rambam, Megillah VeChanukah': 'רמב״ם, מגילה וחנוכה', 'Megillah VeChanukah': 'מגילה וחנוכה', 'Esther': 'אסתר',
   'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד', 'with Rashi on': 'עם רש״י על', 'Yeshayahu': 'ישעיה', 'with Radak and Metzudas David': 'עם רד״ק ומצודת דוד', 'Sefer HaChinuch': 'ספר החינוך', 'Yehoshua': 'יהושע',
-  'Rashi on Zevachim': 'רש״י לזבחים', 'Radak on Melachim II': 'רד״ק למלכים ב', 'Rashi on Yoma': 'רש״י ליומא', "Chametz U'Matzah": 'חמץ ומצה',
+  'Rashi on Zevachim': 'רש״י לזבחים', 'Radak on Melachim II': 'רד״ק למלכים ב', 'Rashi on Yoma': 'רש״י ליומא', "Chametz U'Matzah": 'חמץ ומצה', 'with Mishneh LaMelech': 'עם משנה למלך', 'Rabbi Elazar bar Rabbi Yose': 'ר׳ אלעזר בר׳ יוסי',
 };
 
 // ---- how a line is looked up

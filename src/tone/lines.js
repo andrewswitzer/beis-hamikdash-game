@@ -929,7 +929,6 @@ export const LINES = {
     'Paying was not enough. I had to ask him. The first time he closed the tent. The second time he closed it slowly. The third time he said: come in already, you are letting the sand in.': 'Paying was not enough. I had to ask him to forgive me. I came to him three times, and the third time he let me in.',
     'He believed me. That was the worst part. He apologized to me for asking! Nobody could prove a thing. After a month I could not look at his tent, and it is right behind mine.': 'He believed me, and he apologized to me for asking. Nobody could prove a thing. After a month I could not look at his tent.',
     // src/packs/mentor/lines.js
-    'I am sorry. I told myself that I would not cry. I also told that to my wife, and she gave me a cloth to take along.': 'I am sorry. I told myself that I would not cry.',
     // src/data/conversations.js
     'He believed me. That was the worst part. He apologized to me for asking! Nobody could prove a thing. After a month I could not look at his door, and it is across from my door.': 'He believed me, and he apologized to me for asking. Nobody could prove a thing. After a month I could not look at his door.',
     'I said that too! It is a fifth of what you pay in the end. Four parts that you owe, and one that you add. My neighbor explained it to me. He was enjoying himself by then.': 'A fifth of what you pay in the end. Four parts that you owe, and one that you add. My neighbor explained it to me.',

@@ -1,3 +1,4 @@
+import { withErrs } from '../owner/errs.js';
 // What a Yisrael, a Kohen and a Levi do in Bayis Shlishi that is written in Yechezkel 40-46.
 // Every step has its source. NOTES.md says what is a guess, and what was left out because it is not clear.
 const S = 'https://www.sefaria.org/';
@@ -86,7 +87,7 @@ export function gates() {
 
 export const effects = { 's3-wear'(w, kind) { w.wear(kind); } };
 export const missions = [
-  { id: 'shlishi-yisrael-olah', building: 'shlishi', role: 'yisrael', day: 'chol', name: 'Bring your olah', what: 'Up the seven steps and the eight, with your lamb', make: olah },
+  { id: 'shlishi-yisrael-olah', building: 'shlishi', role: 'yisrael', day: 'chol', name: 'Bring your olah', what: 'Up the seven steps and the eight, with your lamb', make: () => withErrs(olah()) },
   { id: 'shlishi-moed', building: 'shlishi', role: 'yisrael', day: 'sukkos', name: 'Come before Hashem on the moed', what: 'In by the northern gate, and out by the southern one', make: moed },
   { id: 'shlishi-shabbos', building: 'shlishi', role: 'yisrael', day: 'shabbos', name: 'Bow before Hashem on Shabbos', what: 'The gate that is shut all week is open today', make: shabbos },
   { id: 'shlishi-cooks', building: 'shlishi', role: 'kohen', day: 'chol', name: 'The breast and the thigh', what: 'Change your clothes, and take the kohanim’s part of a shelamim to the cooks’ court', make: cooks },

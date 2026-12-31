@@ -37,7 +37,6 @@ export const EMPTY = 'You said the words, but with nothing in mind they do not h
 export const ASSUR = 'That is assur. You can go back in time to just before it, and I would.';
 export const LOST_WAY = ['Are you looking for something? Follow the arrows on the ground. After forty years, I still do.', 'The arrows on the ground show the way. Take your time.'];
 export const PROMPT = ['Calm, and straight there. That is how it is done.', 'You did not keep anybody waiting. Good.', 'Straight there. I had not even finished my sentence.'];
-export const HE_CRIES = ['Look at him. Go over and say a kind word. The bowl can wait a moment.', 'He is crying. Go to him, and say a kind word.'];
 export const NOT_YET = ['He came to put something right, and that is hard. A kind word from you would help.', 'He is quiet. A kind word from you would do him good.'];
 export const KIND = ['That was well said. He will remember it longer than anything else today.', 'Look, he is standing straighter already. That was you.'];
 // His last word, on the last page.
@@ -65,8 +64,6 @@ export const SHORT = {
 
 // ---- comforting the owner of a chatas or an asham, before the semichah. After it the shechitah has to come right away.
 export const COMFORT = {
-  tears: 'He wipes his eyes with his sleeve, and turns his face away.',
-  cry: ['I am sorry. I told myself that I would not cry. I also told that to my wife, and she gave me a cloth to take along.', 'Do not mind me. I was fine the whole way here. Then I saw the Mizbeach.', 'All the way here I practiced what to say. Now I cannot remember one word.'],
   calm: ['I am all right. I only hope that I am doing this properly.', 'Everybody here looks so sure of himself. I hope that I look like that too.'],
   first: [
     { text: 'You came all this way to put it right. That is not a small thing.', kind: 10 },
@@ -79,7 +76,7 @@ export const COMFORT = {
     { text: 'Whoever does teshuvah is loved as if he had never sinned. Hold on to that when you lean on it.', kind: 5 },
     { text: 'That is what the korban is for.', kind: 0 }],
   fact: 'The Rambam: a chatas or an asham does not bring kaparah until its owner does teshuvah and says viduy.',
-  end: { kind: 'Then I will mean every word of it. Come, before I start again.', plain: 'I suppose so. All right. Let us begin.' },
+  end: { kind: 'Then I will mean every word of it. Come.', plain: 'I suppose so. All right. Let us begin.' },
   src: [TESH(1, 1), TESH(7, 4)], points: ['Comforted him', 'Encouraged him to do teshuvah'],
 };
 

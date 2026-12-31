@@ -11,6 +11,7 @@ import { LOAVES } from '../seudah/things.js';
 import * as flour from './minchah.js';
 import * as sorry from './chatas.js';
 import * as debt from './asham.js';
+import * as errs from './errs.js';
 import { chooseAveirah } from '../../data/missions/aveiros.js';
 import { chooseAsham } from '../../data/missions/ashamos.js';
 import { shelamim, todah, todahIntro, todahSrc, helpers, holds, place, intro, introSrc } from './steps.js';
@@ -96,8 +97,8 @@ const system = { id: 'owner-kohanim', tick(dt, w) {
 // Where the way up doesn't begin with the bench outside, he has already left his staff, his shoes and his money there: nobody goes up with them (Rambam, Beis HaBechirah 7:2, Berachos 54a).
 const bare = { id: 'owner-bare', tick(dt, w) { const d = w.def, k = w.body.userData.kit; if (!k || !w.mission || !/yisrael-(olah|shelamim|todah|minchah|chatas|asham)$/.test(d?.id || '') || d.steps.some(s => s.id === 'staff')) return; k.staff.visible = k.pouch.visible = false; for (const s of k.shoes) s.visible = false; } };
 
-const M = (id, building, make, name, what, o) => ({ id, building, role: 'yisrael', day: 'chol', name, what, make, ...o });
-export default { id: 'owner', props: { 'owner-gifts': gifts, ...Object.fromEntries(FOUR.map(k => [`owner-${k}`, () => one(k)])) }, scenes: { ...scenes, ...flour.scenes, ...debt.scenes }, shows: { ...shows, ...flour.shows, ...debt.shows }, cues, systems: [system, breads, flour.system, sorry.system, bare], missions: [
+const M = (id, building, make, name, what, o) => ({ id, building, role: 'yisrael', day: 'chol', name, what, make: (...a) => errs.withErrs(make(...a)), ...o });
+export default { id: 'owner', props: { 'owner-gifts': gifts, ...Object.fromEntries(FOUR.map(k => [`owner-${k}`, () => one(k)])) }, scenes: { ...scenes, ...flour.scenes, ...debt.scenes }, shows: { ...shows, ...flour.shows, ...debt.shows }, cues, systems: [system, breads, flour.system, sorry.system, bare, errs.system], screens: { 'owner-err': errs.screen }, missions: [
   M('yisrael-shelamim', 'sheini', sheini(KIND.shelamim), 'Bring your shelamim', 'Lean on it, do the tenufah together with a kohen, and take home your meat', { key: 'yisrael-shelamim' }),
   M('rishon-yisrael-shelamim', 'rishon', first(KIND.shelamim), 'Bring your shelamim', 'Part for the Mizbeach, part for the kohanim, and the rest for you and your family', { key: 'yisrael-shelamim' }),
   M('shlishi-yisrael-shelamim', 'shlishi', third(KIND.shelamim), 'Bring your shelamim', 'Your hands, with the hands of a kohen under them'),

@@ -1,12 +1,12 @@
 import * as L from './lines.js';
 import { Speed, PER_STEP } from './speed.js';
-import { open, cries, comfort, answerFor, cause, other, give, isOwners } from './owner.js';
+import { open, comfort, answerFor, cause, other, give, isOwners } from './owner.js';
 import { Card } from './card.js';
 import { any, fresh, mark, begin, met, mayGreet } from './memory.js';
 import { NEXT, jobOf } from '../../data/missions/avodos.js';
 // The mentor: a word of praise or advice while the player works, points for going straight to the next thing, and a last word at the end.
 // It also holds what goes on with the owner of the korban, in owner.js. It only listens to the game, so any mission gets a mentor by itself.
-const speed = new Speed(), card = new Card(); let on = true, talks = 0, praised = 0, at = -9, nothing = 0, helped = false, wept = false, comforted = false, talking = false, hint = 0, spilt = false, lost = false, pending = null, faced = null; // faced: how the talk with the owner went
+const speed = new Speed(), card = new Card(); let on = true, talks = 0, praised = 0, at = -9, nothing = 0, helped = false, comforted = false, talking = false, hint = 0, spilt = false, lost = false, pending = null, faced = null; // faced: how the talk with the owner went
 const grave = w => !!w.mission?.def?.grave, later = (text, weight = 1) => { if (on && text && (!pending || weight >= pending.weight)) pending = { text, weight, left: 14 }; };
 // Praise can also stay unsaid: at most twice in one activity, never right after another, and never a line that he said lately.
 const MOST = 2, APART = 3;
@@ -16,7 +16,7 @@ const greets = [...L.HELLO, ...L.AGAIN.calm, ...L.AGAIN.light];
 // His last word when nothing went wrong: in full when he hasn't said it lately, and short otherwise.
 function usual(def, key) { const more = !!(def.next || NEXT[jobOf(def.from?.id)]), t = fresh([L.LAST[key]]) || any(more ? L.SHORT[key] : L.SHORT[key].filter(t => !/\bnext\b|go on|keep going/i.test(t))); if (on) mark(t); return t; }
 // The place in the mission that a thing belongs to, so that going back in time lets it happen again.
-const reset = w => { speed.reset(); card.hide(); pending = null; nothing = 0; praised = 0; at = -9; helped = wept = comforted = talking = spilt = lost = false; hint = 0; faced = null; };
+const reset = w => { speed.reset(); card.hide(); pending = null; nothing = 0; praised = 0; at = -9; helped = comforted = talking = spilt = lost = false; hint = 0; faced = null; };
 // He makes his jokes beside every activity but one that says it is a grave one (`grave: true`): there he keeps quiet.
 export const inMind = (m, s) => { const p = m.picks.findLast(q => q.step === s.id); return p?.none ? 'nothing' : p ? 'something' : null; };
 
@@ -51,13 +51,12 @@ const system = {
     on = w.mentor && !grave(w); if (w.live && inmost(w)) { if (card.shown) { card.hide(); if (talks > 0) w.sound.hush?.(); talks = 0; } pending = null; } card.tick(dt, w.live); if (!w.live || w.mission?.fx.watching?.() || w.def?.free || w.mission?.open || !w.mission?.step) return;
     if (speed.tick(dt, w) && !lost) { lost = true; later(any(L.LOST_WAY)); }
     if (open(w, comforted || talking)) { // he waits for the semichah
-      hint += dt; if (!wept && hint > .9 && cries(w.def)) { wept = true; w.owner.pose = 'weep'; w.sound.fx('sniff'); w.ui.say(L.COMFORT.tears); }
-      if (!helped && hint > .9) { helped = true; if (w.easy) later(any(wept ? L.HE_CRIES : L.NOT_YET), 3); }
+      hint += dt; if (!helped && hint > .9) { helped = true; if (w.easy) later(any(L.NOT_YET), 3); }
     }
     if (pending && (!card.shown || pending.weight > 2) && !talking) { if ((pending.left -= dt) < 0) pending = null; else if (pending.left < (pending.weight ? 13.2 : 13.9)) { mark(pending.text, greets.includes(pending.text)); card.show(pending.text); talks = 1; w.speak(L.MENTOR.name, pending.text).then(() => { talks = 0; }, () => { talks = 0; }); pending = null; } }
   },
-  async talk(w) { if (!open(w, comforted || talking)) return; const m = w.mission; talking = true; wept ||= cries(w.def); card.hide(); pending = null; const kind = await comfort(w, wept); if (w.mission !== m) return; talking = false; comforted = true; if (kind) later(any(L.KIND), 3); },
-  save: () => ({ prompt: speed.prompt, comforted, wept, nothing, faced }), load(d) { card.hide(); pending = null; talking = false; speed.prompt = { ...d.prompt }; ({ comforted = false, wept = false, nothing = 0, faced = null } = d); },
+  async talk(w) { if (!open(w, comforted || talking)) return; const m = w.mission; talking = true; card.hide(); pending = null; const kind = await comfort(w); if (w.mission !== m) return; talking = false; comforted = true; if (kind) later(any(L.KIND), 3); },
+  save: () => ({ prompt: speed.prompt, comforted, nothing, faced }), load(d) { card.hide(); pending = null; talking = false; speed.prompt = { ...d.prompt }; ({ comforted = false, nothing = 0, faced = null } = d); },
   keys: { KeyO: ['Talk to the owner of the korban, when he needs a kind word', w => system.talk(w)] },
   button: { text: 'Comfort him', when: w => open(w, comforted || talking), go: w => system.talk(w) },
 };

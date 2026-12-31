@@ -7,7 +7,7 @@
 
 ## What is decided where
 - He comforts only before the semichah, because the shechitah has to follow the semichah right away (Rambam, Ma'aseh Hakorbanos 3:12).
-- In three seeds of five the owner cries. The pose is called `weep`, and `upset` is the one after bad news. Without those poses he stands still.
+- The owner of a chatas or an asham does not cry while he is comforted. His tears come only with the viduy. The pose `upset` is the one after bad news.
 - The mentor never tells during the avodah that a thought was wrong. It comes out when the blood is on the Mizbeach.
 - After a korban was lost nobody jokes about it.
 - His last word comes in full when he hasn't said it in the last eight activities, and otherwise something short.

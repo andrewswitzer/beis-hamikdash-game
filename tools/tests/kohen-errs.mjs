@@ -1,0 +1,18 @@
+// BUILDING=<id> node kohen-errs.mjs <mission> <err> [again|home] [phone]: the kohen makes that mistake (src/packs/owner/errs.js) while the owner waits, and the owner brings another korban or goes home. AUTO=1 then lets the rest play by itself along the arrows, SHOT=1 takes pictures.
+import {open} from './play.mjs';
+const [id,err,end='again',ph]=process.argv.slice(2);const {b,p}=await open(ph?390:1200,ph?780:760,!!ph);let bad=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message)});
+await p.evaluate(async([bl,id,err])=>{const C=await import('/src/data/catalog.js'),E=await import('/src/packs/owner/errs.js'),G=__game;G.w.ui.on.pick('building',C.BUILDINGS.find(b=>b.id===bl));E.force(err);G.choice.role=C.ROLES.find(r=>r.id==='yisrael');G.day.on.play(G.make(id,5),true);window.E=E},[process.env.BUILDING||'sheini',id,err]);
+const st=()=>p.evaluate(()=>{const m=__game.mission();return{i:m.i,id:m.step?.id,type:m.step?.type,busy:m.busy,score:m.score}});
+const goal={shelamim:'wait',todah:'wait',minchah:'watch'}[id.replace(/.*yisrael-/,'')]||'stand';
+await p.evaluate(([id,g,err])=>{const G=__game,w=G.w;w.places.at(id,g,G.make(id,5).sin?{sin:G.make(id,5).sin}:undefined,5);E.system.load({drawn:err},w)},[id,goal,err]);
+console.log('at',JSON.stringify(await st()));let n=0,trail=[];
+const run=()=>p.evaluate(()=>{const G=__game,t0=performance.now();while(!G.w.ui.modal&&performance.now()-t0<900)G.run(1/30,1e9)});
+await p.evaluate(()=>{const G=__game,m=G.mission(),s=m.spots[m.step.at];if(s)Object.assign(G.me,{x:s.x,z:s.z})});
+for(let g=0;g<40;g++){await run();await p.waitForTimeout(120);const t=(await p.innerText('#sheet').catch(()=>'')).trim(),modal=await p.evaluate(()=>__game.w.ui.modal);if(modal&&t){n++;console.log('--',t.replace(/\n+/g,' / ').slice(0,700));await p.evaluate(()=>{__game.step(.01);__game.render()});if(process.env.SHOT)await p.screenshot({path:`/tmp/sh/${id}-${err}-${n}.png`});
+ const r=await p.evaluate(e=>{const q=[...document.querySelectorAll('#sheet button')].filter(b=>b.offsetParent),B=q.find(b=>e==='home'&&/Go home/.test(b.innerText))||q.find(b=>/Bring another one/.test(b.innerText)&&e!=='home')||q.find(b=>e==='home'&&/This lamb is/.test(b.innerText))||q[0];const t=B?.innerText;B?.click();return t},end);console.log('  >',r);if(/Bring another one|Go home/.test(r)){for(let k=0;k<3;k++){await run();await p.waitForTimeout(150)}break}if(/Close|again|Another/.test(r))break}
+ const s=await st();if(s.id!==goal)break}
+console.log('now',JSON.stringify(await st()),(await p.innerText('#sheet').catch(()=>'')).replace(/\n+/g,' / ').slice(0,300),bad?'BAD':'');
+if(process.env.SHOT){await p.evaluate(()=>{__game.step(.01);__game.render()});await p.screenshot({path:`/tmp/sh/${id}-${err}-end.png`})}
+console.log('carry',await p.evaluate(()=>__game.w.carry+' beast '+__game.w.beast.visible));if(process.env.AUTO){let r;await p.evaluate(()=>{__game.auto.start();__game.auto.speed=16;window.pass=[];const o=__game.auto.o.pass;__game.auto.o.pass=()=>{window.pass.push(__game.mission().step.id);o()}});for(let g=0;g<150;g++){r=await p.evaluate(()=>{const G=__game,t0=performance.now();G.auto.speed=16;while(G.auto.on&&G.mission()?.step&&performance.now()-t0<900)G.run(1/60,1e9);return{on:G.auto.on,id:G.mission().step?.id,pass:window.pass}});if(!r.on||!r.id)break;await p.waitForTimeout(300)}console.log('auto',JSON.stringify(r));await b.close();process.exit(bad)}
+if(end==='again'){const r=await p.evaluate(()=>{const G=__game;let e=0;for(let k=0;k<60&&G.mission().step;k++){G.auto.o.pass();G.run(1/60,1e9);if(G.w.ui.modal)document.querySelector('#sheet button')?.click()}return G.mission().step?.id||'finished'});console.log('then',r)}
+await b.close();process.exit(bad)

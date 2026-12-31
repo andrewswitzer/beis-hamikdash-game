@@ -11,7 +11,7 @@ export function ask(def, person, on, back) {
   const give = (n, src) => { const to = Math.max(-MOST, Math.min(MOST, sum + n)), got = to - sum; sum = to; if (got) on.score(got, got > 0 ? 'Kind words to the owner' : 'Cold words to the owner', src); };
   const at = key => {
     const q = { sorry: SORRY, forgiven: FORGIVEN }[key] || t[key]; if (!['sorry', 'forgiven'].includes(key)) was = key; turn++;
-    on.speak(q.text); face(person, key === 'sorry' ? 'sad' : q.cry ? 'cry' : key === 'end' || key === 'forgiven' ? 'happy' : 'calm', 8); if (q.cry) gesture(person, 'heart');
+    on.speak(q.text); face(person, key === 'sorry' ? 'sad' : q.cry ? (['chatas', 'asham'].includes(def.type) ? 'sad' : 'cry') /* his tears come with the viduy, and not before */ : key === 'end' || key === 'forgiven' ? 'happy' : 'calm', 8); if (q.cry) gesture(person, 'heart');
     const pick = o => { on.answer(o.text); if (o.rule) return on.wrong(WRONGS[o.rule], () => at(o.to)); if (o.kind || o.cold) give(o.kind || o.cold, q.src); at(o.to === 'back' ? was : o.to); };
     const opts = q.end ? [{ text: 'Get back to the korban', esc: true, go: back }] : [...mixed(q.opts.filter(o => !o.rule || on.allowed()), (def.seed || 1) + turn * 97).map(o => ({ text: o.text, go: () => pick(o) })), on.bye(back)];
     on.ui.ask(def.owner, `“${q.text}”`, opts, [q.does, q.fact].filter(Boolean), q.src);

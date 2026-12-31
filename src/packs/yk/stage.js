@@ -20,7 +20,7 @@ export const rope = () => { const g = mesh(new T.TorusGeometry(.2, .05, 8, 18).r
 export function yard(w, c, o = {}) {
   const { EK, EY, EN, UL } = w.plan.levels, KALPI = kalpiOf(w.plan), N = z => north(w.plan, z), s = w.scale, beasts = [], put = (kind, i, x, z, turn) => { const b = beast(kind, s, i); b.put(x, c.floor(x, z), z, turn); c.group.add(b.g); beasts.push(b); return b; }, r = i => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); };
   for (const k in S) delete S[k];
-  S.lot = w.plan.rishon ? 'yk-wood' : 'yk-lot';
+  S.prefs = w.prefs; S.lot = w.plan.rishon ? 'yk-wood' : 'yk-lot';
   const gild = v => w.acts.props?.get('pan')?.traverse(q => { const m = q.material; if (m?.metalness > .5) m.color.set(v ? '#ffc04a' : '#e4e6ea'); }); // today's pan is a golden one
   const people = [], kohanim = [], add = (list, kind, i, x, z, face) => { const f = c.add(kind, i, x, z, face); list.push(f); return f; }; S.people = people; S.kohanim = kohanim;
   for (let i = 0; i < 13; i++) if (!o.watch || Math.abs((i % 7) * 7.6 + 24 + (i > 6 ? 3 : 0) - 53) > 6) add(people, 'man', 70 + i, -6.5 + (i > 6 ? 5.4 : 0) + r(i), 24 + (i % 7) * 7.6 + (i > 6 ? 3 : 0) + r(i + 3) * 2, PI + (r(i) - .5) * .6);

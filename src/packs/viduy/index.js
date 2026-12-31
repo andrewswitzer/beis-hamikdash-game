@@ -1,6 +1,6 @@
 import { face, talk } from '../../people/motion.js';
 import { cries } from '../mentor/owner.js';
-import { system } from './tears.js';
+import { system, confessing } from './tears.js';
 // The viduy over the korban, heard in full. The words are those of the Rambam (Maaseh HaKorbanos 3:14-15): the owner names what he did, says that he has done teshuvah, and that this is his kaparah.
 // On shelamim and a todah there is no viduy. He gives praise.
 const DID = {
@@ -23,10 +23,10 @@ async function viduy(w, step, o) {
   sorry = lines.length > 1 ? 1 : 0; weeps = !own && cries(def); w.sound.prepare?.('he', own ? [] : [def.owner]);
   if (!own) for (let i = 0; i < 40 && !o.off && (owner.path.length || owner.pose !== 'lean'); i++) await w.wait(.3); // he is still on his way
   if (o.off) return;
-  let over = false; const long = 1.5 * (2 + lines.reduce((a, l) => a + l.hold + .6, 0)); if (!own) { at = { g: owner.g, s: w.scale }; face(owner.g, weeps ? 'cry' : sorry ? 'sad' : 'happy', long); }
+  let over = false; confessing(w.mission); const long = 1.5 * (2 + lines.reduce((a, l) => a + l.hold + .6, 0)); if (!own) { at = { g: owner.g, s: w.scale }; face(owner.g, weeps ? 'cry' : sorry ? 'sad' : 'happy', long); }
   const p = own ? null : owner.g.position, shown = (own ? w.perform('viduy', { anim: 'lean', long }) : w.perform('confess', { long, pal: owner.g, aim: { x: p.x, y: p.y + 2.4 * w.scale, z: p.z } })).then(() => { over = true; });
   w.sound.under?.(.12); await Promise.race([w.wait(1.2), shown]);
-  for (const l of lines) { if (over || o.off) break; if (!own) talk(owner.g, l.hold); if (weeps && l !== lines[0]) w.sound.fx('sniff'); await Promise.race([w.words([o.fast ? { ...l, who: null } : l]), shown]); await Promise.race([w.wait(.5), shown]); }
+  try { for (const l of lines) { if (over || o.off) break; if (!own) talk(owner.g, l.hold); if (weeps && l !== lines[0]) w.sound.fx('sniff'); await Promise.race([w.words([o.fast ? { ...l, who: null } : l]), shown]); await Promise.race([w.wait(.5), shown]); } } finally { if (!o.off) confessing(null); /* left in the middle: the step has changed, or the next viduy has begun */ }
   if (o.off) return;
   if (over) { w.sound.hush?.(); w.ui.words(null); } else { o.end(); await shown; } w.sound.under?.(1); if (!own) face(owner.g, 'calm', 1);
 }

@@ -1,9 +1,13 @@
 // A metzora comes back: Vayikra 14, Rambam, Mechusrei Kapparah 4:2. The peddler is from Vayikra Rabbah 16:2.
 import { avodah, tale, answer, hear, act, told, lean, aimAt, q, says, ours, wrongs, results, ownerTo, OUTSIDE, PES, KOR, MECH, TZ, VR } from './kit.js';
 import { act as job } from '../days/kit.js';
+import { DRESS, outfit } from '../../people/figure.js';
 import { beast } from '../yk/beasts.js';
 import { MID } from './place.js';
 const ALL = MECH(4, 2), D = 'Vayikra Rabbah 16:2', GATE = [7, MID], KOHEN = [-20, 71.5], atGate = (s, w) => { const y = w.plan.levels.EY; aimAt([1.6, y + 3.6, MID + 5], [5.6, y + 1.7, MID], [.1, 0, -.08]); };
+// Yesterday Reuel shaved all his hair, with the beard and the eyebrows (Tumas Tzara'as 11:2).
+const SHAVED = ['faceB', ...DRESS.man[1].filter(k => !['face', 'brows', 'beard', 'stache', 'hair'].includes(k))];
+const shaven = g => { if (g?.userData.dress && !outfit('man', SHAVED).includes(g.userData.mesh.geometry)) g.userData.dress('man', SHAVED); };
 export default { id: 'metzora', name: 'The man at the gate', what: 'A metzora comes back, one ear, one hand and one foot at a time', make(r) {
   const K = { name: 'The asham', right: "“This is Reuel's asham, for his tzaraas. I do it for Hashem.”", wrong: { other_korban: ["“This is Reuel's olah. I do it for Hashem.”", 'olah'], other_owner: ['“This is the asham of a different metzora. I do it for Hashem.”', 'a different metzora'], ...wrongs.eaten }, results: results.eaten, harmless: '', after: 'Reuel needs another asham before he can go in.', good: 'The asham is valid, and counts for Reuel', half: 'The asham goes on the Mizbeach, but Reuel needs another one', src: [PES(13, 1), PES(15, 1), PES(15, 17), MECH(5, 2)] };
   const a = avodah(r, 'asham', { animal: 'ram', K, name: 'Reuel' }); Object.assign(a.def, { animal: 'lamb', beast: undefined }); const S = a.steps, touch = (id, title, verb, done, o) => job(id, 'un-gate', title, verb, 'un-touch', 'un-gate', { hold: 0, perform: 3.4, src: [ALL, MECH(5, 1)], done, ...o }), step = { hold: 3.4 };
@@ -11,7 +15,7 @@ export default { id: 'metzora', name: 'The man at the gate', what: 'A metzora co
     intro: 'A man was alone outside the city for a long time. Today he stands at the gate of the Azarah, and you are the one who brings him in, one ear, one hand and one foot at a time.', introSrc: [ALL],
     people: { reuel: { owner: true, n: 28, name: 'Reuel', voice: 'yehuda' }, peddler: { n: 79, name: 'A peddler', voice: 'matisyahu', at: [50, 65, .8] } },
     begins(s, w, c) { ownerTo(w, 49, 71); s.lamb = beast('lamb', w.scale, 3); c.group.add(s.lamb.g); s.lamb.g.visible = false; },
-    tick(s, w, dt, t) { if (s.lamb.g.visible) s.lamb.tick(dt, t, (x, z, y) => w.phys.floor(x, z, y)); },
+    tick(s, w, dt, t) { shaven(w.owner?.g); if (s.lamb.g.visible) s.lamb.tick(dt, t, (x, z, y) => w.phys.floor(x, z, y)); },
     sets: { gate(s, w) { ownerTo(w, ...GATE, Math.PI); s.hide('peddler'); }, lean(s, w) { ownerTo(w, ...GATE, Math.PI); s.lamb.put(4.7, w.plan.levels.EY, MID, 0).g.visible = true; w.owner.pose = 'lean'; w.owner.amt = 1; }, north(s, w) { s.lamb.g.visible = false; w.owner.pose = null; w.mission.fx.run('lambNorth'); w.helper('other').put(-37, 45, 180); }, threw(s, w) { const h = w.helper('other'); h.pose(null); h.put(...KOHEN, 0); } },
     steps: [
       hear('peddler', 'un-tale', 'A peddler is shouting about a miracle product. See what he sells', told('peddler', [says('peddler', 'מאן בעי למזבן סם חיים?', 'Who wants to buy the medicine of life?', D), ours('Come here. Sell some to me.', 'me', { to: 'peddler' }), says('peddler', 'לאו אנת צריך ליה ולא דכוותך', 'You do not need it, and neither do people like you', D), ours('You insist.'), q('הוציא לו ספר תהלים הראה לו פסוק: מי האיש החפץ חיים', 'He took out a sefer Tehillim, and showed him a pasuk: “Who is the man who desires life?”', D), q('נצר לשונך מרע', '“Guard your tongue from evil”', 'Tehillim 34:14')]), { points: 10, src: [VR(16, 2)], done: 'It is a very old recipe, and he has never run out.' }),

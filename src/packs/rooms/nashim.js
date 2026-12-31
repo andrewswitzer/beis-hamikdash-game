@@ -1,7 +1,7 @@
 import { person, move, gesture, face, lamb, trot } from '../../engine/actors.js';
 import { GRIPS, CARRY } from '../../people/hold.js';
 import { PROPS } from '../../engine/acts.js';
-import { DRESS } from '../../people/figure.js';
+import { DRESS, outfit } from '../../people/figure.js';
 import { sit } from '../stories/cast.js';
 import { bare } from './life.js';
 import { bayis, middos, nazir, nazirut, maaseh, bias, kapparah, negaim, tzaraas, deos, teshuvah, yoma30 } from './refs.js';
@@ -71,11 +71,15 @@ export const eighthDay = {
 };
 // ---- what is alive in the two rooms, and the hair
 const young = w => !!w.look?.('man')?.young, own = w => DRESS[young(w) ? 'youth' : 'man'][1]; // his own face, with or without a beard
+// What he has on is asked of the figure itself, and not remembered here: his look can be put on again at any moment, and that must not bring his hair back.
+const wears = (body, kind, list) => outfit(kind, list).includes(body.userData.mesh.geometry), put = (body, kind, list) => { if (!wears(body, kind, list)) body.userData.dress(kind, list); };
+const shorn = (w, how) => how === 'eighth' ? SHAVED : own(w).filter(k => k !== 'hair');
 const SHAVED = ['faceB', ...DRESS.man[1].filter(k => !['face', 'brows', 'beard', 'stache', 'hair'].includes(k))];
 const std = (T, color, o) => new T.MeshStandardMaterial({ color, roughness: .9, ...o });
 export const rooms = {
   id: 'rooms-nashim', cut: 0, wet: 0,
-  start(w) { this.w = w; w.on('build', () => { this.clear(); this.of = null; }); w.on('mission', () => { this.cut = this.capped = 0; }); },
+  start(w) { this.w = w; w.on('build', () => { this.clear(); this.on?.removeFromParent(); this.on = this.of = null; }); w.on('mission', () => { this.cut = this.capped = 0; if (!(w.def?.free && w.def.follows)) this.shorn = null; }); },
+  save() { return this.shorn || null; }, load(d) { this.shorn = d === 'nazir' || d === 'eighth' ? d : null; },
   past(id, of = 'rooms-nazir') { const { w } = this, d = w.def; return d?.id === of && !!w.mission && w.mission.i > d.steps.findIndex(s => s.id === id); },
   clear() { if (this.asham) { this.w.scene.remove(this.asham); this.asham = null; } const g = this.group; if (!g) return; this.w.scene.remove(g); g.traverse(o => { if (o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); o.skeleton?.dispose(); }); this.group = null; },
   make({ Y }) {
@@ -100,11 +104,13 @@ export const rooms = {
     const p = w.plan?.nashim, me = w.me; if (!p) return; const t = this.t = (this.t || 0) + dt, id = w.def?.id, naz = id === 'rooms-nazir' && !!w.mission, body = w.body;
     if ((naz || id === 'rooms-eighth' && w.mission) && body) bare(body);
     if (naz && body) {
-      if (this.of !== body) { this.hair(body); this.dressed = 0; } const doing = w.acts.name, cut = this.past('shave') ? 8 : doing === 'nazir-shave' ? this.cut : 0, off = this.past('two') ? 0 : doing === 'nazir-two' ? !this.capped : this.past('shave') || doing === 'nazir-shave' && this.cut > .05; this.parts.forEach((q, i) => { q.visible = i >= Math.floor(cut); q.children[0].visible = !!off; }); this.on.visible = true; this.bald.visible = !!off;
-      const want = off ? 2 : 1; if (this.dressed !== want) { this.dressed = want; body.userData.dress('plain', (young(w) ? DRESS.worker[1].filter(k => !['beard', 'stache'].includes(k)).map(k => k === 'face' ? 'faceB' : k) : DRESS.worker[1]).filter(k => !(k === 'hair' && cut > 7) && !(off && (k === 'turban' || k === 'drape')))); this.wrapped = off; } if (cut > 7 && !this.trim) { this.trim = 1; this.dressed = 0; } if (cut < 7) this.trim = 0;
+      if (this.of !== body) this.hair(body); const doing = w.acts.name, cut = this.past('shave') ? 8 : doing === 'nazir-shave' ? this.cut : 0, off = this.past('two') ? 0 : doing === 'nazir-two' ? !this.capped : this.past('shave') || doing === 'nazir-shave' && this.cut > .05; this.parts.forEach((q, i) => { q.visible = i >= Math.floor(cut); q.children[0].visible = !!off; }); this.on.visible = true; this.bald.visible = !!off;
+      put(body, 'plain', (young(w) ? DRESS.worker[1].filter(k => !['beard', 'stache'].includes(k)).map(k => k === 'face' ? 'faceB' : k) : DRESS.worker[1]).filter(k => !(k === 'hair' && cut > 7) && !(off && (k === 'turban' || k === 'drape')))); this.wrapped = off; this.shorn = this.past('shave') ? 'nazir' : null;
       if (doing !== 'nazir-shave' && doing !== 'nazir-two') sit(body, 0);
-    } else if (this.on) { if (this.of === body) body.userData.dress('man', own(w)); this.on.removeFromParent(); this.on = this.of = null; this.dressed = 0; }
-    const eighth = id === 'rooms-eighth' && !!w.mission; if (body && eighth !== (this.shaved === body)) { if (eighth) body.userData.dress('man', SHAVED); else if (!naz) body.userData.dress('man', own(w)); this.shaved = eighth ? body : null; } // yesterday all his hair was shaved, with the beard and the eyebrows
+    } else if (this.on) { if (this.of === body) body.userData.dress('man', own(w)); this.on.removeFromParent(); this.on = this.of = null; }
+    const eighth = id === 'rooms-eighth' && !!w.mission; if (eighth) this.shorn = 'eighth'; // yesterday all his hair was shaved, with the beard and the eyebrows
+    // A shaven head stays shaven when he walks on afterwards. Somebody whom he acts in a story keeps his own hair.
+    if (body && !naz && body.userData.looks?.kind === 'man' && body.userData.like == null) { const full = own(w); if (this.shorn) { if (wears(body, 'man', full)) body.userData.dress('man', shorn(w, this.shorn)); } else if (['nazir', 'eighth'].some(h => wears(body, 'man', shorn(w, h)))) body.userData.dress('man', full); }
     const brought = eighth && ['place', 'hands'].includes(w.mission.step?.id); if (brought && !this.asham) { const q = this.asham = lamb(w.scale, 4); q.position.set(ASHAM.x, p.EY, ASHAM.z); w.scene.add(q); } if (eighth && brought !== this.beside) { this.beside = brought; w.helper('tz-kohen')?.put(brought ? ASHAM.x : KOHEN.x, brought ? ASHAM.z + 1.5 : KOHEN.z, brought ? 90 : 0); } if (this.asham) { this.asham.visible = brought; if (brought) { this.asham.userData.near(this.asham.position.distanceTo(w.cam.position)); trot(this.asham, 0, w.calm ? 0 : t); } }
     if (id === 'rooms-nazir') { const f = w.helper('nazir-barber'); if (f && !f.g.userData.razor) { const r = f.g.userData.razor = tool(w.THREE, 'razor'); w.scene.add(r); (this.razors ||= []).push(r); } if (f) { const r = f.g.userData.razor, h = f.g.userData.bones.hR; f.g.updateMatrixWorld(true); h.getWorldPosition(r.position); h.getWorldQuaternion(r.quaternion); r.scale.setScalar(w.scale); r.translateY(-.14); r.visible = true; } } else if (this.razors) { this.razors.forEach(r => w.scene.remove(r)); this.razors = null; }
     if (Math.hypot(me.x - 120, me.z - 115) > 52) { if (this.group) this.group.visible = false; return; } if (!this.group) this.make(p); this.group.visible = true;

@@ -1,6 +1,7 @@
 // What there is to do in Bayis Rishon, beyond what it shares with Bayis Sheini.
 // A Yisrael brings his olah without the things that only Bayis Sheini had, a Levi sings east of the Mizbeach, and a Kohen rinses an olah at the stands.
 // The people who speak are invented. What is done, and where, is from the pesukim and the Rambam, and each step names its source. Every guess is listed in NOTES.md.
+import { withErrs } from '../owner/errs.js';
 import { olahNedavah } from '../../data/missions/yisrael-olah.js';
 import { SHIR, WEEKDAYS } from '../levi/shir.js';
 import { choir } from '../levi/place.js';
@@ -79,7 +80,7 @@ const rinse = {
 };
 
 export const missions = [
-  { id: 'rishon-olah', key: 'yisrael-olah', building: 'rishon', role: 'yisrael', day: 'chol', name: 'Bring your olah', what: 'Go up to the Bayis that Shlomo built with your lamb', make: () => olah },
+  { id: 'rishon-olah', key: 'yisrael-olah', building: 'rishon', role: 'yisrael', day: 'chol', name: 'Bring your olah', what: 'Go up to the Bayis that Shlomo built with your lamb', make: () => withErrs(olah) },
   shir, rinse, ...avodos,
 ];
 export const effects = { 'rishon-trumpets'(w) { w.wait(5.6).then(() => w.sound.fx('trumpets')); }, 'rishon-toot'(w) { w.sound.fx('trumpets'); } };

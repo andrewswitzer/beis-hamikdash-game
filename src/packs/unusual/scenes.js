@@ -12,9 +12,9 @@ const count = SEVEN.map((q, i) => [.1 + i * .12, q]), // They are sprinkled towa
 const silver = a => a.hold('bowl', a.L.clone().add(V(0, -.05, 0)), { size: 1.05 });
 export const shows = { 'un-seven': flick(BLOOD, before, silver, V(0, 1, 0)), 'un-gold': ykShows['yk-corners'] };
 export const scenes = {
-  'un-seven': { len: 11, pose: () => null, root: step(2.5, .06), shots: [[0, [-3.4, 3.6, 2.6], [1.6, 2.2, 0], { to: [-3, 3.4, 2.1] }], [.5, [-2.8, 3.8, -2.4], [1.8, 2.3, 0], { to: [-2.4, 3.6, -1.9] }]], beats: count, hands: dip },
+  'un-seven': { len: 11, pose: () => null, root: step(2.5, .06), shots: [[0, [-3.8, 4.4, -3.4], [1.2, 1.8, 0], { to: [-3.2, 4.1, -3.2] }], [.5, [-2.8, 3.8, -2.4], [1.8, 2.3, 0], { to: [-2.4, 3.6, -1.9] }]], beats: count, hands: dip },
   // He stands between the Mizbeach and the menorah, and reaches all the corners from there (Ma'aseh Hakorbanos 5:14).
-  'un-gold': { ...yk['yk-corners'], root: step(1.3, .05), beats: [[.02, 'Northeast'], [.27, 'Northwest'], [.52, 'Southwest'], [.77, 'Southeast']] } };
+  'un-gold': { ...yk['yk-corners'], root: step(1.3, .05), shots: [[0, [4.4, 1.9, -.6], [0, 0, .5], { of: 'aim', to: [3.6, 1.5, -1.6], free: 1 }], [.5, [.2, 2.3, -4.2], [-.4, 0, 0], { of: 'aim', to: [0, 2, -3.6], free: 1 }]], beats: [[.02, 'Northeast'], [.27, 'Northwest'], [.52, 'Southwest'], [.77, 'Southeast']] } };
 
 // ---- the metzora at Shaar Nikanor
 const oil = '#d9b23c';

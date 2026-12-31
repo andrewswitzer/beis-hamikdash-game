@@ -1,6 +1,5 @@
 import * as THREE from '../../../vendor/three.module.min.js';
 import { CM } from '../../people/figure.js';
-import { face } from '../../people/motion.js';
 import { fast } from '../../engine/fast.js';
 // Tears of the person who brings a chatas: two wet lines from the eyes to the beard, and now and then a drop that runs down. They belong to the head, so they go wherever he looks.
 const SHINE = { emissive: '#a9bccb', emissiveIntensity: .45 }; // fast graphics have no sky to mirror in a tear, so there it shines a little by itself
@@ -17,12 +16,13 @@ function make(g) {
   head.add(all); return { g, all, drops, t: 0 };
 }
 const drop = () => { if (wet) { wet.all?.removeFromParent(); wet.all?.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); }); wet = null; } };
-// Who has tears now: the owner of a chatas or an asham until the shechitah, and whoever brings his own, while he says the viduy (a Yisrael already when he leans on it).
+// Who has tears now: whoever brings a chatas or an asham, while he says the viduy, and not before. `viduy` in index.js says when that is.
+let saying = null; export const confessing = m => { saying = m; };
 export function crying(w) {
-  const d = w.def, m = w.mission; if (!['chatas', 'asham'].includes(d?.type) || !m?.step) return null; const at = d.steps.findIndex(s => s.script === 'viduy'); if (at < 0) return null;
-  return d.owner ? m.i <= at && w.owner?.g.visible ? w.owner.g : null : m.i <= at && m.i >= Math.min(at, d.gives ? d.steps.findIndex(s => s.show === 'lean') : at) ? w.body : null;
+  const d = w.def, m = w.mission; if (!['chatas', 'asham'].includes(d?.type) || !m?.step || saying !== m || m.step.script !== 'viduy') return null;
+  return d.owner ? w.owner?.g.visible ? w.owner.g : null : w.body;
 }
 export const system = { id: 'tears', tick(dt, w) {
-  const g = crying(w); if (!g) return drop(); if (wet?.g !== g) { drop(); wet = make(g) || { g, drops: [] }; /* a face that can't be read isn't tried again */ if (g === w.owner?.g) face(g, 'sad', 1e9); }
+  const g = crying(w); if (!g) return drop(); if (wet?.g !== g) { drop(); wet = make(g) || { g, drops: [] }; /* a face that can't be read isn't tried again */ }
   wet.t += dt; wet.drops.forEach((d, i) => { const k = (wet.t / DROP + i * .55) % 2.4; d.visible = k < 1; if (d.visible) d.position.copy(d.userData.c.getPoint(k * k)); });
 } };

@@ -30,6 +30,7 @@ export const settings = [
     { id: 'within', name: 'Inside the 60 amos', who: 'Rambam, Beis HaBechirah 4:2; Melachim I 6:2', effect: 'The Bayis is 60 amos long inside' },
     { id: 'beside', name: 'An amah of its own', who: 'A reading that the Gemara raises, Yoma 52a', effect: 'The Bayis is 61 amos long inside' } ],
     view: { pos: [-150, 70, -30], look: [-150, 40, 67.5] } },
+  'paroches', // where the blood toward the paroches lands on Yom Kippur, as in Bayis Sheini
 ];
 export const defaults = { rishonHeight: 'all', rishonPillars: 'inside', rishonYam: 'south', rishonLit: 'moshe', rishonWindows: 'chazal', rishonWall: 'within' };
 
