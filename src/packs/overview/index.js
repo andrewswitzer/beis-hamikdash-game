@@ -51,7 +51,7 @@ function page(w, el) {
     for (const b of pick.children) b.setAttribute('aria-pressed', String(b.dataset.role === shown)); table.hidden = !seen.size; table.classList.toggle('found', on); count.hidden = !on;
     if (on) count.textContent = [!seen.size ? 'Nothing here fits that. Try another word.' : seen.size === 1 ? '1 activity' : `${seen.size} activities`, got.close && 'Nothing has all of these words. These come closest.', other && 'Nothing for this role, so here is what the others have.'].filter(Boolean).map(T).join('. ').replace(/\.\. /g, '. ');
   };
-  look.oninput = () => { typed = look.value; show(); }; look.onkeydown = e => { if (e.key === 'Enter') return look.blur(); if (e.key !== 'Escape') return; e.stopPropagation(); if (typed) { e.preventDefault(); look.value = typed = ''; show(); } else look.blur(); };
+  look.oninput = () => { typed = look.value; show(); }; look.onkeydown = e => { if (e.key === 'Enter') return look.blur(); if (e.key !== 'Escape' || !typed) return; e.stopPropagation(); e.preventDefault(); look.value = typed = ''; show(); };
   for (const [id, name] of [['all', 'All roles'], ...sections.filter(s => s.role).map(s => [s.role.id, s.role.name])]) { const b = el('button', '', name); b.type = 'button'; b.dataset.role = id; b.onclick = () => { shown = id; show(); }; pick.append(b); } show();
   if (matchMedia('(pointer:fine)').matches) setTimeout(() => { if (look.isConnected) look.focus({ preventScroll: true }); }); // ready to type, but on a phone the keyboard would cover the list
   // What each mark means, in the order of how much we know.

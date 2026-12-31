@@ -41,7 +41,7 @@ function page(w, el) {
     count.textContent = T(n === 1 ? '1 detail' : `${n} details`); none.hidden = n > 0; table.hidden = !n;
   };
   for (const [id, name] of [['all', 'Everything'], ...all.map(g => [g.id, g.name])]) { const b = el('button', '', name); b.type = 'button'; b.dataset.part = id; b.onclick = () => { shown = id; sift(); }; pick.append(b); }
-  look.oninput = () => { words = look.value; sift(); }; box.onchange = () => { only = box.checked; sift(); }; look.onkeydown = e => { if (e.key !== 'Escape') return; e.stopPropagation(); if (words) { e.preventDefault(); look.value = words = ''; sift(); } else look.blur(); }; sift();
+  look.oninput = () => { words = look.value; sift(); }; box.onchange = () => { only = box.checked; sift(); }; look.onkeydown = e => { if (e.key !== 'Escape' || !words) return; e.stopPropagation(); e.preventDefault(); look.value = words = ''; sift(); }; sift();
   const acts = el('div', 'acts'), back = el('button', 'go', 'Back'); back.type = 'button'; back.dataset.esc = ''; back.onclick = () => w.pick.home(); acts.append(back);
   return [el('h2', '', 'Compare the buildings'), el('p', '', 'Each detail in all four, with its sources. Press a source to read it on Sefaria.'), el('p', 'note', 'No rav has checked this table. “Not known” means that it isn’t told, or wasn’t found in the sources that were read.'), look, pick, tick, count, none, table, acts];
 }
