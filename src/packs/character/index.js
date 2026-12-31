@@ -1,4 +1,4 @@
-import { AGES, SKINS, FACES, HAIRS, BEARDS, CLOTHES, ERAS, VOICES, FIRST, law, load, keep, ageFor, lookOf, rateOf, keyOf } from './look.js';
+import { AGES, SKINS, FACES, HAIRS, HAIR_ROW, BEARDS, NONE, CLOTHES, ERAS, VOICES, FIRST, law, load, keep, ageFor, lookOf, rateOf, keyOf } from './look.js';
 import { T } from '../../engine/lang.js';
 // The player's own figure: his age, his looks, his clothes and his voice. The panel is on the first screen, and the figure stands beside it.
 const LINE = 'I know, and I am doing it on that condition'; // a line of the player that is recorded in both languages
@@ -35,8 +35,8 @@ function open(w) {
     fill();
     row('Skin', SKINS.map((c, v) => ({ v, c })).sort((a, b) => (b.c.r + b.c.g + b.c.b) - (a.c.r + a.c.g + a.c.b)).map(({ v, c }, i) => ({ v, color: `#${c.getHexString()}`, text: `Skin color ${i + 1}` })), () => mine.skin, q => change(w, { skin: q.v }));
     row('Face', FACES.map((_, v) => ({ v, text: String(v + 1) })), () => mine.face, q => change(w, { face: q.v }));
-    row('Hair', HAIRS.map(([text, color], v) => ({ v, color, text })), () => mine.hair, q => change(w, { hair: q.v }));
-    row('Beard', BEARDS.map(([text], v) => ({ v, text })), () => mine.beard, q => change(w, { beard: q.v })).classList.add('ch-beard');
+    row('Hair', HAIR_ROW.map(v => ({ v, color: HAIRS[v][1], text: HAIRS[v][0] })), () => mine.hair, q => change(w, { hair: q.v }));
+    row('Beard', [NONE, 0, 1, 2].map(v => ({ v, text: BEARDS[v][0] })), () => mine.beard, q => change(w, { beard: q.v })).classList.add('ch-beard');
     const a = el('div', 'acts'), done = ui.button('Done', back, 'go'); done.dataset.esc = ''; const any = n => Math.floor(Math.random() * n);
     a.append(done, ui.button('Surprise me', () => { w.show(true); change(w, { skin: any(SKINS.length), face: any(FACES.length), hair: any(HAIRS.length), beard: any(BEARDS.length), cloth: any(CLOTHES.length + 1) - 1, ...Object.fromEntries(ERAS.map(e => [keyOf(e.id), any(e.list.length)])) }); refresh(); }), ui.button('Reset', () => { w.show(true); change(w, { ...FIRST }); refresh(); })); s.append(a); refresh();
   }, 'side character'); w.show(false); w.show(true); for (const b of document.querySelectorAll('#sheet .ch-row [aria-pressed=true]')) { const f = b.parentElement; f.scrollLeft += b.getBoundingClientRect().left - f.getBoundingClientRect().left - f.clientWidth / 2 + b.offsetWidth / 2; }

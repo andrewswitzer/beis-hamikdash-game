@@ -31,8 +31,9 @@ export function law(role, building, age) {
 
 export const SKINS = [...SKIN, ...['#7a5039', '#65402c'].map(c => new THREE.Color(c))]; // a choice is saved by its place, so add new ones at the end
 export const FACES = [{}, { width: -.06, jaw: -.05, nose: .3, full: -.1 }, { width: .055, jaw: .07, nose: -.25, full: .12 }, { width: .01, jaw: -.07, nose: .55, full: .03 }];
-export const HAIRS = [['Black', '#1d1510'], ['Dark brown', '#3b2718'], ['Brown', '#5e3f2a'], ['Reddish', '#7a4326']];
-export const BEARDS = [['Short', .1], ['Medium', .6], ['Long', 1.3]];
+export const HAIRS = [['Black', '#1d1510'], ['Dark brown', '#3b2718'], ['Brown', '#5e3f2a'], ['Reddish', '#7a4326'], ['Auburn', '#54241a'], ['Red', '#8a3a1b'], ['Light brown', '#87623f'], ['Dark blond', '#a68352'], ['Blond', '#c8a462'], ['Light blond', '#dfc78f'], ['Gray', '#8c8782'], ['White', '#dedad2']]; // saved by their place, so add new ones at the end
+export const HAIR_ROW = [0, 1, 2, 6, 7, 8, 9, 4, 3, 5, 10, 11]; // the order they are shown in
+export const BEARDS = [['Short', .1], ['Medium', .6], ['Long', 1.3], ['No beard', 0]], NONE = 3;
 export const CLOTHES = CLOTH;
 // What he wears in each building. He is the same person everywhere, and only this changes. `wear` is read by plainly() in src/people/figure.js, and NOTES.md says what each is based on.
 const CLOAK = { cloak: true }, STRIPES = { cloak: true, stripes: true };
@@ -59,6 +60,6 @@ export function lookOf(o, kind, role, building, era = building) { // `era` is th
   const skin = SKINS[o.skin], hair = new THREE.Color(HAIRS[o.hair][1]); if (kind === 'boy') return { skin, hair }; // in a story where the player is a child
   let a = ageFor(o, role, building); if (['kohen', 'gadol'].includes(kind) && a.young) a = AGES[1]; // in the clothes of a kohen he is always old enough for them
   if (a.gray) hair.lerp(GRAY[a.gray === 1 ? 1 : 0], a.gray === 1 ? .92 : a.gray);
-  return { ...FACES[o.face], age: a.age, lines: a.lines, young: !!a.young, height: a.height, skin, hair, beard: a.young ? 0 : BEARDS[o.beard][1], era: e.today ? 'today' : 'old', ...(e.today ? { today: o.today } : { wear: e.list[o[e.id]][1] }), ...(o.cloth >= 0 ? { cloth: CLOTHES[o.cloth] } : {}) };
+  return { ...FACES[o.face], age: a.age, lines: a.lines, shaven: !!a.young || o.beard === NONE, height: a.height, skin, hair, beard: a.young ? 0 : BEARDS[o.beard][1], era: e.today ? 'today' : 'old', ...(e.today ? { today: o.today } : { wear: e.list[o[e.id]][1] }), ...(o.cloth >= 0 ? { cloth: CLOTHES[o.cloth] } : {}) };
 }
 export const rateOf = (o, role, building) => VOICES.find(v => v[0] === o.voice)[2] ?? ageFor(o, role, building).rate;

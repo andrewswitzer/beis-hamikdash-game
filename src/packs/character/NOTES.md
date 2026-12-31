@@ -29,3 +29,5 @@ One person, set in one place. Age, voice, face and colors are the same everywher
 - The people around him don't have these new clothes, only the player.
 - The stripes and bands are drawn by the shader in `figure.js` (kinds 1.05, 1.1 and 1.15), so there is no new figure file.
 - Test: `node tools/tests/eras.mjs [phone] [role] [building]`.
+- No beard: the player's figure is dressed without the parts of the beard, whatever clothes the game puts on him (`beardless` in `figure.js`). The shade that the beard had left in the cloth under it is taken out (`unshaded`). A man in a story whom he acts keeps that man's beard.
+- Hair colors and beards are saved by their place in the list, so new ones go at the end. The panel shows them in an order of its own.

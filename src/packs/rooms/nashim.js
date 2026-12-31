@@ -70,7 +70,7 @@ export const eighthDay = {
   },
 };
 // ---- what is alive in the two rooms, and the hair
-const young = w => !!w.look?.('man')?.young, own = w => plainly(w.look?.('man')); // his own face and clothes, as [body, parts]
+const smooth = w => !!w.look?.('man')?.shaven, own = w => plainly(w.look?.('man')); // his own face and clothes, as [body, parts]
 // What he has on is asked of the figure itself, and not remembered here: his look can be put on again at any moment, and that must not bring his hair back.
 const wears = (body, kind, list) => outfit(kind, list).includes(body.userData.mesh.geometry), put = (body, kind, list) => { if (!wears(body, kind, list)) body.userData.dress(kind, list); };
 const shorn = (w, how) => { const [body, list] = own(w); return how === 'eighth' ? ['man', SHAVED] : [body, list.filter(k => k !== 'hair')]; };
@@ -105,7 +105,7 @@ export const rooms = {
     if ((naz || id === 'rooms-eighth' && w.mission) && body) bare(body);
     if (naz && body) {
       if (this.of !== body) this.hair(body); const doing = w.acts.name, cut = this.past('shave') ? 8 : doing === 'nazir-shave' ? this.cut : 0, off = this.past('two') ? 0 : doing === 'nazir-two' ? !this.capped : this.past('shave') || doing === 'nazir-shave' && this.cut > .05; this.parts.forEach((q, i) => { q.visible = i >= Math.floor(cut); q.children[0].visible = !!off; }); this.on.visible = true; this.bald.visible = !!off;
-      put(body, 'plain', (young(w) ? DRESS.worker[1].filter(k => !['beard', 'stache'].includes(k)).map(k => k === 'face' ? 'faceB' : k) : DRESS.worker[1]).filter(k => !(k === 'hair' && cut > 7) && !(off && (k === 'turban' || k === 'drape')))); this.wrapped = off; this.shorn = this.past('shave') ? 'nazir' : null;
+      put(body, 'plain', (smooth(w) ? DRESS.worker[1].filter(k => !['beard', 'stache'].includes(k)).map(k => k === 'face' ? 'faceB' : k) : DRESS.worker[1]).filter(k => !(k === 'hair' && cut > 7) && !(off && (k === 'turban' || k === 'drape')))); this.wrapped = off; this.shorn = this.past('shave') ? 'nazir' : null;
       if (doing !== 'nazir-shave' && doing !== 'nazir-two') sit(body, 0);
     } else if (this.on) { if (this.of === body) body.userData.dress(...own(w)); this.on.removeFromParent(); this.on = this.of = null; }
     const eighth = id === 'rooms-eighth' && !!w.mission; if (eighth) this.shorn = 'eighth'; // yesterday all his hair was shaved, with the beard and the eyebrows
