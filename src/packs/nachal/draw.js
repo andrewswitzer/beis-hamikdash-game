@@ -3,6 +3,7 @@ import * as T from '../../../vendor/three.module.min.js';
 import { fast } from '../../engine/fast.js';
 import { weathered } from '../../engine/materials.js';
 import { shapes } from '../regel/land.js';
+import { strewn } from '../scenery/skins.js';
 import { MARK, END, GREEN, noise } from './layout.js';
 const std = o => new T.MeshStandardMaterial(o), small = fast || matchMedia('(max-width: 760px), (pointer: coarse)').matches, mix = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 let seed = 1; const r = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
@@ -10,7 +11,7 @@ const mesh = (P, C, I, m) => { const g = new T.BufferGeometry(); g.setAttribute(
 const strip = (I, n, i, k = n) => { for (let j = 0; j < n - 1; j++) { const a = i * k + j; I.push(a, a + 1, a + k, a + 1, a + k + 1, a + k); } };
 
 function ground(g, s, big) {
-  const m = weathered(std({ vertexColors: true, roughness: 1 }), { vary: .5 }), c = new T.Color(), grass = new T.Color('#6f7d3c'), lush = new T.Color('#4f6b2c'), dry = new T.Color('#b39c66'), mud = new T.Color('#6d5a3e'), pebble = new T.Color('#8d8268');
+  const m = strewn(weathered(std({ vertexColors: true, roughness: 1 }), { vary: .5 }), 'green', 8, 'earth'), c = new T.Color(), grass = new T.Color('#6f7d3c'), lush = new T.Color('#4f6b2c'), dry = new T.Color('#b39c66'), mud = new T.Color('#6d5a3e'), pebble = new T.Color('#8d8268');
   // the banks and the bed, in cross sections that follow the water. In pieces, so that only what is in view gets drawn
   const O = [130, 95, 70, 50, 36, 26, 18, 12, 8, 5, 3, 1.4, .5, 0], W = [.04, .1, .18, .27, .38, .5, .62, .73, .82, .9, .96], from = big ? 150 : 0, STEP = small ? 10 : 6, LONG = 240;
   for (let d0 = from; d0 < END + 160; d0 += LONG) { const P = [], C = [], I = [], n = O.length * 2 + W.length, row = Math.ceil(LONG / STEP) + 1; for (let i = 0; i < row; i++) { const d = d0 + i * STEP, x = s.g + d, no = s.north(d), w = s.wide(d), in_ = big && x < s.h + 3, put = (z, o) => {
@@ -44,7 +45,7 @@ function trees(g, s, big) {
   const FR = { g: new T.IcosahedronGeometry(1, 1), m: std({ color: '#ffffff', roughness: .5 }) }, groups = [];
   for (const [id, L] of cells) { const b = new T.Group(); b.userData.x = s.g + (id + .5) * LONG; for (const [n, l] of Object.entries(L)) { const k = n === 'fruit' ? FR : K[n], q = new T.InstancedMesh(k.g, k.m, l.length); l.forEach(([m, col], i) => { q.setMatrixAt(i, m); q.setColorAt(i, col); }); q.computeBoundingSphere(); q.castShadow = n !== 'fruit' && !fast; q.receiveShadow = true; q.name = `nachal-${n}`; if (n === 'fruit') b.userData.fruit = q; b.add(q); } groups.push(b); g.add(b); }
   // reeds and grass where the bank meets the water, only near the player
-  { const n = small ? 500 : 1500, q = new T.InstancedMesh(K.wheat.g, K.wheat.m, n), l = []; for (let i = 0; i < n * 3; i++) { const d = first - 40 + r() * (END - first), side = r() < .5, off = r() ** 2 * 4 - .7; if (clear(d)) continue; l.push([s.g + d, side ? s.south(d) + off : s.north(d) - off, r()]); } l.sort((a, b) => a[0] - b[0]); q.userData = { l, at: -1e9 }; q.frustumCulled = false; g.add(q); g.userData.reeds = q; }
+  { const n = small ? 500 : 1500, q = new T.InstancedMesh(K.grass.g, K.grass.m, n), l = []; for (let i = 0; i < n * 3; i++) { const d = first - 40 + r() * (END - first), side = r() < .5, off = r() ** 2 * 4 - .7; if (clear(d)) continue; l.push([s.g + d, side ? s.south(d) + off : s.north(d) - off, r()]); } l.sort((a, b) => a[0] - b[0]); q.userData = { l, at: -1e9 }; q.frustumCulled = false; g.add(q); g.userData.reeds = q; }
   all.sort((a, b) => a.x - b.x);
   g.userData.trees = { push(me) { let a = 0, b = all.length; while (a < b) { const m = a + b >> 1; if (all[m].x < me.x - 1.4) a = m + 1; else b = m; } for (; a < all.length && all[a].x < me.x + 1.4; a++) { const dx = me.x - all[a].x, dz = me.z - all[a].z, l = Math.hypot(dx, dz); if (l < 1.3 && l > .01) { me.x = all[a].x + dx / l * 1.3; me.z = all[a].z + dz / l * 1.3; } } } };
   return groups;

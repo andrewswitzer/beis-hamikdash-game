@@ -1,11 +1,12 @@
 // What is on the tables, what is carried, and how somebody eats, tells his story and scours a pot.
 import { T, V, std, metal, lathe, mesh, ease, on, give } from '../days/kit.js';
 import { sit } from '../stories/cast.js';
+import { skin, even } from '../scenery/skins.js';
 import { GRIPS, CARRY } from '../../people/hold.js';
 const CRUST = '#b9793c', PALE = '#e4c792';
 // The breads of a todah: one kind is chametz, and three are matzah (Rambam, Ma'aseh Hakorbanos 9:17-18). The chametz ones have three times as much flour.
 export const LOAVES = {
-  chametz: () => mesh(new T.SphereGeometry(.44, 20, 12).scale(1, .52, 1), std(CRUST, { roughness: .95 }), 0, .2, 0),
+  chametz: () => mesh(new T.SphereGeometry(.44, 20, 12).scale(1, .52, 1), std(even('crust', CRUST), { map: skin('crust'), roughness: .95 }), 0, .2, 0),
   chalah: () => mesh(new T.CylinderGeometry(.33, .35, .13, 20), std(PALE), 0, .065, 0),
   rakik: () => mesh(new T.CylinderGeometry(.43, .43, .035, 22), std('#ecd9ae'), 0, .018, 0),
   revuchah: () => mesh(new T.CylinderGeometry(.27, .29, .17, 18), std('#96602c', { roughness: .45 }), 0, .085, 0) };
@@ -17,7 +18,7 @@ const bread = basket(g => { for (let i = 0; i < 7; i++) { const q = LOAVES[['cha
 const pot = (metalic, full = 1) => { const g = new T.Group(), m = metalic ? metal('#c07a3c', .38) : std(clay, { side: T.DoubleSide }); g.add(lathe([[0, 0], [.45, .02], [.72, .25], [.78, .55], [.68, .85], [.62, .92], [.7, .98], [.64, .97], [.57, .9], [.7, .55], [.62, .28], [.4, .08], [0, .07]], m, 30)); for (const s of [-1, 1]) g.add(mesh(new T.TorusGeometry(.13, .035, 8, 16), m, 0, .8, s * .76)); if (full) { g.add(mesh(new T.CircleGeometry(.64, 24).rotateX(-Math.PI / 2), std('#7a4a26', { roughness: .15 }), 0, .72, 0)); for (let i = 0; i < 6; i++) g.add(mesh(new T.DodecahedronGeometry(.13, 1), std('#8a5233', { roughness: .5 }), Math.cos(i * 1.9) * .32, .74, Math.sin(i * 1.9) * .32)); } return g; };
 export const potOn = (metalic = false) => { const g = new T.Group(), p = pot(metalic), stone = std('#8d857a', { roughness: 1 }); p.position.y = .5; g.add(p); for (let i = 0; i < 3; i++) { const a = i * 2.09; g.add(mesh(new T.DodecahedronGeometry(.3, 0), stone, Math.cos(a) * .58, .24, Math.sin(a) * .58)); } for (let i = 0; i < 5; i++) { const l = mesh(new T.CylinderGeometry(.06, .07, 1.1, 7).rotateZ(Math.PI / 2), std('#3a2a20', { roughness: 1 }), 0, .1, 0); l.rotation.y = i * .63; g.add(l); } const f = mesh(new T.ConeGeometry(.3, .5, 9), new T.MeshBasicMaterial({ color: new T.Color(4, 1.4, .3), transparent: true, opacity: .75 }), 0, .3, 0); f.castShadow = false; g.add(f); g.userData.fire = f; return g; };
 const cutlet = () => { const g = new T.Group(); g.add(mesh(new T.CylinderGeometry(.13, .14, .05, 14), std(PALE), 0, 0, 0), mesh(new T.DodecahedronGeometry(.085, 1).scale(1.2, .7, 1), std('#83492c', { roughness: .5 }), 0, .06, 0)); return g; };
-const half = s => () => { const g = new T.Group(); g.add(mesh(new T.SphereGeometry(.3, 18, 10, 0, Math.PI).scale(1, .52, 1), std(CRUST, { roughness: .95 })), mesh(new T.CircleGeometry(.3, 20).scale(1, .52, 1).rotateY(Math.PI), std('#f0dcb0', { roughness: 1 }))); if (s < 0) g.rotation.y = Math.PI; const o = new T.Group(); o.add(g); return o; };
+const half = s => () => { const g = new T.Group(); g.add(mesh(new T.SphereGeometry(.3, 18, 10, 0, Math.PI).scale(1, .52, 1), std(even('crust', CRUST), { map: skin('crust'), roughness: .95 })), mesh(new T.CircleGeometry(.3, 20).scale(1, .52, 1).rotateY(Math.PI), std('#f0dcb0', { roughness: 1 }))); if (s < 0) g.rotation.y = Math.PI; const o = new T.Group(); o.add(g); return o; };
 export const props = { 'seudah-basket': bread, 'seudah-plate': plate, 'seudah-bite': cutlet, 'seudah-joint': joint, 'seudah-half': half(-1), 'seudah-half2': half(1), 'seudah-pot': () => pot(true, 0) };
 for (const [k, like] of [['basket', 'portion'], ['joint', 'portion'], ['plate', 'portion']]) { GRIPS['seudah-' + k] = GRIPS[like]; CARRY['seudah-' + k] = { ...CARRY[like], size: 1 }; }
 

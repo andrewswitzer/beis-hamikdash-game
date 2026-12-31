@@ -2,6 +2,7 @@
 import * as T from '../../../vendor/three.module.min.js';
 import { std } from '../days/kit.js';
 import { shapes } from '../regel/land.js';
+import { foliage } from '../scenery/skins.js';
 import { Y, RASHI, RADAK, MD, MALBIM } from './refs.js';
 const go = (id, at, title, o) => ({ id: `derech-${id}`, type: 'reach', points: 10, title, at, ...o }), act = (id, at, title, verb, show, aim, o) => ({ id: `derech-${id}`, type: 'do', points: 10, title, at, verb, hold: 0, show, aim, direct: 1, ...o });
 const LEFT = '“Left, around by the east.”', AHEAD = '“Straight ahead.”', RIGHT = '“Right, around by the west.”';
@@ -33,7 +34,7 @@ let things = null;
 export function setUp(w) {
   things?.g.parent?.remove(things.g); things = null; const m = w.plan?.derech; if (!m) return; const g = new T.Group(), wood = std('#7d5a37', { roughness: 1 }), sack = std('#d8c7a0', { roughness: 1 }), add = (o, geo, mat, x, y, z) => { const q = new T.Mesh(geo, mat); q.position.set(x, y, z); q.castShadow = q.receiveShadow = true; o.add(q); return q; };
   const cart = new T.Group(); add(cart, new T.BoxGeometry(3, .25, 5), wood, 0, 1.5, 0); for (const s of [-1, 1]) { add(cart, new T.BoxGeometry(.2, .9, 5), wood, s * 1.5, 2, 0); add(cart, new T.BoxGeometry(.18, .18, 4), wood, s * 1.1, 1.6, 4.2); const wh = new T.Group(); wh.position.set(s * 1.8, 1.25, 0); wh.name = 'wheel'; add(wh, new T.TorusGeometry(1.15, .13, 8, 24).rotateY(Math.PI / 2), wood, 0, 0, 0); for (let i = 0; i < 4; i++) add(wh, new T.BoxGeometry(.12, 2.2, .14).rotateX(i * Math.PI / 4), wood, 0, 0, 0); cart.add(wh); } for (let i = 0; i < 6; i++) { const q = add(cart, new T.SphereGeometry(.75, 12, 9), sack, (i % 2 - .5) * 1.4, 2.2, (Math.floor(i / 2) - 1) * 1.45); q.scale.set(.95, .75, .95); }
-  const tree = new T.Group(), K = shapes(), clay = std('#a8663c', { roughness: .9 }); add(tree, new T.CylinderGeometry(.55, .4, .8, 14), clay, 0, .4, 0); add(tree, new T.CylinderGeometry(.06, .09, 2, 6), wood, 0, 1.6, 0); const leaf = K.leaf.m.clone(); leaf.color.set('#58752f'); const crown = add(tree, K.leaf.g, leaf, 0, 1.6, 0); crown.scale.setScalar(1.15);
+  const tree = new T.Group(), K = shapes(), clay = std('#a8663c', { roughness: .9 }); add(tree, new T.CylinderGeometry(.55, .4, .8, 14), clay, 0, .4, 0); add(tree, new T.CylinderGeometry(.06, .09, 2, 6), wood, 0, 1.6, 0); const leaf = foliage('leaf-olive', '#58752f'); const crown = add(tree, K.leaf.g, leaf, 0, 1.6, 0); crown.scale.setScalar(1.15);
   const jug = new T.Group(); add(jug, new T.SphereGeometry(.26, 14, 10), clay, 0, 0, 0).scale.y = 1.2; add(jug, new T.CylinderGeometry(.1, .13, .24, 12), clay, 0, .38, 0); add(jug, new T.TorusGeometry(.12, .03, 6, 14), clay, .2, .26, 0);
   g.add(cart, tree, jug); w.scene.add(g); things = { g, cart, tree, jug, k: 0, on: 0, carried: null, m }; put(0);
 }

@@ -4,6 +4,8 @@
 // Strictly excludes placed structures from |x + 37| < 296, |z - 135| < 296 and joins the platform edge cleanly.
 
 import { fast } from '../../engine/fast.js';
+import { weathered } from '../../engine/materials.js';
+import { skin, even, per, FLAT, leafy } from './skins.js';
 
 function makeRng(seed) {
   let a = seed >>> 0;
@@ -304,63 +306,11 @@ function buildBucketGeometry(THREE, B) {
   return geo;
 }
 
-// Procedural foliage alpha textures (silvery olive sprays, cypress feathery tufts, broad fig/vine leaves). Zero letters.
-function makeFoliageTexture(THREE, rng, kind) {
-  const sz = 128;
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = sz;
-  const ctx = cv.getContext('2d');
-  ctx.clearRect(0, 0, sz, sz);
-
-  if (kind === 'olive') {
-    for (let i = 0; i < 125; i++) {
-      const a = rng() * 6.283;
-      const dist = Math.sqrt(rng()) * 52;
-      ctx.save();
-      ctx.translate(64 + Math.cos(a) * dist, 64 + Math.sin(a) * dist);
-      ctx.rotate(a + (rng() - 0.5) * 1.1);
-      const bright = rng() > 0.52;
-      const v = bright ? (198 + rng() * 54) | 0 : (120 + rng() * 65) | 0;
-      ctx.fillStyle = `rgb(${v},${(v * 1.04) | 0},${(v * 0.88) | 0})`;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 11.5 + rng() * 3, 3.0 + rng() * 0.9, 0, 0, 6.283);
-      ctx.fill();
-      ctx.restore();
-    }
-  } else if (kind === 'cypress') {
-    for (let i = 0; i < 130; i++) {
-      const x = 64 + (rng() - 0.5) * 78;
-      const y = 64 + (rng() - 0.5) * 104;
-      if (Math.hypot((x - 64) / 42, (y - 64) / 55) > 1.0) continue;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(-Math.PI / 2 + (rng() - 0.5) * 0.45);
-      const v = (128 + rng() * 102) | 0;
-      ctx.fillStyle = `rgb(${(v * 0.84) | 0},${v},${(v * 0.77) | 0})`;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 12, 3.8, 0, 0, 6.283);
-      ctx.fill();
-      ctx.restore();
-    }
-  } else {
-    for (let i = 0; i < 68; i++) {
-      const a = rng() * 6.283;
-      const dist = Math.sqrt(rng()) * 48;
-      ctx.save();
-      ctx.translate(64 + Math.cos(a) * dist, 64 + Math.sin(a) * dist);
-      ctx.rotate(rng() * 6.283);
-      const v = (138 + rng() * 96) | 0;
-      ctx.fillStyle = `rgb(${(v * 0.86) | 0},${v},${(v * 0.65) | 0})`;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 12 + rng() * 4, 8.5 + rng() * 3, 0, 0, 6.283);
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.needsUpdate = true;
-  return tex;
+// The leaves used to be drawn here with random numbers. The same amount of them is still drawn, so that every tree and house stays where it was.
+function passRandoms(rng) {
+  for (let i = 0; i < 875; i++) rng();
+  for (let i = 0; i < 130; i++) { const x = (rng() - 0.5) * 78, y = (rng() - 0.5) * 104; if (Math.hypot(x / 42, y / 55) <= 1.0) { rng(); rng(); } }
+  for (let i = 0; i < 408; i++) rng();
 }
 
 // Thick gnarled twisted olive trunk + 2 spreading knotted primary boughs (~50 tris, outward CCW winding).
@@ -1082,12 +1032,13 @@ function buildTerrain(THREE, quality) {
 
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, metalness: 0.0 });
   mat.onBeforeCompile = s => {
+    s.uniforms.s_earth = { value: skin('earth') }; s.uniforms.s_rock = { value: skin('rock') };
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vAW; varying vec3 vAN;')
       .replace('#include <project_vertex>', '#include <project_vertex>\n{ vAW = (modelMatrix * vec4(transformed, 1.)).xyz; vAN = normalize(mat3(modelMatrix) * objectNormal); }');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', `#include <common>
-        varying vec3 vAW; varying vec3 vAN;
+        varying vec3 vAW; varying vec3 vAN; uniform sampler2D s_earth, s_rock; ${FLAT}
         float ah3(vec3 p){ p = fract(p * vec3(.1031,.1030,.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
         float an3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
           return mix(mix(mix(ah3(i),ah3(i+vec3(1,0,0)),f.x),mix(ah3(i+vec3(0,1,0)),ah3(i+vec3(1,1,0)),f.x),f.y),
@@ -1107,11 +1058,12 @@ function buildTerrain(THREE, quality) {
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.66, .60, .48) * (.82 + .32 * nCobble), wallBand * .62);
           float scrub = smoothstep(.42, .74, nMid * .52 + ${fast ? 'nBig' : 'an3(vAW * .19)'} * .48) * smoothstep(.32, .04, slope);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.36, .37, .20), scrub * .44);
-          diffuseColor.rgb *= .83 + .34 * nCobble;
+          diffuseColor.rgb *= .9 + .2 * nCobble;
+          diffuseColor.rgb *= mix(lay(s_earth, vAW.xz, 9., ${per('earth')}), lay(s_rock, vAW.xz, 14., ${per('rock')}), rockMask);
         }`)
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>' + (fast ? '' : '\nroughnessFactor = clamp(roughnessFactor + (an3(vAW * .45) - .5) * .18, .66, 1.);'));
   };
-  mat.customProgramCacheKey = () => 'a4-yerushalayim-terrain-v3';
+  mat.customProgramCacheKey = () => 'a4-yerushalayim-terrain-v4';
 
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = 'a4-yerushalayim-terrain';
@@ -1125,15 +1077,13 @@ function buildVegetationAndRocks(THREE, rng, quality, disposables) {
   const group = new THREE.Group();
   group.name = 'a4-vegetation';
 
-  const oliveTex = makeFoliageTexture(THREE, rng, 'olive');
-  const cypressTex = makeFoliageTexture(THREE, rng, 'cypress');
-  const broadTex = makeFoliageTexture(THREE, rng, 'broad');
-  disposables.textures.push(oliveTex, cypressTex, broadTex);
+  const oliveTex = skin('leaf-olive'), cypressTex = skin('leaf-cypress'), broadTex = skin('leaf-bush'); passRandoms(rng); // shared with the land, so they aren't thrown away with the city
 
-  const oliveMat = new THREE.MeshStandardMaterial({ map: oliveTex, vertexColors: true, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.85 });
-  const cypressMat = new THREE.MeshStandardMaterial({ map: cypressTex, vertexColors: true, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.82 });
-  const broadMat = new THREE.MeshStandardMaterial({ map: broadTex, vertexColors: true, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.84 });
-  const barkMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96 });
+  const oliveMat = new THREE.MeshStandardMaterial({ map: oliveTex, color: even('leaf-olive', '#979d84'), vertexColors: true, alphaTest: 0.36, side: THREE.DoubleSide, roughness: 0.85 });
+  const cypressMat = new THREE.MeshStandardMaterial({ map: cypressTex, color: even('leaf-cypress', '#839a78'), vertexColors: true, alphaTest: 0.36, side: THREE.DoubleSide, roughness: 0.82 });
+  const broadMat = new THREE.MeshStandardMaterial({ map: broadTex, color: even('leaf-bush', '#7d8c62'), vertexColors: true, alphaTest: 0.36, side: THREE.DoubleSide, roughness: 0.84 });
+  for (const m of [oliveMat, cypressMat, broadMat]) leafy(m);
+  const barkMat = weathered(new THREE.MeshStandardMaterial({ map: skin('bark'), color: even('bark'), vertexColors: true, roughness: 0.96 }), { all: 3 });
   const rockMat = new THREE.MeshStandardMaterial({ color: '#c4b89c', roughness: 0.94, flatShading: true });
   disposables.materials.push(oliveMat, cypressMat, broadMat, barkMat, rockMat);
 

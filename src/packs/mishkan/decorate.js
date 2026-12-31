@@ -1,7 +1,10 @@
 // What the Plan has no word for: cloth, pillars, planks that narrow, the covers, the aron, the kiyor, the fire and the camp.
 // Nothing here is walked on or bumped into. That comes from layout.js, which shares its numbers through plan.measures.
 import { makeFire } from '../../engine/fire.js';
+import { shapes } from '../regel/land.js';
 import { before } from './before.js';
+import { weathered } from '../../engine/materials.js';
+import { skin, even, strewn, foliage } from '../scenery/skins.js';
 let live = null; // what tick() moves
 export const look = { frame: false, veil: true, off: new Set(), cloud: null }; let camp = null; // cloud: [x, z, lift] while a game leads the cloud away // `off` names the parts that a game has taken down: see `parts` below
 export const own = () => live?.g; // the group that this file drew
@@ -14,7 +17,8 @@ export function decorate(THREE, mats, plan) {
   const M = (n, color, rough, metal) => mats[n] || (mats[n] = plain(color, rough, metal));
   let covers = null, bars = null, blaze = null; const parts = {}, gather = (from, keep) => { const q = new THREE.Group(); for (const c of g.children.slice(from)) if (!keep || keep(c)) q.add(c); g.add(q); return q; };
   const two = q => { const c = q.clone(); c.side = THREE.DoubleSide; c.shadowSide = THREE.DoubleSide; return c; }, group = (make, on = true) => { const n = g.children.length, q = new THREE.Group(); make(); for (const c of g.children.splice(n)) q.add(c); q.visible = on; g.add(q); return q; };
-  const linen = two(M('mishkan-linen', '#f3eee0', .95)), goat = two(M('mishkan-goat', '#6a5139', 1)), ram = M('mishkan-ram', '#8c2b20', .85), tachash = M('mishkan-tachash', '#5f6f86', .7),
+  const hairy = q => { q.map = skin('goathair'); q.color.copy(even('goathair', q.color)); return weathered(q, { all: 2.6, vary: .1 }); };
+  const linen = two(M('mishkan-linen', '#f3eee0', .95)), goat = hairy(two(M('mishkan-goat', '#6a5139', 1))), ram = M('mishkan-ram', '#8c2b20', .85), tachash = M('mishkan-tachash', '#5f6f86', .7),
     wood = M('mishkan-wood', '#a9743f', .8), weave = two(mats.paroches), gold = mats.gold, silver = mats.silver, copper = mats.bronze, plank = mats.goldwall; goat.vertexColors = true;
   const add = (geo, mat, o = {}) => { const q = new THREE.Mesh(geo, mat); q.castShadow = o.cast !== false; q.receiveShadow = true; (o.to || g).add(q); return q; };
   const many = (geo, mat, list, set) => { if (!list.length) return; const q = new THREE.InstancedMesh(geo, mat, list.length), d = new THREE.Object3D(); list.forEach((e, i) => { d.position.set(0, 0, 0); d.rotation.set(0, 0, 0); d.scale.set(1, 1, 1); set(d, e, i); d.updateMatrix(); q.setMatrixAt(i, d.matrix); }); q.castShadow = q.receiveShadow = true; g.add(q); return q; };
@@ -177,7 +181,7 @@ function desert(THREE, mats, plan, camp) {
   const geo = new THREE.PlaneGeometry(9000, 9000, 180, 180).rotateX(-Math.PI / 2), p = geo.attributes.position, col = [], a = new THREE.Color('#dcc494'), b = new THREE.Color('#c8a877'), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) { const x = p.getX(i) + cx, z = p.getZ(i) + cz; p.setXYZ(i, x, height(x, z), z); c.copy(a).lerp(b, .5 + .5 * Math.sin(x * .011) * Math.cos(z * .014) * r()); col.push(c.r, c.g, c.b); }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
-  const sand = (mats['mishkan-sand'] || new THREE.MeshStandardMaterial({ roughness: 1 })).clone(); sand.vertexColors = true; sand.color?.set('#ffffff'); const ground = new THREE.Mesh(geo, sand); ground.receiveShadow = true; g.add(ground);
+  const sand = (mats['mishkan-sand'] || new THREE.MeshStandardMaterial({ roughness: 1 })).clone(); sand.vertexColors = true; sand.color?.set('#ffffff'); const ground = new THREE.Mesh(geo, strewn(sand, 'sand', 10, 'road')); ground.receiveShadow = true; g.add(ground);
   // A tent: a ridge on two poles with sloping sides, open toward its camp's middle.
   const P = [], I = [], w = 3.2, l = 4.5, h = 3.4, v = [[-w, 0, -l], [w, 0, -l], [0, h, -l * .8], [-w, 0, l], [w, 0, l], [0, h, l * .8]];
   for (const f of [[0, 3, 5, 2], [4, 1, 2, 5]]) { const k = P.length / 3; for (const i of f) P.push(...v[i]); I.push(k, k + 1, k + 2, k, k + 2, k + 3); } { const k = P.length / 3; for (const i of [1, 0, 2]) P.push(...v[i]); I.push(k, k + 1, k + 2); }
@@ -207,17 +211,17 @@ function hills(THREE, mats, plan) {
   const geo = new THREE.PlaneGeometry(9000, 9000, 200, 200).rotateX(-Math.PI / 2), p = geo.attributes.position, col = [], a = new THREE.Color('#b7a878'), b = new THREE.Color('#8f9560'), k = new THREE.Color('#a39a80'), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) { const x = p.getX(i) + cx, z = p.getZ(i) + cz, y = hill(x, z); p.setXYZ(i, x, y, z); c.copy(a).lerp(b, .5 + .5 * Math.sin(x * .013) * Math.cos(z * .011)).lerp(k, Math.min(1, y / 160) * r()); col.push(c.r, c.g, c.b); }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
-  const soil = new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true }), ground = new THREE.Mesh(geo, soil); ground.receiveShadow = true; g.add(ground);
+  const soil = new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true }), ground = new THREE.Mesh(geo, strewn(soil, 'earth', 9, 'green')); ground.receiveShadow = true; g.add(ground);
   const clear = (x, z, by = 14) => x < -100 - by || x > by || z < -by || z > 50 + by, d = new THREE.Object3D(), put = (mesh, list, fn) => { list.forEach((e, i) => { d.position.set(e.x, hill(e.x, e.z), e.z); d.rotation.set(0, e.turn || 0, 0); d.scale.setScalar(e.k || 1); fn?.(d, e); d.updateMatrix(); mesh.setMatrixAt(i, d.matrix); }); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; g.add(mesh); };
   // olive trees, thicker on the slopes
   const trees = []; for (let i = 0; i < 9000 && trees.length < 520; i++) { const q = r() * 6.283, dist = 70 + r() * r() * 1500, x = cx + Math.cos(q) * dist, z = cz + Math.sin(q) * dist; if (clear(x, z, 30) && !(x > -60 && x < 120 && Math.abs(z - 25) < 16) && trees.every(e => (e.x - x) ** 2 + (e.z - z) ** 2 > 90)) trees.push({ x, z, k: .8 + r() * .6, turn: r() * 6 }); }
-  put(new THREE.InstancedMesh(new THREE.CylinderGeometry(.35, .5, 3, 7).translate(0, 1.5, 0), new THREE.MeshStandardMaterial({ color: '#6b5a44', roughness: 1 }), trees.length), trees);
-  put(new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3, 1).scale(1.15, .8, 1.15).translate(0, 4.6, 0), new THREE.MeshStandardMaterial({ color: '#7d8a5c', roughness: 1, flatShading: true }), trees.length), trees);
+  const K = shapes(), wood = weathered(new THREE.MeshStandardMaterial({ map: skin('bark'), color: even('bark', '#6b5a44'), roughness: 1 }), { all: 3 }); put(new THREE.InstancedMesh(K.olive.g.clone().scale(5, 5, 5), wood, trees.length), trees);
+  put(new THREE.InstancedMesh(K.leaf.g.clone().scale(5, 4.7, 5), foliage('leaf-olive', '#7a8560'), trees.length), trees);
   // vineyards: rows of low vines in three plots
   const vines = []; for (const [vx, vz, turn] of [[90, -70, .2], [-230, 110, -.3], [-150, -150, .5]]) for (let i = 0; i < 12; i++) for (let j = 0; j < 16; j++) { const lx = (i - 6) * 5, lz = (j - 8) * 3.2; vines.push({ x: vx + lx * Math.cos(turn) - lz * Math.sin(turn), z: vz + lx * Math.sin(turn) + lz * Math.cos(turn), k: .8 + r() * .4, turn }); }
-  put(new THREE.InstancedMesh(new THREE.SphereGeometry(1, 7, 5).scale(1.1, .9, 1.3).translate(0, .9, 0), new THREE.MeshStandardMaterial({ color: '#5f7a3c', roughness: 1, flatShading: true }), vines.length), vines);
+  put(new THREE.InstancedMesh(K.vine.g.clone().scale(1.7, 1.8, 1.7), foliage('leaf-bush', '#5f7a3c'), vines.length), vines);
   // the town: flat-roofed stone houses to the south and south-east
   const houses = []; for (let i = 0; i < 4000 && houses.length < 90; i++) { const x = -260 + r() * 420, z = 190 + r() * 260; if (houses.every(e => Math.abs(e.x - x) > 13 || Math.abs(e.z - z) > 13)) houses.push({ x, z, turn: (r() - .5) * .5, w: 7 + r() * 5, h: 5 + r() * 3, l: 7 + r() * 6 }); }
-  put(new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), new THREE.MeshStandardMaterial({ color: '#d8cdb4', roughness: 1 }), houses.length), houses, (o, e) => o.scale.set(e.w, e.h, e.l));
+  put(new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), weathered(new THREE.MeshStandardMaterial({ map: skin('rubble'), color: even('rubble', '#cfc3a8'), roughness: 1 }), { all: 9, vary: .3 }), houses.length), houses, (o, e) => o.scale.set(e.w, e.h, e.l));
   return g;
 }
