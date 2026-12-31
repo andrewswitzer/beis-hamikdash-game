@@ -7,6 +7,7 @@
 // Hashem is never voiced or shown. Where the source tells what He said, the narrator reads that, and nobody speaks it.
 import { T, mode } from '../../engine/lang.js';
 import { gesture, talk } from '../../engine/actors.js';
+import { pointed } from '../../data/nikud.js';
 import { page } from '../sources/page.js';
 import { eye, aimAt, speaker, beside, moveEye } from './view.js';
 export { aimAt, beside };
@@ -38,7 +39,7 @@ const nameOf = who => who === 'me' ? s?.me || 'You' : s?.people?.[who]?.name || 
 function show(l) {
   const from = !!l.he, top = el('div', 'from'), who = l.who && el('b', '', nameOf(l.who)); top.append(el('span', '', from ? 'Words of the source' : 'Our words')); if (l.ref) top.append(cite(l.ref));
   box.className = from ? 'source' : 'ours'; box.replaceChildren(top); if (who) box.append(who);
-  if (from) { const p = el('p', 'he'); p.lang = 'he'; p.dir = 'rtl'; p.textContent = l.he; box.append(p); if (mode() !== 'he') box.append(el('p', 'en', l.en)); } else box.append(el('p', '', l.text));
+  if (from) { const p = el('p', 'he'); p.lang = 'he'; p.dir = 'rtl'; p.textContent = pointed(l.he); box.append(p); if (mode() !== 'he') box.append(el('p', 'en', l.en)); } else box.append(el('p', '', l.text));
   const b = el('button', '', 'Next'); b.type = 'button'; b.tabIndex = -1; b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); next?.(); }); box.append(b); box.hidden = false;
 }
 // A thing may speak too, as the gates did. It has no face to look at, so its line brings its own view.

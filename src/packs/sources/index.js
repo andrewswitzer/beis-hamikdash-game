@@ -1,6 +1,7 @@
 import { T, mode } from '../../engine/lang.js';
 import { SOURCES } from '../../data/sources.js';
 import { read } from './refs.js';
+import { bare } from '../../data/nikud.js';
 // The sources beside the game: the words of the Mishnah, the Rambam and the others for the step that the player is doing, and for the place where they stand.
 // It is turned on and off with the Sources button, which is one of the extras (src/engine/tellers.js). It only reads what each step already names, so a new step or a new pack is in it by itself.
 // On a computer it is a panel at the side. On a phone it is one line in the box of the step, and a tap opens it.
@@ -20,7 +21,7 @@ function quote([name, a]) {
   const box = el('div', 'one'), key = refOf(a), he = words?.he[key], en = mode() !== 'he' && words?.en[key]; let head = el('b', '', name);
   if (a) { head = el('a', '', name); head.href = address(a); head.target = '_blank'; head.rel = 'noopener'; } box.append(head); if (!words) return box;
   if (he) { const q = el('blockquote'); q.lang = 'he'; q.dir = 'rtl'; q.textContent = he; box.append(q); } if (en) { const p = el('p', 'en'); p.lang = 'en'; p.dir = 'ltr'; p.textContent = en; box.append(p); if (words.ours.has(key)) box.append(el('p', 'none', 'Translated for this game, and not reviewed yet.')); }
-  if (he && (he.length > 420 || en?.length > 620)) { const more = el('button', 'more'), set = () => { const yes = open.has(key); box.classList.toggle('long', !yes); more.textContent = T(yes ? 'Show less' : 'Show all of it'); }; more.type = 'button'; more.onclick = () => { more.blur(); open.has(key) ? open.delete(key) : open.add(key); set(); }; set(); box.append(more); }
+  if (he && (bare(he).length > 420 || en?.length > 620)) { const more = el('button', 'more'), set = () => { const yes = open.has(key); box.classList.toggle('long', !yes); more.textContent = T(yes ? 'Show less' : 'Show all of it'); }; more.type = 'button'; more.onclick = () => { more.blur(); open.has(key) ? open.delete(key) : open.add(key); set(); }; set(); box.append(more); }
   if (!he && a) box.append(el('p', 'none', 'The words are not here. The name opens them on Sefaria.')); return box;
 }
 // What stands in the panel now. Where the game doesn't say what comes next (the harder levels), only the step that the player has begun is shown, or the last one that was done.
@@ -37,7 +38,7 @@ function build(w) {
   if (typeof q?.src === 'string' && SOURCES[q.src]) body.append(el('p', 'say', SOURCES[q.src].say)); for (const p of list) body.append(quote(p)); if (q && !list.length) body.append(el('p', 'none', 'This step has no source of its own.'));
   if (z) { const d = el('details', 'place'); d.open = !list.length; d.append(named('summary', z)); for (const id of z.src) { const s = SOURCES[id]; if (!s) continue; d.append(el('p', 'say', s.say)); const l = read(s.ref), c = el('small', '', `${s.ref}.`); d.append(c); if (l.length) { const k = el('details'); k.append(el('summary', '', 'The words')); k.ontoggle = () => { if (k.open && k.children.length < 2) k.append(...l.map(quote)); }; d.append(k); } } body.append(d); }
   const was = panel.dataset.of, id = `${q?.title}|${at}|${z?.id}`, top = panel.lastChild?.scrollTop || 0; panel.replaceChildren(head, body); if (was === id) body.scrollTop = top; panel.dataset.of = id;
-  const tiny = low(), first = tiny ? null : list[0], he = first && words?.he[refOf(first[1])]; line.replaceChildren(first || !z || tiny ? el('b', '', first?.[0] || 'Sources') : named('b', z), el('i', '', '⌄')); if (he) { const x = el('span'); x.lang = 'he'; x.dir = 'rtl'; x.textContent = he.slice(0, 120); line.append(x); } line.setAttribute('aria-expanded', wide);
+  const tiny = low(), first = tiny ? null : list[0], he = first && words?.he[refOf(first[1])]; line.replaceChildren(first || !z || tiny ? el('b', '', first?.[0] || 'Sources') : named('b', z), el('i', '', '⌄')); if (he) { const x = el('span'); x.lang = 'he'; x.dir = 'rtl'; x.textContent = he.split(/\s+/).slice(0, 26).join(' '); line.append(x); } line.setAttribute('aria-expanded', wide);
 }
 // Between the top buttons and what stands at the bottom right, such as the thoughts and the button of the step.
 function fit() {

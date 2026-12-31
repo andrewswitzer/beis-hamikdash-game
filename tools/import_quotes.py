@@ -61,6 +61,11 @@ urls=subprocess.run(['node','tools/quote_urls.mjs'],capture_output=True,text=Tru
 refs=list(dict.fromkeys(u.split('sefaria.org/')[1].split('?')[0] for u in urls if 'sefaria.org/' in u))
 with ThreadPoolExecutor(8) as p: got=list(p.map(pick,refs))
 he={r:a[0] for r,a,b in got if a and len(a[0])<=MOST}; en={r:b[0] for r,a,b in got if b and r in he and len(b[0])<=MOST*2}
+# Words that were pointed for the game (the mishnayos, after the edition of Dan Be'eri, public domain) keep their nikud, as long as the letters are the same
+bare=lambda t: re.sub('[\u0591-\u05c7]','',t)
+old=open('src/data/quotes.js').read(); old=json.loads(old[old.index('{'):old.rindex('}')+1])
+for r in he:
+    if r in old and bare(old[r])==bare(he[r]) and len(old[r])>len(he[r]): he[r]=old[r]
 def write(f,name,what,d): open(f,'w').write(f'// {what} Made by tools/import_quotes.py, so do not edit it here. The key is the end of the address of the source.\nexport const {name} = '+json.dumps(dict(sorted(d.items())),ensure_ascii=False,indent=1)+';\n')
 write('src/data/quotes.js','QUOTES','The Hebrew words of the sources, from Sefaria.',he); write('src/data/quotes-en.js','ENGLISH','The sources in English, from Sefaria, and our own translations from tools/quotes-own.json.',en)
 with open('src/data/quotes-en.js','a') as f: f.write('// The ones that are our own translation, and that nobody has reviewed yet\nexport const OURS = new Set('+json.dumps(sorted(r for r,a,b in got if r in en and b[1]=='our own'),indent=1)+');\n')

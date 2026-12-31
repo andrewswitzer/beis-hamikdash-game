@@ -3,9 +3,13 @@
 #walkhint{position:fixed;z-index:2;left:21%;bottom:96px;width:120px;margin-left:-60px;display:grid;justify-items:center;gap:6px;pointer-events:none;color:#fff;text-align:center;font-weight:700;font-size:16px;line-height:1.2;text-shadow:0 1px 4px #000c,0 0 2px #000}
 #walkhint[hidden],.sheeted #walkhint,.scene #walkhint,.gaming #walkhint,.driven #walkhint,[data-mode=home] #walkhint,body:has(#thoughts:not([hidden])) #walkhint,body:has(#toast:not([hidden])) #walkhint{display:none}
 /* The first thing to learn is how to walk; the mentor waits for that. */
-@media(pointer:coarse) and (max-width:900px){body:has(#walkhint:not([hidden])) #mentor{visibility:hidden}}
+@media(pointer:coarse) and (max-width:900px){body:has(#walkhint.walk:not([hidden])) #mentor{visibility:hidden}}
 #walkhint i{width:84px;height:84px;border-radius:50%;background:#fff3;border:2px solid #fffc;position:relative}#walkhint i::after{content:"";position:absolute;inset:23px;border-radius:50%;background:#fffd;animation:thumb 1.8s ease-in-out infinite}
 @keyframes thumb{0%,15%{transform:none}55%,75%{transform:translateY(-26px)}100%{transform:none}}@media(prefers-reduced-motion:reduce){#walkhint i::after{animation:none}}
+
+#walkhint.look{left:auto;right:21%;margin:0 -60px 0 0;bottom:210px}#walkhint.look i::after{animation-name:thumbside}@keyframes thumbside{0%,100%{transform:translateX(-24px)}50%{transform:translateX(24px)}}
+#walkhint.run i::after{animation-name:thumbfar}@keyframes thumbfar{0%,15%{transform:none}30%,50%{transform:translateY(-26px)}65%,85%{transform:translateY(-52px)}100%{transform:none}}
+#walkhint.run.held{bottom:250px}#walkhint.run.held i{display:none} /* his thumb is there now, so only the words stay, above it */
 
 /* Upright, and not tall: "What do I do now?" stands under the clock, clear of the mentor. */
 @media(pointer:coarse) and (max-width:500px) and (max-height:799px){
@@ -31,7 +35,7 @@
 
 /* Sideways: the same, with the blue button at the lower right and the thoughts above it. */
 @media(pointer:coarse) and (min-width:501px) and (max-height:500px){
-  #walkhint{left:39%;bottom:68px}
+  #walkhint{left:39%;bottom:68px}#walkhint.look{left:auto;right:16%;bottom:96px}#walkhint.run{bottom:34px}#walkhint.run.held{left:46%;bottom:40px}
   #map{width:104px;height:104px}
   #mentor{left:132px;width:min(360px,46%)}
   body:has(#thoughts:not([hidden])):not(.sheeted,.scene){

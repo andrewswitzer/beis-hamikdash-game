@@ -1,5 +1,6 @@
 import { SOURCES, QUESTIONS } from '../data/sources.js';
 import { FEEDBACK } from '../data/feedback.js';
+import { pointed } from '../data/nikud.js';
 import { tell } from './tell.js';
 import { T, LANGS, mode } from './lang.js';
 import { read } from '../packs/sources/refs.js';
@@ -81,7 +82,7 @@ export class UI {
   // The thoughts at the side. They never stop the game or take the mouse.
   thoughts(list, picked, pick) { const b = $('thoughts'); b.hidden = !list; if (!list) return; b.replaceChildren(el('small', '', 'What is on your mind?'), ...list.map((c, i) => { const q = el('button'); q.type = 'button'; q.tabIndex = -1; q.setAttribute('aria-pressed', c === picked); const k = el('kbd'); k.textContent = i + 1; q.append(k, c.mark ? marked(c.text, c.mark) : el('span', '', c.text)); q.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); pick(c); }); return q; }), ...(picked?.reply ? [el('em', '', picked.reply)] : [])); }
   // Words that are being said, large, with their meaning under them.
-  words(q) { const b = $('words'); b.hidden = !q; if (!q) return; const t = el('p'); t.textContent = T(q.text); if (/[\u0590-\u05ff]/.test(t.textContent)) t.dir = 'rtl'; b.replaceChildren(t); if (q.en && mode() !== 'he') { const s = el('small'); s.textContent = q.en; b.append(s); } }
+  words(q) { const b = $('words'); b.hidden = !q; if (!q) return; const t = el('p'); t.textContent = pointed(T(q.text)); if (/[\u0590-\u05ff]/.test(t.textContent)) t.dir = 'rtl'; b.replaceChildren(t); if (q.en && mode() !== 'he') { const s = el('small'); s.textContent = q.en; b.append(s); } }
   // The list of small games, and the page after one.
   games(list, best, play, back) { this.sheet(s => { s.append(el('h2', '', 'Games')); for (const g of list) { const m = best(g.id), b = this.button('', () => play(g), 'big'); b.append(el('b', '', g.name), el('span', '', g.what)); if (m?.medal) b.append(el('span', `medal ${m.medal}`, `${MEDAL[m.medal]}${m.show ? `, ${m.show}` : ''}`)); s.append(b); } const a = el('div', 'acts'); a.append(this.button('Back', back)); s.append(a); }, 'menu'); }
   gameOver(r) { this.sheet(s => { if (r.medal) s.append(el('p', `medal big ${r.medal}`, MEDAL[r.medal])); s.append(el('h2', '', r.title || r.name)); for (const t of r.lines || []) s.append(el('p', '', t)); if (r.better) s.append(el('p', 'up', 'This is your best so far.')); else if (r.best) s.append(el('p', 'note', `Your best: ${r.best}.`)); if (r.xp) s.append(el('p', '', `You gain ${r.xp} experience.`)); if (r.rank) s.append(el('p', 'up', `You have a new rank: ${r.rank}`)); if (r.src?.length) s.append(links(r.src));
