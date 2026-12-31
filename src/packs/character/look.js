@@ -34,9 +34,10 @@ export const FACES = [{}, { width: -.06, jaw: -.05, nose: .3, full: -.1 }, { wid
 export const HAIRS = [['Black', '#1d1510'], ['Dark brown', '#3b2718'], ['Brown', '#5e3f2a'], ['Reddish', '#7a4326']];
 export const BEARDS = [['Short', .1], ['Medium', .6], ['Long', 1.3]];
 export const CLOTHES = CLOTH;
+export const TODAY = [['Shirt and knitted kippah'], ['Suit and kippah'], ['Suit and hat'], ['Long coat and shtreimel']]; // in Bayis Shlishi, in the order of STYLES in src/people/figure.js
 export const VOICES = [['fits', 'Fits his age'], ['high', 'Higher', 1.05], ['usual', 'Usual', 1], ['deep', 'Deeper', .94]];
-export const FIRST = { age: 'grown', skin: 0, face: 0, hair: 1, beard: 0, cloth: -1, voice: 'fits' }; // the cloth of -1 is what the player always wore
-const SIZE = { skin: SKINS, face: FACES, hair: HAIRS, beard: BEARDS, cloth: CLOTHES };
+export const FIRST = { age: 'grown', skin: 0, face: 0, hair: 1, beard: 0, cloth: -1, today: 1, voice: 'fits' }; // the cloth of -1 is what the player always wore
+const SIZE = { skin: SKINS, face: FACES, hair: HAIRS, beard: BEARDS, cloth: CLOTHES, today: TODAY };
 // Whatever is saved is checked, since a save can be old or edited by hand.
 export const load = () => { const d = save.character(), o = { ...FIRST }; if (!d || typeof d !== 'object') return o; if (at(d.age) >= 0) o.age = d.age; if (VOICES.some(v => v[0] === d.voice)) o.voice = d.voice; for (const k in SIZE) if (Number.isInteger(d[k]) && d[k] >= 0 && d[k] < SIZE[k].length) o[k] = d[k]; return o; };
 export const keep = o => save.setCharacter({ ...o });
@@ -48,6 +49,6 @@ export function lookOf(o, kind, role, building) {
   const skin = SKINS[o.skin], hair = new THREE.Color(HAIRS[o.hair][1]); if (kind === 'boy') return { skin, hair }; // in a story where the player is a child
   let a = ageFor(o, role, building); if (['kohen', 'gadol'].includes(kind) && a.young) a = AGES[1]; // in the clothes of a kohen he is always old enough for them
   if (a.gray) hair.lerp(GRAY[a.gray === 1 ? 1 : 0], a.gray === 1 ? .92 : a.gray);
-  return { ...FACES[o.face], age: a.age, lines: a.lines, young: !!a.young, height: a.height, skin, hair, beard: a.young ? 0 : BEARDS[o.beard][1], ...(o.cloth >= 0 ? { cloth: CLOTHES[o.cloth] } : {}) };
+  return { ...FACES[o.face], age: a.age, lines: a.lines, young: !!a.young, height: a.height, skin, hair, beard: a.young ? 0 : BEARDS[o.beard][1], today: o.today, ...(o.cloth >= 0 ? { cloth: CLOTHES[o.cloth] } : {}) };
 }
 export const rateOf = (o, role, building) => VOICES.find(v => v[0] === o.voice)[2] ?? ageFor(o, role, building).rate;

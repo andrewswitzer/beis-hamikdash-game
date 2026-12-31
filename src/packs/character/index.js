@@ -1,4 +1,4 @@
-import { AGES, SKINS, FACES, HAIRS, BEARDS, CLOTHES, VOICES, FIRST, law, load, keep, ageFor, lookOf, rateOf } from './look.js';
+import { AGES, SKINS, FACES, HAIRS, BEARDS, CLOTHES, TODAY, VOICES, FIRST, law, load, keep, ageFor, lookOf, rateOf } from './look.js';
 import { T } from '../../engine/lang.js';
 // The player's own figure: his age, his looks, his clothes and his voice. The panel is on the first screen, and the figure stands beside it.
 const LINE = 'I know, and I am doing it on that condition'; // a line of the player that is recorded in both languages
@@ -26,10 +26,11 @@ function open(w) {
     row('Face', FACES.map((_, v) => ({ v, text: String(v + 1) })), () => mine.face, q => change(w, { face: q.v }));
     row('Hair', HAIRS.map(([text, color], v) => ({ v, color, text })), () => mine.hair, q => change(w, { hair: q.v }));
     row('Beard', BEARDS.map(([text], v) => ({ v, text })), () => mine.beard, q => change(w, { beard: q.v })).classList.add('ch-beard');
-    row('Your own clothes', [{ v: -1, color: 'linear-gradient(135deg,#46607e 50%,#c89a4c 50%)', text: 'Clothes 1' }, ...CLOTHES.map((c, v) => ({ v, color: `linear-gradient(135deg,${c[1]} 50%,${c[2]} 50%)`, text: `Clothes ${v + 2}` }))], () => mine.cloth, q => change(w, { cloth: q.v }), true);
+    if (w.plan?.dress === 'today') row('Your own clothes', TODAY.map(([text], v) => ({ v, text })), () => mine.today, q => change(w, { today: q.v }), true); // people there are dressed as people are today
+    else row('Your own clothes', [{ v: -1, color: 'linear-gradient(135deg,#46607e 50%,#c89a4c 50%)', text: 'Clothes 1' }, ...CLOTHES.map((c, v) => ({ v, color: `linear-gradient(135deg,${c[1]} 50%,${c[2]} 50%)`, text: `Clothes ${v + 2}` }))], () => mine.cloth, q => change(w, { cloth: q.v }), true);
     if (w.body.userData.looks.kind !== 'man') s.append(el('p', 'note', role === 'levi' ? 'As a Levi he wears white here. You see his own clothes as a Yisrael.' : 'The bigdei kehunah are the same for everybody. You see his own clothes when he walks out into the city, or as a Yisrael.'));
     const a = el('div', 'acts'), done = ui.button('Done', back, 'go'); done.dataset.esc = ''; const any = n => Math.floor(Math.random() * n);
-    a.append(done, ui.button('Surprise me', () => { w.show(true); change(w, { skin: any(SKINS.length), face: any(FACES.length), hair: any(HAIRS.length), beard: any(BEARDS.length), cloth: any(CLOTHES.length + 1) - 1 }); refresh(); }), ui.button('Reset', () => { w.show(true); change(w, { ...FIRST }); refresh(); })); s.append(a); refresh();
+    a.append(done, ui.button('Surprise me', () => { w.show(true); change(w, { skin: any(SKINS.length), face: any(FACES.length), hair: any(HAIRS.length), beard: any(BEARDS.length), cloth: any(CLOTHES.length + 1) - 1, today: any(TODAY.length) }); refresh(); }), ui.button('Reset', () => { w.show(true); change(w, { ...FIRST }); refresh(); })); s.append(a); refresh();
   }, 'side character'); w.show(false); w.show(true); for (const b of document.querySelectorAll('#sheet .ch-row [aria-pressed=true]')) { const f = b.parentElement; f.scrollLeft += b.getBoundingClientRect().left - f.getBoundingClientRect().left - f.clientWidth / 2 + b.offsetWidth / 2; }
 }
 

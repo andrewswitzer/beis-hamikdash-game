@@ -108,3 +108,7 @@ GUESS and RAV in these missions:
 - The goral uses `plan.gazis`, which here is the chamber beside the northern gate, inside the inner court (40:44).
 - With `s3har: '3000'` the floor that can be walked ends 150 amos from the outer wall, at a low kerb. The rest is drawn but not walked, to keep path-finding and the map small.
 - The west edge of the walked floor is kept even. The path-finder's squares are 2 amos, counted from that edge, and with an odd edge a square's middle falls on the side of the ramp and the way up cuts across the corner of the sovev.
+
+## Clothes
+
+The Yisraelim and the visitors here are dressed as people are today: shirt or suit, long coat, kippah or hat, and for women a skirt and a scarf on the hair. No source says how they will dress, so this is a guess. Nobody wears shoes (Rambam, Beis HaBechirah 7:2). Kohanim and Leviim keep the clothes they have in the other buildings. `p.dress = 'today'` in layout.js turns it on, and src/people/figure.js (`clothes`) says who wears what.

@@ -17,7 +17,7 @@ import { Physics } from './engine/physics.js';
 import { makeSky, makeLand, makeSand } from './engine/world.js';
 import { makeDrain } from './engine/drain.js';
 import { makeFire } from './engine/fire.js';
-import { person, animal, move, trot, still, reachTo } from './engine/actors.js';
+import { person, animal, move, trot, still, reachTo, wardrobe } from './engine/actors.js';
 import { Post } from './engine/post.js';
 import { runner, levelled, gradeOf, setGrade, grade } from './packs/levels/index.js';
 import { History } from './engine/history.js';
@@ -124,7 +124,7 @@ function build() { // everything that depends on the building, the player's sett
   if (built) { douse(); climb.stop(); }
   for (const m of [owner?.g, ...eidim, meshes, fire?.group, body, ...crowd.all, ...extra]) if (m) { scene.remove(m); m.traverse(o => { if (o.geometry && !o.isSprite && !o.geometry.userData.keep) o.geometry.dispose(); o.skeleton?.dispose(); }); }
   usePicked(); Object.assign(prefs, def.prefs); // an activity may need a setting of its own, such as the Mishkan in Shiloh. The player's own choice stays as it was
-  const b = choice.building; built = { prefs: JSON.stringify(def.prefs), lang: picked.lang, building: b, day: choice.day, role: choice.role, owner: !!def.owner, guest: !!def.guest, place: !!def.place, def }; plan = complete(b.layout(prefs)); for (const r of ROOMS) if (r.building === b.id) r.place(plan, prefs, w); choice.day.place?.(plan, w); def.place?.(plan, w); phys = new Physics(plan);
+  const b = choice.building; built = { prefs: JSON.stringify(def.prefs), lang: picked.lang, building: b, day: choice.day, role: choice.role, owner: !!def.owner, guest: !!def.guest, place: !!def.place, def }; plan = complete(b.layout(prefs)); for (const r of ROOMS) if (r.building === b.id) r.place(plan, prefs, w); choice.day.place?.(plan, w); def.place?.(plan, w); wardrobe(plan.dress); phys = new Physics(plan);
   for (const [k, m] of Object.entries(b.materials || {})) if (!mats[k]) { const q = mats[k] = (m.like ? tinted0(mats[m.like]) : new THREE.MeshStandardMaterial()); if (m.color) q.color.set(m.color); if (m.rough != null) q.roughness = m.rough; if (m.metal != null) q.metalness = m.metal; if (m.double) q.side = THREE.DoubleSide; q.userData.size = m.size || mats[m.like]?.userData.size || 8; }
   meshes = buildMeshes(plan, mats); { const more = b.decorate?.(THREE, mats, plan, w); if (more) meshes.add(more); meshes.userData.hung = [...meshes.userData.drapes || [], ...more?.userData.hung || []]; } scene.add(meshes);
   { const kind = b.land || 'sand'; if (landKind !== kind) { if (land) scene.remove(land); landKind = kind; scene.add(land = typeof kind === 'function' ? kind(THREE, mats, plan) : kind === 'yerushalayim' ? makeLand(plan, mats) : makeSand()); } }

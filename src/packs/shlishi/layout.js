@@ -200,6 +200,7 @@ export function layout(prefs) {
     { id: 'har', name: 'Har Habayis', x0: hx0, x1: hx1, z0: hz0, z1: hz1, src: ['s3har', 's3unclear'] },
     { id: 'out', name: 'Outside Har Habayis', x0: hx0 - 60, x1: hx1 + 60, z0: hz0 - 60, z1: hz1 + 60, src: ['s3har'] });
   p.holy = ['kodesh', 'heichal', 'ulam', 'between', 'south', 'kohanim'];
+  p.dress = 'today'; // the Yisraelim are dressed as people are today. No source says how they will dress, so this is a guess
   // People: [x, z, dress, facing in degrees from east]
   p.people.push([-27, AZ - 9, 'kohen', 90], [CX + 5, AZ - 22, 'kohen', 20], [CX - 19, AZ + 40, 'kohen', 0], [CX + 12, AZ + 58, 'kohen', 90], [CX - 4, 8, 'kohen', 270], [-30, 90, 'kohen', 180],
     [-8, 30, 'man', 180], [-9, 38, 'man', 180], [-7, 72, 'man', 180], [-10, 80, 'man', 180], [-8, 62, 'man', 170], [40, MID + 14, 'levi', 0], [CX + 16, -60, 'levi', 270],

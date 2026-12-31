@@ -186,3 +186,71 @@ export function tefillin() {
   const skin = (x, y, z) => trunk(x, y, z); for (const [name, f, low] of [['retzuos', tunic, 114], ['retzuosG', (x, y, z) => min(tunic(x, y, z), meil(x, y, z)), 126]]) add(name, ends(f, low), [-13, low, -11], [24, 160, 11], .35, skin, { near: .2, mid: .5 });
   return P;
 }
+
+// ---- the clothes of today, for the people of Bayis Shlishi: shirt, trousers, suit, long coat, hats and kippah. All follow the same body as the clothes above.
+export function today() {
+  const P = [], add = (name, f, lo, hi, h, mat, skin, x = {}) => P.push({ name, f, lo, hi, h, mat, skin, ...x }), L = (near, mid, far) => ({ near, mid, far }), bump = (v, c, w) => Math.exp(-(((v - c) / w) ** 2));
+  const front = (x, w = 0) => x > w; // the front of the body
+  // Trousers: each leg follows its own bones, so that a man walks and bows in them.
+  const legW = (most = 1, mid = 4) => (x, y, z) => { const t = most * ss(97, 81, y), r = ss(-mid, mid, z), k = ss(56, 38, y); return [[B.hips, 1 - t], [B.legL, t * (1 - r) * (1 - k)], [B.shinL, t * (1 - r) * k], [B.legR, t * r * (1 - k)], [B.shinR, t * r * k]]; };
+  const trousers = (x, y, z) => { const a = abs(z); let d = smin(limb(x, y, a, [-.4, 87, 8.4], [.6, 47, 9.3], 9.4, 7.7), limb(x, y, a, [.6, 47, 9.3], [-2.2, 2, 9.6], 7.7, 7.5), 3);
+    const wd = mix(17.4, 17.9, ss(100, 82, y)), dp = mix(13, 10.2, ss(94, 74, y)), h = hypot((x + .3) / dp, z / wd), hip = smax((h - 1) * dp, 72 + a * .55 - y, 9); d = smin(d, hip, 4); const n = 2 * noise(x * .12, y * .1, z * .12 + 3);
+    d += .55 * bump(y, 47, 9) * (.5 - ridge(y * .55 + n * 1.4 + a * .1)) + .6 * ss(24, 9, y) * (.5 - ridge(y * .5 + n + x * .12)); // folds at the knee and over the foot
+    d -= .35 * bump(a, 9.4, .7) * ss(3, 7, x) * ss(80, 66, y); d = smax(d, 5.6 + .1 * x - y, .7); return smax(d, y - 101.5, .8); };
+  add('trousers', trousers, [-16, 4, -20], [17, 103, 20], 1, MAT.shoe, legW(), { sink: 1.2, lod: L(.14, .45, 1.4), not: ['coat', 'jacket', 'gartel'] });
+  add('cuffs', (x, y, z) => smax(trousers(x, y, z), y - 56, 1), [-16, 4, -20], [17, 58, 20], 1, MAT.shoe, legW(), { alone: 1, sink: 1.2, lod: L(.14, .45, 1.4) }); // what a long coat leaves in sight
+  // The shirt, tucked in. In front the strip with the buttons.
+  const shirtBody = (x, y, z) => { let d = core(x, y, z, -.1, 3, .42) - .9 * bump(y, 108, 6) + .5 * ss(104, 100, y); if (front(x)) d -= .22 * ss(1.7, 1.2, abs(z)) * ss(146, 143, y); return smax(smax(d, 98 - y, 1), y - 149, 1.5); }, shirtArm = tube(6.4, 5.4, 5.2, .93, 1.6);
+  const cuff = (x, y, z) => { const s = z < 0 ? -1 : 1, e = E(s), h = W(s), c = [0, 1, 2].map(i => mix(e[i], h[i], .8)), g = [0, 1, 2].map(i => mix(e[i], h[i], .97)); const l = hypot(...h.map((v, i) => v - e[i])), u = ((x - e[0]) * (h[0] - e[0]) + (y - e[1]) * (h[1] - e[1]) + (z - e[2]) * (h[2] - e[2])) / l; return smax(smax(limb(x, y, z, c, g, 4.9, 4.7), u - l * .95, .5), l * .8 - u, .5); };
+  const shirtF = (x, y, z) => smin(shirtBody(x, y, z), smin(shirtArm(x, y, z), cuff(x, y, z), .5), mix(.4, 6, ss(122, 137, y)));
+  const buttons = (x, y, z, ys, r) => ys.reduce((d, q) => { const f = R(q, 1); return min(d, egg(x, y, z, f + .15, q, 0, .5, r, r)); }, 1e9);
+  add('shirt', (x, y, z) => min(shirtF(x, y, z), buttons(x, y, z, [138, 130, 121.5, 113], .5)), [-26, 96, -46], [26, 151, 46], .95, MAT.robe, clothW(shirtBody, shirtArm, .5), { alone: 1, keep: 1, lod: L(.17, .5, 1.5) });
+  // Around the neck. th is 0 in front. `open`: the top button is open.
+  const ring = (x, y, z, r0, low, top, thick, open) => { const cx = mix(-1.7, .3, (y - 140) / 15), th = abs(atan2(z, x - cx)), r = hypot(x - cx, z * .97), wall = abs(r - (r0 + (150 - y) * .3)) - thick, up = top - 1.6 * (1 - ss(.2, 2.6, th)), dn = low - 2.6 * bump(th, open ? .62 : .42, .24) + 2.4 * ss(1.4, 3, th); let d = smax(smax(wall, y - up, .4), dn - y, .4); return smax(d, ((open ? .2 : .03) + (up - y) * (open ? .055 : .035) - th) * r, .3); };
+  add('collarOpen', (x, y, z) => ring(x, y, z, 6.7, 145.2, 151, .42, true), [-13, 139, -13], [13, 153, 13], .5, MAT.robe, (x, y, z) => trunk(x, y, z), { alone: 1, keep: 1, lod: L(.06, .22, .8) });
+  add('collar', (x, y, z) => ring(x, y, z, 6.7, 145.6, 151.2, .42), [-13, 139, -13], [13, 153, 13], .5, MAT.robe, (x, y, z) => trunk(x, y, z), { keep: 1, lod: L(.06, .22, .8) });
+  add('front', (x, y, z) => smax(smax(shirtBody(x, y, z), -2 - x, 1), max(abs(z) - 13, 109 - y), 1), [-3, 106, -14], [18, 151, 14], .9, MAT.robe, (x, y, z) => trunk(x, y, z, .5), { sink: .5, not: ['trousers'], lod: L(.08, .3, 1.1) }); // the shirt as far as an open jacket shows it
+  add('belt', (x, y, z) => { const k = hypot(x / 13.6, z / 18.1); let d = smax((k - 1) * 13.5, abs(y - 100) - 1.7, .4); return min(d, smax(box(x - 13.7, y - 100, z, .5, 2.1, 2.3, .4), -box(x - 14.3, y - 100, z, .5, 1.3, 1.5, .2), .2)); }, [-16, 96, -20], [16, 104, 20], .6, MAT.belt, (x, y, z) => legW()(x, y, z), { alone: 1, keep: 1, lod: L(.06, .25, .8) });
+  const lie = y => R(y, 1) - .2 + 1.1 * ss(141, 146, y); add('tie', (x, y, z) => { const w = mix(1.5, 3.6, ss(143, 104, y)); let d = smax(box(x - lie(min(y, 144)) - .5, 0, z, .42, 1, w, .4), max(y - 144, 110 - y), .4); return smin(d, smax(egg(x, y, z, lie(144) + .3, 144.8, 0, 1.4, 2.3, 1.9), abs(z) - 1 - (y - 142.6) * .3, .4), .3); }, [4, 100, -5], [18, 149, 5], .5, MAT.belt, (x, y, z) => trunk(x, y, z, .5), { keep: 1, lod: L(.05, .2, .7) });
+
+  // The jacket: closed with two buttons, a V above with the lapels, and round corners below.
+  const vee = (y, low, top, wide) => clamp((y - low) / (top - low), -.3, 1.05) * wide, neckHole = (x, y, z) => limb(x, y, z, [-1.6, 139, 0], [1, 158, 0], 7.4, 9.8), arm = tube(7.5, 6.5, 6.2, .87, 2.4);
+  const lapels = (x, y, z, v, low, notch, w) => { const a = abs(z), lw = y < notch ? mix(.6, w, ss(low - 2, notch, y)) : w * .72, gap = bump(y, notch + .7, .8) * 1.8; return .75 * ss(-.2, 1.1, lw - gap - (a - v)) * ss(low - 1.5, low + 2, y); };
+  const back = (x, y, z, r0) => { const cx = mix(-1.7, .3, (y - 140) / 15), th = abs(atan2(z, x - cx)), r = hypot(x - cx, z * .97); return smax(smax(abs(r - (r0 + .25 + (149 - y) * .42)) - .95, y - (148.6 - 3.2 * (1 - ss(.6, 2, th))), .5), max(143.4 - 1.1 * th - y, (.85 - th) * r), .9); };
+  const jacketBody = (x, y, z) => { const g = 1.8 + 1.1 * ss(100, 78, y) - .5 * bump(y, 111, 9); let d = core(x, y, z, g, 9, .22 + .1 * ss(100, 78, y)); const a = abs(z), v = vee(y, 113, 146, 8.6);
+    if (front(x)) { d -= lapels(x, y, z, v, 113, 135.5, 6.3); d = smax(d, v - a, .5); d += .4 * bump(z, -1.6, .45) * ss(114, 112, y); const c = 101 - y; d = smax(d, (c < 0 ? c * .5 : c * .06 + c * c * .009) - .4 - a, .6); d -= .35 * ss(3.2, 2.7, abs(y - 91)) * ss(5.2, 4.7, abs(a - 14)); } return smax(smax(d, 75 - y, 1), y - 149, 1.2); };
+  const jacket = (x, y, z) => { let d = smin(jacketBody(x, y, z), arm(x, y, z), mix(.4, 5, ss(122, 137, y))); d = smax(d, -neckHole(x, y, z), .8); return min(smin(d, back(x, y, z, 7.9), 1.6), min(egg(x, y, z, R(112, 1) + 1.9, 112, 0, .6, .75, .75), egg(x, y, z, R(103, 1) + 1.9, 103.5, 0, .6, .75, .75))); };
+  const coatLegs = (x, y, z) => legW(.72, 12)(x, y, z);
+  const wear = (body, sleeve, low) => { const up = clothW(body, sleeve, .5); return (x, y, z) => y < 97 && hypot(x, z) < 30 && body(x, y, z) < sleeve(x, y, z) ? low(x, y, z) : up(x, y, z); };
+  add('jacket', jacket, [-28, 73, -46], [28, 151, 46], .95, (x, y, z) => x > 8 && abs(z) < .95 && (abs(y - 112) < .9 || abs(y - 103.5) < .9) && x > R(y, 1) + 1.75 ? MAT.belt2 : MAT.mantle, wear(jacketBody, arm, coatLegs), { keep: 1, lod: L(.17, .5, 1.5) });
+
+  // The long coat: closed to one side, down to below the knee, held by a gartel.
+  const coatBody = (x, y, z) => { const g = 1.6 + .8 * ss(104, 40, y) - .9 * bump(y, 105, 6); let d = core(x, y, z, g, 12, .5); const v = vee(y, 131, 146, 7.6); if (front(x)) { d -= lapels(x, y, z, v, 131, 139, 4.6); d = smax(d, v - abs(z), .5); const e = 3.4; d -= .45 * ss(e + .5, e - .5, z) * ss(-14, -4, z) * ss(131, 126, y); } return smax(smax(d, 31 + .5 * sin(atan2(z, x) * 4) - y, 1.1), y - 149, 1.2); };
+  const coat = (x, y, z) => { let d = smin(coatBody(x, y, z), arm(x, y, z), mix(.4, 5, ss(122, 137, y))); d = smax(d, -neckHole(x, y, z), .8); return smin(d, back(x, y, z, 7.9), 1.6); };
+  add('coat', coat, [-28, 28, -46], [28, 151, 46], 1.15, MAT.mantle, clothW(coatBody, arm, .8), { alone: 1, keep: 1, lod: L(.18, .55, 1.6) });
+  add('gartel', (x, y, z) => { const a = R(y, 1) + 1.5, b = R(y, 2) + 1.5, k = hypot(x / a, z / b), th = atan2(z, x), r = (y - 105 + sin(th * 2 + 1) * .4) / 1.7; let d = smax((k - 1) * min(a, b), abs(y - 105 + sin(th * 2 + 1) * .4) - 2.9, .8) - .4 * abs(sin(r * PI)) ** .6; d = smin(d, egg(x, y, z, a + .7, 105, -2.5, 1.5, 1.9, 2), .8);
+    for (const [zz, l] of [[-3.6, 30], [-1.2, 26]]) { const t = clamp((105 - y) / l, 0, 1), cx = R(max(y, 105 - l), 1) + 2.6 + sin(t * 4 + zz) * .3; d = smin(d, box(x - cx, y - (105 - l / 2), z - zz + t, .45, l / 2, .85 + .3 * ss(.8, .9, t), .4), .4); } return d; }, [-18, 72, -23], [22, 111, 23], .7, MAT.belt, (x, y, z) => trunk(x, y, z, .8), { alone: 1, keep: 1, lod: L(.07, .3, 1) });
+
+  // Hats. They sit like the turban does, lower at the back.
+  const tilt = f => (x, y, z) => f(x, y - 3.9 - .1 * x, z), hatBox = headBox([-22, -1, -19], [20, 21, 19]);
+  const brim = (x, y, z, a, b, curl, dip) => { const k = hypot((x + 1.2) / a, z / b), lift = curl * (z / b) ** 2 - dip * max(0, (x - 4) / a) ** 2 * 2 + .5 * max(0, -(x + 6) / a); return smax(abs(y - .5 - lift * ss(.6, 1, k)) - .42, (k - 1) * min(a, b), .4); };
+  const crown = (x, y, z, h, taper) => { const s = 1 - taper * clamp(y / h, 0, 1.2) ** 1.5; return smax((hypot((x + 1.2) / (11.1 * s), z / (9.4 * s)) - 1) * 9.4 * s, max(y - h, -.4 - y), 2.6) - .28 * ss(4.3, 3.9, y); };
+  add('hat', H(tilt((x, y, z) => { let d = crown(x, y, z, 12.4 + .06 * x, .16); d = smax(d, -egg(x, y, z, -1.5, 14, 0, 9.5, 3.1, 2.9), 1.6); d = smax(d, -egg(x, y, abs(z), 8.6, 10, 8.4, 5, 4.6, 3.2), 1.6); return smin(d, brim(x, y, z, 17.4, 15.3, 1.7, 1.1), .7); })), ...hatBox, .7, MAT.wrap, rigid(B.head), { alone: 1, keep: 1, lod: L(.09, .3, .9) });
+  add('mane', H((x, y, z) => { const a = abs(z), d = smax(egg(x, y, z, -1.2, 3, 0, 10.2, 9.55, 8.2), max(-(y + 6 - max(0, x + 3) * 1.15 - max(0, x - 4) * 1.2), -(y + 8.5)), .8); return smin(d, limb(x, y, a, [3.4, 2, 7.05], [3.1, -3.4, 6.9], .8, .5), .8) + strands(x, y, z, .3); }), ...headBox([-13, -10, -10], [11, 14, 10]), .6, MAT.hair, rigid(B.head), { alone: 1, keep: 1, lod: L(.09, .3, .9) }); // a whole head of hair, since a kippah leaves it in sight
+  // A shtreimel: a wide ring of fur round a velvet cap. `tall` makes the higher one, the spodik.
+  const furHat = tall => (x, y, z) => { const top = tall ? 19 : 11.5, ra = tall ? 13.2 : 16.4, rb = tall ? 11.6 : 14.8, k = hypot((x + 1.2) / ra, z / rb), a = atan2(z / rb, (x + 1.2) / ra), wide = (k - 1) * rb, bulge = 1.5 * (((y - top / 2) / (top / 2)) ** 2);
+    const tuft = .35 * sin(a * 26 + 1.5 * sin(y * .5)) + (noise(x * .55, y * .35, z * .55) - .5) * 1.5 + (noise(x * 1.3, y * .8, z * 1.3) - .5) * .8; let d = smax(wide + bulge + tuft * .8, abs(y - top / 2) - top / 2 + tuft * .3, 3); d = smax(d, -max(k - .62, top - 2.2 - y), .8); // the hollow on top, where the velvet shows
+    return smin(d, smax((k - .68) * rb, abs(y - top + 1.6) - 1 + 2.2 * k * k, .8), .2); };
+  const furMat = tall => (x, y, z) => { x -= HX; y -= HY + 3.9 + .1 * x; const top = tall ? 19 : 11.5; return hypot((x + 1.2) / (tall ? 13.2 : 16.4), z / (tall ? 11.6 : 14.8)) < .64 && y > top - 3.4 ? MAT.wrap : MAT.nail; };
+  for (const [n, t] of [['shtreimel', 0], ['spodik', 1]]) add(n, H(tilt(furHat(t))), ...headBox([-21, -1, -18], [18, t ? 27 : 20, 18]), .75, furMat(t), rigid(B.head), { alone: 1, keep: 1, lod: L(.13, .35, 1) });
+  const kippah = (size, thick) => (x, y, z) => { const d = egg(x, y, z, -1.2, 3.1, 0, 10.6, 9.9, 8.6) - thick; return smax(d, size - ((x + 1.2) * -.5 + (y - 3.1) * .866), .3); };
+  add('kippah', H(kippah(6.3, .32)), ...headBox([-13, 4, -10], [8, 15, 10]), .45, MAT.wrap, rigid(B.head), { alone: 1, keep: 1, lod: L(.08, .25, .7) });
+  add('peyos', H((x, y, z) => { const a = abs(z), t = clamp((-y - 1) / 11.5, 0, 1), c = 7.1 + .5 * sin(y * 1.7) - t * .3, q = 3.2 + .5 * cos(y * 1.7); return smax(hypot(x - q, a - c) - mix(.75, .5, t), max(y + .5, -12.5 - y), .5) * .8; }), ...headBox([1, -14, -9], [6, 0, 9]), .35, MAT.stache, rigid(B.head), { alone: 1, keep: 1, lod: L(.04, .15, .5) });
+
+  // Women: a long skirt with a blouse over it, and a scarf wound round the hair. A girl has a braid.
+  const gownBody = (x, y, z) => { const over = ss(93.5, 94.5, y); return smax(smax(core(x, y, z, mix(-.6, 1.1, over) - 1.3 * bump(y, 107, 7), 21, mix(.8, .35, over)), 11 - y, 1), y - 149.5, 1.6); }, gownArm = tube(6.3, 5.4, 5.6, .92, 2);
+  add('gown', (x, y, z) => smin(gownBody(x, y, z), gownArm(x, y, z), mix(.4, 6, ss(122, 137, y))), [-26, 9, -46], [26, 152, 46], 1.2, (x, y, z) => y < 94 && hypot(x, z) < 27 ? MAT.mantle : MAT.robe, clothW(gownBody, gownArm, .8), { alone: 1, keep: 1, lod: L(.18, .55, 1.6) });
+  add('scarf', H((x, y, z) => { let d = egg(x, y, z, -1.6, 3.6, 0, 11, 10, 9.1); d = smin(d, egg(x, y, z, -9.5, .5, 0, 5.6, 6.6, 6.4), 4); d = smax(d, -egg(x, y, z, 11.5, -2.6, 0, 10, 8.6, 7.4), 1.2); d = smax(d, -(y + 7.5 - max(0, x + 1) * .9), 1.4); const p = y * .85 + x * .55 + sin(z * .2) * 1.5; return d + .2 - .55 * ridge(p * .8 + noise(x * .2, y * .2, z * .2) * 1.5) + .3; }), ...headBox([-18, -10, -11], [12, 16, 11]), .7, MAT.wrap, rigid(B.head), { alone: 1, keep: 1, lod: L(.07, .3, .9) });
+  add('braid', H((x, y, z) => { const t = clamp((-1 - y) / 21, 0, 1), cx = -10.3 - 1.6 * sin(t * 2.4) - t; return smax((hypot((x - cx) * 1.1, z - .3 * sin(y * 1.2)) - mix(2.5, 1.3, t) - .4 * abs(sin(y * .75 + z * .25))) * .8, max(y - 3, -23 - y), 1); }), ...headBox([-17, -25, -5], [-5, 4, 5]), .5, MAT.stache, (x, y, z) => blend([[B.spine, 1]], [[B.head, 1]], ss(138, 156, y)), { alone: 1, keep: 1, lod: L(.06, .25, .8) });
+  return P;
+}

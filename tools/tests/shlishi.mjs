@@ -1,5 +1,5 @@
 // node shlishi.mjs <mission id> [phone]: plays a mission of Bayis Shlishi by following the arrows with the real keys. PREFS={"s3east":"radak"} tries another setting.
-const id=process.argv[2],mode=process.argv[3]||''; const {open}=await import('./play.mjs');
+const IDS=['shlishi-yisrael-olah','shlishi-moed','shlishi-shabbos','shlishi-cooks','shlishi-gates'],id=process.argv[2],mode=process.argv[3]||''; if(!IDS.includes(id)){console.log('Give one mission id: '+IDS.join(', '));process.exit(1)} const {open}=await import('./play.mjs');
 const {b,p}=await open(mode==='phone'?390:1280,mode==='phone'?780:760,mode==='phone'); const snap=async n=>{await p.evaluate(()=>{__game.step(.016);for(let i=0;i<60;i++)__game.camera();__game.render()});await p.screenshot({path:`/tmp/${id}-${n}.jpg`,type:'jpeg',quality:70})};
 await p.evaluate(id=>__game.w.pick.mission(id,'shlishi'),id);await p.waitForTimeout(800);
 for(let i=0;i<4;i++){const t=await p.evaluate(()=>{const s=document.getElementById('sheet');if(s.hidden)return'';const q=[...s.querySelectorAll('button')].find(b=>/Begin|Start|Play/.test(b.textContent));q?.click();return s.innerText.slice(0,80)});if(!t)break;await p.waitForTimeout(400)}
