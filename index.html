@@ -2,7 +2,7 @@
 <html lang="en"><head><script>
 // The game has moved. This only takes the visitor, and what is saved in this browser, to the new address.
 (async () => {
-  if (location.host !== 'eliyahuswitzer.github.io') return; window.stop(); let tail = ''; // anywhere else, such as on the computer of someone who changes the game, it just plays
+  if (!['eliyahuswitzer.github.io', 'andrewswitzer.github.io'].includes(location.host)) return; window.stop(); let tail = ''; // anywhere else, such as on the computer of someone who changes the game, it just plays
   try {
     const o = {}; for (const k of Object.keys(localStorage)) if (k.startsWith('beis-hamikdash-')) o[k] = localStorage[k];
     if (Object.keys(o).length) { const b = new Uint8Array(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); let s = ''; for (const x of b) s += String.fromCharCode(x); tail = '#moved=' + btoa(s).replace(/[+]/g, '-').replace(/[/]/g, '_').replace(/=+$/, ''); }
