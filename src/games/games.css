@@ -52,6 +52,8 @@
 .g-hands{position:absolute;inset:0;pointer-events:none}.g-hands i{position:absolute;bottom:200px;width:58px;height:58px;margin:-29px;border-radius:50%;border:4px solid #fff6;opacity:.35}.g-hands i.l{left:calc(50% - 110px)}.g-hands i.r{left:calc(50% + 110px)}.g-hands i.on{opacity:1;border-color:#ffd36b}.g-hands i.on::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:4px solid #fff;transform:scale(calc(1 + var(--k)*1.4))}.g-hands i.yes{animation:g-hit .3s;background:#ffd36bcc}.g-hands i.near{animation:g-hit .3s;background:#ffffff77}@keyframes g-hit{from{scale:1.35}to{scale:1;background:transparent}}
 @media(max-width:760px) and (min-height:501px),(max-width:500px){.g-hands i{bottom:190px}.g-hands i.l{left:26%}.g-hands i.r{left:74%}}
 .gaming:has(.g-hands) #toast{top:206px;bottom:auto}
+/* Less motion puts every remark at the bottom (style.css), and with a top as well the box stretched over the whole crowd. */
+.gaming:has(.g-low) #toast,.gaming:has(.g-hands) #toast{bottom:auto!important}
 @media(max-width:760px) and (min-height:501px),(max-width:500px){.gaming:has(.g-hands) #toast{top:236px}.gaming:has(.g-hands) .g-tally{top:158px;right:10px}}
 .g-dial{position:absolute;left:24px;top:140px;width:78px;height:78px;border-radius:50%;background:#1d2433d9;border:3px solid #ffd36b;box-shadow:0 0 0 14px #1d243366;margin:14px}.g-dial i{position:absolute;left:28px;top:28px;width:16px;height:16px;border-radius:50%;background:#8fd0e6}.g-dial.low{border-color:#ff7a6b}.g-dial.low i{background:#ff7a6b}
 @media(max-width:760px) and (min-height:501px),(max-width:500px){.g-dial{left:auto;right:8px;top:auto;bottom:140px}}

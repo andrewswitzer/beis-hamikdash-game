@@ -2,6 +2,7 @@
 import { layout, info } from './layout.js';
 import { missions, effects } from './missions.js';
 import { decorate } from './decorate.js';
+import { scenes, shows } from './rinse.js';
 
 // Settings that only Bayis Rishon has. Shared ones (the Mizbeach's place, the amah, the Cheil and so on) keep their own ids.
 // No ruling of the Rambam was found for any of these, so each default is the one that NOTES.md argues for.
@@ -68,4 +69,4 @@ export const sources = {
 };
 
 export const building = { id: 'rishon', name: 'Bayis Rishon', ready: true, info, layout, settings, defaults, decorate, land: 'yerushalayim' };
-export default { id: 'rishon', buildings: [building], missions, effects, sources };
+export default { id: 'rishon', buildings: [building], missions, effects, sources, scenes, shows };

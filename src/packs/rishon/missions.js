@@ -70,9 +70,9 @@ const rinse = {
         act('where', 'rishon-stand', 'Carry them to the water', 'Choose the place', { points: 15, aim: 'rishon-stand', ask: 'Two kinds of basins stand in this court. Where do you rinse an olah?', choices: [
           { text: 'At one of the ten basins on the stands', id: null }, { text: 'In the Yam, which holds far more water', mark: ['In the Yam'], miss: 'The Yam is for the kohanim to wash in. What belongs to the olah is rinsed at the ten basins.' }],
           src: [dh2(4, 6)], done: 'Five stands are on the right side of the Bayis and five on the left. How the water was drawn from a basin so high up is not written.' }),
-        act('innards', 'rishon-stand', 'Rinse the innards', 'Rinse them', { points: 15, hold: 3, anim: 'wash', show: 'kiyor', aim: 'rishon-stand', ask: 'How many times?', choices: [
+        act('innards', 'rishon-stand', 'Rinse the innards', 'Rinse them', { points: 15, hold: 0, perform: 6, show: 'rishon-rinse', aim: 'rishon-stand', ask: 'How many times?', choices: [
           { text: 'At least three times', id: null }, { text: 'Once, if the water is clean', mark: ['Once'], miss: 'The innards are rinsed no fewer than three times.' }], src: [maaseh(6, 6)], done: 'Three times, and more if they need it.' }),
-        act('legs', 'rishon-stand', 'Rinse the legs', 'Rinse them', { points: 15, hold: 2.4, anim: 'wash', show: 'kiyor', aim: 'rishon-stand', ask: 'What do you rinse them with?', choices: [
+        act('legs', 'rishon-stand', 'Rinse the legs', 'Rinse them', { points: 15, hold: 0, perform: 6, show: 'rishon-rinse', aim: 'rishon-stand', ask: 'What do you rinse them with?', choices: [
           { text: 'Water, and nothing else', id: null }, { text: 'The wine, since it is finer', mark: ['The wine'], miss: 'In water, as the pasuk says. Not in wine, not in wine mixed with water, and not in any other drink.' }], src: [maaseh(6, 6), vayikra(1, 13)], done: 'Any water is fit for it.' }),
         act('ramp', 'rampLow', 'Bring them to the ramp, and salt them there', 'Set them down and salt them', { points: 20, perform: 2.6, show: 'salt', aim: 'rampLow', effect: 'carry:none', src: [maaseh(6, 4)], done: 'All the pieces are brought to the ramp and salted there, and then they go up to the fire.' }),
       ] };

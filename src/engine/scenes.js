@@ -17,6 +17,10 @@ const fireSide = [[0, [2.3, 3.1, 2.4], [.5, 2.1, 0], { to: [1.9, 2.8, 1.9] }], [
 // After the throw he feels the heat, and puts up an arm.
 const heat = (a, c, k) => ({ R: a.B(.55, 3.05, .1), k: on(k, .84, 1.1) });
 
+// Four handfuls: down into the ash, up, over to the teni beside him, and open.
+export const scoop = k => { const p = (Math.min(.999, k) * 4) % 1, over = ease((p - .36) / .2) * (1 - ease((p - .84) / .16)); return { over, dip: p > .08 && p < .34, down: ease(p / .14) * (1 - ease((p - .3) / .12)), fall: p > .56 && p < .8 }; };
+export const ashTeni = (a, c) => V(c.aim.x, a.y, c.aim.z).addScaledVector(a.fwd, -.7 * a.s).addScaledVector(a.right, 1.12 * a.s);
+const ashHands = (a, c, k) => { const h = scoop(k), t = ashTeni(a, c), w = .16 - .06 * h.over, m = V(c.aim.x, c.aim.y + .5 - .42 * h.down, c.aim.z).addScaledVector(a.fwd, -.15).lerp(V(t.x, a.y + 1.6 * a.s, t.z), h.over).add(V(0, .3 * Math.sin(h.over * Math.PI), 0)); return { L: m.clone().addScaledVector(a.right, -w), R: m.clone().addScaledVector(a.right, w), k: ease(k / .06) * (1 - ease((k - .97) / .03)) }; };
 export const SCENES = {
   feet: { len: 4.4, shots: [[0, [1.7, 1, 2.3], [.3, .7, 0], { to: [1.6, .8, 1.7] }], [.52, [2.3, .55, -1.5], [.2, .5, 0], { to: [2, .5, -1.1] }], [.86, [2.6, 2.6, 1.5], [0, 2.2, 0]]] },
   // The staff will not stay where he leans it, and he has to catch it.
@@ -60,7 +64,7 @@ export const SCENES = {
     hands: (a, c, k) => ({ R: SCENES.fill.bowl(a, k).add(a.fwd.clone().multiplyScalar(-.3 * a.s)), L: SCENES.fill.bowl(a, k).add(V(0, .16 * a.s, 0)).addScaledVector(a.right, -.34 * a.s), k: c.rush != null ? 1 : k < .84 ? 1 : 1 - ease((k - .84) / .1) * .15 }) },
   // A step back, a full swing of the body, and the view waits at the corner.
   throwBlood: { len: 2.9, shots: [[0, [-1.9, 2.2, 2.7], [1.6, 2.5, 0], { to: [-1.6, 2, 2.4] }], [.5, [-.8, .9, 3], [.2, 0, 0], { of: TURN, to: [-.7, .7, 2.6] }], [.86, [2.2, 2.8, 2.6], [.2, 2.4, 0]]], root: (a, c, k) => { const d = -.7 * on(k, .12, .5, .16) + .35 * on(k, .5, .95, .08); return { x: a.S.x + a.S.f.x * d, z: a.S.z + a.S.f.z * d }; } },
-  yesod: { len: 3.4, shots: [[0, [-1.6, 2.6, 2.4], [-.6, 1.2, 0], { of: TURN, to: [-1.4, 2.1, 2.1] }], [.45, [-.9, .9, 1.7], [0, .1, 0], { of: TURN, to: [-.7, .7, 1.4] }]] },
+  yesod: { len: 3.4, shots: [[0, [-2.1, 2.9, 3.4], [-1, 1.5, 0], { of: TURN, to: [-1.8, 2.5, 3] }], [.45, [-1.5, 2.5, 2.8], [-.8, 1.1, 0], { of: TURN, to: [-1.2, 2.1, 2.5] }]] },
   dab: { len: 1.6, near: 1, shots: [[0, [-1.1, 1, 1.6], [.1, 0, 0], { of: TURN, to: [-.9, .8, 1.3] }]] },
   tenufah: { len: 6, shots: [[0, [1.2, 3.1, 4.7], [1.2, 2.2, 0], { to: [2.6, 3.4, 4.2] }], [.55, [.2, 1.7, 3.4], [1.2, 2.5, 0], { to: [.9, 1.5, 3.2] }]], spot: (a, k) => { const p = k * Math.PI * 4; return a.B(1.25 + (k < .5 ? .55 * sin(p) : 0), 2.1 + (k >= .5 ? .75 * sin(p) : 0), 0); }, hands: (a, c, k) => { const p = SCENES.tenufah.spot(a, k); return { L: p.clone().addScaledVector(a.right, -.28), R: p.addScaledVector(a.right, .28), k: ease(k / .1) }; }, partner: (g, k, t, a) => { const p = SCENES.tenufah.spot(a, k).add(V(0, -.12, 0)); a.reach(g, 'L', p.clone().addScaledVector(a.right, .42), 1); a.reach(g, 'R', p.addScaledVector(a.right, -.42), 1); } },
   // Both hands flat on the leaves, and his whole weight behind them.
@@ -86,8 +90,8 @@ export const SCENES = {
   scoop: { len: 4.2, shots: [[0, [-1.2, 3, 4.2], [1.8, 1.9, 0], { to: [-.6, 2.6, 3.4] }], [.58, [1.5, 3.2, 2.7], [1, 2, 0], { to: [1.3, 3, 2.3] }]], limbs(b, k, t, q) { b.head.rotation.y += .5 * on(k, .3, .55) * q; b.spine.rotation.z += .14 * on(k, .3, .55) * q; } },
   swallow: { len: 5.2, shots: [[0, [-1, 1.5, 2.2], [0, .2, 0], { of: 'aim', to: [-.8, 1, 1.6] }], [.62, [1.8, 2.6, 2.4], [0, 1.9, 0], { to: [1.5, 2.4, 2] }]] },
   pileCoals: { len: 3.4, shots: [[0, [-1.2, 1.9, 2.8], [-.4, .7, 0], { of: TURN, to: [-.9, 1.4, 2.3] }]] },
-  ash: { len: 5.4, to: 1.2, shots: [[0, [1.4, 2.4, 2.6], [-.7, .2, 0], { of: TURN, to: [1.2, 1.9, 2.1] }], [.55, [-1, 1.2, 1.6], [-.2, .1, 0], { of: TURN, to: [-.8, 1, 1.3] }]] },
-  lamps: { len: 7, shots: [[0, [1.1, .55, 1.7], [-.9, .1, 0], { of: 'lamp', to: [.9, .45, 1.4], free: 1 }]], hands: (a, c, k) => ({ R: a.lamp(c, k).add(V(.25, .28, 0)), L: a.lamp(c, k).add(V(.55, .35, .25)), k: ease(k / .08) }) },
+  ash: { len: 7.2, to: 1.2, pose: () => null, hands: (a, c, k) => ashHands(a, c, k), shots: [[0, [1.5, 2.3, 3], [-.6, -.25, .3], { of: TURN, to: [.9, 2.7, 3.2] }]] },
+  lamps: { len: 7, shots: [[0, [1.1, .55, 1.7], [-.9, .1, 0], { of: 'lamp', to: [.9, .45, 1.4], free: 1 }]], root(a, c) { const q = a.lamp(c, c.k), z = Math.max(-.7, Math.min(.7, q.z - a.S.z)); a.slid = c.k < .02 ? 0 : (a.slid || 0) + (z - (a.slid || 0)) * .12; return { x: a.S.x, z: a.S.z + a.slid }; }, hands: (a, c, k) => ({ R: a.lamp(c, k).add(V(.35, .2, -.3)), k: ease(k / .08) }) },
   ketores: { len: 8, to: 1.2, shots: [[0, [-.6, 1.1, 2.6], [0, .2, 0], { of: TURN, to: [-.4, .9, 2.1] }], [.4, [2.7, .8, 2.1], [-.9, .9, 0], { of: TURN, to: [2.6, 2.6, 2.4] }], [.76, [-6, 4, 3.8], [0, 3.4, 0], { of: TURN, to: [-6.6, 5, 4] }]] },
   setDown: { len: 4.2, to: (a, c) => ({ x: c.aim.x, z: c.aim.z, gap: c.aim.y - a.S.y < 1.1 ? 1.25 : 1.05 }), pose: (k, a) => a.low && k > .16 && k < .84 ? 'wash' : null, root: (a, c, k) => { a.low = c.aim.y - a.S.y < 1.1; return upTo(a, c.aim, a.low ? 1.25 : 1.05, ease(k / .2), ease((k - .86) / .14) * .15); }, limbs(b, k, t, q, a) { const d = on(k, .2, .9, .14) * q; b.spine.rotation.z -= (a.low ? .25 : .5) * d; b.head.rotation.z -= .2 * d; }, shots: [[0, [-.8, 2.2, 2.6], [-.2, .6, 0], { of: TURN, to: [-.6, 1.6, 2.1] }]] },
   // The lamb drinks from the golden cup, and shakes the water off its face.

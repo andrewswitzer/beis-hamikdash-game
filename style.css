@@ -171,7 +171,7 @@ body:is([data-level="2"],[data-level="3"],[data-level="4"]) #way{display:none}bo
 .tabs{position:sticky;top:-32px;z-index:1;display:flex;gap:6px;background:var(--linen);padding:10px 0;margin:-6px 0}.tabs button{flex:1 1 auto;padding:8px 10px;font-size:15px}.part{display:grid;gap:14px}.part[hidden]{display:none}@media(max-width:760px) and (min-height:501px),(max-width:500px){.tabs{top:-20px}.tabs button{padding:8px 6px;font-size:14px}}
 @media(max-width:480px){#sheet .picks .lead.covered{grid-template-columns:104px 1fr;column-gap:12px;padding-inline:14px 10px}}
 /* What a link to one activity says for a moment (see visiting() in main.js) */
-#visit { position: fixed; z-index: 60; left: 12px; top: 12px; width: max-content; max-width: min(calc(100vw - 150px), 640px); margin: 0; padding: 8px 14px; border-radius: 8px; background: rgba(20, 24, 34, .88); color: #fff; font-size: 14px; line-height: 1.35; pointer-events: none; }
+#visit{margin:7px 0 0;padding-top:6px;border-top:1px solid #d9d2c1;font-size:14.5px;line-height:1.35;color:var(--soft)}
 
 #offer{position:fixed;z-index:6;left:50%;top:76px;transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 24px));background:#1d2433f2;color:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px #0005}#offer p{margin:4px 0 10px;font-size:15px;color:#d5dcea}#offer .acts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .langs:has(.quick){justify-self:stretch;justify-content:end}.langs .quick{margin-inline-end:auto}.langs .quick::before{content:"⚡ "}
@@ -186,6 +186,6 @@ body:is([data-level="2"],[data-level="3"],[data-level="4"]) #way{display:none}bo
 /* The sign that the avodah goes on by itself. It stays through scenes, pauses and questions. */
 #going{display:none;position:fixed;z-index:9;left:50%;bottom:22px;transform:translateX(-50%);align-items:center;gap:9px;margin:0;padding:8px 16px;border-radius:20px;background:var(--tech);color:#fff;font-size:16px;font-weight:700;line-height:1.25;box-shadow:0 2px 10px #1d243350;pointer-events:none;width:max-content;max-width:calc(100% - 32px)}
 .watching:not([data-mode=home]) #going{display:flex}#going i{flex:none;width:10px;height:10px;border-radius:50%;background:#fff;animation:going 1.4s ease-in-out infinite}@keyframes going{50%{opacity:.25;transform:scale(.7)}}@media(prefers-reduced-motion:reduce){#going i{animation:none}}
-.watching #toast{bottom:74px}.sheeted #going{bottom:auto;top:10px}
+.watching #toast{bottom:74px}.sheeted #going{bottom:auto;top:10px}body:has(#story:not([hidden]),#pads:not([hidden])>*) #going{bottom:auto;top:10px}.sheeted #offer{display:none} /* the words of a story and the buttons of a game stand below, so the sign goes to the top */
 @media(max-width:760px) and (min-height:501px),(max-width:500px){#going{left:auto;inset-inline-end:12px;transform:none;bottom:84px;font-size:14.5px;padding:8px 13px}.watching #toast{bottom:134px}.watching.scene #going{bottom:3px}.sheeted #going{inset-inline-end:auto;left:12px;right:auto;max-width:calc(100% - 90px)}}
 @media(min-width:761px) and (min-height:501px){.watching.scene #beats{bottom:calc(5.5% + 56px)}}@media(pointer:coarse) and (min-width:501px) and (max-height:500px){#going{left:auto;right:14px;bottom:14px;transform:none}.sheeted #going{right:auto;left:14px}}

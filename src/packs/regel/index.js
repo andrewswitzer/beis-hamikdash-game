@@ -93,7 +93,7 @@ function evening(w) {
   const night = key !== 'home';
   if (!last) { if (night) sleep(n, true); if (key === 'river') n.left -= 6; if (key === 'well') { n.left--; n.lost = 0; } if (HOMES[n.from].shabbos && ['valley', 'desert'].includes(key)) n.left = 5; delete n.checked; delete n.cuts; } return { t, n, key, last, next: last ? ARRIVE[toOf(n)] : `regel-${HOMES[n.from].days[n.at]}` };
 }
-const onto = (w, { n, next }) => { gone = w.mission; setTimeout(() => w.places.at(next, 'x', { trip: n }), 30); };
+const onto = (w, { n, next }) => { gone = w.mission; const v = w.places.watched(); setTimeout(() => { w.places.at(next, 'x', { trip: n }); if (v) w.places.watch(v); }, 30); };
 async function onward(w, step, o) {
   const e = evening(w), { t, n, key, last } = e; n.points += step.points || 0; if (key === 'well' && !o.fast) await new Promise(ok => J.fade(() => { w.hour = 12.7; }, ok));
   const [title, lines] = NIGHTS[key]?.(t) || [LAST[toOf(t)][0], [t.turns ? `You took ${t.turns === 1 ? 'one wrong turn' : `${t.turns} wrong turns`} on the way, and saw things that the others never saw.` : 'You didn’t take one wrong turn on the whole way. The donkey says that it was the donkey.', t.joined ? 'And you didn’t come alone: others came along because of you.' : 'All of you are here, and all of you are dusty.']];
