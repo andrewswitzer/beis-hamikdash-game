@@ -1,1 +1,5 @@
 .looking #score,.looking #jump,.looking #crouch,.looking #more,.looking #act{display:none!important}
+#extras .other{justify-self:start;font-weight:600}
+@media(pointer:fine){#extras .other::after{content:"X";margin-inline-start:10px;padding:1px 7px;border-radius:4px;background:#0000000f;font-size:14px}}
+@media(pointer:coarse) and (max-width:760px) and (min-height:501px){body.looking #extras{gap:8px}body.looking #extras .other{min-height:44px;white-space:nowrap}body.looking #walkhint{bottom:128px}} /* the sign for the thumb stands clear of the two buttons */
+@media(max-height:500px){#extras .other{justify-self:end}}

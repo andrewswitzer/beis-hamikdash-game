@@ -3,6 +3,7 @@
 import { BUILDINGS } from '../../data/catalog.js';
 import { T } from '../../engine/lang.js';
 import { places, heart } from '../map/places.js';
+import { here, there } from './other.js';
 
 const BIAH = part => [`Rambam, Bias Hamikdash ${part}`, `https://www.sefaria.org/Mishneh_Torah%2C_Admission_into_the_Sanctuary.${part}`], INMOST = ['kodesh', 'mishkan-kodesh'], AROUND = ['har', 'out', 'city'];
 const TEXT = {
@@ -12,10 +13,11 @@ const TEXT = {
   card: 'You only look. You are not a person here',
   kodesh: 'Only the Kohen Gadol goes in here, on Yom Kippur, for the avodah. You are only looking.',
   empty: 'Nobody goes in here. You are only looking.', // in Nov and Givon, without the aron: no source says that the Kohen Gadol went in there
+  other: 'You go on looking at the same place there, or at the closest one.',
   heichal: 'A Kohen goes in here for an avodah, or to bow. You are only looking.',
 };
 const guest = w => !!w.def?.guest && !!w.mission && document.body.dataset.mode === 'play', WEST = Math.PI / 2;
-let shown = '', world = null;
+let shown = '', world = null, last = null;
 
 // ---- the places
 const inmost = w => places(w).find(p => INMOST.includes(p.zone?.id) && p.kind === 'zone');
@@ -35,17 +37,24 @@ function stand(w, p) {
   if (!best) return null; const turn = aron ? Math.atan2(best.x - aron.x, best.z - aron.z) : !room && !p.loose && p.kind !== 'gate' ? Math.atan2(best.x - p.x, best.z - p.z) : holy ? WEST : null; if (turn != null) return { ...best, face: turn };
   let far = -1; for (let i = 0; i < 16; i++) { const f = WEST + i * Math.PI / 8, d = sight(w, best, f); if (d > far) { far = d; best.face = f; } } return best;
 }
-function go(w, p) { const q = p && stand(w, p); if (!q) return; w.put(q.x, q.z, q.face); Object.assign(w.me, { y: q.y, eyeY: q.y }); w.sound.fx?.('swish'); }
+function go(w, p) { const q = p && stand(w, p); if (!q) return; last = { name: p.name, x: q.x, z: q.z }; w.put(q.x, q.z, q.face); Object.assign(w.me, { y: q.y, eyeY: q.y }); w.sound.fx?.('swish'); }
 
 // ---- the page before it, and the list inside it
 function ask(w, building = w.choice.building.id, back = () => w.pick.home()) {
   const name = BUILDINGS.find(b => b.id === building).name, begin = deep => () => { w.pick.guest(building); if (deep) go(w, inmost(w)); };
   w.ask(TEXT.title, TEXT.lead, [{ text: 'Go straight to the Kodesh Hakodashim', go: begin(true) }, { text: 'Start at the entrance', go: begin(false) }, { text: 'Back', esc: true, go: back }], [name, ...TEXT.real], [BIAH('2:1')]);
 }
+// Straight to the same place in another building, at the same hour.
+const others = w => BUILDINGS.filter(b => b.ready && !b.aside && b.id !== w.choice.building.id);
+function move(w, building) {
+  const from = here(w, last), hour = w.hour, toast = document.getElementById('toast'); if (toast) toast.hidden = true; last = null; w.pick.guest(building); w.hour = hour; const to = there(w, from, stand); if (to) go(w, to.p);
+  if (from.name && !to?.same) w.ui.say(`The game doesn’t show “${from.name}” in this building. This is the closest place.`);
+}
+const other = w => { if (guest(w) && !w.ui.modal) w.ui.choose('Which building do you want to see?', TEXT.other, others(w).map(b => ({ text: b.name, go: () => move(w, b.id) })), 'Stay here'); };
 function open(w) {
   const { first, rest } = list(w), close = () => w.ui.close(), row = p => ({ text: T(p.name).split(',')[0], what: '', go: () => { close(); go(w, p); } });
   w.ui.menu({ title: 'Where do you want to look?', note: TEXT.lead, top: [], back: close, groups: [{ name: 'The main places', items: first.map(row), open: true }, ...(rest.length ? [{ name: 'More places', items: rest.map(row) }] : []),
-    { name: 'Another building', items: BUILDINGS.filter(b => b.ready && !b.aside && b.id !== w.choice.building.id).map(b => ({ text: b.name, what: 'You go on looking around there', go: () => w.pick.guest(b.id) })) },
+    { name: 'Another building', items: others(w).map(b => ({ text: b.name, what: 'The same place there, or the closest one', go: () => move(w, b.id) })) },
     { name: 'Take part', items: [{ text: 'Pick something to do', what: 'As one of the people there', go: () => w.pick.tasks() }] }] });
 }
 
@@ -56,5 +65,5 @@ function sign(w) {
   shown = key; w.ui.banner(TEXT.title, line);
 }
 export default { id: 'look', systems: [{ id: 'look',
-  start(w) { world = w; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./look.css', import.meta.url).href; document.head.append(l); w.explore = { ask: (b, back) => ask(world, b, back), list: () => open(world), stand: p => stand(world, p), go: p => go(world, p), places: () => list(world) }; },
-  tick(dt, w) { sign(w); } }] };
+  start(w) { world = w; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./look.css', import.meta.url).href; document.head.append(l); w.explore = { ask: (b, back) => ask(world, b, back), list: () => open(world), stand: p => stand(world, p), go: p => go(world, p), places: () => list(world), move: b => move(world, b) }; },
+  tick(dt, w) { sign(w); }, keys: { KeyX: ['While you only look around: the same place in another building', other] }, button: { text: 'Another building', cls: 'other', when: guest, go: other } }] };

@@ -10,7 +10,9 @@ A walk with `guest: true` (`walk(choice, seed, { guest: true })` in src/data/cat
 - The card at the top says all the time that he only looks. In the Heichal and the Kodesh Hakodashim it says who goes in there.
 - The button "What do I do now?" (Y) is "Where to look": a list of places to be brought to, the other buildings, and a way to take part. On the large map a place has "Take me there".
 
-`w.explore`: `ask(building, back)`, `list()`, `stand(place)`, `go(place)`, `places()`.
+- The button "Another building" (X) goes straight to the same place in another building, at the same hour (other.js). `LIKE` says what takes the place of what where the other building has no such place in the game, and then a line says so. From a small room it is the large place beside it. X has no other use in this walk, because there is no step to take along.
+
+`w.explore`: `ask(building, back)`, `list()`, `stand(place)`, `go(place)`, `places()`, `move(building)`.
 
 ## Sources
 - The Kohen Gadol alone goes into the Kodesh Hakodashim, on Yom Kippur for the avodah: Rambam, Bias Hamikdash 2:1. The words are those of src/packs/court/texts.js.
@@ -19,3 +21,5 @@ A walk with `guest: true` (`walk(choice, seed, { guest: true })` in src/data/cat
 
 ## Test
 `node tools/tests/look.mjs [phone] [building,...]`
+
+`node tools/tests/look-switch.mjs [WxH] [mixed|en|he] [from,...]`: from every building to every other, with the button and for the main places.
