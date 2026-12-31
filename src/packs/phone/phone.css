@@ -88,3 +88,25 @@ body.calm #clock:not(.near){display:none!important}
 }
 @media(pointer:coarse) and (min-width:501px) and (max-height:500px){body.calm:not(.scene) #goal{top:12px;max-width:min(520px,calc(100% - 90px))}body.calm:has(#thoughts:not([hidden])):not(.sheeted,.scene) #goal{max-width:calc(100% - 366px)!important} /* the thoughts stand beside it */}
 @media(pointer:coarse) and (max-width:340px){body.calm:not(.sheeted,.scene) #act{bottom:130px!important}body.calm #thoughts{bottom:212px!important}}
+
+/* ---- One thought at a time (strip.js), in a strip at the bottom. The blue button and a round "?" stand above it, and a message above those, so the middle of the picture stays free. */
+body.calm #thoughts.strip:not([hidden]){left:12px;right:12px;width:auto!important;bottom:12px!important;top:auto;max-height:none;min-height:66px;display:grid;grid-template-columns:44px 1fr 44px;gap:0;align-items:center;background:#fcfaf4f7;border-radius:18px;box-shadow:0 2px 12px #1d243355;padding:0 0 16px;touch-action:none;user-select:none;-webkit-user-select:none;animation-name:mind;overflow:hidden}@keyframes mind{from{opacity:0;transform:translateY(20px)}}
+.sheeted #thoughts.strip,.gaming #thoughts.strip,.lots #thoughts.strip,[data-mode=home] #thoughts.strip{display:none!important}
+#thoughts.strip>small{display:none!important}
+#thoughts.strip>button:not(.turn){display:none;grid-area:1/2;background:none;box-shadow:none;border-radius:12px;padding:8px 6px 4px;min-height:48px;font-size:16px;text-align:center;align-items:center;justify-content:center;margin-top:4px}#thoughts.strip>button.now{display:flex}
+#thoughts.strip>button.now[aria-pressed=true]{background:var(--tech);color:#fff;padding:7px 10px}
+#thoughts.strip>.turn{grid-row:1;align-self:stretch;justify-content:center;align-items:center;background:none;box-shadow:none;padding:0;color:var(--tech);font-size:0}#thoughts.strip>.back{grid-column:1}#thoughts.strip>.next{grid-column:3}
+.turn::before{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}.turn.next::before,[dir=rtl] .turn.back::before{transform:rotate(-135deg)}[dir=rtl] .turn.next::before{transform:rotate(45deg)}
+#thoughts.strip .dots{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center;gap:7px}.dots i{width:6px;height:6px;border-radius:50%;background:#c9c3b3}.dots i.x{background:var(--ink)}.dots i.mine{background:var(--tech);outline:2px solid var(--tech);outline-offset:1.5px}
+#thoughts.strip em{grid-column:1/-1;margin:6px 10px 2px;text-align:center;font-size:14.5px;padding:6px 10px}
+body.calm:has(#thoughts.strip:not([hidden])):not(.sheeted,.scene){
+  & #extras .now{font-size:0!important;width:48px!important;min-width:0!important;height:48px;min-height:48px;padding:0!important;border-radius:50%!important;display:grid;place-items:center}& #extras .now::before{content:"?";font-size:23px}
+}
+@media(pointer:coarse) and (max-width:500px){body.calm:has(#thoughts.strip:not([hidden])):not(.sheeted,.scene){
+  & #act{bottom:calc(var(--mind,66px) + 22px)!important;max-width:calc(100% - 82px)}& #extras{left:12px;right:auto;bottom:calc(var(--mind,66px) + 34px)!important;visibility:visible!important}
+  & #toast{bottom:calc(var(--mind,66px) + 104px)!important}
+}}
+@media(pointer:coarse) and (min-width:501px) and (max-height:500px){
+  body.calm #thoughts.strip:not([hidden]){left:72px;right:auto;width:calc(100% - 376px)!important}
+  body.calm:has(#thoughts.strip:not([hidden])):not(.sheeted,.scene){& #act{max-width:276px}& #goal{max-width:min(520px,calc(100% - 90px))!important}& #extras{left:14px;bottom:20px;visibility:visible!important}& #toast{left:72px;bottom:calc(var(--mind,66px) + 20px);max-width:calc(100% - 376px)}}
+}

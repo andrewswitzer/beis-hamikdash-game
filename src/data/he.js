@@ -6828,6 +6828,8 @@ export const HE = {
   'Your brothers have the other thirty-six breads. So much meat and bread, and only until midnight! Invite many guests. Everyone who eats from it must be tahor. The hide is yours too.': 'שלושים ושישה הלחמים האחרים אצל האחים שלך. כל כך הרבה בשר ולחם, ורק עד חצות! הזמן הרבה אורחים. כל האוכל ממנו צריך להיות טהור. גם העור שלך.',
   'Kodashim kalim are eaten anywhere in the camp of Yisrael. A todah has only this day and the night after it.': 'קודשים קלים נאכלים בכל מחנה ישראל. לתודה יש רק היום הזה והלילה שאחריו.',
   'Drag here to walk': 'גרור כאן כדי ללכת',
+  'The thought before': 'המחשבה הקודמת',
+  'The next thought': 'המחשבה הבאה',
   'Drag here to look around': 'גרור כאן כדי להסתכל מסביב',
   'Drag further to run': 'גרור רחוק יותר כדי לרוץ',
   // ---- v114, from main

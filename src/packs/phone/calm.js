@@ -1,5 +1,6 @@
 // The simpler screens of a phone. The first screen shows what was picked in one line, with Start and Watch. While playing, only the task, the map, "What do I do now?" and the menu stay in view; the menu has everything else.
 // Nothing is built twice: the usual buttons are still there, moved or hidden by phone.css, and the menu presses them.
+import { strip } from './strip.js';
 import { T, mode } from '../../engine/lang.js';
 const small = globalThis.matchMedia?.('(pointer:coarse) and (max-width:500px),(pointer:coarse) and (max-height:500px)'), $ = id => document.getElementById(id);
 const el = (t, c = '', text = '') => { const e = document.createElement(t); if (c) e.className = c; if (text) e.textContent = T(text); return e; };
@@ -45,7 +46,7 @@ let through = false;
 export const calm = {
   id: 'phone-calm',
   start(w) {
-    world = w; const set = () => document.body.classList.toggle('calm', small.matches); set(); small.addEventListener('change', set); w.on('homed', home); w.on('home', () => { changing = false; });
+    world = w; const set = () => document.body.classList.toggle('calm', small.matches); set(); small.addEventListener('change', set); strip(small); w.on('homed', home); w.on('home', () => { changing = false; });
     const goal = $('goal'), under = () => { const r = goal.getBoundingClientRect(); document.body.style.setProperty('--goal', `${Math.max(66, Math.round(r.bottom + 8))}px`); }; new ResizeObserver(under).observe(goal); // the map stands under the task
     $('main').addEventListener('click', e => { if (through) { through = false; return; } if (!small.matches || document.body.dataset.mode !== 'play' || w.ui.modal) return; e.stopImmediatePropagation(); w.open('phone-menu'); }, true);
   },
