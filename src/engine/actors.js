@@ -1,6 +1,6 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { fast } from './fast.js';
-import { CM, DRESS, outfit, vestments, dressed, rig, skinned, character, palette, heads, unpack, join, hash, without, clothes, recolor, whenDressed, NOW } from '../people/figure.js';
+import { CM, DRESS, outfit, vestments, dressed, rig, skinned, character, palette, heads, unpack, join, hash, without, clothes, recolor, whenDressed, NOW, plainly, fetchToday } from '../people/figure.js';
 import { move, memory, gesture, face, talk, watch, GESTURES, FACES } from '../people/motion.js';
 // The people as the rest of the game uses them. How they look is in src/people/figure.js, and how they move in src/people/motion.js.
 export { move, gesture, face, talk, watch, GESTURES, FACES };
@@ -9,18 +9,20 @@ export { lamb, still, lay, trot, animal } from '../people/animals.js';
 export const carving = f => { return { hi: join([unpack(f.parts.capital)], .02)[0], lo: join([unpack(f.parts.far)], .02)[0] }; }; // stonework sculpted with one column radius as 50 units
 const std = (col, r = .8, o = {}) => new THREE.MeshStandardMaterial({ color: col, roughness: r, ...o });
 // kind: man, worker, youth, boy, woman, girl, kohen, levi, gadol. `i` is his number: the same number is always the same person. `s` scales him to the amah, `live` is the player.
-// look: {age 0..1, beard, belly, skin, hair, cloth, height, width, jaw, nose, full, lines, young} changes how he looks. `relook` does it later, for the player.
+// look: {age 0..1, beard, belly, skin, hair, cloth, height, width, jaw, nose, full, lines, young, wear, era} changes how he looks. `relook` does it later, for the player.
 const WHITE = ['kohen', 'levi', 'gadol'];
+// `era` of the player's look says which clothes he wears, 'today' or 'old'. Everybody else dresses as the building says.
+const modernly = (live, q) => live && q?.era ? q.era === 'today' && NOW.here : NOW.on;
 export function person(kind, i, s, live, look) {
-  const c = character(kind, i, live, look), now = NOW.on && !WHITE.includes(kind) && clothes(kind, i, c, live, look), pick = now ? now.worn : kind === 'gadol' ? vestments(['kesones', 'avnet', 'meil', 'ephod', 'choshen', 'mitznefes', 'tzitz']) : DRESS[kind === 'man' && live ? (look?.young ? 'youth' : 'man') : kind === 'man' ? (hash(i + 2) < .22 ? 'worker' : c.age < .1 ? 'youth' : 'man') : kind] || DRESS.man, bones = rig(heads), colors = palette(c, kind, i, live), mat = dressed(now ? recolor(colors, now) : colors), g = new THREE.Group(), tilt = new THREE.Group();
+  const c = character(kind, i, live, look), now = modernly(live, look) && !WHITE.includes(kind) && clothes(kind, i, c, live, look), pick = now ? now.worn : kind === 'gadol' ? vestments(['kesones', 'avnet', 'meil', 'ephod', 'choshen', 'mitznefes', 'tzitz']) : kind === 'man' && live ? plainly(look) : DRESS[kind === 'man' ? (hash(i + 2) < .22 ? 'worker' : c.age < .1 ? 'youth' : 'man') : kind] || DRESS.man, bones = rig(heads), colors = palette(c, kind, i, live), mat = dressed(now ? recolor(colors, now) : colors), g = new THREE.Group(), tilt = new THREE.Group();
   // Whoever does the avodah is exempt from tefillin, and may wear them if he wants (Klei Hamikdash 10:6), so about half of the kohanim do. The player does.
   const bare = kind === 'kohen' && !live && hash(i * 7.7 + 5) < .5, own = p => bare ? without(p) : p; let lods = outfit(...own(pick)), level = live && !fast ? 0 : 1; const mesh = skinned(lods[level], mat, bones, null, 3.4), [hips, spine, head, aL, fL, aR, fR, lL, sL, lR, sR, hL, hR, ftL, ftR, ...fing] = bones; tilt.add(mesh); g.add(tilt); g.scale.setScalar(s * c.height);
   const x = mat.userData.u, wide = live || c.child ? 1 : .96 + .1 * hash(i + 7), hs = c.child ? 1.06 + (.8 - c.height) * .55 : c.woman ? 1.03 : 1.06; x.shA.value.set(c.width, c.jaw, c.nose, c.long); x.shB.value.set(now?.beard ?? c.beard, c.full, c.belly, c.lines ?? c.age); head.scale.set(hs / wide, hs, hs / wide);
   const u = g.userData = { phase: i * 1.7 % 6.283, tilt, mesh, mat, wide, looks: c, act: memory(), bones: { hips, spine, head, aL, fL, aR, fR, lL, sL, lR, sR, hL, hR, ftL, ftR, fing }, walk: i, near(d) { const n = fast ? live || d < 9 ? 1 : 2 : live || d < 11 ? 0 : d < (level === 2 ? 26 : 30) ? 1 : 2; u.act.near = live || d < 40; if (n !== level) { level = n; mesh.geometry = lods[n]; } } }; Object.defineProperty(u, 'fig', { get: () => ({ hi: lods[0], lo: lods[2] }) });
   const modern = (c, q) => { const n = clothes(kind, i, c, live, q); recolor(x.pal.value, n); x.shB.value.x = n.beard; u.now = n; if (u.kit) { for (const o of [u.kit.staff, u.kit.pouch, ...u.kit.shoes]) o.visible = false; u.kit = null; } u.dress(...n.worn); }; if (now) u.now = now;
-  if (!WHITE.includes(kind)) whenDressed(() => modern(u.looks, u.asked ?? look)); // made before the clothes of today were loaded
+  if (!WHITE.includes(kind)) whenDressed(() => { if (modernly(live, u.asked ?? look)) modern(u.looks, u.asked ?? look); }); // made before the clothes of today were loaded
   u.dress = (body, worn) => { lods = outfit(...own([body, worn])); mesh.geometry = lods[level]; }; if (live) u.relook = q => { // another look for the same figure, without making it again
-    u.like = null; u.asked = q; const n = character(kind, i, true, q); u.looks = n; palette(n, kind, i, true).forEach((v, k) => x.pal.value[k].copy(v)); x.shA.value.set(n.width, n.jaw, n.nose, n.long); x.shB.value.set(n.beard, n.full, n.belly, n.lines); g.scale.setScalar(s * n.height); if (kind === 'man' && NOW.on) modern(n, q); else if (kind === 'man') u.dress(...DRESS[q?.young ? 'youth' : 'man']); };
+    u.like = null; u.asked = q; const n = character(kind, i, true, q); u.looks = n; palette(n, kind, i, true).forEach((v, k) => x.pal.value[k].copy(v)); x.shA.value.set(n.width, n.jaw, n.nose, n.long); x.shB.value.set(n.beard, n.full, n.belly, n.lines); g.scale.setScalar(s * n.height); if (kind !== 'man') return; if (modernly(true, q)) return modern(n, q); u.now = null; u.dress(...plainly(q)); if (q?.era === 'today') fetchToday().then(() => { if (u.asked === q && NOW.here) modern(n, q); }); };
   if (kind === 'gadol') u.wear = list => u.dress(...vestments(list));
   if (live && !now && !WHITE.includes(kind)) { // things to be left behind at the bench
     const put = (geo, m, to, x, y, z) => { const q = new THREE.Mesh(geo, m); q.position.set(x, y, z); q.castShadow = true; to.add(q); return q; };

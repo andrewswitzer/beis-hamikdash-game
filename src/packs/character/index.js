@@ -1,17 +1,20 @@
-import { AGES, SKINS, FACES, HAIRS, BEARDS, CLOTHES, TODAY, VOICES, FIRST, law, load, keep, ageFor, lookOf, rateOf } from './look.js';
+import { AGES, SKINS, FACES, HAIRS, BEARDS, CLOTHES, ERAS, VOICES, FIRST, law, load, keep, ageFor, lookOf, rateOf, keyOf } from './look.js';
 import { T } from '../../engine/lang.js';
 // The player's own figure: his age, his looks, his clothes and his voice. The panel is on the first screen, and the figure stands beside it.
 const LINE = 'I know, and I am doing it on that condition'; // a line of the player that is recorded in both languages
-let mine = FIRST;
+let mine = FIRST, trying = null, was = null; // `trying` is the building whose clothes the panel shows him in, and `was` what he had on before
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = T(text); return e; };
 const roleOf = w => [w.choice.role.id, w.choice.building.id];
 // Somebody whom the player acts in a story (`like`) keeps his own look.
 const dress = w => { const u = w.body.userData; if (u.like == null) u.relook?.(w.look(u.looks.kind)); voice(w); };
 const voice = w => { w.sound.mine = rateOf(mine, ...roleOf(w)); };
+// In the panel he puts on his own clothes of any building. In a role that has clothes of its own he takes those off for as long as the panel is open.
+function wearFor(w, era) { trying = era; const u = w.body.userData; if (u.looks.kind !== 'man' || u.like != null && !was) { was ||= u.kind || u.looks.kind; w.wear('man'); const n = w.body.userData; n.kind = was; if (was !== 'man' && n.kit) for (const q of [n.kit.staff, n.kit.pouch, ...n.kit.shoes]) q.visible = false; /* he may be standing in the Azarah */ } else { was ||= 'man'; dress(w); } }
+function undress(w) { if (!was) return; const k = was; trying = was = null; w.wear(k); voice(w); }
 function change(w, to) { mine = { ...mine, ...to }; keep(mine); dress(w); }
 
 function open(w) {
-  const { ui } = w, [role, building] = roleOf(w), who = w.choice.role.name, back = () => { w.show(false); ui.on.home(); };
+  const { ui } = w, [role, building] = roleOf(w), who = w.choice.role.name, back = () => { undress(w); w.show(false); ui.on.home(); };
   ui.sheet(s => {
     s.append(el('h2', '', 'Your character'), el('p', 'note', 'This is how you look in the game. The age is his, not yours.'));
     const rows = [], say = el('div', 'ch-why'), refresh = () => { for (const f of rows) f(); };
@@ -22,24 +25,29 @@ function open(w) {
     rows.push(() => { const d = law(role, building, mine.age), a = ageFor(mine, role, building), beard = s.querySelector('.ch-beard'); say.replaceChildren(); if (a.id !== mine.age) say.append(el('p', '', `You picked ${AGES.find(q => q.id === mine.age).name}. As a ${who} here he is ${a.name}.`));
       for (const n of d.notes) { const p = el('p', '', n.why), k = el('a', '', n.src[0]); k.href = n.src[1]; k.target = '_blank'; k.rel = 'noopener'; p.append(' ', k); say.append(p); } if (beard) beard.hidden = !!a.young; });
     row('Voice', VOICES.map(([v, text]) => ({ v, text })), () => mine.voice, q => { change(w, { voice: q.v }); w.sound.start(); w.sound.say({ who: 'me', text: LINE }); });
+    // his clothes, by building
+    let era = ERAS.find(e => e.id === building) || ERAS[2]; const box = el('div', 'ch-eras'), wearing = el('div', 'ch-wear'), about = el('div', 'ch-why'); box.append(el('h3', '', 'His clothes in each building'), el('p', 'note', 'He is the same person everywhere, and his clothes change by themselves with the building you play in.')); s.append(box);
+    box.append(row('Building', ERAS.map(e => ({ v: e, text: e.name })), () => era, q => { era = q.v; wearFor(w, era.id); fill(); }, true), wearing, about);
+    const own = []; function fill() { for (const f of own.splice(0)) rows.splice(rows.indexOf(f), 1); wearing.replaceChildren(); const e = era, n = rows.length, put = to => { change(w, to); wearFor(w, e.id); };
+      wearing.append(row(e.today ? 'Who he is' : 'Clothes', e.list.map(([text], v) => ({ v, text })), () => mine[keyOf(e.id)], q => put({ [keyOf(e.id)]: q.v }), true));
+      if (!e.today) wearing.append(row('Color', [{ v: -1, color: '#46607e', text: 'Clothes 1' }, ...CLOTHES.map((c, v) => ({ v, color: c[1], text: `Clothes ${v + 2}` }))], () => mine.cloth, q => put({ cloth: q.v }), true));
+      own.push(...rows.slice(n)); const p = el('p', '', e.why); if (e.src) { const k = el('a', '', e.src[0]); k.href = e.src[1]; k.target = '_blank'; k.rel = 'noopener'; p.append(' ', k); } about.replaceChildren(p); if (w.choice.role.body !== 'man' && !e.today) about.append(el('p', '', role === 'levi' ? 'As a Levi he wears white in the Beis Hamikdash, and these are his clothes as a Yisrael.' : 'In the avodah he wears bigdei kehunah, and these are his clothes outside, or as a Yisrael.')); }
+    fill();
     row('Skin', SKINS.map((c, v) => ({ v, c })).sort((a, b) => (b.c.r + b.c.g + b.c.b) - (a.c.r + a.c.g + a.c.b)).map(({ v, c }, i) => ({ v, color: `#${c.getHexString()}`, text: `Skin color ${i + 1}` })), () => mine.skin, q => change(w, { skin: q.v }));
     row('Face', FACES.map((_, v) => ({ v, text: String(v + 1) })), () => mine.face, q => change(w, { face: q.v }));
     row('Hair', HAIRS.map(([text, color], v) => ({ v, color, text })), () => mine.hair, q => change(w, { hair: q.v }));
     row('Beard', BEARDS.map(([text], v) => ({ v, text })), () => mine.beard, q => change(w, { beard: q.v })).classList.add('ch-beard');
-    if (w.plan?.dress === 'today') row('Your own clothes', TODAY.map(([text], v) => ({ v, text })), () => mine.today, q => change(w, { today: q.v }), true); // people there are dressed as people are today
-    else row('Your own clothes', [{ v: -1, color: 'linear-gradient(135deg,#46607e 50%,#c89a4c 50%)', text: 'Clothes 1' }, ...CLOTHES.map((c, v) => ({ v, color: `linear-gradient(135deg,${c[1]} 50%,${c[2]} 50%)`, text: `Clothes ${v + 2}` }))], () => mine.cloth, q => change(w, { cloth: q.v }), true);
-    if (w.body.userData.looks.kind !== 'man') s.append(el('p', 'note', role === 'levi' ? 'As a Levi he wears white here. You see his own clothes as a Yisrael.' : 'The bigdei kehunah are the same for everybody. You see his own clothes when he walks out into the city, or as a Yisrael.'));
     const a = el('div', 'acts'), done = ui.button('Done', back, 'go'); done.dataset.esc = ''; const any = n => Math.floor(Math.random() * n);
-    a.append(done, ui.button('Surprise me', () => { w.show(true); change(w, { skin: any(SKINS.length), face: any(FACES.length), hair: any(HAIRS.length), beard: any(BEARDS.length), cloth: any(CLOTHES.length + 1) - 1, today: any(TODAY.length) }); refresh(); }), ui.button('Reset', () => { w.show(true); change(w, { ...FIRST }); refresh(); })); s.append(a); refresh();
+    a.append(done, ui.button('Surprise me', () => { w.show(true); change(w, { skin: any(SKINS.length), face: any(FACES.length), hair: any(HAIRS.length), beard: any(BEARDS.length), cloth: any(CLOTHES.length + 1) - 1, ...Object.fromEntries(ERAS.map(e => [keyOf(e.id), any(e.list.length)])) }); refresh(); }), ui.button('Reset', () => { w.show(true); change(w, { ...FIRST }); refresh(); })); s.append(a); refresh();
   }, 'side character'); w.show(false); w.show(true); for (const b of document.querySelectorAll('#sheet .ch-row [aria-pressed=true]')) { const f = b.parentElement; f.scrollLeft += b.getBoundingClientRect().left - f.getBoundingClientRect().left - f.clientWidth / 2 + b.offsetWidth / 2; }
 }
 
 const system = {
   id: 'character',
-  home: { text: 'Your character', what: 'His age, looks and voice', go: open },
+  home: { text: 'Your character', what: 'His age, looks, clothes and voice', go: open },
   start(w) {
     const css = el('link'); css.rel = 'stylesheet'; css.href = new URL('./character.css', import.meta.url).href; document.head.append(css);
-    mine = load(); w.look = kind => lookOf(mine, kind, ...roleOf(w)); const again = () => { mine = load(); dress(w); }; again(); w.on('player', again); w.on('build', () => voice(w));
+    mine = load(); w.look = kind => lookOf(mine, kind, ...roleOf(w), trying || undefined); const again = () => { mine = load(); dress(w); }; again(); w.on('player', again); w.on('build', () => voice(w));
   },
 };
 export default { id: 'character', systems: [system] };

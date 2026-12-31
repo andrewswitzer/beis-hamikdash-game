@@ -97,6 +97,7 @@ export const WORDS = {
   'Pour oil from the log': 'Pour שמן from the לוג', 'log of oil': 'לוג שמן', 'wicks and oil': 'פתילות and שמן', 'Mizbeach of copper': 'מזבח הנחושת', 'the bowl': 'the מזרק', 'The bowl': 'The מזרק',
   'a bowl, and': 'a מזרק, and', 'fuller bowl': 'fuller מזרק', 'the Bayis': 'the בית', 'The Bayis': 'The בית', 'whole Bayis': 'whole בית', 'the Yam': 'the ים',
   'The Yam': 'The ים', 'Dvir': 'דביר', 'Yachin': 'יכין', 'Boaz': 'בועז', 'menoros': 'מנורות', 'pesukim': 'פסוקים',
+  'Dati Leumi': 'דתי לאומי', 'Chassidish': 'חסידי', 'Yeshivish': 'ישיבתי', 'Chabad': 'חב״ד',
   'Chazal': 'חז״ל', 'Radak': 'רד״ק', 'Malbim': 'מלבי״ם', 'Yerushalmi': 'ירושלמי', 'Targum Yonasan': 'תרגום יונתן', 'Melachim I': 'מלכים א',
   'Melachim says': 'מלכים says', 'Divrei Hayamim II': 'דברי הימים ב', 'Divrei Hayamim': 'דברי הימים', 'Shaar HaElyon': 'שער העליון', 'Shaar Shalleches': 'שער שלכת', 'Shaar Sur': 'שער סור',
   'Shaar HaYesod': 'שער היסוד', 'Shaar HeChadash': 'שער החדש', 'Chatzar HaKohanim': 'חצר הכהנים', 'Lishkas Gemaryahu': 'לשכת גמריהו', 'inner court': 'חצר הפנימית', 'lamps of the menoros': 'נרות of the מנורות',

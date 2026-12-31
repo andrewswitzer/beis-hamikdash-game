@@ -34,10 +34,19 @@ export const FACES = [{}, { width: -.06, jaw: -.05, nose: .3, full: -.1 }, { wid
 export const HAIRS = [['Black', '#1d1510'], ['Dark brown', '#3b2718'], ['Brown', '#5e3f2a'], ['Reddish', '#7a4326']];
 export const BEARDS = [['Short', .1], ['Medium', .6], ['Long', 1.3]];
 export const CLOTHES = CLOTH;
-export const TODAY = [['Shirt and knitted kippah'], ['Suit and kippah'], ['Suit and hat'], ['Long coat and shtreimel']]; // in Bayis Shlishi, in the order of STYLES in src/people/figure.js
+// What he wears in each building. He is the same person everywhere, and only this changes. `wear` is read by plainly() in src/people/figure.js, and NOTES.md says what each is based on.
+const CLOAK = { cloak: true }, STRIPES = { cloak: true, stripes: true };
+export const ERAS = [
+  { id: 'mishkan', name: 'Mishkan', why: 'Our guess. A picture from Egypt, some centuries older, shows travelers from the land of Canaan in clothes of many colors.', list: [['Cloak woven in colors', { cloak: true, woven: true }], ['Plain cloak', CLOAK], ['Tunic and belt', { cloak: false, head: 'turban' }]] },
+  { id: 'rishon', name: 'Bayis Rishon', why: 'Pictures in stone from the days of Chizkiyahu show men of Yehudah in long plain tunics, with a short scarf or a cap on the head. The cloak is our guess.', list: [['Long tunic and scarf', { cloak: false }], ['Long tunic and cap', { cloak: false, head: 'cap' }], ['Tunic and cloak', CLOAK]] },
+  { id: 'sheini', name: 'Bayis Sheini', why: 'Tunics with two stripes from top to bottom were found in caves in the Judean desert, from soon after the Beis Hamikdash was destroyed. The Gemara lists what a man wore, with a cloak, a belt and a scarf on the head.', src: ['Shabbos 120a', 'https://www.sefaria.org/Shabbat.120a.8'], list: [['Striped tunic and cloak', STRIPES], ['Plain tunic and cloak', CLOAK], ['Striped tunic and belt', { cloak: false, stripes: true, head: 'turban' }]] },
+  // in the order of STYLES in src/people/figure.js. New ones go at the end, since a choice is saved by its place
+  { id: 'shlishi', name: 'Bayis Shlishi', today: true, why: 'How people will dress then is a guess, so pick the way people dress today.', list: [['Dati Leumi'], ['Modern Orthodox'], ['Yeshivish'], ['Chassidish'], ['Chabad'], ['Yerushalmi']] }];
+const KEY = { shlishi: 'today' }; // saved under this name since before the other three had a choice
+export const keyOf = era => KEY[era] || era, eraOf = id => ERAS.find(e => e.id === id) || ERAS[2];
 export const VOICES = [['fits', 'Fits his age'], ['high', 'Higher', 1.05], ['usual', 'Usual', 1], ['deep', 'Deeper', .94]];
-export const FIRST = { age: 'grown', skin: 0, face: 0, hair: 1, beard: 0, cloth: -1, today: 1, voice: 'fits' }; // the cloth of -1 is what the player always wore
-const SIZE = { skin: SKINS, face: FACES, hair: HAIRS, beard: BEARDS, cloth: CLOTHES, today: TODAY };
+export const FIRST = { age: 'grown', skin: 0, face: 0, hair: 1, beard: 0, cloth: -1, mishkan: 0, rishon: 0, sheini: 0, today: 1, voice: 'fits' }; // the cloth of -1 is what the player always wore
+const SIZE = { skin: SKINS, face: FACES, hair: HAIRS, beard: BEARDS, cloth: CLOTHES, ...Object.fromEntries(ERAS.map(e => [keyOf(e.id), e.list])) };
 // Whatever is saved is checked, since a save can be old or edited by hand.
 export const load = () => { const d = save.character(), o = { ...FIRST }; if (!d || typeof d !== 'object') return o; if (at(d.age) >= 0) o.age = d.age; if (VOICES.some(v => v[0] === d.voice)) o.voice = d.voice; for (const k in SIZE) if (Number.isInteger(d[k]) && d[k] >= 0 && d[k] < SIZE[k].length) o[k] = d[k]; return o; };
 export const keep = o => save.setCharacter({ ...o });
@@ -45,10 +54,11 @@ export const keep = o => save.setCharacter({ ...o });
 // The age he has in this role: the one that was picked, or the closest one that fits. What was picked stays, for a role where it does fit.
 export const ageFor = (o, role, building) => { const l = law(role, building, o.age); return AGES[Math.min(l.to, Math.max(l.from, at(o.age)))]; };
 const GRAY = [new THREE.Color('#8c8278'), new THREE.Color('#d9d4ca')];
-export function lookOf(o, kind, role, building) {
+export function lookOf(o, kind, role, building, era = building) { // `era` is the building whose clothes he has on
+  const e = eraOf(era);
   const skin = SKINS[o.skin], hair = new THREE.Color(HAIRS[o.hair][1]); if (kind === 'boy') return { skin, hair }; // in a story where the player is a child
   let a = ageFor(o, role, building); if (['kohen', 'gadol'].includes(kind) && a.young) a = AGES[1]; // in the clothes of a kohen he is always old enough for them
   if (a.gray) hair.lerp(GRAY[a.gray === 1 ? 1 : 0], a.gray === 1 ? .92 : a.gray);
-  return { ...FACES[o.face], age: a.age, lines: a.lines, young: !!a.young, height: a.height, skin, hair, beard: a.young ? 0 : BEARDS[o.beard][1], today: o.today, ...(o.cloth >= 0 ? { cloth: CLOTHES[o.cloth] } : {}) };
+  return { ...FACES[o.face], age: a.age, lines: a.lines, young: !!a.young, height: a.height, skin, hair, beard: a.young ? 0 : BEARDS[o.beard][1], era: e.today ? 'today' : 'old', ...(e.today ? { today: o.today } : { wear: e.list[o[e.id]][1] }), ...(o.cloth >= 0 ? { cloth: CLOTHES[o.cloth] } : {}) };
 }
 export const rateOf = (o, role, building) => VOICES.find(v => v[0] === o.voice)[2] ?? ageFor(o, role, building).rate;

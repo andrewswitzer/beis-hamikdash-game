@@ -8,7 +8,7 @@ console.log('at first',JSON.stringify(await me()));await pic('home');ok('opens',
 for(const a of ['13 to 19','20 to 29','50 to 69','70 and up']){const did=await press(a);console.log(a,did?'picked':'greyed out',JSON.stringify(await me()));console.log('   ',await row());if(did)await pic(a.slice(0,2))}
 await press('Long');await press('Clothes 5');await press('Skin color 6');await press('Deeper');await press('3');await pic('mixed');const was=await me();ok('voice',was.rate===.94,was.rate);
 await p.evaluate(()=>{const s=document.getElementById('sheet');s.scrollTop=s.scrollHeight});await pic('end');
-await press('Done');ok('back home',await p.evaluate(()=>document.getElementById('sheet').className==='home'));await pic('after');ok('figure gone',!(await me()).seen);
+await press('Done');ok('back home',await p.evaluate(()=>/^home/.test(document.getElementById('sheet').className)));await pic('after');ok('figure gone',!(await me()).seen);
 await p.reload();await p.waitForFunction(()=>window.__game&&document.getElementById('load').hidden,null,{timeout:60000});await p.evaluate(async([r,bl])=>{const G=__game,C=await import('/src/data/catalog.js');G.w.ui.on.pick('building',C.BUILDINGS.find(q=>q.id===bl));G.w.ui.on.pick('role',C.ROLES.find(q=>q.id===r))},[role,bl]);const now=await me();ok('kept',now.age===was.age&&now.beard===was.beard&&now.rate===was.rate,JSON.stringify(now));
 // in the middle of a task: the look changes, and his clothes, his place and the step stay. A refresh keeps all of it
 const pl=()=>p.evaluate(()=>{const G=__game,u=G.w.body.userData;return JSON.stringify([u.looks.kind,G.mission()?.i,G.w.def.id,+G.me.x.toFixed(1),+G.me.z.toFixed(1),G.w.carry,u.mesh.geometry.index.count])});
