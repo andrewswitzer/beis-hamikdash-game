@@ -2,6 +2,9 @@
 // Every line here has exactly the letters, the spaces and the punctuation of its quote. tools/check_nikud.mjs finds a quote that has no nikud yet, or a line here that no longer fits.
 // Pesukim are pointed as in Tanach, and mishnayos after the edition of Dan Be'eri (Kaufmann manuscript), both free for everybody. The rest was pointed for this game, and nobody has reviewed it yet.
 const MARKS = /[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]/g, lines = new Map();
+// The Rambam, the Gemara and the commentaries in quotes.js were pointed by a computer, and whoever shows them says so. Tanach and the mishnayos come from pointed editions.
+export const byComputer = ref => /^(Mishneh_Torah|Tosefta|Megillat|Pirkei_Avot|Metz|Malbim|Haamek|Radak|Barten)|\.\d+[ab]/.test(ref);
+export const NIKUD = 'A computer added the nikud here, and nobody has reviewed it yet.';
 export const bare = text => text.replace(MARKS, '');
 export const addNikud = list => { for (const l of list) lines.set(bare(l), l); };
 export function pointed(text) { if (!/[\u05d0-\u05ea]/.test(text)) return text; const q = /^“(.*)”$/.exec(text); return q ? `“${pointed(q[1])}”` : lines.get(bare(text)) || text; }

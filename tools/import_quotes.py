@@ -61,7 +61,7 @@ urls=subprocess.run(['node','tools/quote_urls.mjs'],capture_output=True,text=Tru
 refs=list(dict.fromkeys(u.split('sefaria.org/')[1].split('?')[0] for u in urls if 'sefaria.org/' in u))
 with ThreadPoolExecutor(8) as p: got=list(p.map(pick,refs))
 he={r:a[0] for r,a,b in got if a and len(a[0])<=MOST}; en={r:b[0] for r,a,b in got if b and r in he and len(b[0])<=MOST*2}
-# Words that were pointed for the game (the mishnayos, after the edition of Dan Be'eri, public domain) keep their nikud, as long as the letters are the same
+# Words that were pointed for the game (the mishnayos, after the edition of Dan Be'eri, public domain, and the Rambam, the Gemara and the commentaries, by computer with Dicta's model and nobody's review) keep their nikud, as long as the letters are the same
 bare=lambda t: re.sub('[\u0591-\u05c7]','',t)
 old=open('src/data/quotes.js').read(); old=json.loads(old[old.index('{'):old.rindex('}')+1])
 for r in he:

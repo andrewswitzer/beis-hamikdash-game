@@ -1,6 +1,6 @@
 import { SOURCES, QUESTIONS } from '../data/sources.js';
 import { FEEDBACK } from '../data/feedback.js';
-import { pointed } from '../data/nikud.js';
+import { byComputer, NIKUD, pointed } from '../data/nikud.js';
 import { tell } from './tell.js';
 import { T, LANGS, mode } from './lang.js';
 import { read } from '../packs/sources/refs.js';
@@ -48,7 +48,7 @@ export class UI {
       const a = el('div', 'acts'), b = this.button('Back', close, 'go'); b.dataset.esc = ''; for (const q of o.more || []) a.append(this.button(q.text, q.go)); a.append(b); s.append(a);
       if (list?.length) Promise.all([import('../data/quotes.js'), import('../data/quotes-en.js')]).then(([{ QUOTES }, { ENGLISH, OURS }]) => { for (const d of box.children) {
         const k = d.dataset.ref, q = QUOTES[k], e = mode() !== 'he' && ENGLISH[k]; if (d.children.length > 1) continue; if (q) { const p = el('blockquote'); p.lang = 'he'; p.dir = 'rtl'; p.textContent = q; d.append(p); }
-        if (e) { const p = el('p', 'en'); p.lang = 'en'; p.dir = 'ltr'; p.textContent = e; d.append(p); if (OURS.has(k)) d.append(el('p', 'note', 'Translated for this game, and not reviewed yet.')); } } }).catch(() => {}); // the words come a moment after the links
+        if (e) { const p = el('p', 'en'); p.lang = 'en'; p.dir = 'ltr'; p.textContent = e; d.append(p); if (OURS.has(k)) d.append(el('p', 'note', 'Translated for this game, and not reviewed yet.')); } } if ([...box.children].some(d => QUOTES[d.dataset.ref] && byComputer(d.dataset.ref))) box.append(el('p', 'note', NIKUD)); }).catch(() => {}); // the words come a moment after the links
     }, 'menu'); this.reading = true; }
   // A small question that waits in a corner and doesn't stop the game.
   offer(title, text, yes, go, no, stay) { const d = el('div'); d.id = 'offer'; d.setAttribute('role', 'status'); const a = el('div', 'acts'); a.append(this.button(yes, go, 'go'), this.button(no, () => { d.remove(); stay(); })); d.append(el('b', '', title), el('p', '', text), a); document.body.append(d); }
@@ -116,7 +116,7 @@ export class UI {
   sources(zone) { const was = $('sheet').className === 'home' && !$('sheet').hidden; this.sheet(s => {
     const list = zone ? zone.src : Object.keys(SOURCES); s.append(el('h2', '', zone ? zone.name : 'Sources and open questions'));
     if (!zone) { s.append(el('p', '', 'This is made for fun and for learning. Open the sources, and when you find something to correct, send it with the Feedback button.'), el('h3', '', 'Open questions')); const o = el('ol'); QUESTIONS.forEach(q => o.append(el('li', '', q))); s.append(o, el('h3', '', 'Every structure and action')); }
-    list.forEach(i => s.append(cite(i))); if (!zone) s.append(el('h3', '', 'Credits'), el('p', '', 'The voices are computer-made with Fish Audio S3 Pro, and are no real person\'s. Everything that is used, with its license, is listed in src/audio/SOUNDS.md.'), el('p', '', 'The Hebrew words of the sources come from Sefaria: the Rambam and the Gemara from Wikisource (CC BY-SA), and the Mishnah from the Vilna edition of 1913.'), el('p', '', 'The pesukim are from Miqra according to the Masorah (CC BY-SA). The English comes from Sefaria too: part of the Mishnah and of Kesuvim by R. Shraga Silverstein, with his longer explanations left out of the Mishnah, the rest of Tanach and some of Rashi from Metsudah Publications, other Rashi by R. A. J. Rosenberg (Judaica Press), and some of the Rambam by R. Francis Nataf (all CC BY). The Name is written here as Hashem. The rest was translated for this game, and is not reviewed yet, or is shown only in Hebrew.'));
+    list.forEach(i => s.append(cite(i))); if (!zone) s.append(el('h3', '', 'Credits'), el('p', '', 'The voices are computer-made with Fish Audio S3 Pro, and are no real person\'s. Everything that is used, with its license, is listed in src/audio/SOUNDS.md.'), el('p', '', 'The Hebrew words of the sources come from Sefaria: the Rambam and the Gemara from Wikisource (CC BY-SA), and the Mishnah from the Vilna edition of 1913.'), el('p', '', 'The nikud of the Rambam and the Gemara was added by a computer, with the model of Dicta (CC BY 4.0).'), el('p', '', 'The pesukim are from Miqra according to the Masorah (CC BY-SA). The English comes from Sefaria too: part of the Mishnah and of Kesuvim by R. Shraga Silverstein, with his longer explanations left out of the Mishnah, the rest of Tanach and some of Rashi from Metsudah Publications, other Rashi by R. A. J. Rosenberg (Judaica Press), and some of the Rambam by R. Francis Nataf (all CC BY). The Name is written here as Hashem. The rest was translated for this game, and is not reviewed yet, or is shown only in Hebrew.'));
     const a = el('div', 'acts'); a.append(this.button('Close', () => was ? this.on.home() : this.close(), 'go')); if (zone) a.append(this.button('All sources', () => this.sources())); s.append(a);
   }, 'side'); }
   // A button for feedback. When the form is closed again, the page it was on comes back.

@@ -1,7 +1,7 @@
 import { T, mode } from '../../engine/lang.js';
 import { SOURCES } from '../../data/sources.js';
 import { read } from './refs.js';
-import { bare } from '../../data/nikud.js';
+import { bare, byComputer, NIKUD } from '../../data/nikud.js';
 // The sources beside the game: the words of the Mishnah, the Rambam and the others for the step that the player is doing, and for the place where they stand.
 // It is turned on and off with the Sources button, which is one of the extras (src/engine/tellers.js). It only reads what each step already names, so a new step or a new pack is in it by itself.
 // On a computer it is a panel at the side. On a phone it is one line in the box of the step, and a tap opens it.
@@ -14,7 +14,7 @@ const small = () => innerWidth <= 760 || low();
 // Any way in which a step or a place names its source: an id of sources.js, one pair of name and address, or a list of them.
 const pairs = src => !src ? [] : typeof src === 'string' ? read(SOURCES[src]?.ref || '') : typeof src[0] === 'string' ? [src] : src;
 const refOf = a => (a || '').split('sefaria.org/').pop().split('?')[0], address = a => /^https?:/.test(a) ? a : `https://www.sefaria.org/${a}`;
-// The words are about 300 KB together, so they come only when the view is on.
+// The words are about 700 KB together, so they come only when the view is on.
 function fetchWords() { if (words) return; failed = false; Promise.all([import('../../data/quotes.js'), import('../../data/quotes-en.js')]).then(([a, b]) => { words = { he: a.QUOTES, en: b.ENGLISH, ours: b.OURS }; shown = ''; }, () => { failed = true; shown = ''; }); }
 // One source: its name, which opens it on Sefaria, its words, and a translation for whoever doesn't play in Hebrew.
 function quote([name, a]) {
@@ -35,7 +35,7 @@ function build(w) {
   arrows.append(small() ? button('', '⌃', 'Make it small', () => { wide = false; shown = ''; }) : button('', '×', 'Turn off the sources', () => w.sourcesOff())); head.append(arrows);
   if (at != null) body.append(el('p', 'when', 'A step that you already did'));
   if (failed) { const b = el('button', 'more', 'Try again'); b.type = 'button'; b.onclick = () => { fetchWords(); shown = ''; }; body.append(el('p', 'none', 'The words could not be loaded.'), b); } else if (!words) body.append(el('p', 'none', 'Getting the words…'));
-  if (typeof q?.src === 'string' && SOURCES[q.src]) body.append(el('p', 'say', SOURCES[q.src].say)); for (const p of list) body.append(quote(p)); if (q && !list.length) body.append(el('p', 'none', 'This step has no source of its own.'));
+  if (typeof q?.src === 'string' && SOURCES[q.src]) body.append(el('p', 'say', SOURCES[q.src].say)); for (const p of list) body.append(quote(p)); if (words && list.some(p => byComputer(refOf(p[1])))) body.append(el('p', 'none', NIKUD)); if (q && !list.length) body.append(el('p', 'none', 'This step has no source of its own.'));
   if (z) { const d = el('details', 'place'); d.open = !list.length; d.append(named('summary', z)); for (const id of z.src) { const s = SOURCES[id]; if (!s) continue; d.append(el('p', 'say', s.say)); const l = read(s.ref), c = el('small', '', `${s.ref}.`); d.append(c); if (l.length) { const k = el('details'); k.append(el('summary', '', 'The words')); k.ontoggle = () => { if (k.open && k.children.length < 2) k.append(...l.map(quote)); }; d.append(k); } } body.append(d); }
   const was = panel.dataset.of, id = `${q?.title}|${at}|${z?.id}`, top = panel.lastChild?.scrollTop || 0; panel.replaceChildren(head, body); if (was === id) body.scrollTop = top; panel.dataset.of = id;
   const tiny = low(), first = tiny ? null : list[0], he = first && words?.he[refOf(first[1])]; line.replaceChildren(first || !z || tiny ? el('b', '', first?.[0] || 'Sources') : named('b', z), el('i', '', '⌄')); if (he) { const x = el('span'); x.lang = 'he'; x.dir = 'rtl'; x.textContent = he.split(/\s+/).slice(0, 26).join(' '); line.append(x); } line.setAttribute('aria-expanded', wide);
