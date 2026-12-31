@@ -2,7 +2,7 @@
 
 ## Correcting a halacha or a detail
 
-This is the most useful help you can give. [Open an issue](https://github.com/eliyahuswitzer/beis-hamikdash-game/issues) and say:
+This is the most useful help you can give. [Open an issue](https://github.com/andrewswitzer/beis-hamikdash-game/issues) and say:
 
 1. What the game says or shows, and where.
 2. What it should be.
