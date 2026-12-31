@@ -6652,6 +6652,8 @@ export const HE = {
   'No task and no arrows. Go where you like': 'בלי משימה ובלי חצים. לך לאן שתרצה',
   'Walk around, follow the arrows, and do the avodah of your role.': 'הסתובב, לך אחרי החצים, ועשה את עבודת תפקידך.',
   'Pick what to do': 'בחר מה לעשות',
+  'Pick an activity': 'בחר פעילות',
+  'Any avodah, in any order': 'כל עבודה, בכל סדר',
   '✓ Done {n} times': '✓ בוצע {n} פעמים',
   '✓ Done': '✓ בוצע',
   'You can go back to just before “{step}” and try again.': 'אפשר לחזור אל הרגע שלפני "{step}" ולנסות שוב.',

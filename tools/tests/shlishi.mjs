@@ -2,7 +2,7 @@
 const IDS=['shlishi-yisrael-olah','shlishi-moed','shlishi-shabbos','shlishi-cooks','shlishi-gates'],id=process.argv[2],mode=process.argv[3]||''; if(!IDS.includes(id)){console.log('Give one mission id: '+IDS.join(', '));process.exit(1)} const {open}=await import('./play.mjs');
 const {b,p}=await open(mode==='phone'?390:1280,mode==='phone'?780:760,mode==='phone'); const snap=async n=>{await p.evaluate(()=>{__game.step(.016);for(let i=0;i<60;i++)__game.camera();__game.render()});await p.screenshot({path:`/tmp/${id}-${n}.jpg`,type:'jpeg',quality:70})};
 await p.evaluate(id=>__game.w.pick.mission(id,'shlishi'),id);await p.waitForTimeout(800);
-for(let i=0;i<4;i++){const t=await p.evaluate(()=>{const s=document.getElementById('sheet');if(s.hidden)return'';const q=[...s.querySelectorAll('button')].find(b=>/Begin|Start|Play/.test(b.textContent));q?.click();return s.innerText.slice(0,80)});if(!t)break;await p.waitForTimeout(400)}
+for(let i=0;i<4;i++){const t=await p.evaluate(()=>{const s=document.getElementById('sheet');if(s.hidden)return'';const q=[...s.querySelectorAll('button')].find(b=>/Begin|Pick an activity|Play/.test(b.textContent));q?.click();return s.innerText.slice(0,80)});if(!t)break;await p.waitForTimeout(400)}
 console.log(await p.evaluate(()=>({mode:document.body.dataset.mode,b:__game.choice.building.id,r:__game.choice.role.id,d:__game.choice.day.id,m:__game.def().id,at:[__game.me.x,__game.me.y,__game.me.z].map(v=>+v.toFixed(1))})));
 for(let g=0;g<30;g++){
  const r=await p.evaluate(async()=>{const G=__game,m=G.mission(),k=G.ctl.keys,s=m.step;if(!s)return{end:1};k.clear();let n=0;const i=m.i,tr=[];window.__says??=(()=>{const a=[],o=G.w.ui.say.bind(G.w.ui);G.w.ui.say=(t,...r)=>{a.push(String(t).slice(0,90));return o(t,...r)};return a})();
