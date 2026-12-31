@@ -44,7 +44,7 @@ export const ERAS = [
   // in the order of STYLES in src/people/figure.js. New ones go at the end, since a choice is saved by its place
   { id: 'shlishi', name: 'Bayis Shlishi', today: true, why: 'How people will dress then is a guess, so pick the way people dress today.', list: [['Dati Leumi'], ['Modern Orthodox'], ['Yeshivish'], ['Chassidish'], ['Chabad'], ['Yerushalmi']] }];
 const KEY = { shlishi: 'today' }; // saved under this name since before the other three had a choice
-export const keyOf = era => KEY[era] || era, eraOf = id => ERAS.find(e => e.id === id) || ERAS[2];
+export const keyOf = era => KEY[era] || era, eraOf = id => ERAS.find(e => e.id === id?.replace('road-', '')) || ERAS[2]; // on the road to a building he has its clothes on already
 export const VOICES = [['fits', 'Fits his age'], ['high', 'Higher', 1.05], ['usual', 'Usual', 1], ['deep', 'Deeper', .94]];
 export const FIRST = { age: 'grown', skin: 0, face: 0, hair: 1, beard: 0, cloth: -1, mishkan: 0, rishon: 0, sheini: 0, today: 1, voice: 'fits' }; // the cloth of -1 is what the player always wore
 const SIZE = { skin: SKINS, face: FACES, hair: HAIRS, beard: BEARDS, cloth: CLOTHES, ...Object.fromEntries(ERAS.map(e => [keyOf(e.id), e.list])) };

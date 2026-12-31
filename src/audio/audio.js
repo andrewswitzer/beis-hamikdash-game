@@ -66,11 +66,11 @@ export class Sound {
   // The one that was heard longest ago comes next, beginning with the piece of the place. When he has gone somewhere else, a piece that doesn't belong there fades away.
   pool() {
     const { building, zone, hour } = this.spot || {}, h = ((hour ?? 6) % 24 + 24) % 24, day = h > 22.5 || h < 3.5 ? 'morning' : h < 11.5 ? 'day' : 'night';
-    if (!building) return ['1', '2', 'morning', 'day', 'night']; if (building === 'road') return ['road', day]; if (zone === 'city') return ['city', day, '2'];
+    if (!building) return ['1', '2', 'morning', 'day', 'night']; if (building.startsWith('road')) return ['road', day]; if (zone === 'city') return ['city', day, '2'];
     return [...(['mishkan', 'rishon', 'shlishi'].includes(building) ? [building] : []), day, '1', '2'];
   }
   where(spot) {
-    const place = q => q && (q.building === 'road' || q.zone !== 'city' ? q.building : 'city'), was = place(this.spot); this.spot = spot; if (place(spot) !== was) this.since = Date.now();
+    const place = q => q && (q.building?.startsWith('road') || q.zone !== 'city' ? q.building : 'city'), was = place(this.spot); this.spot = spot; if (place(spot) !== was) this.since = Date.now();
     const own = this.pool()[0], fresh = ['mishkan', 'rishon', 'shlishi', 'road', 'city'].includes(own) && this.last?.[own] === undefined; // the first time in a place, its own piece begins at once
     if (!this.tune || this.tune.paused || this.leaving || (!fresh && this.pool().includes(this.piece)) || Date.now() - (this.since || 0) < 8000 || Date.now() - (this.since || 0) > 30000) return; // not for a step over the threshold, and the hour never cuts a piece short
     this.leaving = true; this.fader.gain.setTargetAtTime(0, this.a.currentTime, 1.2); setTimeout(() => { this.leaving = false; if (this.tune) { this.tune.pause(); this.next(); this.playing(); } }, 5000);

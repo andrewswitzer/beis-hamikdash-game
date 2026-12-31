@@ -1,4 +1,4 @@
-import { AGES, SKINS, FACES, HAIRS, HAIR_ROW, BEARDS, NONE, CLOTHES, ERAS, VOICES, FIRST, law, load, keep, ageFor, lookOf, rateOf, keyOf } from './look.js';
+import { AGES, SKINS, FACES, HAIRS, HAIR_ROW, BEARDS, NONE, CLOTHES, ERAS, VOICES, FIRST, law, load, keep, ageFor, lookOf, rateOf, keyOf, eraOf } from './look.js';
 import { T } from '../../engine/lang.js';
 // The player's own figure: his age, his looks, his clothes and his voice. The panel is on the first screen, and the figure stands beside it.
 const LINE = 'I know, and I am doing it on that condition'; // a line of the player that is recorded in both languages
@@ -26,7 +26,7 @@ function open(w) {
       for (const n of d.notes) { const p = el('p', '', n.why), k = el('a', '', n.src[0]); k.href = n.src[1]; k.target = '_blank'; k.rel = 'noopener'; p.append(' ', k); say.append(p); } if (beard) beard.hidden = !!a.young; });
     row('Voice', VOICES.map(([v, text]) => ({ v, text })), () => mine.voice, q => { change(w, { voice: q.v }); w.sound.start(); w.sound.say({ who: 'me', text: LINE }); });
     // his clothes, by building
-    let era = ERAS.find(e => e.id === building) || ERAS[2]; const box = el('div', 'ch-eras'), wearing = el('div', 'ch-wear'), about = el('div', 'ch-why'); box.append(el('h3', '', 'His clothes in each building'), el('p', 'note', 'He is the same person everywhere, and his clothes change by themselves with the building you play in.')); s.append(box);
+    let era = eraOf(building); const box = el('div', 'ch-eras'), wearing = el('div', 'ch-wear'), about = el('div', 'ch-why'); box.append(el('h3', '', 'His clothes in each building'), el('p', 'note', 'He is the same person everywhere, and his clothes change by themselves with the building you play in.')); s.append(box);
     box.append(row('Building', ERAS.map(e => ({ v: e, text: e.name })), () => era, q => { era = q.v; wearFor(w, era.id); fill(); }, true), wearing, about);
     const own = []; function fill() { for (const f of own.splice(0)) rows.splice(rows.indexOf(f), 1); wearing.replaceChildren(); const e = era, n = rows.length, put = to => { change(w, to); wearFor(w, e.id); };
       wearing.append(row(e.today ? 'Who he is' : 'Clothes', e.list.map(([text], v) => ({ v, text })), () => mine[keyOf(e.id)], q => put({ [keyOf(e.id)]: q.v }), true));

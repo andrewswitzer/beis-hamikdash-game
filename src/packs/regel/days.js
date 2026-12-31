@@ -4,7 +4,7 @@ import * as T from '../../../vendor/three.module.min.js';
 import { std, mesh, lathe } from '../days/kit.js';
 import { chag, mchag, isur, sine, ber, eruv, pes, bk, bm, rotz, mbik, tde, teh, dev, shab, meruv, taan, peah, shmos, R } from './refs.js';
 import { ss } from './land.js';
-import { yerushalayim } from './city.js';
+import { VIEWS } from './city.js';
 const PI = Math.PI, N = PI / 2, S = -PI / 2, E = 0, W = PI; // which way somebody looks
 const village = (x, z, n, seed = 1) => Array.from({ length: n }, (_, i) => { const h = q => { const v = Math.sin((i + seed * 7) * 12.9 + q * 4.1) * 43758.5; return v - Math.floor(v); }, side = i % 2 ? 1 : -1; return { x: x + side * (17 + h(1) * 8 + (i % 4 > 1 ? 22 : 0)), z: z + (i >> 1) * 21 - (i % 4 > 1 ? 15 : 0), w: 13 + h(2) * 6, d: 12 + h(3) * 4, h: 7.5 + h(4) * 3, face: h(5) > .5 ? 1 : -1 }; });
 const stones = (m, at, list) => { for (const [x, z] of list) for (let i = 0; i < 9; i++) { const h = Math.floor(i / 4), a = i * 1.7, r = 1.3 - h * .5, s = 1.25 - h * .2; at.add('rock' + i % 2, x + Math.cos(a) * r, m.at(x, z) + h * 1.3, z + Math.sin(a) * r, s, s * .8, s, a, new T.Color('#d8c8a6')); } };
@@ -128,6 +128,8 @@ const vines = { name: 'Among the vineyards', biome: 'vines', W: 220, L: 880, see
 function opened(J) { const w = J.w, m = w.plan.regel, cuts = J.trip.cuts || {}; w.plan.solid = w.phys.solid; m.rows ||= []; for (const q of m.rows) { const i = w.phys.solid.indexOf(q); if (i >= 0) w.phys.solid.splice(i, 1); } m.rows = []; ROWS.forEach((z, i) => { const holes = [[GAPS[i], 6], ...(cuts[i] != null && J.is('row' + i) ? [[cuts[i], 4]] : [])]; for (let x = -210; x < 210; x += 4) { if (holes.some(h => Math.abs(x + 2 - h[0]) < h[1])) continue; const y = m.at(x + 2, z); m.rows.push({ x0: x, x1: x + 4, z0: z - .4, z1: z + .4, y0: y - 3, y1: y + 2.6 }); } }); w.phys.solid.push(...m.rows);
   const v = w.scene.getObjectByName('regel-vine'); if (v) { v.userData.was ||= v.instanceMatrix.array.slice(); const a = v.instanceMatrix.array; a.set(v.userData.was); for (let k = 0; k < v.count; k++) for (const i in cuts) if (J.is('row' + i) && Math.abs(a[k * 16 + 14] - ROWS[i]) < 2 && Math.abs(a[k * 16 + 12] - cuts[i]) < 3.4) for (let q = 0; q < 12; q++) a[k * 16 + q] *= .22; v.instanceMatrix.needsUpdate = true; } }
 
+// What is seen from the last hill. `to` is where they are going.
+export const sight = (m, to) => { const v = VIEWS[to]; m.city = v.make(); m.city.position.set(v.at[0], m.at(0, 756) + v.at[1], v.at[2]); return m.city; };
 // ---- the last day: the hills of Yehudah, and the first sight of Yerushalayim
 const hills = { name: 'The hills of Yehudah', biome: 'hills', W: 210, L: 800, seed: 33, start: [0, 22, PI], hour: 1, length: 1000, to: 'the last hill', open: at => at(0, 756) - 120, calm: z => 1 - ss(660, 750, z), slope: z => 40 * ss(500, 752, z) - 80 * ss(768, 850, z), // the last hill, and behind it nothing stands in the way of the eyes
  
@@ -145,7 +147,8 @@ const hills = { name: 'The hills of Yehudah', biome: 'hills', W: 210, L: 800, se
     { id: 'view', at: [184, 430], r: 9, who: [{ kind: 'worker', i: 118, sit: true, face: W, name: 'A stonecutter' }], go(J) { wrong(J, 'view'); J.tell('view', '“This is only the quarry. The stones went up to Yerushalayim, and I stayed here. Back to the crossroads, and then follow the singing.”', () => J.say('Follow the singing. You can’t miss it.'), null, '“And your stones? Are they still there?” “I look every year.”'); } },
     { id: 'walkers', at: [-24, 392], r: 9, who: [{ kind: 'man', i: 121, face: S, name: 'A family from Yericho' }, { kind: 'youth', i: 124, dx: 2.4, dz: -2, face: S }, { kind: 'boy', i: 29, dx: -2, dz: -1.6, face: S }], verb: 'Greet them', go(J) { J.score(5, 'Greeted other olei regel'); const go = [[-70, 470], [-60, 560], [0, 640], [0, 730]]; for (const [i, id] of ['walkers', 'walkers1', 'walkers2'].entries()) { const f = J.who(id); f.speed = 9; f.route = go.map(p => [p[0] + i * 2 - 2, p[1] - i * 2]); f.each = q => { if (!q.goTo && q.route.length) q.goTo = q.route.shift(); }; } J.say('“From where?” they call. “From so far! We only came from Yericho, and we have been complaining the whole way.” They walk ahead of you, and they sing.', teh(122, 1)); } },
     { id: 'small', at: [-62, 556], r: 22, verb: 'Let the small one down from the donkey', go(J) { J.score(10, 'Let the children walk up themselves', chag(2, 3)); J.give({ heart: 1 }); J.say('“I want to walk,” says Binyamin. When a child can hold his father’s hand and walk up from Yerushalayim to Har Habayis, his father brings him for the regel, so that he learns it. He holds your hand very hard.', [chag(2, 3), mchag(1, 1)]); } }, fill('well4', 66, 266)],
-  extra(m) { const g = new T.Group(); g.add(well(m, 70, 264)); m.city = yerushalayim(); m.city.position.set(-60, m.at(0, 756) - 95, 1620); g.add(m.city); return g; }, tick(dt, J) { J.w.plan.regel.city?.userData.tick?.(J.party.t); } };
+  extra(m) { const g = new T.Group(); g.add(well(m, 70, 264)); g.add(sight(m, 'sheini')); return g; }, tick(dt, J) { J.w.plan.regel.city?.userData.tick?.(J.party.t); } };
 const show = J => J.reset();
 export const DAYS = { home, galil, valley, river, desert, well: wellDay, vines, hills };
 export { R, taan, meruv, mbik };
+export { village, stones, well, inn, fill, wrong, feedAt, sitAt, N, S, E, W };

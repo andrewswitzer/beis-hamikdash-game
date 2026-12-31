@@ -97,7 +97,6 @@ export const WORDS = {
   'Pour oil from the log': 'Pour שמן from the לוג', 'log of oil': 'לוג שמן', 'wicks and oil': 'פתילות and שמן', 'Mizbeach of copper': 'מזבח הנחושת', 'the bowl': 'the מזרק', 'The bowl': 'The מזרק',
   'a bowl, and': 'a מזרק, and', 'fuller bowl': 'fuller מזרק', 'the Bayis': 'the בית', 'The Bayis': 'The בית', 'whole Bayis': 'whole בית', 'the Yam': 'the ים',
   'The Yam': 'The ים', 'Dvir': 'דביר', 'Yachin': 'יכין', 'Boaz': 'בועז', 'menoros': 'מנורות', 'pesukim': 'פסוקים',
-  'Dati Leumi': 'דתי לאומי', 'Chassidish': 'חסידי', 'Yeshivish': 'ישיבתי', 'Chabad': 'חב״ד',
   'Chazal': 'חז״ל', 'Radak': 'רד״ק', 'Malbim': 'מלבי״ם', 'Yerushalmi': 'ירושלמי', 'Targum Yonasan': 'תרגום יונתן', 'Melachim I': 'מלכים א',
   'Melachim says': 'מלכים says', 'Divrei Hayamim II': 'דברי הימים ב', 'Divrei Hayamim': 'דברי הימים', 'Shaar HaElyon': 'שער העליון', 'Shaar Shalleches': 'שער שלכת', 'Shaar Sur': 'שער סור',
   'Shaar HaYesod': 'שער היסוד', 'Shaar HeChadash': 'שער החדש', 'Chatzar HaKohanim': 'חצר הכהנים', 'Lishkas Gemaryahu': 'לשכת גמריהו', 'inner court': 'חצר הפנימית', 'lamps of the menoros': 'נרות of the מנורות',
@@ -269,7 +268,11 @@ export const WORDS = {
   'Leviim of Kehas': 'לוויים of קהת', 'its wine is about': 'its יין is about', 'its own shir': 'its own שיר', 'with the sefer Torah': 'with the ספר תורה', 'kept this chag': 'kept this חג', 'Roshei Chodesh': 'ראשי חודש',
   'chanukah of the Bayis': 'חנוכת הבית', 'rekikin': 'רקיקין', 'revuchah': 'רבוכה', 'matzos': 'מַצּוֹת', 'baked in a pan': 'baked in a מחבת', 'fine wheat flour': 'סולת חיטים',
   'a minchah of flour': 'a מנחת סולת', 'flat pan': 'מחבת', 'deep pan': 'מרחשת', 'In a pan': 'In a מחבת', 'made in a pan': 'made in a מחבת', 'the pan is deep and has a rim': 'the pan is deep and has a rim',
-  'marcheshes: a deep pan': 'מרחשת: a deep pan', 'Mishneh LaMelech': 'משנה למלך',
+  'marcheshes: a deep pan': 'מרחשת: a deep pan', 'Mishneh LaMelech': 'משנה למלך', 'Dati Leumi': 'דתי לאומי', 'Chassidish': 'חסידי', 'Yeshivish': 'ישיבתי', 'Chabad': 'חב״ד',
+  'the land of Efrayim': 'the land of אפרים', 'family from Efrayim': 'family from אפרים', 'farmer from Efrayim': 'farmer from אפרים', 'still be in Efrayim': 'still be in אפרים', 'we are in Reuven': 'we are in ראובן', 'where Reuven begins': 'where ראובן begins',
+  'who comes after Reuven': 'who comes after ראובן', 'And after Yehudah comes': 'And after יהודה comes', 'and going to Yehudah': 'and going to יהודה', 'it says Yehudah': 'it says יהודה', 'night in Binyamin': 'night in בנימין', 'inn in Binyamin': 'inn in בנימין',
+  'turn toward the sunrise': 'turn toward the sunrise', 'terumas maaser': 'תרומת מעשר', 'it is tevel': 'it is טֶבֶל', 'Kedesh': 'קדש', 'Beis El': 'בית אל', 'to Shechem': 'to שכם',
+  'from Ramah': 'from רמה', 'from Ramasayim': 'from רמתיים', 'written in Shoftim': 'written in שופטים', 'days of the shoftim': 'days of the שופטים', 'the Kineres': 'the כינרת', 'the king of Yehudah': 'the king of יהודה',
 };
 // The names in citations.
 export const BOOKS = {
@@ -320,6 +323,7 @@ export const BOOKS = {
   'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל', 'Rambam, Megillah VeChanukah': 'רמב״ם, מגילה וחנוכה', 'Megillah VeChanukah': 'מגילה וחנוכה', 'Esther': 'אסתר',
   'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד', 'with Rashi on': 'עם רש״י על', 'Yeshayahu': 'ישעיה', 'with Radak and Metzudas David': 'עם רד״ק ומצודת דוד', 'Sefer HaChinuch': 'ספר החינוך', 'Yehoshua': 'יהושע',
   'Rashi on Zevachim': 'רש״י לזבחים', 'Radak on Melachim II': 'רד״ק למלכים ב', 'Rashi on Yoma': 'רש״י ליומא', "Chametz U'Matzah": 'חמץ ומצה', 'with Mishneh LaMelech': 'עם משנה למלך', 'Rabbi Elazar bar Rabbi Yose': 'ר׳ אלעזר בר׳ יוסי',
+  'Shoftim': 'שופטים', 'Rambam, Maachalos Asuros': 'רמב״ם, מאכלות אסורות', 'Maachalos Asuros': 'מאכלות אסורות',
 };
 
 // ---- how a line is looked up

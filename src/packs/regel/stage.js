@@ -8,10 +8,12 @@ import { plain } from '../../tone/index.js';
 import { sit } from '../stories/cast.js';
 import { Party, donkeyShape, kneel, saddle } from './party.js';
 import { depth } from './land.js';
-import { change, dayOf, daysLeft } from './trip.js';
+import { change, daysLeft, lastDay, toOf } from './trip.js';
+import { OWN } from './words.js';
 import { ber, nizk, taan } from './refs.js';
 
 export const S = { w: null, trip: null, party: null, folk: new Map(), did: new Set(), mission: null, day: null, hint: 0 };
+export const own = (t, trip = S.trip) => trip && OWN[toOf(trip)]?.[t] || t; // the line as it is told on this way
 const here = w => !!w.def?.regel, dist = (p, q) => Math.hypot(p.x - q[0], p.z - q[1]);
 const ground = (w, x, z) => w.plan.regel ? w.plan.regel.at(x, z) : w.phys.floor(x, z, 1e5) ?? 0;
 const drop = o => { o.removeFromParent(); o.traverse(q => { if (q.geometry && !q.isSprite && !q.geometry.userData.keep) q.geometry.dispose(); q.skeleton?.dispose(); }); };
@@ -19,9 +21,9 @@ let safe = null, busy = false, dry = 0, tread = 0, dark = false, last = null, to
 
 export const J = {
   get w() { return S.w; }, get trip() { return S.trip; }, get party() { return S.party; }, is: id => S.did.has(id), mark: id => S.did.add(id), unmark: id => S.did.delete(id), who: id => S.folk.get(id),
-  say: (t, src) => S.w.ui.say(t, src), score(n, t, src) { S.w.score(n, t, src); if (n > 0) S.w.sound.chime(); }, hours(h) { S.w.hour = S.w.hour + h; }, give(d) { change(S.trip, d); show(); },
+  say: (t, src) => S.w.ui.say(own(t), src), score(n, t, src) { S.w.score(n, own(t), src); if (n > 0) S.w.sound.chime(); }, hours(h) { S.w.hour = S.w.hour + h; }, give(d) { change(S.trip, d); show(); },
   // Somebody speaks, and the player picks what to answer. What stands in quotation marks is heard.
-  talk(id, line, list, src, note) { const text = plain(line), f = S.folk.get(id), name = f?.name || 'On the road', spoken = [...text.matchAll(/“([^”]+)”/g)].map(m => m[1]).join(' '); if (f && !f.beast) { gesture(f.g, 'talk'); f.look = true; } if (spoken) S.w.speak(f?.voice || 'man', spoken); S.w.ask(name, text, list.map(o => ({ ...o, go: () => { const q = /^“([^”]+)”$/.exec(o.text); if (q) S.w.answer(q[1]); o.go?.(); } })), note, src); },
+  talk(id, line, list, src, note) { list = list.map(o => ({ ...o, text: own(o.text) })); const text = plain(own(line)), f = S.folk.get(id), name = own(f?.name) || 'On the road', spoken = [...text.matchAll(/“([^”]+)”/g)].map(m => m[1]).join(' '); if (f && !f.beast) { gesture(f.g, 'talk'); f.look = true; } if (spoken) S.w.speak(f?.voice || 'man', spoken); S.w.ask(name, text, list.map(o => ({ ...o, go: () => { const q = /^“([^”]+)”$/.exec(o.text); if (q) S.w.answer(q[1]); o.go?.(); } })), note, src); },
   tell(id, text, then, src, end = 'Thank you, and shalom') { J.talk(id, text, [{ text: end, esc: true, go: () => then?.() }], src); },
   // The screen goes dark for a moment, and meanwhile something changes.
   fade(f, then) { if (busy) return; busy = true; const m = S.mission, w = S.w; document.body.classList.add('hush'); setTimeout(() => { busy = false; if (S.mission === m) f(); setTimeout(() => { document.body.classList.remove('hush'); if (S.mission === m) then?.(); }, 420); }, 720); void w; },
@@ -36,7 +38,7 @@ function people() {
     const f = { g, beast, x, z, m, ...q, id: q.id || (i ? `${m.id}${i}` : m.id), turn: g.rotation.y, k: 0 }; if (q.load) { f.pack = saddle(q.load); f.pack.position.set(0, .3, 0); g.userData.bones[0].add(f.pack); } g.visible = !(q.hidden?.(J)); S.folk.set(f.id, f); }
 }
 function enter(w) {
-  leave(); Object.assign(S, { w, mission: w.mission, day: w.def.regel, trip: structuredClone(w.def.trip), hint: 0 }); S.did = new Set(); safe = [w.me.x, w.me.z]; last = { x: w.me.x, z: w.me.z }; busy = dark = false; dry = tread = 0; told = new Set(); const n = ++turn; document.body.classList.toggle('regel', !S.day.bare);
+  leave(); Object.assign(S, { w, mission: w.mission, day: w.def.regel, trip: structuredClone(w.def.trip), hint: 0 }); S.did = new Set(); safe = [w.me.x, w.me.z]; last = { x: w.me.x, z: w.me.z }; busy = dark = false; dry = tread = 0; told = new Set(); if ((w.choice.role.body || 'man') !== 'man') w.wear('man'); /* nobody travels in the clothes of the avodah */ const n = ++turn; document.body.classList.toggle('regel', !S.day.bare);
   donkeyShape().then(() => { if (n === turn && S.mission) { people(); party(); S.day.begin?.(J); S.day.load?.(J); } }); show();
 }
 export function leave() { turn++; if (!S.mission) return; for (const f of S.folk.values()) drop(f.g); S.folk.clear(); S.party?.end(); Object.assign(S, { mission: null, party: null, day: null }); document.body.classList.remove('regel'); S.w.offer = null; if (box) box.hidden = true; }
@@ -65,7 +67,7 @@ function walk(dt, w) { // what a step costs
   if ((S.shown = (S.shown || 0) + d) > 25) { S.shown = 0; show(); }
 }
 // There is one day to spare on the way to the well and one after it, so the second time people come out with torches and bring them in. Nobody is left on the road on Shabbos or on Yom Tov.
-function fetched(w) { const q = w.plan.spots.lodging; w.ui.outcome({ title: 'Somebody comes to look for you', points: -5, lines: ['You see torches. “There they are!” The other olei regel counted who had come, and counted again, and then they went out to look for you.', `They take the donkey by its rope and bring you all in. ${S.day.before ? 'There is no day left to lose now, because Shabbos is coming.' : S.trip.left > 5 ? 'In the morning the caravan goes on, and nobody may be missing.' : 'There is no day left to lose now, because the regel is coming.'}`], src: [taan('10b')] }, () => J.fade(() => { J.put(q.x, q.z - q.r - 2, Math.PI); J.give({ heart: -1 }); dark = false; w.hour = 11.4; if (dayOf(S.trip) === 'hills' && S.trip.left > 0) { S.trip.left--; w.hour = .3; told.delete('dusk'); } show(); })); }
+function fetched(w) { const q = w.plan.spots.lodging; w.ui.outcome({ title: 'Somebody comes to look for you', points: -5, lines: ['You see torches. “There they are!” The other olei regel counted who had come, and counted again, and then they went out to look for you.', `They take the donkey by its rope and bring you all in. ${S.day.before ? 'There is no day left to lose now, because Shabbos is coming.' : S.trip.left > 5 ? 'In the morning the caravan goes on, and nobody may be missing.' : 'There is no day left to lose now, because the regel is coming.'}`], src: [taan('10b')] }, () => J.fade(() => { J.put(q.x, q.z - q.r - 2, Math.PI); J.give({ heart: -1 }); dark = false; w.hour = 11.4; if (lastDay(S.trip) && S.trip.left > 0) { S.trip.left--; w.hour = .3; told.delete('dusk'); } show(); })); }
 export const system = {
   id: 'regel', start(w) { S.w = w; const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = new URL('./regel.css', import.meta.url).href; document.head.append(css); w.on('home', () => { if (S.mission && !here(w)) leave(); }); w.on('build', () => { if (S.mission) { turn++; leave(); } }); },
   button: { text: 'Ask the family', when: w => !!S.mission && !!S.party && !!S.day.hints && !!w.mission?.step?.find && !w.mission.busy, go: () => ask() },
@@ -85,4 +87,4 @@ export const system = {
   load(d, w) { if (!d?.trip || !here(w)) return; if (S.mission !== w.mission) enter(w); const was = JSON.stringify([S.trip.items, S.trip.flock, S.trip.joined]); S.trip = structuredClone(d.trip); S.did = new Set(d.did); dark = false; told = new Set(d.told || []); safe = d.safe; last = { x: w.me.x, z: w.me.z }; busy = false; if (S.party) people(); if (S.party && was !== JSON.stringify([S.trip.items, S.trip.flock, S.trip.joined])) party(); else S.party?.gather(w.me.x, w.me.z, w.me.face); S.day.load?.(J); show(); },
 };
 // The children see more than one thinks. Each time one asks, somebody says a little more.
-function ask() { const l = S.day.hints(J); const [who, line] = l[Math.min(S.hint, l.length - 1)], text = plain(line); S.hint = (S.hint + 1) % (l.length + 1) || 0; S.party.say(who, text); S.w.ui.say(`“${text}”`); }
+function ask() { const l = S.day.hints(J); const [who, line] = l[Math.min(S.hint, l.length - 1)], text = plain(own(line)); S.hint = (S.hint + 1) % (l.length + 1) || 0; S.party.say(who, text); S.w.ui.say(`“${text}”`); }
