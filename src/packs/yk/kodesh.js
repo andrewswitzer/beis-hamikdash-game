@@ -13,11 +13,11 @@ export function place(p) {
   p.box('ceiling', X.west, X.heichal, top - .4, top, z0, z1, { over: 1 }); p.box('marble', X.west, X.heichal, y, y + .04, z0, z1, { walk: 1, src: 'kodesh' });
   p.box('paroches', X.outer, X.heichal, y, top, z0, z1 - GAP, { src: 'curtain' }); p.box('paroches', X.room, X.inner, y, top, z0 + GAP, z1, { src: 'curtain' });
   // Shoulders brush the cloth. What stops him is a little behind each curtain, or nobody would fit into the one amah between them.
-  p.guard({ x0: X.heichal + .5, x1: X.heichal + .6, z0, z1: z1 - GAP, y0: y, y1: top }); p.guard({ x0: X.room - .6, x1: X.room - .5, z0: z0 + GAP, z1, y0: y, y1: top });
+  const stops = [{ x0: X.heichal + .5, x1: X.heichal + .6, z0, z1: z1 - GAP, y0: y, y1: top }, { x0: X.room - .6, x1: X.room - .5, z0: z0 + GAP, z1, y0: y, y1: top }].map(r => { p.guard(r); return p.solid.at(-1); });
   const mid = (X.outer + X.inner) / 2, s = z1 - 1.5, n = z0 + 1.5, turn = (x, z, near) => ({ x, z, y, near, door: true });
   // Each turn between the curtains lies a little past the middle, so that he is really in the opening before he turns.
   const way = [turn(X.heichal + 2.2, s, .8), turn(mid - .1, s, .3), turn(mid, MID, .5), turn(mid, n, .35), turn(X.room - 2, n, .9)], back = [turn(X.room - 2, n, .9), turn(mid + .15, n, .3), turn(mid, MID, .5), turn(mid, s, .35), turn(X.heichal + 2.2, s, .8)];
-  p.kodesh = { x0: X.west, x1: X.room, z0, z1, y, top, even: { ...EVEN, y: y + 3 * FINGER }, in: way, out: back };
+  p.kodesh = { stops, mid, s, n, x0: X.west, x1: X.room, z0, z1, y, top, even: { ...EVEN, y: y + 3 * FINGER }, in: way, out: back };
   const own = { needs: 'kodesh', say: 'Only the Kohen Gadol goes in here, on Yom Kippur, for the avodah.', saySrc: 'kodesh', z0, z1 };
   p.zones.unshift({ id: 'kodesh', name: 'Kodesh Hakodashim', x0: X.west, x1: X.inner, src: ['kodesh', 'shesiyah', 'curtain'], ...own }, { id: 'traksin', name: 'Between the curtains', x0: X.inner, x1: X.outer, src: ['curtain', 'kodesh'], ...own });
   // One light goes with the player from room to room. In here it is the light of the coals, and without them only what comes in past the edge of the curtain.
@@ -56,12 +56,12 @@ const puffy = () => { const c = document.createElement('canvas'); c.width = c.he
 // The loose end of each curtain turns on the edge of the part that hangs still. On Yom Kippur it is folded back and held by a golden clasp, and on other days it moves aside for whoever is there.
 const system = {
   id: 'yk-kodesh', start(w) { w.on('build', () => this.clear(w)); },
-  clear(w) { const g = this.group; if (!g) return; w.scene.remove(g); g.traverse(o => o.geometry?.dispose()); this.stone?.dispose(); this.puffs?.forEach(q => q.material.dispose()); this.veil?.material.dispose(); this.group = null; },
+  clear(w) { const g = this.group; if (!g) return; w.scene.remove(g); g.traverse(o => o.geometry?.dispose()); this.stone?.dispose(); this.puffs?.forEach(q => q.material.dispose()); this.veil?.material.dispose(); this.group = this.cloths = null; },
   make(w, q) {
     const g = this.group = new T.Group(), cloth = w.mats.paroches.clone(); cloth.side = T.DoubleSide; w.scene.add(g);
-    this.flaps = q.aron ? [] : [[X.outer + .1, q.z1 - GAP, 1], [X.inner - .1, q.z0 + GAP, -1]].map(([x, z, d]) => {
+    this.flaps = q.aron ? [] : [[X.outer + .1, q.z1 - GAP, 1], [X.inner - .1, q.z0 + GAP, -1]].map(([x, z, d], n) => {
       const geo = new T.PlaneGeometry(GAP, q.top - q.y, 18, 1), at = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < at.count; i++) { const u = at.getX(i) + GAP / 2, h = at.getY(i); uv.setXY(i, u / 10, h / 10); at.setXYZ(i, Math.sin(u * 5) * .06, h + (q.top - q.y) / 2, u * d); } geo.computeVertexNormals();
-      const turn = new T.Group(), m = new T.Mesh(geo, cloth), pin = new T.Mesh(new T.TorusGeometry(.2, .05, 8, 24, Math.PI * 1.6).rotateY(Math.PI / 2), w.mats.gold); m.castShadow = m.receiveShadow = true; pin.position.set(.14 * d, 4.6, (GAP - .35) * d); turn.add(m, pin); turn.position.set(x, q.y, z); g.add(turn); return { turn, pin, d, k: 0, x, z: z + d * GAP / 2 };
+      const turn = new T.Group(), m = new T.Mesh(geo, n ? cloth.clone() : cloth), pin = new T.Mesh(new T.TorusGeometry(.2, .05, 8, 24, Math.PI * 1.6).rotateY(Math.PI / 2), w.mats.gold); m.castShadow = m.receiveShadow = true; pin.position.set(.14 * d, 4.6, (GAP - .35) * d); turn.add(m, pin); turn.position.set(x, q.y, z); g.add(turn); return { turn, pin, m, d, k: 0, x, z: z + d * GAP / 2 };
     });
     // The stone, a flat piece of natural rock.
     if (q.aron) { const geo = new T.PlaneGeometry(8.2, 14, 48, 1), at = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < at.count; i++) { uv.setXY(i, at.getX(i) / 10, at.getY(i) / 10); at.setZ(i, Math.sin(at.getX(i) * 5) * .12); } geo.computeVertexNormals(); geo.rotateY(Math.PI / 2).translate(0, 7, 0); this.whole = new T.Mesh(geo, cloth); this.whole.receiveShadow = true; this.whole.visible = false; g.add(this.whole); }
@@ -80,16 +80,29 @@ const system = {
     const t = this.t = (this.t || 0) + (w.calm ? 0 : dt), k = n.smoke, high = q.top - q.even.y - 1.5, column = n.rise ? ease(k / .34 + (k >= 1 ? 1 : 0)) : 0, fill = k >= 1 ? 1 : ease((k - .3) / .42); S.haze = fill;
     for (const s of this.puffs) { const u = s.userData, m = s.material; if (u.over != null) { const a = u.over * 6.283 + t * .12; s.position.set(q.even.x - 1.2 + Math.cos(a) * .9, q.y + 2.3 + Math.sin(a * 2) * .35, q.even.z + Math.sin(a) * 1.5); s.scale.setScalar(4.2); m.opacity = .46 * fill; } else if (u.up != null) { const f = (u.up + t * .05) % 1, y = f * high; s.position.set(q.even.x + PAN.x + Math.sin(t * .7 + f * 9) * .12 * f, q.even.y + .4 + y, q.even.z + Math.cos(t * .6 + f * 7) * .12 * f); s.scale.set(.9 + f * 2.6, 3.4 + f * 3, 1); m.opacity = n.rise && f < Math.max(column, .12) ? .34 * Math.min(1, f * 14 + .3) * (1 - .4 * fill) : 0; }
       else { const down = ease((fill - u.d * .45) / .55), c = Math.cos(u.a + t * .03), z = Math.sin(u.a + t * .03), far = 8.4 * u.r / Math.max(Math.abs(c), Math.abs(z)); s.position.set((q.x0 + q.x1) / 2 + c * Math.min(far, 9), Math.max(q.top - 3 - down * (high - 2) * (.35 + .65 * u.d), q.aron ? q.y + 4.4 : -99), q.even.z + z * Math.min(far, 9)); s.scale.setScalar(9 + 3 * Math.sin(u.a)); m.opacity = .3 * down; } s.visible = m.opacity > .004; }
-    const c = w.cam.position, inside = c.x < q.x1 && c.x > q.x0 && w.live !== undefined; this.veil.visible = inside && fill > .01; this.veil.material.uniforms.k.value = .62 * fill;
+    const c = w.cam.position, inside = (c.x < q.x1 && c.x > q.x0 || w.zone === 'kodesh') && w.live !== undefined; const thick = this.thick = w.calm ? +inside : (this.thick || 0) + (inside - (this.thick || 0)) * Math.min(1, dt * 6); this.veil.visible = thick * fill > .01; this.veil.material.uniforms.k.value = .62 * fill * thick;
   },
+  // In the one amah between the curtains there is no room for the view behind him. So it stays outside, on the side that he came from, and the curtain that hangs between it and him turns see-through. (The passage itself stays one amah wide.)
+  look(w, q, dt, held) {
+    const me = w.me, room = w.zone === 'kodesh', near = !w.acts.name && (w.zone === 'traksin' || room || me.x < X.heichal + 2.6 && me.z > q.z1 - GAP && w.plan.hold), p = w.plan, step = w.mission?.step; for (const s of q.stops) s.seen = !!near;
+    // On Yom Kippur the view looks toward the holy the whole time, and he goes out backward, with his face to the holy (Yoma 5:1, 52b; Rambam 4:1). Whoever runs in on another day may look either way.
+    // With a wall close beside him, there is less room to look around, or the view would be pressed against that wall.
+    const out = held && !step?.kodesh && !!w.mission, side = Math.asin(Math.max(.02, Math.min(.94, (Math.min(me.z - q.z0, q.z1 - me.z) - .8) / 6.6)));
+    if (w.zone === 'traksin' || room && held && (out || me.x > X.room - 8) || near && !room) p.hold = { yaw: held || Math.sin(p.hold ? p.hold.yaw : this.yaw(w)) > 0 ? Math.PI / 2 : -Math.PI / 2, room: w.zone === 'traksin' ? Math.min(.5, side) : side, back: out }; else p.hold = null;
+    // Shoulders fit between the curtains only in the middle of the passage. Whoever walks along it, or turns out of it, is brought there softly, so that he doesn't catch on the edge of a curtain, and far enough from the wall that the view fits beside him.
+    if (me.v > .5 && (w.zone === 'traksin' || p.hold)) { if (held) me.v = Math.min(me.v, 8); const k = Math.min(1, dt * 7), along = Math.abs(me.dz) > .5; if (along && Math.abs(me.x - q.mid) < 1.6) me.x += (q.mid - me.x) * k; else if (!along) for (const [z, x] of [[q.s - .55, X.heichal], [q.n + .55, X.room]]) if (Math.abs(me.z - z) < 2.2 && Math.abs(me.x - x) < 2) me.z += (z - me.z) * k; }
+    if (!this.cloths) { const g = w.scene.children.find(o => o.userData.drapes), m = g?.children.find(o => o.material?.map === w.mats.paroches.map && o.geometry.index?.count === 72 && !o.userData.s); if (!m) return; if (!Array.isArray(m.material)) { m.geometry.addGroup(0, 36, 0); m.geometry.addGroup(36, 36, 1); m.material = [m.material.clone(), m.material.clone()]; } this.cloths = this.flaps.map((f, i) => ({ all: [m.material[i], f.m.material], x: f.x, pin: f.pin, k: 1 })); } // the core draws the two curtains as one piece: first the outer one, then the inner
+    const c = w.cam.position; for (const f of this.cloths) { const between = near && (me.x - f.x) * (c.x - f.x) < 0 || near && Math.abs(c.x - f.x) < .8, to = between ? .18 : 1; f.k = w.calm ? to : f.k + (to - f.k) * Math.min(1, dt * 10); if (Math.abs(f.k - to) < .01) f.k = to; for (const m of f.all) { const t = f.k < 1; if (m.transparent !== t) { m.transparent = t; m.depthWrite = !t; m.needsUpdate = true; } m.opacity = f.k; } f.pin.visible = held && f.k > .9; }
+  },
+  yaw(w) { const d = w.cam.getWorldDirection(this.dir ||= new T.Vector3()); return Math.atan2(-d.x, -d.z); },
   tick(dt, w) {
-    const q = w.plan?.kodesh, me = w.me; if (!q) { if (this.group) this.clear(w); return; } if (me.x > -84 || Math.abs(me.z - MID) > 30) { if (this.group) this.group.visible = false; return; }
-    if (!this.group) this.make(w, q); this.group.visible = true; const held = w.choice.day.id === 'yk';
+    const q = w.plan?.kodesh, me = w.me; if (!q) { if (this.group) this.clear(w); return; } if (me.x > -84 || Math.abs(me.z - MID) > 30) { w.plan.hold = null; if (this.group) this.group.visible = false; return; }
+    if (!this.group) this.make(w, q); this.group.visible = true; const held = w.choice.day.id === 'yk'; if (q.stops) this.look(w, q, dt, held);
     const m = w.mission, step = m?.step, n = now(w), room = w.zone === 'kodesh' || w.zone === 'traksin'; if (m) { if (step?.kodesh) m.flags.add('kodesh'); else if (m.flags.has('kodesh') && !room) m.flags.delete('kodesh'); } // his to go in only for the avodah, and until he is out again
     if (step?.id !== 'shesiyah' && step?.id !== 'fetch') S.panOn = n.pan ? 1 : 0; S.hot = n.hot; this.pan.visible = !!n.pan; this.kaf.visible = !!n.kaf; this.pan.userData.coal.emissiveIntensity = n.hot ? 1.2 + (w.calm ? 0 : .3 * Math.sin((this.t || 0) * 3)) : 0; this.smoke(w, q, n, dt);
     // The one paroches of Bayis Rishon opens for him when he goes in or out. While he sprinkles toward it from the Heichal, it hangs closed.
     if (q.aron) for (const d of w.scene.children.find(o => o.userData.drapes?.length)?.userData.drapes || []) if (d.x < -130) { const shut = held && m && !step?.kodesh && !room; d.near = shut ? .01 : 3; const one = shut && d.k < .03; this.whole.visible = one; this.whole.position.set(d.x, d.y, d.z); for (const h of d.half) h.visible = !one; } // closed, it is seen as the one cloth that it was
-    for (const f of this.flaps) { const open = held || Math.hypot(me.x - f.x, me.z - f.z) < 4.2 ? 1 : 0; f.k = held ? 1 : f.k + (open - f.k) * Math.min(1, dt * 5); f.turn.rotation.y = f.k * 2.95 * 1; f.pin.visible = held; }
+    for (const f of this.flaps) { const open = held || Math.hypot(me.x - f.x, me.z - f.z) < 4.2 ? 1 : 0; f.k = held ? 1 : f.k + (open - f.k) * Math.min(1, dt * 5); f.turn.rotation.y = f.k * 2.95 * 1; if (!this.cloths) f.pin.visible = held; }
   },
 };
 export const systems = [system];
