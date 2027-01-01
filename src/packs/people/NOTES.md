@@ -1,6 +1,6 @@
 # People who ask, and do what they are told
 
-Nine people in three activities. A wrong answer isn't corrected: the person does what he was told, it goes wrong, and he comes back with other words. In `src/engine/mission.js` this is an answer with `back` (the effect that plays), `says`, `title` and `ask`. The effect ends by setting `mission.away` to 0. A test is in `tools/tests/people.mjs`.
+Nine people in three activities. A wrong answer isn't corrected: the person does what he was told, it goes wrong, and he comes back with other words. In `src/engine/mission.js` this is an answer with `back` (the effect that plays), `says`, `title` and `ask`. The effect ends by setting `mission.away` to 0. A test is in `tools/tests/people-ask.mjs`.
 
 From the sources: what each of them is told in the end, and the words to an avel (Middos 2:2). The sources stand under each talk.
 
