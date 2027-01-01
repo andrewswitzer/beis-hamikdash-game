@@ -1,0 +1,6 @@
+#hurry{position:fixed;z-index:3;right:24px;bottom:calc(5.5% + 14px);border:0;border-radius:20px;padding:7px 15px;background:#1d2433c7;color:#fff;font-size:15px;line-height:1.25;max-width:min(380px,46vw);text-align:center;opacity:.9}
+#hurry[hidden],.watching #hurry,.sheeted #hurry,.gaming #hurry{display:none}
+#hurry::before{content:"»";margin-inline-end:7px;font-weight:700}[dir=rtl] #hurry::before{content:"«"}
+#hurry.on{background:var(--tech)}
+@media(pointer:coarse){#hurry{right:14px;min-height:44px;padding:9px 16px;bottom:calc(5.5% + 84px)}}
+@media(pointer:coarse) and (max-height:500px){#hurry{bottom:calc(5.5% + 12px)}}
