@@ -45,7 +45,7 @@ The building also reads four settings of Bayis Sheini: `amah`, `size` (the amos 
 - The size of each of the thirty chambers: 16 by 12 and 9 high.
 - Which way the 40 of a corner court runs (east to west here).
 - The pillars of the Ulam are 23 high, the height of Yachin and Boaz with their capitals.
-- The windows on the sides of the building are decoration: three rows of eleven, for the 33 side cells of 41:6. The cells themselves, and the open strip around them, are not built.
+- The windows on the sides of the building are decoration: one for each of the 33 side cells of 41:6, in three rows. The cells themselves, their winding stairs and the open place are in `src/packs/rooms/tzelaos.js`, and their guesses in the NOTES there. The steps up to the two corners are a guess.
 - With `s3height` 120, the 120 is not a shita for this building.
 
 ## BORROWED from Bayis Sheini (Middos)
@@ -98,7 +98,6 @@ GUESS and RAV in these missions:
 ## Not built yet
 - At the gates: the palm capitals on the eilim (40:16), the narrowing windows of the cells and the ulam (40:16; small dark openings stand for them on the cells), the "eilamos" all around of 40:30, and the doors at the head of the ulam.
 - The chamber where the olah is washed (40:38), the four tables of hewn stone (40:42), the second chamber beside the eastern gate (40:44), and the kitchens of the kohanim west of the holy chambers (46:19-20).
-- The side cells in three stories with their winding way up (41:5-11).
 - Rashi's reading that only the eastern outer wall is low (40:5). He gives no height for the other three.
 - The land around: the river that comes out from under the threshold (47:1), the portions of the kohanim, leviim and the nasi (45, 48).
 - Days: the plan does not know the day. The missions of Shabbos and the moed open the eastern inner gate themselves, and on a free walk it stays as the setting has it. The nasi at the doorpost (46:2) is not shown, and Rosh Chodesh is not a day of the game yet.

@@ -134,6 +134,7 @@ export function layout(prefs) {
   const F = 'heichal', roof = EK + HT, top = roof - 4, b0 = 15, b1 = 85, h0 = MID - 10, h1 = MID + 10, hc = UL + 40; // 100 wide at the front, 70 behind (41:12-14)
   const UE = W - 5, UW = UE - 11, HE = UW - 6, HW = HE - 40, KW = HW - 2 - 20, back = W - 100; // Ulam 11, wall 6, Heichal 40, wall 2, Kodesh HaKodashim 20
   p.box('marble', W - 10, W, EK, UL, 0, S, { walk: 1, solid: 1 }); p.box('marble', back, W - 10, EK, UL, b0, b1, { solid: 1, walk: 1 });
+  p.box('marble', W - 10, W - .05, OC, EK, 0, S, { solid: 1 }); p.box('marble', back, W - 10, OC, EK, b0, b1, { solid: 1 }); // what it stands on, seen from the outer court, which is lower
   p.wall('z', UE, W, 0, S, UL, top, [{ c: MID, w: 14, h: 40 }], { mat: F, plain: 1, src: 's3ulam' }); // 14 open of the 20: three closed on each side (40:48)
   for (const [z0, z1] of [[0, b0], [b1, S]]) p.box(F, W - 10, UE, UL, top, z0, z1, { solid: 1 });      // the front part: fifteen stand out on each side, ten deep
   for (const [z0, z1] of [[b0, h0], [h1, b1]]) { p.box(F, UW, UE, UL, top, z0, z1, { solid: 1 }); p.box(F, back, HE, UL, top, z0, z1, { solid: 1 }); }
@@ -157,9 +158,12 @@ export function layout(prefs) {
   p.extra('goldaltar', HE - 16.5, UL, MID); p.guard({ x0: HE - 17, x1: HE - 16, z0: MID - .5, z1: MID + .5, y0: UL, y1: UL + 2 });
   p.lamps = Array.from({ length: 7 }, (_, i) => ({ x: HE - 23, y: UL + 3.02, z: h1 - 5 + (i - 3) * .42 }));
   p.glow = [{ zone: 'heichal', x: HE - 18, y: UL + 11, z: h1 - 8, color: '#ffb866', power: 110, dark: .6 }, { zone: 'kodesh', x: HW - 12, y: UL + 12, z: MID, color: '#ffd9a0', power: 60, dark: .8 }];
-  // Outside: the roof, and three rows of eleven windows for the thirty-three side cells (41:6)
+  // Outside: the roof, and a window for each of the small rooms, in three rows (41:6). The rooms themselves are cut out in src/packs/rooms/tzelaos.js. Whether they had windows is a guess
   for (const [a, b, c, d] of [[W - 10, W + .6, -.6, S + .6], [back - .6, W - 10, b0 - .6, b1 + .6]]) { p.box(F, a, b, top, roof - 1, c, d); p.box('gold', a - .3, b + .3, top - .6, top, c - .3, d + .3); }
-  for (let j = 0; j < 3; j++) for (let i = 0; i < 11; i++) for (const z of [b0 - .3, b1]) p.box('dark', back + 5 + i * 7.6, back + 7 + i * 7.6, UL + 5 + j * 9, UL + 8 + j * 9, z, z + .3);
+  const story = 6, se = W - 10; p.small = { story, west: back, back: KW, east: se, north: b0, south: b1, wall: [h0, h1] };
+  for (let j = 0; j < 3; j++) { const y = UL + 2.2 + j * story; for (let i = 0; i < 5; i++) { const x = se - 11 - i * 17; for (const z of [b0 - .1, b1]) p.box('dark', x - .5, x + .5, y, y + 2, z, z + .1); } p.box('dark', back - .1, back, y, y + 2, MID - .5, MID + .5); }
+  // At the two eastern corners, by the open place of five amos (41:9-11), steps go up to a door, one in the north and one in the south. The steps are a guess: the pasuk gives none
+  for (const s of [-1, 1]) { const z = s < 0 ? b0 : b1, r = (a, b) => s < 0 ? [z - b, z - a] : [z + a, z + b]; p.box('marble', se - 5, se, OC, UL, ...r(0, 3.4), { solid: 1, walk: 1 }); p.stairsX('marble', ...r(0, 3.4), se - 5, se - 5 - (UL - OC) * 1.2, OC, UL); }
   // The chambers of the kohanim, north and south of the building: 100 by 50, in three stories that grow narrower (42:1-14)
   for (const s of [-1, 1]) { const near = s < 0 ? -5 : S + 5; for (let k = 0; k < 3; k++) { const z0 = near + s * k * 5, z1 = near + s * 50, y = OC + k * 10; p.box('lime', back, W, y, y + 10, Math.min(z0, z1), Math.max(z0, z1), { solid: 1, walk: 1, src: 's3holy' }); p.box('cedar', back - .3, W + .3, y + 9.4, y + 10, Math.min(z0, z1) - .3, Math.max(z0, z1) + .3);
       for (let i = 0; i < 10; i++) p.box('dark', back + 4 + i * 10, back + 6 + i * 10, y + 3, y + 7, z1 - (s > 0 ? 0 : .06), z1 + (s > 0 ? .06 : 0)); }

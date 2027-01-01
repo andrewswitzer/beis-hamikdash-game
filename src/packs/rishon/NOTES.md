@@ -8,7 +8,7 @@ The pack adds one building, `rishon`. `layout.js` is the plan in amos, `decorate
 | Bayis, inside | 60 long, 20 wide, 30 high. Heichal 40, Dvir 20, with the wall of one amah inside the 60 | Melachim I 6:2, 6:16-20; Rambam, Beis HaBechirah 4:2 |
 | Wall before the Dvir | 1 amah thick and 30 high (Bava Basra 3a), one paroches, doors of olive wood | Rambam, Beis HaBechirah 4:2; Melachim I 6:31; Divrei Hayamim II 3:14 |
 | Ulam | 20 across, 10 deep, gold inside | Melachim I 6:3; Divrei Hayamim II 3:4 |
-| Yatzia | three floors on the north, west and south, 5, 6 and 7 wide, each 5 high, door on the south | Melachim I 6:5-10, Rashi |
+| Yatzia | three floors on the north, west and south, 5, 6 and 7 wide, each 5 high besides its ceiling, door on the south in the middle room of five. The rooms are in `src/packs/rooms/tzelaos.js` | Melachim I 6:5-10, Rashi |
 | Inside of the Heichal | gold over cedar on the walls, gold over cypress on the floor | Melachim I 6:15-22, 6:30 |
 | Tables and menoros | ten of each beside those of Moshe, tables in the north in two rows with Moshe's to their west, menoros in the south, all in the inner half | Menachos 98b-99a |
 | Yachin and Boaz | 18 high, 12 around, capital of 5: lower 2 amos plain, nets on the upper 3, two rows of pomegranates, lily work. Yachin on the south | Melachim I 7:15-22, Rashi and Radak on 7:16; Yirmiyahu 52:21-23 |

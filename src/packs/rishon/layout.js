@@ -179,12 +179,14 @@ export function layout(prefs) {
   }
   p.extra('goldaltar', -114.5, UL, MID); p.guard({ x0: -115, x1: -114, z0: MID - .5, z1: MID + .5, y0: UL, y1: UL + 2 });
   p.glow = [{ zone: 'kodesh', x: xB + 9, y: UL + 9, z: MID, color: '#ffc88a', power: 40, dark: .66 }, { zone: 'heichal', x: -122, y: UL + 12, z: MID, color: '#ffb866', power: allLit ? 150 : 100, dark: .6 }];
-  // The yatzia: 5, 6 and 7 amos wide inside as the wall steps back, each floor 5 high (Melachim I 6:5-10). Its door is on the south (6:8). Not entered.
-  const yt = UL + 16;
+  // The yatzia: 5, 6 and 7 amos wide inside as the wall steps back, each floor 5 high besides its ceiling (Melachim I 6:5-10). Its door is on the south, in the middle room of five (6:8, Rashi).
+  // It is drawn here as a solid block. The rooms in it, and the winding stair, are cut out in src/packs/rooms/tzelaos.js.
+  const story = 5.6, yt = UL + 3 * story, yd = xH - 38.5;
   p.box(F, xY, xH, UL, yt, y0, c0, { solid: 1, src: 'rishon-yatzia' }); p.box(F, xY, xH, UL, yt, c1, y1, { solid: 1 }); p.box(F, xY, xC, UL, yt, c0, c1, { solid: 1 });
   for (const [a, b, c, d] of [[xY - .4, xH + .4, y0 - .4, c0], [xY - .4, xH + .4, c1, y1 + .4], [xY - .4, xC, c0, c1]]) p.box('cedar', a, b, yt, yt + .7, c, d);
-  for (const y of [5, 10]) { p.box('cedar', xY - .12, xH + .12, UL + y - .2, UL + y + .2, y0 - .12, y0); p.box('cedar', xY - .12, xH + .12, UL + y - .2, UL + y + .2, y1, y1 + .12); p.box('cedar', xY - .12, xY, UL + y - .2, UL + y + .2, y0, y1); }
-  p.box('cedar', xH - 9, xH - 6, UL, UL + 4.4, y1, y1 + .2); p.box('marble', xH - 10.5, xH - 4.5, EK, UL, y1, y1 + 3, { solid: 1 }); p.stairs('stone', xH - 9.5, xH - 5.5, y1 + 3, y1 + 9, EK, UL);
+  for (const y of [story, 2 * story]) { p.box('cedar', xY - .12, xH + .12, UL + y - .2, UL + y + .2, y0 - .12, y0); p.box('cedar', xY - .12, xH + .12, UL + y - .2, UL + y + .2, y1, y1 + .12); p.box('cedar', xY - .12, xY, UL + y - .2, UL + y + .2, y0, y1); }
+  p.box('marble', yd - 3, yd + 3, EK, UL, y1, y1 + 3, { solid: 1, walk: 1 }); p.stairs('stone', yd - 2, yd + 2, y1 + 3, y1 + 9, EK, UL);
+  p.small = { story, west: xY, back: xC, east: xH, north: y0, south: y1, door: yd, wall: [c0, c1] };
   // Windows above the yatzia (Melachim I 6:4)
   const ww = prefs.rishonWindows === 'targum' ? .7 : 2.6;
   for (let x = xI - 6; x > xC + 4; x -= 8) for (const z of [c0 - .3, c1]) p.box('dark', x - ww / 2, x + ww / 2, UL + 19, UL + 26, z, z + .3, { src: 'rishon-windows' });

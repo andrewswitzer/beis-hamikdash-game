@@ -31,7 +31,7 @@ export class Auto {
     this.o.ui.going(this.o.ui.modal ? 'ask' : this.rest > .6 ? 'wait' : 'on');
   }
   go_(dt) {
-    if (!this.on) return; const { me, ctl, ui } = this.o, m = this.o.mission(), s = m?.step, p = this.o.perf(); this.go = null; ctl.btn = false; if (!s) return this.stop();
+    if (!this.on) return; const { me, ctl, ui } = this.o, m = this.o.mission(), s = m?.step, p = this.o.perf(), was = this.yaw; this.go = null; this.yaw = null; ctl.btn = false; if (!s) return this.stop();
     if (ctl.stick) return this.stop(); // a thumb on the screen wants to walk
     const hold = this.held = this.hold(dt); if (ui.modal) { if ((this.wait += dt) > this.reading() && !hold) this.answer(m, s); return; } this.wait = 0;
     if (this.at !== s.id + m.i) { this.at = s.id + m.i; this.beat = this.still = 0; this.best = 1e9; }
@@ -46,8 +46,8 @@ export class Auto {
     if (this.o.climbing()) { this.still = 0; m.route(me); return; }
     const q = m.route(me)[0]; if (!q) { if (m.cut) this.o.pass(); return; } const dx = q.x - me.x, dz = q.z - me.z, l = Math.hypot(dx, dz), left = m.route(me).reduce((a, w) => { a.d += Math.hypot(w.x - a.x, w.z - a.z); a.x = w.x; a.z = w.z; return a; }, { d: 0, x: me.x, z: me.z }).d, back = s.type === 'backout', want = back ? Math.atan2(dx, dz) : Math.atan2(-dx, -dz);
     if (hold && left < 5 + (m.spots[s.at]?.r || 2)) { this.still = 0; return; } // arriving is what begins the next thing
-    // Whoever turns the view himself keeps it for a moment.
-    if (this.yaw != null && Math.abs(wrap(ctl.yaw - this.yaw)) > .004) this.look = LOOK; this.look = Math.max(0, this.look - dt); if (back) ctl.yaw = want; else if (!this.look) ctl.yaw += wrap(want - ctl.yaw) * Math.min(1, dt * 4); this.yaw = ctl.yaw;
+    // Whoever turns the view himself keeps it for a moment. That counts only while he walks, because at an action the view turns by itself, and then it has to come back behind him at once.
+    if (was != null && Math.abs(wrap(ctl.yaw - was)) > .004) this.look = LOOK; this.look = Math.max(0, this.look - dt); if (back) ctl.yaw = want; else if (!this.look) ctl.yaw += wrap(want - ctl.yaw) * Math.min(1, dt * 4); this.yaw = ctl.yaw;
     const by = back || !this.slow ? 0 : this.around(-Math.sin(want), -Math.cos(want), l), a = wrap(want + by - ctl.yaw), way = back ? -1 : 1; this.go = { f: way * Math.cos(a), s: way * -Math.sin(a), run: l > 9 && !back && Math.abs(by) < .6 }; // straight at it, wherever the view looks
     if (left < this.best - .5) { this.best = left; this.still = 0; } else if ((this.still += dt) > 1.5) { const d = this.o.door(); if (d) { this.o.push(d); this.still = 0; } else if (this.still > GIVE_UP) { this.still = 0; this.best = 1e9; this.o.pass(); } }
   }
