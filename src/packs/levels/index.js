@@ -38,6 +38,7 @@ export class Open extends Mission {
   rest() { if (this.flags.has('swap') && !this.done('zerikah')) this.flags.delete('swap'); Object.assign(this, { cur: null, i: this.reached, thought: null, missed: false, held: 0, wait: 0, busy: false }); this.sign(); this.ui.note(null); }
   sign() { this.ui.goal({ title: this.def.title }, { i: 0, def: this.def }); this.ui.banner(this.def.title, grade(this.level).name); }
   arm(id) { Object.assign(this, { cur: id, i: Math.max(this.reached, this.at(id)), thought: null, missed: false, held: 0, wait: 0, fresh: false }); }
+  get wet() { return !!this.def.from.opts?.washed; } // he washed earlier today, and that lasts for the whole day
   close0() { this.over = true; this.cur = null; this.i = this.def.steps.length; this.ui.goal(null); if (this.ledger.length || this.results.some(r => r.hidden)) this.unveil(); this.reckon(); return this.end(); }
   route() { return []; }
   near(p, s, more = 2.5) { const q = this.spots[s.at]; if (!q) return false; if (p.y != null && q.y != null && Math.abs(p.y - q.y) > 2.4) return false; if (q.any && Math.hypot(p.x - this.plan.aims[s.aim].x, p.z - this.plan.aims[s.aim].z) < 4.4) return true; return q.hw ? Math.abs(p.x - q.x) < q.r + more && Math.abs(p.z - q.z) < q.hw : Math.hypot(p.x - q.x, p.z - q.z) < (q.r || 2) + more; }
@@ -123,14 +124,14 @@ export class Open extends Mission {
     if (this.level === 2) this.judge(id);
   }
   // The second level is told as soon as something is fixed.
-  judge(id) { if (this.outcome || !(id === 'zerikah2' || id === 'shirayim' || id === 'kabbalah' && (this.mum || !this.done('kiyor')))) return; this.busy = true; this.fx.after(() => this.verdict(() => { if (this.outcome.stop) this.go(this.def.steps.length); else this.rest(); })); }
+  judge(id) { if (this.outcome || !(id === 'zerikah2' || id === 'shirayim' || id === 'kabbalah' && (this.mum || !this.wet && !this.done('kiyor')))) return; this.busy = true; this.fx.after(() => this.verdict(() => { if (this.outcome.stop) this.go(this.def.steps.length); else this.rest(); })); }
   // ---- the end
   finished() { if (this.level === 2) { const l = this.lacking(AFTER.filter(id => !['kabbalah', 'holachah'].includes(id))).filter(id => !this.gone(id)); if (l.length) return this.remind(l.slice(0, 1), () => this.conclude(), 'Leave it, I am finished'); } this.ui.ask('Is the korban finished?', 'After this you find out how it went.', [{ text: 'Yes, everything is done', go: () => this.conclude() }, { text: 'No, wait', esc: true, go: () => {} }]); }
   conclude() { const end = () => this.close0(); if (this.outcome) return end(); this.verdict(end); }
   // The result of the korban: what ruined it first, and otherwise what he had in mind.
   verdict(then) {
     const washed = this.did.findIndex(d => d.id === 'kiyor'), caught = this.did.findIndex(d => d.id === 'kabbalah'), at = (id, r) => { this.wrongAt = this.at(id); return { stop: true, ...r }; }; let r;
-    if (this.mum) r = at('shechitah', { ...RUINED.mum, lines: [`${this.def.mum.see}.`, ...RUINED.mum.lines] }); else if (washed < 0 || caught >= 0 && washed > caught) r = at('kabbalah', RUINED.kiyor); else if (!this.done('zerikah')) r = at('holachah', RUINED.blood); else r = this.def.settle(this.picks);
+    if (this.mum) r = at('shechitah', { ...RUINED.mum, lines: [`${this.def.mum.see}.`, ...RUINED.mum.lines] }); else if (!this.wet && (washed < 0 || caught >= 0 && washed > caught)) r = at('kabbalah', RUINED.kiyor); else if (!this.done('zerikah')) r = at('holachah', RUINED.blood); else r = this.def.settle(this.picks);
     this.outcome = r; this.unveil(); const late = this.after?.length ? this.after : null; if (late) this.fine(-10, 'A wrong thought about a korban', [['Rambam, Pesulei Hamukdashin 18:1', 'https://www.sefaria.org/Mishneh_Torah%2C_Sacrifices_Rendered_Unfit.18.1']]); if (r.points) this.fine(r.points, r.title, r.src); this.busy = true; this.ui.outcome(r, () => { this.busy = false; then(); });
   }
   unveil() { if (this.blind || this.over) for (const q of this.results) q.hidden = false; else for (const q of this.results) if (q.mind) q.hidden = false; this.fx.emit?.('settled'); for (const f of this.ledger.splice(0)) { this.fine(f.points, f.act, f.src); this.fines.at(-1).text = f.text; } this.ui.score(this); }

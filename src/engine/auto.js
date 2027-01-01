@@ -41,6 +41,7 @@ export class Auto {
       if (s.mind && !m.thought) { const c = this.o.thoughts.shown && this.o.thoughts.list?.find(q => q.id === null && !q.stray); if (c && (this.beat += dt) > (this.slow ? 1.6 : .7)) { this.o.thoughts.pick(c); this.beat = 0; } else if (!c && (this.still += dt) > 3) this.o.pass(); return; }
       this.beat += dt; if (this.beat > .6) ctl.btn = this.beat % .6 < .3; if (this.beat > GIVE_UP) { this.beat = 0; this.o.pass(); } return;
     }
+    if (m.there(me)) { this.still = 0; return; } // he is there, and waits for the others
     if (s.type === 'game') { if (!hold) this.o.pass(); return; } // a game is for playing
     if (s.type === 'watch' && m.told) { this.still = 0; return; }
     if (this.o.climbing()) { this.still = 0; m.route(me); return; }

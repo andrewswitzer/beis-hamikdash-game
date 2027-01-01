@@ -1,14 +1,16 @@
 // Where everything of Sukkos stands. Coordinates in amos, as in the building.
+import { GAP } from '../../engine/wine.js';
 export const MID = 67.5, POOL = { x0: -98, x1: -78, z0: 426, z1: 446 }, BROOK = { x: 40, z: 436 }, LIGHTS = [{ x: 72, z: 28 }, { x: 72, z: 107 }], DANCE = { x: 66, z: MID };
 // The Mizbeach of Bayis Rishon was four amos smaller on the west and on the south, so everything that touches it stands closer in.
 export const shift = p => p.rishon ? { x: 4, z: -4, mid: 2 } : { x: 0, z: 0, mid: 0 };
-export const cupsOf = (p, s = shift(p)) => [{ x: -51.1 + s.x, z: 90.6 + s.z }, { x: -49.7 + s.x, z: 90.6 + s.z }];
-export const CUPS = cupsOf({}); // Bayis Sheini, for src/games/carry-the-water.js
+// By the setting `bowls` the bowl of the wine is there all year, and the other one stands beside it (src/engine/wine.js).
+export const cupsOf = (p, s = shift(p)) => p.drain?.cup ? [{ x: p.drain.cup.x - GAP, z: p.drain.cup.z }, p.drain.cup] : [{ x: -51.1 + s.x, z: 90.6 + s.z }, { x: -49.7 + s.x, z: 90.6 + s.z }];
 export const waterGate = p => p.doors.filter(d => d.axis !== 'z' && d.z > 134 && d.z < 142).sort((a, b) => Math.abs(a.x + 38) - Math.abs(b.x + 38))[0]; // Shaar HaMayim, in the south
 const kohenPlaces = p => {
   const { EK } = p.levels, g = waterGate(p), top = p.spots.fireSide.y, s = shift(p), CUPS = cupsOf(p);
   Object.assign(p.spots, { 'sukkos-har': { x: 10, z: 372, r: 6, y: 0 }, 'sukkos-gate': { x: g.x, z: 128, r: 3.4, y: EK }, 'sukkos-holdAt': { x: -58, z: 100, y: EK }, 'sukkos-top': { x: -38 + s.mid, z: 88.6 + s.z, r: 2, y: top }, 'sukkos-cups': { x: -50.4 + s.x, z: 88.5 + s.z, r: 1.4, y: top }, 'sukkos-wineAt': { x: -48.6 + s.x, z: 88.7 + s.z, y: top } });
   Object.assign(p.aims, { 'sukkos-cups': { x: CUPS[0].x, y: top + .5, z: CUPS[0].z }, 'sukkos-wineAt': { x: -48.6 + s.x, y: top, z: 88.7 + s.z }, 'sukkos-holdAt': { x: -58, y: EK, z: 100 }, 'sukkos-trumpets': { x: g.x, y: EK + 3, z: 131.6 } });
+  if (p.drain?.cup) { const [a, b] = CUPS, c = { x: (a.x + b.x) / 2, z: a.z - 1.75, r: 1.4, y: top }, v = { x: b.x + 1.1, z: b.z - 1.9, y: top }; p.spots['sukkos-cups'] = c; p.spots['sukkos-wineAt'] = v; p.aims['sukkos-wineAt'] = { ...v }; }
 };
 export const water = p => {
   kohenPlaces(p); const { x0, x1, z0, z1 } = POOL, cz = (z0 + z1) / 2;

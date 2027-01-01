@@ -5,12 +5,13 @@ import { MISSIONS, missionsFor } from '../../data/catalog.js';
 import { store } from '../../profiles/store.js';
 import { person, animal, move, still, trot, gesture } from '../../engine/actors.js';
 import { T } from '../../engine/lang.js';
-import { waiting, never, outside, keyOf } from './waiting.js';
+import { turns } from '../clock/index.js';
+import { waiting, never, outside, away, keyOf } from './waiting.js';
 
 const WASH = [['Rambam, Bias Hamikdash 5:3', 'https://www.sefaria.org/Mishneh_Torah%2C_Admission_into_the_Sanctuary.5.3'], ['Rambam, Bias Hamikdash 5:5', 'https://www.sefaria.org/Mishneh_Torah%2C_Admission_into_the_Sanctuary.5.5']];
 const BODY = { yisrael: 'man', levi: 'levi', kohen: 'kohen', gadol: 'kohen' }, NEAR = 7, CALL = 30, FAR = 26; // E works from NEAR, a click or a tap on him from CALL
 // `washed`: roles that washed at the Kiyor today and have stayed in the Azarah since. It is kept with the running mission, so going back in time brings it back too.
-const s = { washed: [], offers: [], at: '', after: '', people: [], def: null, to: null, way: null, first: true };
+const s = { why: '', tell: null, washed: [], offers: [], at: '', after: '', people: [], def: null, to: null, way: null, first: true };
 const done = k => store.get('log')?.[k]?.ok || 0, get = id => MISSIONS.find(m => m.id === id), roaming = w => !!w.def?.free && !w.def.guest && w.def.from?.id === 'walk' && !!w.mission && document.body.dataset.mode === 'play', here = w => `${w.choice.building.id}/${w.choice.day.id}/${w.choice.role.id}`;
 
 // ---- a mark over the head: gold for what he has never done, blue for the rest
@@ -45,8 +46,13 @@ function talk(w, p) {
   w.ui.ask(o.sort === 'korban' ? 'A Yisrael with a korban' : m.name, o.sort === 'korban' ? '“Shalom. Can you help me with my korban?”' : m.what, [{ text: o.sort === 'korban' ? 'Yes, I will bring it for you' : 'Yes, let’s go', go: () => begin(w, m, o) }, back], [...(o.sort === 'korban' ? [`${T(m.name)}. ${T(m.what)}`] : []), ...(p.fresh ? ['You have never done this one.'] : [])]);
   if (o.sort === 'korban') w.speak('man', 'Shalom. Can you help me with my korban?');
 }
-const washed = w => s.washed.includes(w.choice.role.id);
-function begin(w, m, o = {}) { s.after = ''; const was = washed(w); w.pick.begin(m, { seed: o.seed, look: o.sort === 'korban' ? o.look : undefined, washed: was, back: () => list(w) }); }
+const washed = w => s.washed.includes(w.choice.role.id) && (!s.role || s.role === w.choice.role.id);
+// Why a kohen who has already washed washes again.
+const AGAIN = { away: ['You went out of the Azarah for a while, so you immerse, and wash your hands and feet again.', WASH], day: ['It is a new day, so you wash your hands and feet again.', [['Rambam, Bias Hamikdash 5:8', 'https://www.sefaria.org/Mishneh_Torah%2C_Admission_into_the_Sanctuary.5.8']]], out: ['You went out of the Azarah, so you wash your hands and feet again.', WASH], mind: ['You took your mind off the avodah, so you wash your hands and feet again.', WASH.slice(0, 1)] };
+const spot = w => `${w.choice.building.id}/${w.choice.day.id}`, dirty = why => { if (s.washed.length) s.why = why; s.washed = []; };
+// Asked just before anything that begins with washing. It also keeps what the player is told when he gets there.
+function ask(w, def) { if (s.place && s.place !== spot(w)) dirty(''); if (s.role && s.role !== w.choice.role.id) { dirty('mind'); s.role = w.choice.role.id; } if (washed(w) && turns(w, def)) dirty('day'); const yes = washed(w); s.tell = yes ? ['You washed your hands and feet earlier today, and you stayed in the Azarah.', WASH.slice(0, 1)] : AGAIN[s.why] || null; return yes; }
+function begin(w, m, o = {}) { s.after = ''; w.pick.begin(m, { seed: o.seed, look: o.sort === 'korban' ? o.look : undefined, back: () => list(w) }); }
 
 // ---- the list
 export function list(w, only) {
@@ -92,18 +98,19 @@ let label = null; function sign(w, p) {
 const system = {
   id: 'roam',
   start(w) {
-    w.on('step', ({ step }) => { if (step.id === 'kiyor' && step.show === 'kiyor' && !washed(w)) s.washed = [...s.washed, w.choice.role.id]; });
-    const dirty = () => { s.washed = []; }; w.on('newday', dirty); w.on('sleep', dirty); w.on('player', () => { dirty(); s.offers = []; });
+    w.on('step', ({ step }) => { if (step.id === 'kiyor' && step.show === 'kiyor') { s.why = ''; if (!washed(w)) s.washed = [...s.washed, w.choice.role.id]; } });
+    w.pick.washed = def => ask(w, def); w.on('newday', () => dirty('day')); w.on('sleep', () => dirty('day')); w.on('player', () => { dirty(''); s.offers = []; });
     // Whoever goes out of the Azarah washes again when he comes back.
-    w.on('zone', ({ id }) => { if (!washed(w) || !outside(id)) return; s.washed = s.washed.filter(r => r !== w.choice.role.id); if (roaming(w)) w.ui.say('You went out of the Azarah. Whoever went out to stay immerses, and then washes his hands and feet again.', WASH); });
-    w.on('build', () => { if (s.place && s.place !== `${w.choice.building.id}/${w.choice.day.id}`) dirty(); s.place = `${w.choice.building.id}/${w.choice.day.id}`; });
-    w.on('end', ({ mission }) => { s.after = mission.outcome?.stop ? '' : mission.def.from?.id || ''; if (mission.def.from?.id === 'moked-night') dirty(); }); // he slept there
+    w.on('zone', ({ id }) => { if (s.why === 'out' && away(id)) s.why = 'away'; if (!washed(w) || !outside(id)) return; dirty(away(id) ? 'away' : 'out'); if (roaming(w)) w.ui.say('You went out of the Azarah. Whoever went out to stay immerses, and then washes his hands and feet again.', WASH); });
+    w.on('build', () => { if (s.place && s.place !== `${w.choice.building.id}/${w.choice.day.id}`) dirty(''); s.place = `${w.choice.building.id}/${w.choice.day.id}`; });
+    w.on('end', ({ mission }) => { s.after = mission.outcome?.stop ? '' : mission.def.from?.id || ''; if (mission.def.from?.id === 'moked-night') dirty('day'); }); // he slept there
     { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = new URL('./roam.css', import.meta.url).href; document.head.append(l); } pointers(w, document.getElementById('view'));
-    w.lead = me => lead(w, me); w.pick.list = () => list(w); w.pick.waiting = () => roaming(w) ? { all: s.people.length, fresh: s.people.filter(p => p.fresh).length, old: s.people.filter(p => !p.fresh).length, people: s.people.map(p => ({ x: p.q.x, z: p.q.z, fresh: p.fresh, name: p.m ? p.m.name : 'The memuneh, who is in charge of the avodos', lead() { s.to = p; } })), lead() { const near = l => l.sort((a, b) => Math.hypot(a.q.x - w.me.x, a.q.z - w.me.z) - Math.hypot(b.q.x - w.me.x, b.q.z - w.me.z))[0]; s.to = near(s.people.filter(p => p.fresh)) || near([...s.people]) || null; w.sound.fx?.('chime'); } } : null; w.on('home', () => { s.to = null; });
+    w.lead = me => lead(w, me); w.pick.list = () => list(w); w.pick.waiting = () => roaming(w) ? { all: s.people.length, fresh: s.people.filter(p => p.fresh).length, old: s.people.filter(p => !p.fresh).length, people: s.people.map(p => ({ x: p.q.x, z: p.q.z, fresh: p.fresh, name: p.m ? p.m.name : 'The memuneh, who is in charge of the avodos', lead() { s.to = p; } })), lead() { const near = l => l.sort((a, b) => Math.hypot(a.q.x - w.me.x, a.q.z - w.me.z) - Math.hypot(b.q.x - w.me.x, b.q.z - w.me.z))[0]; s.to = near(s.people.filter(p => p.fresh)) || near([...s.people]) || null; w.sound.fx?.('chime'); } } : null; w.on('home', () => { s.to = s.tell = null; });
   },
   tick(dt, w) {
-    if (s.role !== w.choice.role.id) { if (s.role) s.washed = []; s.role = w.choice.role.id; } // whoever was somebody else in between took his mind off it
-    if (!roaming(w)) { if (label) sign(w, null); if (s.people.length) drop(w); s.def = null; if (w.offer?.roam) w.offer = null; if (w.def?.id === 'game') s.washed = []; return; }
+    if (s.role !== w.choice.role.id) { if (s.role) dirty('mind'); s.role = w.choice.role.id; } // whoever was somebody else in between took his mind off it
+    if (!roaming(w)) { if (label) sign(w, null); if (s.people.length) drop(w); s.def = null; if (w.offer?.roam) w.offer = null; if (w.def?.id === 'game') dirty('mind'); if (s.tell && w.live && w.mission?.step && document.getElementById('toast').hidden) { if (!w.mission.open || s.tell[0].startsWith('You washed')) w.ui.say(...s.tell); s.tell = null; } // on the harder levels he has to know by himself that he must wash
+      return; }
     if (s.def !== w.def) { gather(w); const o = () => offer(w); o.roam = true; w.offer = o; if (w.def.from.opts?.on) { const n = s.people.length; w.ui.say(n ? s.people.some(p => p.fresh) ? 'You are free to walk around. The people with a mark over their heads are waiting for you, and a gold star is something you have never done.' : 'You are free to walk around. The people with a mark over their heads are waiting for you.' : 'You are free to walk around. The list shows what you can do here.'); } }
     sign(w, w.live ? offer(w)?.p : null); t += dt; for (const p of s.people) {
       const d = Math.hypot(p.q.x - w.me.x, p.q.z - w.me.z), g = p.g; g.userData.near(w.cam.position.distanceTo(g.position)); if (d < FAR) { const r = Math.atan2(-(w.me.z - p.q.z), w.me.x - p.q.x) - g.rotation.y; g.rotation.y += Math.atan2(Math.sin(r), Math.cos(r)) * Math.min(1, dt * 4); }
@@ -112,6 +119,6 @@ const system = {
       const k = Math.max(.5, w.cam.position.distanceTo(g.position) * .028) * 1.6 / g.scale.y; p.sign.scale.set(k, k, 1); p.sign.position.y = (3.75 * w.scale + (w.calm ? 0 : Math.sin(t * 2.4) * .1)) / g.scale.y + k * .5; p.sign.visible = w.live;
     }
   },
-  save: () => ({ washed: s.washed, offers: s.offers, at: s.at, seed: s.seed, after: s.after, role: s.role }), load(d, w) { if (!d) return; Object.assign(s, structuredClone(d)); },
+  save: () => ({ washed: s.washed, why: s.why, offers: s.offers, at: s.at, seed: s.seed, after: s.after, role: s.role }), load(d, w) { if (!d) return; Object.assign(s, structuredClone(d)); },
 };
 export default { id: 'roam', systems: [system] };

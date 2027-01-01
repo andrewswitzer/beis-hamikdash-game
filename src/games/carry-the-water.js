@@ -1,6 +1,7 @@
 // The water of Sukkos (Sukkah 4:9): a golden jug of three log, full to the top, and a whole people that is dancing in the way. The water swings whenever he starts, stops or turns. After that the pouring, with the hand raised high.
 import { flask, cup } from '../packs/sukkos/things.js';
-import { CUPS } from '../packs/sukkos/place.js';
+import { spoutTurn } from '../engine/wine.js';
+import { cupsOf } from '../packs/sukkos/place.js';
 import { gesture } from '../engine/actors.js';
 import { deck, sefaria, looks, el, pads as makePads, later, clamp, meter, tall } from './kit.js';
 import { many } from './many.js';
@@ -14,7 +15,7 @@ export default {
     // Two parts of the way: across Har Habayis, and up the ramp of the Mizbeach.
     const ROADS = [{ at: (s, u) => ({ x: 10 + u, z: 372 - s }), end: LONG, half: HALF }, { at: (s, u) => ({ x: -38 + u, z: 133 - s }), end: 44, half: 5.6 }]; let part = 0, road = ROADS[0];
     let stage = 'wait', t = 0, water = 1, kept = 1, bumps = 0, right = null, up = 0, high = 0, low = 0, pour = 0, talk = 5, still = 0, gait = 0, spilled = 0, called = 0; const me = { s: 2, u: 0, v: 0, w: 0 }, slosh = { x: 0, z: 0, vx: 0, vz: 0 };
-    const jug = flask(); jug.scale.setScalar(api.scale); api.group.add(jug); const cups = CUPS.map((q, i) => { const g = cup(); g.scale.setScalar(1.15); g.position.set(q.x, api.plan.spots.fireSide.y, q.z); g.rotation.y = i ? .5 : -.5; api.group.add(g); return g; });
+    const jug = flask(); jug.scale.setScalar(api.scale); api.group.add(jug); const CUPS = cupsOf(api.plan), d = api.plan.drain, cups = CUPS.map((q, i) => { const g = cup(); g.visible = !(i && d.cup); g.scale.setScalar(1.15); g.position.set(q.x, api.plan.spots.fireSide.y, q.z); g.rotation.y = d.cup ? spoutTurn(d, q.x, q.z) : i ? .5 : -.5; api.group.add(g); return g; });
     const drops = [], wet = new THREE.MeshStandardMaterial({ color: '#8fd0e6', roughness: .05, transparent: true, opacity: .85 }), dot = new THREE.SphereGeometry(1, 8, 6); own.push(wet); geos.push(dot); for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(dot, wet); m.visible = false; m.scale.setScalar(.05 + r() * .05); api.group.add(m); drops.push({ m, t: 0 }); } let nextDrop = 0;
     const splash = (n, k = 1) => { for (let i = 0; i < n; i++) { const d = drops[nextDrop++ % drops.length], p = jug.position; d.t = 1; d.m.visible = true; d.m.position.set(p.x, p.y + .8 * api.scale, p.z); d.v = [(r() - .5) * 2 + slosh.x * 3, 1 + r() * 1.5 * k, (r() - .5) * 2 - slosh.z * 3]; } };
     // People: the ones at the sides with their lulavim, the dancing circles that drift across the way, and children who run.

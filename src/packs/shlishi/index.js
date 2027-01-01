@@ -1,5 +1,6 @@
 // Bayis Shlishi, by the vision of Yechezkel. NOTES.md says what each part rests on, and what is a guess.
 import { layout, info } from './layout.js';
+import { SHITOS } from '../../data/shitos.js';
 import { missions, effects } from './missions.js';
 import { decorate } from './decorate.js';
 
@@ -19,6 +20,7 @@ const settings = [
     { id: '100', name: '100 amos', who: 'Rashi, Yechezkel 41:8, from Middos 4:6', effect: 'As high as Bayis Sheini' },
     { id: '120', name: '120 amos', who: 'Not a shita: the height of Bayis Rishon, which Tzuras HaBayis says is as possible', effect: 'Twenty amos higher' } ],
     view: { pos: [70, 70, -170], look: [-150, 55, 50] } },
+  { ...SHITOS.find(q => q.id === 'wine'), view: { pos: [-74, 32, 82], look: [-62, 20, 64] } }, // as in Bayis Sheini
 ];
 const defaults = { s3har: '3000', s3east: 'rashi', s3height: '100' };
 

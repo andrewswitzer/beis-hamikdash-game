@@ -51,11 +51,15 @@ export const SHITOS = [
     { id: 'toward', name: 'Toward it, and it lands on the floor', who: 'Yoma 57a; Rashi, Vayikra 4:6', effect: 'The drops fall just before the paroches' },
     { id: 'on', name: 'It lands on it', who: 'One opinion in the Yerushalmi, Yoma 5:4; Rabbi Elazar bar Rabbi Yose saw drops on it (Yoma 57a)', effect: 'The drops are seen on the paroches' } ],
     view: { pos: [-126, 30, 60], look: [-138, 27, 66] } },
+  { id: 'wine', name: 'Where the wine of a korban is poured', source: 'wineplace', options: [
+    { id: 'yesod', name: 'Down onto the yesod', who: 'Rambam, Ma’aseh Hakorbanos 2:1', effect: 'It falls from his raised hand to the holes in the yesod' },
+    { id: 'bowls', name: 'Into a silver bowl on top', who: 'Raavad there; Rashi, Shemos 29:40', effect: 'The bowl stands on the Mizbeach all year, as on Sukkos' } ],
+    view: { pos: [-62, 30, 100], look: [-50, 19, 89] } },
   { id: 'amah', name: 'Length of an amah', source: 'amah', options: [
     { id: 'naeh', name: '48 cm', who: 'Rav Chaim Naeh', effect: 'The Heichal is 48 m high', m: 0.48 },
     { id: 'moshe', name: '54 cm', who: 'Rav Moshe Feinstein', effect: 'The Heichal is 54 m high', m: 0.54 },
     { id: 'chazon', name: '57.6 cm', who: 'Chazon Ish', effect: 'The Heichal is 57.6 m high', m: 0.576 } ],
     view: { person: true } },
 ];
-export const DEFAULT_PREFS = { altar: 'rambam', outline: 'full', roof: 'all', step: 'reby', gates: '7', chambers: 'south', cheil: 'wall', taim: 'rambam', treads: 'rambam', curtain: 'hung', size: 'rambam', paroches: 'toward', amah: 'naeh' };
+export const DEFAULT_PREFS = { altar: 'rambam', outline: 'full', roof: 'all', step: 'reby', gates: '7', chambers: 'south', cheil: 'wall', taim: 'rambam', treads: 'rambam', curtain: 'hung', size: 'rambam', paroches: 'toward', wine: 'yesod', amah: 'naeh' };
 export const amahMeters = p => SHITOS.find(s => s.id === 'amah').options.find(o => o.id === p.amah).m;

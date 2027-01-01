@@ -6,6 +6,7 @@ const look = id => p.evaluate(i => { const s = document.getElementById('sheet'),
 for (const id of ['humor', 'assur', 'levels', 'troublemakers', 'language']) { await to(id); const q = await look(id); say(q.title === 'Preferences' && q.tab === 'Playing' && q.seen && !q.hash, id, JSON.stringify(q)); }
 for (const [id, tab] of [['sound', 'Sound and helpers'], ['building', 'The building']]) { await to(id); say((await look(id)).tab === tab, id); }
 await to('paroches'); { const q = await look('paroches'); say(q.tab === 'The building' && q.seen && !q.hash, 'a shita of the building', JSON.stringify(q)); }
+await to('wine'); { const q = await look('wine'); say(q.tab === 'The building' && q.seen, 'where the wine is poured', JSON.stringify(q)); }
 await to('humor'); await p.evaluate(() => { [...document.querySelectorAll('[data-at=humor] button')].find(q => /Gentle/.test(q.innerText)).click(); [...document.querySelectorAll('#sheet button')].find(q => q.innerText === 'Done').click(); });
 say(await p.evaluate(() => JSON.parse(localStorage.getItem('beis-hamikdash-players')).list[0].data.prefs.tone) === 2, 'the choice is kept');
 await to('parents'); say(/code for parents/.test((await look('x')).title), 'parents');

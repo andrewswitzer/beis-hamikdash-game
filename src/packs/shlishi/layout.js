@@ -2,6 +2,7 @@
 // x = 0 is the inside of the eastern wall of the inner court; z = 0 is the inside of its northern wall. y = 0 is the floor of Har Habayis.
 // The plan follows Rashi, with Tzuras HaBayis (by the author of Tosafos Yom Tov). NOTES.md lists where it leaves them, and what is a guess.
 import { Plan } from '../../engine/plan.js';
+import { topBowl } from '../../engine/wine.js';
 
 export const info = { name: 'Bayis Shlishi', source: 'Yechezkel 40-46' };
 
@@ -57,7 +58,7 @@ export function layout(prefs) {
 
   // ---- The outer court: a wall 6 thick, and three gates. There is no gate on the west. The height of this wall is a guess ----
   p.box('stone', ox0 - T, ox1 + T, 0, OC - 1, oz0 - T, oz1 + T, { noTop: 1 });
-  p.box('pave', ox0 - T, ox1 + T, OC - 1, OC, oz0 - T, oz1 + T, { walk: 1, src: 's3outer' });
+  p.box('pave', ox0 - T + .06, ox1 + T - .06, OC - 1, OC, oz0 - T + .06, oz1 + T - .06, { walk: 1, src: 's3outer' }); // a little inside the outer faces of the walls: two surfaces in one place flicker
   const hole = c => ({ c, w: 25, h: 999 }), WH = OC + 6;                      // where a gate building stands in a wall
   p.wall('z', ox1, ox1 + T, oz0 - T, oz1 + T, 0, WH, [hole(MID)], { plain: 1, src: 's3wall' });
   p.wall('z', ox0 - T, ox0, oz0 - T, oz1 + T, 0, WH, [], { plain: 1, src: 's3wall' });
@@ -85,7 +86,7 @@ export function layout(prefs) {
 
   // ---- The inner court: 100 by 100, walls of one rod, gates opposite the outer gates with their ulam outward (40:28-37) ----
   p.box('stone', W, T, OC, EY - 1, -T, S + T, { noTop: 1 });
-  p.box('court', W, T, EY - 1, EY, -T, S + T, { walk: 1, src: 's3inner' });
+  p.box('court', W, T - .06, EY - 1, EY, -T + .06, S + T - .06, { walk: 1, src: 's3inner' });
   const IH = EY + 20, rise = EK - EY, dry = east === 'rashi' ? {} : { door: 'closed', shut: 1, say: weekSay, src: 's3shut' }; // the height of this wall is a guess
   p.wall('z', 0, T, -T, S + T, OC, IH, [hole(MID)], { src: 's3inner' });
   p.wall('x', -T, 0, W, 0, OC, IH, [hole(CX)], { src: 's3inner' });
@@ -112,6 +113,7 @@ export function layout(prefs) {
   p.box(A, ax0 + q, ax1 - q, EK, EK + sv, AZ + q, AZ + 32 - q, { solid: 1, walk: 1 });
   p.box(A, ax0 + 2 * q, ax1 - 2 * q, EK + sv, EK + hearth, AZ + 2 * q, AZ + 32 - 2 * q, { solid: 1, walk: 1 }); p.guard({ x0: CX + 1.6, x1: CX + 10.4, z0: AZ + 11.6, z1: AZ + 20.4, y0: EK + hearth, y1: EK + hearth + 4, fire: 1 });
   p.drain = { holes: [[ax0 + q / 2, AZ + 31.6], [ax0 + q / 2, AZ + 30.9]], y: EK + q, floor: EK, slab: [ax0 - .9, AZ + 32.6] };
+  if (prefs.wine === 'bowls') topBowl(p, ax0 + 2 * q, AZ + 32 - 2 * q, EK + hearth);
   p.fires = [{ x: ax0 + 2 * q + 3.4, y: EK + hearth, z: AZ + 25 - 2 * q }, { x: ax0 + 2 * q + 5, y: EK + hearth, z: AZ + 7 }]; for (const f of p.fires) p.guard({ x0: f.x - 1.6, x1: f.x + 1.6, z0: f.z - 1.6, z1: f.z + 1.6, y0: f.y, y1: f.y + 3, fire: 1 });
   const line = EK + (q === 1 ? 5 : sv - 1);
   p.box('red', ax0 + q - .07, ax1 - q + .07, line - .1, line + .1, AZ + q - .07, AZ + 32 - q + .07, { src: 's3altar' });
@@ -165,7 +167,7 @@ export function layout(prefs) {
   // At the two eastern corners, by the open place of five amos (41:9-11), steps go up to a door, one in the north and one in the south. The steps are a guess: the pasuk gives none
   for (const s of [-1, 1]) { const z = s < 0 ? b0 : b1, r = (a, b) => s < 0 ? [z - b, z - a] : [z + a, z + b]; p.box('marble', se - 5, se, OC, UL, ...r(0, 3.4), { solid: 1, walk: 1 }); p.stairsX('marble', ...r(0, 3.4), se - 5, se - 5 - (UL - OC) * 1.2, OC, UL); }
   // The chambers of the kohanim, north and south of the building: 100 by 50, in three stories that grow narrower (42:1-14)
-  for (const s of [-1, 1]) { const near = s < 0 ? -5 : S + 5; for (let k = 0; k < 3; k++) { const z0 = near + s * k * 5, z1 = near + s * 50, y = OC + k * 10; p.box('lime', back, W, y, y + 10, Math.min(z0, z1), Math.max(z0, z1), { solid: 1, walk: 1, src: 's3holy' }); p.box('cedar', back - .3, W + .3, y + 9.4, y + 10, Math.min(z0, z1) - .3, Math.max(z0, z1) + .3);
+  for (const s of [-1, 1]) { const near = s < 0 ? -5 : S + 5; for (let k = 0; k < 3; k++) { const z0 = near + s * k * 5, z1 = near + s * 50, y = OC + k * 10; p.box('lime', back, W, y, y + 10, Math.min(z0, z1), Math.max(z0, z1), { solid: 1, walk: 1, src: 's3holy' }); p.box('cedar', back - .3, W + .3, y + 9.4, y + 10.12, Math.min(z0, z1) - .3, Math.max(z0, z1) + .3); // above the stone's own top, or the two flicker
       for (let i = 0; i < 10; i++) p.box('dark', back + 4 + i * 10, back + 6 + i * 10, y + 3, y + 7, z1 - (s > 0 ? 0 : .06), z1 + (s > 0 ? .06 : 0)); }
     p.label('Lishkos HaKodesh', W - 50, OC + 6, near + s * 50.2, s);
     // An entrance on the east (42:9, 42:12). Where on the eastern side it stands is a guess, and the room behind it is not built

@@ -22,6 +22,11 @@ export const rate = () => c.rate, brought = () => c.day?.count || 0;
 export const skipTo = at => { c.skip = at; };
 
 function fresh(w, hour) { const had = !!c.day; c.day = { place: place(w), hour, count: 0 }; c.told.clear(); if (had) w.emit('newday'); }
+// Whether the day turns when `def` begins. It is the same reckoning as in begun() below, asked before that, for whatever lasts only for one day.
+export function turns(w, def) {
+  if (!c.day || c.day.place !== place(w)) return true; const h = c.day.hour, job = /^avodah-(.+)$/.exec(def.from?.id || '')?.[1]; if (def.hour != null || job) return !def.follows && h > (def.hour ?? STARTS[job] ?? LIMB) + .01;
+  const bound = def.steps.map(s => limitOf(def, s)).find(Boolean); return bound ? h > LIMITS[bound].at(w.choice.day.id) - 1.5 : (h < 0 || h > 10) && h !== (w.choice.day.hour ?? 3);
+}
 function begun(w) { // a mission begins. It goes on with the same day when there is still time for it
   const def = w.def, job = jobOf(def.from?.id), same = c.day?.place === place(w); c.at.clear(); c.skip = null; c.lines.length = 0; c.back = c.gamed = false; if (!same) c.day = null;
   const bound = def.steps.map(s => limitOf(def, s)).find(Boolean); let hour;

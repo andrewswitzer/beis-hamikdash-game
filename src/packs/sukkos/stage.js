@@ -1,4 +1,5 @@
 // The people and things of Sukkos. Each mission has a stage of its own.
+import { spoutTurn } from '../../engine/wine.js';
 import { T, V, std, mesh, ease, trumpets } from '../days/kit.js';
 import { lulav, esrog, aravah, flask, jar, trumpet, cup, kinnor, cymbal, torch, flicker, candle, basket, rnd } from './things.js';
 import { dance } from './dance.js';
@@ -15,10 +16,10 @@ const blower = f => { const h = trumpet(); f.g.add(h); f.blow = 0; f.each = () =
 const kid = (c, i, x, z, face) => c.add(i % 3 === 2 ? 'girl' : 'boy', 40 + i, x, z, face);
 // The water comes in with trumpets, through the gate that is named after it.
 const gate = (w, c, kinds = 'kohen') => { const g = waterGate(w.plan), { EK } = w.plan.levels, two = [-1, 1].map((s, i) => blower(c.add(kinds, 60 + i, g.x + s * 5.6, 131.6, -PI / 2 - s * .5, EK))); w.door(g.x, g.z)?.open(1); return { g, toot() { if (c.jump) return; two.forEach(f => f.toot()); trumpets(w); } }; };
-const cups = (w, c) => { const y = w.plan.spots.fireSide.y; S.cups = cupsOf(w.plan); return S.cups.map((q, i) => { const g = cup(); g.scale.setScalar(1.15); return c.thing(g, q.x, y, q.z, i ? .5 : -.5); }); };
+const cups = (w, c) => { const y = w.plan.spots.fireSide.y; S.cups = cupsOf(w.plan); const d = w.plan.drain; return S.cups.map((q, i) => { if (i && d.cup) return null; const g = cup(); g.scale.setScalar(1.15); return c.thing(g, q.x, y, q.z, d.cup ? spoutTurn(d, q.x, q.z) : i ? .5 : -.5); }); };
 
 // The thin streams that run out of the two cups and down to the holes in the yesod.
-const spouts = (w, c) => { const y = w.plan.spots.fireSide.y, d = w.plan.drain; return cupsOf(w.plan).map((q, i) => { const h = d.holes[i], a = V(q.x + (i ? -.2 : -.35), y + .3, q.z + .75), b = V(h[0], d.y, h[1]), g = new T.TubeGeometry(new T.CatmullRomCurve3([a, a.clone().add(V(-.3, -.35, .45)), V((a.x + b.x) / 2 - .5, y - 3.4, a.z + .9), b]), 24, .05, 6), m = mesh(g, std(i ? '#7a0f2c' : '#a9d8ea', { roughness: .08, transparent: true, opacity: .88 })); m.visible = false; c.group.add(m); return m; }); };
+const spouts = (w, c) => { const y = w.plan.spots.fireSide.y, d = w.plan.drain; return cupsOf(w.plan).map((q, i) => { const r = d.roof?.holes[0], h = r || d.holes[i], a = r ? V(q.x, y + .24, q.z).lerp(V(h[0], y + .24, h[1]), .82) : V(q.x + (i ? -.2 : -.35), y + .3, q.z + .75), b = V(h[0], r ? y : d.y, h[1]), g = new T.TubeGeometry(new T.CatmullRomCurve3(r ? [a, a.clone().lerp(b, .6).setY(y + .14), b] : [a, a.clone().add(V(-.3, -.35, .45)), V((a.x + b.x) / 2 - .5, y - 3.4, a.z + .9), b]), 24, .05, 6), m = mesh(g, std(i ? '#7a0f2c' : '#a9d8ea', { roughness: .08, transparent: true, opacity: .88 })); m.visible = false; c.group.add(m); return m; }); };
 
 // ---- the pouring of the water
 export function water(w, c) {

@@ -19,3 +19,5 @@ export const never = (list, offers, done, seed) => { const l = list.filter(m => 
 // Outside the Azarah, for the washing of a kohen. Open land has no zone.
 const OUT = new Set(['out', 'har', 'cheil', 'nashim', 'city', 'road']);
 export const outside = zone => !zone || OUT.has(zone);
+// Beyond Har Habayis, such as in the city: whoever goes that far went out to stay, and needs tevilah too (Bias Hamikdash 5:5).
+export const away = zone => !zone || ['out', 'city', 'road'].includes(zone);

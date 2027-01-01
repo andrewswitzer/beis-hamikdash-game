@@ -1,6 +1,6 @@
 import * as THREE from '../../vendor/three.module.min.js';
 import { reachTo } from './actors.js';
-import { SCENES, scoop, ashTeni } from './scenes.js';
+import { SCENES, sceneOf, scoop, ashTeni } from './scenes.js';
 import { GRIPS, CARRY, grasp, mix } from '../people/hold.js';
 import { limbs, eimurim, LIMBS, salt as salted } from '../people/korban.js';
 // What the player sees while he does something: water, wine and blood that pour, salt, coals, smoke, and the things in his hands.
@@ -106,10 +106,10 @@ export class Acts {
     this.t += dt; this.s = c.scale; for (const f of this.flows) f.userData.on = 0; for (const g of this.props.values()) g.userData.on = 0;
     const key = c.name && c.name + (c.id || ''); if (key !== this.key) { this.key = key; this.name = c.name; this.once.clear(); }
     const show = c.name && (SHOWS[c.name] || {}), rig = () => { const u = c.body.userData.bones; c.body.updateMatrixWorld(true); this.L = u.hL.getWorldPosition(V()); this.R = u.hR.getWorldPosition(V()); this.M = this.L.clone().add(this.R).multiplyScalar(.5); this.face = c.me.face + Math.PI / 2; this.fwd = V(-Math.sin(c.me.face), 0, -Math.cos(c.me.face)); this.right = V(-this.fwd.z, 0, this.fwd.x); this.y = c.floor; };
-    if (show || c.carry || c.walks) rig(); if (c.carry && !show?.run && !SCENES[c.name]?.hands) { const pan = c.carry.startsWith('pan'), kind = pan ? 'pan' : c.carry, one = CARRY[kind]?.one, at = this.carryAt(c.body, kind), down = c.name === 'bow' ? ease(c.k / .12) * (1 - ease((c.k - .58) / .2)) : 0; /* he stands it on the floor beside him while he bows */ if (down) at.lerp(V(c.me.x + this.right.x * 1.5, this.y + (GRIPS[kind]?.floor ?? .05), c.me.z + this.right.z * 1.5), down);
+    if (show || c.carry || c.walks) rig(); if (c.carry && !show?.run && !sceneOf(c.name, c.drain)?.hands) { const pan = c.carry.startsWith('pan'), kind = pan ? 'pan' : c.carry, one = CARRY[kind]?.one, at = this.carryAt(c.body, kind), down = c.name === 'bow' ? ease(c.k / .12) * (1 - ease((c.k - .58) / .2)) : 0; /* he stands it on the floor beside him while he bows */ if (down) at.lerp(V(c.me.x + this.right.x * 1.5, this.y + (GRIPS[kind]?.floor ?? .05), c.me.z + this.right.z * 1.5), down);
       const g = this.hold(kind, at, { size: this.size(kind), grip: down > .5 ? null : one ? 'R' : 'LR', amt: 1 - down, under: one }); if (kind === 'bowl') level(g, this.full); if (pan) g.userData.fill.visible = c.carry === 'panFull'; if (c.carry === 'panFull' && Math.random() < dt * 9) this.puff(at.clone().add(V(0, .3, 0)), V(0, 1.4, 0), '#ff8a30', .12, .7, { glow: 3, opacity: .8, grow: -.5 }); }
     if (show) {
-      this.k = c.k; show.run?.(this, c, dt); SCENES[c.name]?.tick?.(this, c, c.k);
+      this.k = c.k; show.run?.(this, c, dt); sceneOf(c.name, c.drain)?.tick?.(this, c, c.k);
     }
     if (this.want.L || this.want.R || this.grab.L.amt || this.grab.R.amt) this.grasps(c.body, dt);
     for (const f of this.flows) f.visible = !!f.userData.on; for (const g of this.props.values()) g.visible = !!g.userData.on;
@@ -132,17 +132,23 @@ export class Acts {
   lamp(c, k) { const l = c.aim.lamps, i = Math.min(l.length - 1, Math.floor(k * l.length + .2)); return V(l[i].x, l[i].y, l[i].z); }
   reach(g, side, to, amt) { reachTo(g, side, to, amt); }
   // Arms and body that move through the action, on top of the pose.
-  limbs(c, amt) { const n = this.name = c.name; if (!n || amt < .02) return; c.body.userData.act.slow = 1; const b = c.body.userData.bones, z = SCENES[n]; this.k = c.k; this.frame(c); SHOWS[n]?.limbs?.(b, c.k, this.t, amt); z?.limbs?.(b, c.k, this.t, amt, this); const h = z?.hands?.(this, c, c.k); if (h) for (const s of 'LR') if (h[s]) reachTo(c.body, s, h[s], h.k * amt); }
-  others(c) { const z = SCENES[c.name]; if (!z) return; this.frame(c); if (c.beast?.visible && z.beast) { this.tongue = this.blink = 0; z.beast(c.beast.userData.bones, c.k, this.t, this); c.beast.userData.face(this.blink, this.tongue); } if (c.partner && z.partner) z.partner(c.partner, c.k, this.t, this); }
+  limbs(c, amt) { const n = this.name = c.name; if (!n || amt < .02) return; c.body.userData.act.slow = 1; const b = c.body.userData.bones, z = sceneOf(n, c.drain); this.k = c.k; this.frame(c); SHOWS[n]?.limbs?.(b, c.k, this.t, amt); z?.limbs?.(b, c.k, this.t, amt, this); const h = z?.hands?.(this, c, c.k); if (h) for (const s of 'LR') if (h[s]) reachTo(c.body, s, h[s], h.k * amt); }
+  others(c) { const z = sceneOf(c.name, c.drain); if (!z) return; this.frame(c); if (c.beast?.visible && z.beast) { this.tongue = this.blink = 0; z.beast(c.beast.userData.bones, c.k, this.t, this); c.beast.userData.face(this.blink, this.tongue); } if (c.partner && z.partner) z.partner(c.partner, c.k, this.t, this); }
   // Where the view stands now: [from, looking at], with the number of the shot.
-  shot(c, still) { const z = SCENES[c.name]; if (!z?.shots || !this.S) return null; let i = 0; while (i < z.shots.length - 1 && c.k >= z.shots[i + 1][0]) i++; const [a, p, l, o = {}] = z.shots[i], end = z.shots[i + 1]?.[0] ?? 1, t = still || !o.to ? 0 : ease((c.k - a) / (end - a)), q = o.to ? p.map((v, j) => v + (o.to[j] - v) * t) : p, S = this.S, s = c.scale; if ((o.of === 'beast' && !c.beast) || (o.of === 'drain' && !c.drain)) return null;
-    let at; if (typeof o.of === 'function') at = v => o.of(v); else if (o.of === 'drain') { const d = c.drain; at = v => V(d.holes[0][0] + v[0], d.y + v[1], d.holes[0][1] + v[2]); } else if (o.of === 'beast') at = v => c.beast.localToWorld(V(v[0], v[1], v[2])); else { const g = o.of === 'aim' ? V(c.aim.x, c.aim.y, c.aim.z) : o.of === 'lamp' ? (this.eyeAt ||= this.lamp(c, c.k)).lerp(this.lamp(c, c.k), .08) : V(S.x, S.y, S.z); at = v => g.clone().addScaledVector(S.f, v[0] * s).addScaledVector(S.r, v[2] * s).add(V(0, v[1] * s, 0)); }
+  shot(c, still) { const z = sceneOf(c.name, c.drain); if (!z?.shots || !this.S) return null; let i = 0; while (i < z.shots.length - 1 && c.k >= z.shots[i + 1][0]) i++; const [a, p, l, o = {}] = z.shots[i], end = z.shots[i + 1]?.[0] ?? 1, t = still || !o.to ? 0 : ease((c.k - a) / (end - a)), q = o.to ? p.map((v, j) => v + (o.to[j] - v) * t) : p, S = this.S, s = c.scale; if ((o.of === 'beast' && !c.beast) || (o.of === 'drain' && !c.drain)) return null;
+    let at; if (typeof o.of === 'function') at = v => o.of(v); else if (o.of === 'drain') { const d = c.drain.roof || c.drain; at = v => V(d.holes[0][0] + v[0], d.y + v[1], d.holes[0][1] + v[2]); } else if (o.of === 'beast') at = v => c.beast.localToWorld(V(v[0], v[1], v[2])); else { const g = o.of === 'aim' ? V(c.aim.x, c.aim.y, c.aim.z) : o.of === 'lamp' ? (this.eyeAt ||= this.lamp(c, c.k)).lerp(this.lamp(c, c.k), .08) : V(S.x, S.y, S.z); at = v => g.clone().addScaledVector(S.f, v[0] * s).addScaledVector(S.r, v[2] * s).add(V(0, v[1] * s, 0)); }
     return { i, free: o.free, of: o.of, mid: (a + end) / 2, from: at(q), look: at(o.look ? l.map((v, j) => v + (o.look[j] - v) * t) : l), other: at([q[0], q[1], -q[2]]) }; }
 }
 const inWorld = (g, q) => ({ p: g.localToWorld(V(...q.p)), n: V(...q.n).normalize().applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion())), d: V(...q.d).normalize().applyQuaternion(g.getWorldQuaternion(new THREE.Quaternion())), curl: q.curl });
 const spotOn = (G, s, under = 0) => { const q = G[s]; if (!under || !G.under) return q; const u = s === 'R' ? G.under : { ...G.under, p: [G.under.p[0], G.under.p[1], -G.under.p[2]], d: [G.under.d[0], G.under.d[1], -G.under.d[2]] }; return mix(q, u, +under); };
 const ease = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, bell = (x, a, b) => ease((x - a) / (b - a) * 2) * ease((b - x) / (b - a) * 2);
 const toward = (p, j) => { const T = Math.sqrt(2 * Math.max(.1, p.y - j.y) / -G); return V((j.x - p.x) / T, 0, (j.z - p.z) / T); };
+// Into the bowl, out of its spout, and along the top to the hole.
+const bowled = (a, c, dt) => {
+  const b = c.drain.cup, [hx, hz] = c.drain.roof.holes[0], p = a.M.clone().add(V(0, .12, 0)); a.hold('jug', p, { size: 1.15, tip: -1.75 * ease((c.k - .1) * 6) * (1 - ease((c.k - .9) / .08)) });
+  if (c.k > .17 && c.k < .9) { const from = p.clone().addScaledVector(a.fwd, .4); pour(a, dt, from, toward(from, { x: b.x, y: b.y + .42, z: b.z }), b.y + .42, .06, WINE, { op: .9, size: .38, stay: 60, n: 30, force: .7 }); }
+  if (c.k > .26 && c.k < .95) { const d = V(hx - b.x, 0, hz - b.z), l = d.length(); d.divideScalar(l); const e = a.flow(1, V(b.x, b.y + .24, b.z).addScaledVector(d, .8), d.clone().multiplyScalar(.5), b.y + .02, .04, WINE); for (let i = 0; i < 3; i++) { const f = .22 + i * .12; a.mark('out' + i, V(hx - d.x * f, b.y + .01, hz - d.z * f), V(0, 1, 0), WINE, .13, { opacity: .92, stay: 60 }); } }
+};
 const pour = (a, dt, from, v, floor, r, color, o = {}) => { const e = a.flow(o.i || 0, from, v, floor, r, color, color === WATER); a.splash(e, color, o.n ?? 260, dt, r * .24, o.force ?? 2.6); a.mark(o.id || 'pool', e, V(0, 1, 0), o.pool || color, o.size || 1.1, { opacity: o.op ?? .5, stay: o.stay, inside: o.inside }); a.wet = 1; if (a.t > (a.trickle || 0)) { a.trickle = a.t + .12; a.sound.water?.(); } return e; };
 export const SHOWS = {
   // Scooping water from the stone basin and letting it run over the feet.
@@ -174,7 +180,7 @@ export const SHOWS = {
   flour: { run(a, c, dt) { toss(a, c, dt, 'flour', true); }, limbs: heave },
   breads: { run(a, c, dt) { toss(a, c, dt, 'breads', true); }, limbs: heave },
   // Poured with a raised hand from the top corner down onto the yesod, where it runs to the two holes.
-  wine: { run(a, c, dt) { const p = a.M.clone().add(V(0, .12, 0)); a.hold('jug', p, { size: 1.15, tip: -1.75 * ease((c.k - .08) * 6) * (1 - ease((c.k - .9) / .08)) }); if (c.k > .16 && c.k < .9) { const from = p.clone().addScaledVector(a.fwd, .4), e = pour(a, dt, from, toward(from, c.aim), c.aim.y, .07, WINE, { op: .9, size: .42, stay: 60, n: 60, force: 1.2 }); a.stream(e, c, dt, WINE, (c.k - .22) / .16); } } },
+  wine: { run(a, c, dt) { if (c.drain?.cup) return bowled(a, c, dt); const p = a.M.clone().add(V(0, .12, 0)); a.hold('jug', p, { size: 1.15, tip: -1.75 * ease((c.k - .08) * 6) * (1 - ease((c.k - .9) / .08)) }); if (c.k > .16 && c.k < .9) { const from = p.clone().addScaledVector(a.fwd, .4), e = pour(a, dt, from, toward(from, c.aim), c.aim.y, .07, WINE, { op: .9, size: .42, stay: 60, n: 60, force: 1.2 }); a.stream(e, c, dt, WINE, (c.k - .22) / .16); } } },
   // Poured out on the floor, where it doesn't belong.
   pourOut: { run(a, c, dt) { const p = a.M.clone().add(V(0, .12, 0)); a.hold('jug', p, { size: 1.15, tip: -1.75 * ease((c.k - .08) * 5) * (1 - ease((c.k - .88) / .1)) }); if (c.k > .2 && c.k < .88) { const from = p.clone().addScaledVector(a.fwd, .4); pour(a, dt, from, toward(from, c.aim), c.aim.y + .02, .07, WINE, { op: .9, size: 1, stay: 60, n: 60, force: 1.4 }); } } },
   // The ash is swallowed up where it lies. He looks, and only the floor is left.

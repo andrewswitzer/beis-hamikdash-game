@@ -31,5 +31,17 @@ export function sideFor(shot, at, aim, scale, clear, turned) {
   for (const a of ANGLES) { const p = about(from, look, a); if (!own(p, .5) && clear(hands, p) > .8 && clear(look, p) > .8) return { a, by: look.sub(shot.look) }; }
   return null;
 }
+// For a scene with `whole: 1`: he and the whole animal have to fit in the picture, wherever the view was before. `pts` are the ends of both, and `cam` the lens. Gives the middle, and how far back in the direction `d` (from the middle to the view) it has to be.
+export function wholeView(pts, d, cam) {
+  const mid = pts[0].clone().set(0, 0, 0), up = mid.clone(), lo = pts[0].clone(), hi = pts[0].clone(); for (const p of pts) { lo.min(p); hi.max(p); } mid.addVectors(lo, hi).multiplyScalar(.5); const right = up.set(0, 1, 0).cross(d).normalize().clone(); up.crossVectors(d, right);
+  const v = Math.tan(cam.fov * Math.PI / 360), h = v * cam.aspect; let far = 0; const q = pts[0].clone(); for (const p of pts) { q.subVectors(p, mid); far = Math.max(far, q.dot(d) + Math.max(Math.abs(q.dot(right)) / h / .8, Math.abs(q.dot(up)) / v / .74)); } return { mid, far };
+}
+// From which side (`beast` is where the animal stands, and x1, z1 the way it faces): the nearest to where the view of the scene stands, from which nothing is in the way, neither a wall, nor his own back (`man`), nor anybody in `others`.
+export function wholeSide(from, mid, beast, man, others, far, clear, now) {
+  const base = Math.atan2(from.x - mid.x, from.z - mid.z), at = w => mid.clone().set(Math.sin(w) * .92, .39, Math.cos(w) * .92), cost = w => { const d = at(w), p = mid.clone().addScaledVector(d, far), l = Math.hypot(d.x, d.z), x = man.x - beast.x, z = man.z - beast.z, n = Math.hypot(x, z) || 1, ahead = (x * d.x + z * d.z) / l / n, along = Math.abs(beast.x1 * d.x + beast.z1 * d.z) / l; let c = (1 - clear(mid, p)) * 9 + Math.max(0, ahead - .6) * 5 + Math.max(0, -ahead - .1) * 2.5 + Math.max(0, along - .7) * 5; /* not over his back, not with him behind the animal, and not along it */
+    for (const o of others) { const ox = o.x - mid.x, oz = o.z - mid.z, k = (ox * d.x + oz * d.z) / l, off = Math.abs(ox * d.z - oz * d.x) / l; if (k > 0 && k < far && off < 1.6) c += (1.6 - off) * 1.6; } return c; };
+  if (now != null && cost(now) < .5) return now; let best = now ?? base, least = 1e9; for (const a of [0, ...ANGLES]) { const c = cost(base + a) + Math.abs(a) * .12; if (c < least) { least = c; best = base + a; } } return best;
+}
+export const wholeFrom = (mid, w, far) => mid.clone().add({ x: Math.sin(w) * .92 * far, y: .39 * far, z: Math.cos(w) * .92 * far });
 // The view of this moment, turned: where it stands and what it looks at.
 export const turnView = (from, look, side) => { if (!side) return [from, look]; const l = look.clone().add(side.by); return [about(from, l, side.a), l]; };

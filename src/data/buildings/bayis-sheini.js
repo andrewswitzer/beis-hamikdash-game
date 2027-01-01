@@ -3,6 +3,7 @@ import { AIR } from '../cues.js';
 // x = 0 is the east edge of the 187-amah Azarah; z = 0 is its north edge. y = 0 is the floor of Har Habayis at the east.
 // layout(prefs) returns plain data. The engine draws and collides whatever is listed, so another building is another file like this.
 import { Plan } from '../../engine/plan.js';
+import { topBowl } from '../../engine/wine.js';
 
 export const info = { name: 'Bayis Sheini', source: 'Mishnah Middos' };
 
@@ -152,6 +153,7 @@ export function layout(prefs) {
   p.box(A, ax0 + q, ax1 - q, EK, EK + sv, AZ + q, AZ + 32 - q, { solid: 1, walk: 1 });
   p.box(A, ax0 + 2 * q, ax1 - 2 * q, EK + sv, EK + hearth, AZ + 2 * q, AZ + 32 - 2 * q, { solid: 1, walk: 1 }); p.guard({ x0: -36.4, x1: -27.6, z0: AZ + 11.6, z1: AZ + 20.4, y0: EK + hearth, y1: EK + hearth + 4, fire: 1 }); // the fire
   p.drain = { holes: [[ax0 + q / 2, AZ + 31.6], [ax0 + q / 2, AZ + 30.9]], y: EK + q, floor: EK, slab: [ax0 - .9, AZ + 32.6] }; // two narrow holes at the southwest corner, and the slab over the way down
+  if (prefs.wine === 'bowls') topBowl(p, ax0 + 2 * q, AZ + 32 - 2 * q, EK + hearth);
   // Three fires (Rambam, Temidin Umusafin 2:4-8): the second, for the ketores, is four amos north of the southwest corner. The third has no stated place, so its place here is a guess.
   p.fires = [{ x: ax0 + 2 * q + 3.4, y: EK + hearth, z: AZ + 25 - 2 * q }, { x: ax0 + 2 * q + 5, y: EK + hearth, z: AZ + 7 }]; for (const f of p.fires) p.guard({ x0: f.x - 1.6, x1: f.x + 1.6, z0: f.z - 1.6, z1: f.z + 1.6, y0: f.y, y1: f.y + 3, fire: 1 });
   const line = EK + (q === 1 ? 5 : sv - 1);

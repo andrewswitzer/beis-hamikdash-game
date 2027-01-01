@@ -111,7 +111,8 @@ export class Mission {
   }
   // At the corners he may also go to one whose turn hasn't come.
   early(p) { const s = this.step; return s?.corner == null ? -1 : this.order.findIndex((c, i) => i > s.corner && near(p, this.spots[`corner${c}`])); }
-  ready(p) { const s = this.step; return !!s && !this.busy && !!s.verb && (this.early(p) > 0 || near(p, this.spots[s.at]) || (this.spots[s.at].any && Math.hypot(p.x - this.plan.aims[s.aim].x, p.z - this.plan.aims[s.aim].z) < 4.4)); }
+  ready(p) { return this.there(p) && !this.fx.coming?.(this.step); }
+  there(p) { const s = this.step; return !!s && !this.busy && !!s.verb && (this.early(p) > 0 || near(p, this.spots[s.at]) || (this.spots[s.at].any && Math.hypot(p.x - this.plan.aims[s.aim].x, p.z - this.plan.aims[s.aim].z) < 4.4)); }
   // Close enough to the next action to be thinking about it.
   soon(p) { const s = this.step, q = s && this.spots[s.at], o = s?.show === 'throwBlood' && s.at === 'neCorner' && !this.flags.has('swap') && this.spots.swCorner; return this.ready(p) || (!!o && near(p, { ...o, r: o.r + 3 })) || (!!q && (q.y == null || p.y == null || Math.abs(p.y - q.y) < 2.4) && Math.hypot(p.x - q.x, p.z - q.z) < (q.r || 2) + 5); }
   script(s) { this.busy = true; this.fx.pose(null); this.fx.script(s).then(left => { if (left || this.step?.id !== s.id || !this.fx.running(this)) return; this.busy = false; this.close(); }); }
