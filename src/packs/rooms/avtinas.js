@@ -12,7 +12,7 @@ export function avtinas(p, prefs) {
   B('stone', 8, 17.4, K, top, Z1, Z1 + 1, solid); B('stone', 20.6, 22, K, top, Z1, Z1 + 1, solid); B('stone', 17.4, 20.6, Y + 6, top, Z1, Z1 + 1); for (const u of [17.4, 20.4]) B('cedar', u, u + .2, Y, Y + 6, Z1 + .2, Z1 + .9);
   B('stone', 8, 9, Y - .5, top, Z1 + 1, Z2, solid); B('stone', 21, 22, Y - .5, top, Z1 + 1, Z2, solid);
   B('stone', 9, 21, Y - .5, Y + 3, Z2 - 1, Z2, solid); B('stone', 9, 21, Y + 6.4, top, Z2 - 1, Z2); for (const [a, b] of [[9, 10.4], [13, 13.8], [16.2, 17], [19.6, 21]]) B('stone', a, b, Y + 3, Y + 6.4, Z2 - 1, Z2); p.solid.push({ x0: Math.min(X(9), X(21)), x1: Math.max(X(9), X(21)), z0: Z2 - 1, z1: Z2, y0: Y, y1: top }); // three windows to the south, for the air
-  B('ceiling', 9, 21, top - .5, top, Z1 + 1, Z2 - 1, { over: 1 }); B('lime', 7.5, 22.5, top, top + .9, Z1 - .4, Z2 + .5, { over: 1 }); p.label('Beis Avtinas', X(15), top - 1.6, Z2 + .2, 1);
+  B('ceiling', 9, 21, top - .5, top, Z1 + 1, Z2 - 1, { over: 1 }); B('lime', 7.5, 22.5, top, top + .9, Z1 - .4, Z2 + .5, { over: 1 }); p.label('Beis Avtinas', X(15), top - 1.05, Z2 + .2, 1, 12);
   B('cedar', 9, 10.3, Y + 1.7, Y + 1.85, 145.2, 153.6); for (const z of [145.3, 149.3, 153.3]) B('cedar', 9.1, 10.2, Y, Y + 1.7, z, z + .2); B('cedar', 9, 9.9, Y + 3.7, Y + 3.85, 145.2, 153.6); p.solid.push({ x0: Math.min(X(9), X(10.3)), x1: Math.max(X(9), X(10.3)), z0: 145.2, z1: 153.6, y0: Y, y1: Y + 3 });
   const pot = { x: X(15), z: 148.6 }, cloth = { x: X(18.7), z: 151.6 }; p.solid.push({ x0: pot.x - .8, x1: pot.x + .8, z0: pot.z - .8, z1: pot.z + .8, y0: Y, y1: Y + 2 });
   const at = (u, z, r = 2, y = Y) => ({ x: X(u), z, r, y }), yaw = d < 0 ? Math.PI / 2 : -Math.PI / 2;

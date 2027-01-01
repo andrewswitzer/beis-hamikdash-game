@@ -37,10 +37,8 @@ const third = drawn(k => () => {
 
 // ---- the tenufah of two people: it comes onto his hands, and the hands of the kohen stay underneath
 const FOUR = Object.keys(LOAVES), SMALL = .62;
-// The breads of the meal (src/packs/seudah), with round edges, so that in a pile each one can be seen by itself.
-const round = (r, h) => new THREE.LatheGeometry([[0, 0], [r * .8, 0], [r * .94, h * .14], [r, h * .42], [r * .95, h * .75], [r * .78, h * .95], [0, h]].map(p => new THREE.Vector2(...p)), 24), SHAPE = { chalah: [.34, .13], rakik: [.43, .036], revuchah: [.29, .17] };
-const one = k => { const l = LOAVES[k](); if (SHAPE[k]) { l.geometry = round(...SHAPE[k]); l.position.y = 0; } return l; };
-const loaf = (k, n = 0) => { const g = new THREE.Group(), l = one(k); l.material.color.multiplyScalar(1 - .07 * (n * 3 % 4)); g.add(l); g.scale.setScalar(SMALL); return g; }, ON = [[.02, .47, -.22], [.02, .47, .2], [.02, .56, .2], [.02, .59, .2]]; // where the four breads lie on the meat
+// The breads of the meal (src/packs/seudah). In a pile each one is a little darker or lighter, so that it can be seen by itself.
+const loaf = (k, n = 0) => { const g = new THREE.Group(), l = LOAVES[k](); l.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.multiplyScalar(1 - .07 * (n * 3 % 4)); } }); g.add(l); g.scale.setScalar(SMALL); return g; }, ON = [[.02, .47, -.22], [.02, .47, .2], [.02, .56, .2], [.02, .59, .2]]; // where the four breads lie on the meat
 const gifts = () => { const g = new THREE.Group(), e = eimurim(), f = gift(); g.add(e, f); for (const h of e.userData.pieces) if (/kidneys|lobe/.test(h.userData.kind)) h.position.y += .07; const b = g.userData.bread = new THREE.Group(); FOUR.forEach((k, i) => { const l = loaf(k); l.position.set(...ON[i]); b.add(l); }); b.visible = false; g.add(b); return g; }; // on his hands, without a vessel: the fats, then the chest and the thigh, then the kidneys and the lobe (Rambam, Maaseh Hakorbanos 9:8)
 CARRY['owner-gifts'] = CARRY.portion; GRIPS['owner-gifts'] = GRIPS.portion;
 const his = a => a.c?.partner ? a.c.partner.localToWorld(V(.9, 2.05, 0)) : a.B(1.4, 2.05, 0);
@@ -98,7 +96,7 @@ const system = { id: 'owner-kohanim', tick(dt, w) {
 const bare = { id: 'owner-bare', tick(dt, w) { const d = w.def, k = w.body.userData.kit; if (!k || !w.mission || !/yisrael-(olah|shelamim|todah|minchah|chatas|asham)$/.test(d?.id || '') || d.steps.some(s => s.id === 'staff')) return; k.staff.visible = k.pouch.visible = false; for (const s of k.shoes) s.visible = false; } };
 
 const M = (id, building, make, name, what, o) => ({ id, building, role: 'yisrael', day: 'chol', name, what, make: (...a) => errs.withErrs(make(...a)), ...o });
-export default { id: 'owner', props: { 'owner-gifts': gifts, ...Object.fromEntries(FOUR.map(k => [`owner-${k}`, () => one(k)])) }, scenes: { ...scenes, ...flour.scenes, ...debt.scenes }, shows: { ...shows, ...flour.shows, ...debt.shows }, cues, systems: [system, breads, flour.system, sorry.system, bare, errs.system], screens: { 'owner-err': errs.screen }, missions: [
+export default { id: 'owner', props: { 'owner-gifts': gifts, ...Object.fromEntries(FOUR.map(k => [`owner-${k}`, LOAVES[k]])) }, scenes: { ...scenes, ...flour.scenes, ...debt.scenes }, shows: { ...shows, ...flour.shows, ...debt.shows }, cues, systems: [system, breads, flour.system, sorry.system, bare, errs.system], screens: { 'owner-err': errs.screen }, missions: [
   M('yisrael-shelamim', 'sheini', sheini(KIND.shelamim), 'Bring your shelamim', 'Lean on it, do the tenufah together with a kohen, and take home your meat', { key: 'yisrael-shelamim' }),
   M('rishon-yisrael-shelamim', 'rishon', first(KIND.shelamim), 'Bring your shelamim', 'Part for the Mizbeach, part for the kohanim, and the rest for you and your family', { key: 'yisrael-shelamim' }),
   M('shlishi-yisrael-shelamim', 'shlishi', third(KIND.shelamim), 'Bring your shelamim', 'Your hands, with the hands of a kohen under them'),

@@ -44,7 +44,7 @@ export class Plan {
     for (let i = 0; i < n; i++) { const a = zLow + d * i; this.box(mat, x0, x1, y0, y0 + (i + 1) * (y1 - y0) / n, Math.min(a, zTop), Math.max(a, zTop), { walk: 1 }); }
   }
   stairsX(mat, z0, z1, xTop, xLow, y0, y1) { const n = Math.round((y1 - y0) / .5), d = (xTop - xLow) / n; for (let i = 0; i < n; i++) { const a = xLow + d * i; this.box(mat, Math.min(a, xTop), Math.max(a, xTop), y0, y0 + (i + 1) * (y1 - y0) / n, z0, z1, { walk: 1 }); } }
-  label(t, x, y, z, side) { this.labels.push({ t, x, y, z, side }); }
+  label(t, x, y, z, side, w = 14) { this.labels.push({ t, x, y, z, side, w }); }
   lattice(r, h, gaps, repaired) { // fence with openings; repaired breaches are drawn in newer wood
     const runs = { e: ['z', r.x1, r.z0, r.z1], w: ['z', r.x0, r.z0, r.z1], n: ['x', r.z0, r.x0, r.x1], s: ['x', r.z1, r.x0, r.x1] };
     for (const [side, [axis, at, a, b]] of Object.entries(runs)) {

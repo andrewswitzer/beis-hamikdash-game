@@ -7,7 +7,7 @@ export function chamber(p) {
   B('stone', X0, X1 + 1, EN, Y - .5, Z0 - .9, Z1 + .7, solid); B('court', X0, X1, Y - .5, Y, Z0, Z1, { walk: 1 });
   B('stone', X0, X1 + 1, Y - .5, top, Z0 - .9, Z0, solid); B('stone', X0, X1 + 1, Y - .5, top, Z1, Z1 + .7, solid); B('stone', X1, X1 + 1, Y - .5, Y + 3.6, Z0, Z1, solid); B('stone', X1, X1 + 1, Y + 6.8, top, Z0, Z1); for (const [a, b] of [[Z0, Z0 + 1.2], [Z1 - 1.2, Z1]]) B('stone', X1, X1 + 1, Y + 3.6, Y + 6.8, a, b); p.solid.push({ x0: X1, x1: X1 + 1, z0: Z0, z1: Z1, y0: Y, y1: top });
   B('ceiling', X0, X1, top - .4, top, Z0, Z1, { over: 1 }); B('lime', X0, X1 + 1.4, top, top + .8, Z0 - 1.3, Z1 + 1.1, { over: 1 });
-  for (const s of [-1, 1]) B('cedar', -.25, 0, Y, Y + 8.5, DOOR + s * 2.25 - .25, DOOR + s * 2.25 + .25); B('cedar', -.3, 0, Y + 8, Y + 8.6, DOOR - 2.6, DOOR + 2.6); p.labels && p.label('The makers of the chavitin', -.5, Y + 10, DOOR, -1);
+  for (const s of [-1, 1]) B('cedar', -.25, 0, Y, Y + 8.5, DOOR + s * 2.25 - .25, DOOR + s * 2.25 + .25); B('cedar', -.3, 0, Y + 8, Y + 8.6, DOOR - 2.6, DOOR + 2.6); p.labels && p.label('The makers of the chavitin', -.12, Y + 10, DOOR, 'west');
   // Two marble tables along the southern wall, and across from them the oven and the hearth for the pan.
   const table = (id, x, z, side) => { const a = side > 0 ? z - 1.15 : z, b = side > 0 ? z : z + 1.15; B('marble', x - 1.2, x + 1.2, Y + 1.45, Y + 1.7, a, b, solid); for (const d of [-.9, .9]) B('marble', x + d - .15, x + d + .15, Y, Y + 1.45, a + .2, b - .2); at(id, x, z, side); };
   const at = (id, x, z, side) => { p.spots['gadol-' + id] = { x, z: z - side * 2.5, r: 1.5, y: Y }; p.aims['gadol-' + id] = { x, y: Y + 1.7, z: z - side * .6 }; };

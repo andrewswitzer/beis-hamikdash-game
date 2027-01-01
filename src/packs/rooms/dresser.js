@@ -19,7 +19,7 @@ export function chamber(p) {
   for (const s of [-1, 1]) p.box('cedar', -.25, 0, Y, Y + 8.5, DOOR + s * 2.25 - .25, DOOR + s * 2.25 + .25); p.box('cedar', -.3, 0, Y + 8, Y + 8.6, DOOR - 2.6, DOOR + 2.6);
   p.box('cedar', 5.6, 6.9, Y + 1.75, Y + 1.9, 45, 49.2, solid); for (const z of [45.1, 48.9]) for (const x of [5.7, 6.65]) p.box('cedar', x, x + .15, Y, Y + 1.75, z, z + .15);
   const spot = (x, z, r = 2) => ({ x, z, r, y: Y }); Object.assign(p.spots, { 'pinchas-start': { x: -8, z: 62, y: Y, yaw: -Math.PI / 2 - .6 }, 'pinchas-in': spot(7.4, DOOR, 1.8), 'pinchas-man': spot(8.4, 45.4), 'pinchas-talk': spot(9.6, 48.4, 2), 'pinchas-old': spot(8.8, 48.4, 1.6), 'pinchas-change': spot(12, 51.4, 1.7), 'pinchas-out': spot(-6, 56, 2.4) });
-  Object.assign(p.aims, { 'pinchas-man': { x: 8.4, y: Y + 3, z: 45.4 }, 'pinchas-table': { x: 6.3, y: Y + 1.9, z: 47.6 }, 'pinchas-change': { x: 14, y: Y + 2, z: 51.4 } }); p.labels && p.label('Pinchas the dresser', -.5, Y + 10, DOOR, -1);
+  Object.assign(p.aims, { 'pinchas-man': { x: 8.4, y: Y + 3, z: 45.4 }, 'pinchas-table': { x: 6.3, y: Y + 1.9, z: 47.6 }, 'pinchas-change': { x: 14, y: Y + 2, z: 51.4 } }); p.labels && p.label('Pinchas the dresser', -.12, Y + 10, DOOR, 'west');
   p.pinchas = { Y }; p.zones.unshift({ id: 'pinchas', name: 'The chamber of Pinchas the dresser', x0: 2.5, x1: X1, z0: Z0, z1: Z1, src: ['pinchas'] }); p.open = [...(p.open || []), 'pinchas']; p.glow.unshift({ zone: 'pinchas', x: 10.5, y: Y + 7, z: 49, color: '#ffd9a0', power: 110, dark: .9 }); p.air.pinchas = { crowd: .1, birds: .1 };
 }
 const act = (id, at, title, verb, show, aim, o) => ({ id, type: 'do', points: 10, title, at, aim, verb, hold: 1, show, ...o }), go = (id, at, title, o) => ({ id, type: 'reach', points: 5, title, at, ...o });

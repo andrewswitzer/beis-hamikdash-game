@@ -111,7 +111,7 @@ export function layout(prefs) {
   side(-T, 0, thirteen ? [-20, -60, -100, mk] : [-38, -75, mk], -1); side(S, S + T, thirteen ? [-20, -60, -100, -140] : [-38, -95, -150], 1);
   p.moked = { x: mk, z1: -T, z0: sr.z0 };
   const salt = ['Lishkas HaMedichin', 'Lishkas HaParvah', 'Lishkas HaMelach'] /* from west to east: the Mishnah counts them from the east (Tosafos Yom Tov, Middos 5:3) */, wood = ['Lishkas HaEitz', 'Lishkas HaGolah', 'Lishkas HaGazis'], north = prefs.chambers === 'south' ? wood : salt, south = prefs.chambers === 'south' ? salt : wood;
-  nx.forEach((x, i) => (wet.south && i !== 1) && p.label(north[i], x, 18, gz.north && i === 2 ? -T - 19.7 : -14.2, -1)); sx.forEach((x, i) => (!wet.south && i !== 1) && p.label(south[i], x, 18, !gz.north && i === 2 ? S + T + 19.7 : S + 14.2, 1));
+  nx.forEach((x, i) => (wet.south && i !== 1) && p.label(north[i], x, i === 2 ? EK + 13 : 18, gz.north && i === 2 ? -T - 19.7 : -14.2, -1)); sx.forEach((x, i) => (!wet.south && i !== 1) && p.label(south[i], x, i === 2 ? EK + 13 : 18, !gz.north && i === 2 ? S + T + 19.7 : S + 14.2, 1));
   { // the goral is on its east side, in the half that has the holiness of the Azarah
     const x0 = gz.x - 9.5, x1 = gz.x + 9.5, o = gz.north ? -1 : 1, a = gz.north ? -T : S + T, Z = d => a + o * d, B = (m, x, X, y, Y, d, D, k) => p.box(m, x, X, y, Y, Math.min(Z(d), Z(D)), Math.max(Z(d), Z(D)), k);
     B('stone', x0 - 1.5, x1 + 1.5, 0, EK - .5, 0, 19.5); B('court', x0, x1, EK - .5, EK, -.2, 18, { walk: 1, src: 'gazis' });

@@ -78,7 +78,7 @@ export function buildMeshes(plan, mats) {
   inst(new THREE.BoxGeometry(1, 1, 1), mats.lime, X('tooth'), (d, e) => { at(d, e); d.scale.set(e.w, .55, e.d); });
   for (const l of plan.labels) { // carved name plates
     const c = document.createElement('canvas'); c.width = 768; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#efe6d2'; g.fillRect(0, 0, 768, 128); g.strokeStyle = '#8d7a5a'; g.lineWidth = 8; g.strokeRect(10, 10, 748, 108); g.fillStyle = '#4a3a26'; g.font = '700 70px "Frank Ruhl Libre", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(T(l.t), 384, 68, 710);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const q = mesh(new THREE.PlaneGeometry(14, 2.4), new THREE.MeshStandardMaterial({ map: t, roughness: .8 }), { cast: false }); q.position.set(l.x, l.y, l.z); q.name = 'plate'; if (l.side < 0) q.rotation.y = Math.PI;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const q = mesh(new THREE.PlaneGeometry(l.w, l.w * 2.4 / 14), new THREE.MeshStandardMaterial({ map: t, roughness: .8 }), { cast: false }); q.position.set(l.x, l.y, l.z); q.name = 'plate'; q.rotation.y = l.side === 'west' ? -Math.PI / 2 : l.side === 'east' ? Math.PI / 2 : l.side < 0 ? Math.PI : 0; // 1 and -1 look south and north
   }
   return root;
 }

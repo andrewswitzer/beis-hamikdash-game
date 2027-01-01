@@ -40,7 +40,7 @@ function gather(w) {
 }
 // ---- going up to one of them
 function talk(w, p) {
-  const { o, m } = p, back = { text: 'Not now', esc: true, go() { p.asked = true; } }; s.to = s.way = null; gesture(p.g, 'greet');
+  const { o, m } = p, back = { text: 'Not now', esc: true, go() { p.asked = true; } }; s.to = s.way = null; gesture(p.g, 'greet'); w.talker = p.g;
   if (o.sort === 'avodos') return w.ui.ask('The memuneh, who is in charge of the avodos', '“There is avodah to do. Which one will you take?”', [{ text: 'Show me the avodos of the day', go: () => list(w, 'An avodah of the day') }, back], 'For the avodos of every day a goral decided who does which. Here you may pick.', [['Yoma 2:1-2', 'https://www.sefaria.org/Mishnah_Yoma.2.1-2']]);
   w.ui.ask(o.sort === 'korban' ? 'A Yisrael with a korban' : m.name, o.sort === 'korban' ? '“Shalom. Can you help me with my korban?”' : m.what, [{ text: o.sort === 'korban' ? 'Yes, I will bring it for you' : 'Yes, let’s go', go: () => begin(w, m, o) }, back], [...(o.sort === 'korban' ? [`${T(m.name)}. ${T(m.what)}`] : []), ...(p.fresh ? ['You have never done this one.'] : [])]);
   if (o.sort === 'korban') w.speak('man', 'Shalom. Can you help me with my korban?');

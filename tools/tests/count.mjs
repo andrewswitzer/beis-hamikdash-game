@@ -16,4 +16,8 @@ hide(false); w.mission.step = null; heard.end({ mission: { def, outcome: { stop:
 const n = sent.length; win.pagehide(); t('nothing twice', sent.length === n);
 hide(false); w.film = { on: true }; heard.mission({ def }); hide(true); t('a film counts as no task', sent.length === n);
 hide(false); heard.login({ first: true }); heard.login({ first: false }); hide(true); t('logins, only as numbers', JSON.stringify(last()) === '{"login:new":1,"login:back":1}');
+// A device that slept: the clock on the wall went on, and performance.now() may have stood still.
+{ w.film = null; w.mission = { def, i: -1 }; const clock = Date.now; let ahead = 0; Date.now = () => clock() + ahead; hide(false); hide(true); ahead += 3 * 864e5; hide(false); win.pointerdown({ isTrusted: true }); hide(true); t('back after a sleep of three days: a new visit, on its own day', last()['visit:all'] === 1 && sent.at(-1).day === new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.now()));
+  hide(false); ahead += 36e5; win.pointermove({ isTrusted: true }); win.pointerdown({ isTrusted: true }); hide(true); t('back at a page that stayed open for an hour: a new visit', last()['visit:all'] === 1);
+  const n = sent.length; hide(false); ahead += 6e5; win.pointerdown({ isTrusted: true }); hide(true); t('ten minutes later: the same visit', sent.slice(n).every(s => !('visit:all' in s.add))); Date.now = clock; }
 hide(false); navigator.sendBeacon = () => { throw Error('blocked'); }; heard.game({ id: 'g' }); let ok = true; try { hide(true); } catch { ok = false; } t('a failure stays quiet', ok);
