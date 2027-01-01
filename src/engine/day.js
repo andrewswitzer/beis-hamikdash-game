@@ -1,9 +1,8 @@
 import { JOBS, LOTS, NEXT, jobOf } from '../data/missions/avodos.js';
-import { RANKS, TASKS, LOST, LEAD, STEADY, THUMB, NOTE, ASKED, ASKS, APART, FIRST_DAY, ORDINARY, WHEN, GADOL, GADOL_NOTE, GADOL_SRC, rank, rankOf, opened, special } from '../data/adventure.js';
+import { RANKS, TASKS, LOST, LEAD, STEADY, THUMB, NOTE, APART, FIRST_DAY, ORDINARY, WHEN, WHEN_SRC, GADOL, GADOL_NOTE, GADOL_SRC, rank, rankOf, opened, special } from '../data/adventure.js';
 import { SRC, COMPLAINTS, SORRY } from '../data/goral.js';
 import { allows } from '../tone/index.js';
 import { NEW, save } from './save.js';
-import { T } from './lang.js';
 // What the kohen does today: a Yisrael's korban, or an avodah that he wins in the goral. It also keeps the adventure's experience.
 // `on` gives {play(def), goral(opts), home(), hub(sheet), rand()}.
 // Offered above the list to somebody who has not finished anything there yet.
@@ -16,7 +15,7 @@ export class Day {
     this.on.rest();
     this.adventure = true; const a = this.a, r = rank(a.xp), next = RANKS[r + 1], open = opened(a.xp), gadol = a.gadol = a.gadol && open.has('gadol'), groups = [];
     if (a.kind !== 'chol' && !this.found(a.kind).length) a.kind = 'chol'; const chol = a.kind === 'chol', wait = this.waiting();
-    groups.push({ name: this.on.dayName(a.kind), note: (gadol && GADOL[a.kind]) || WHEN[a.kind], items: [...wait.map((m, i) => { const did = a.did.includes(m.id), ok = did || !(gadol && a.kind === 'yk') || !i || a.did.includes(wait[i - 1].id); return { name: m.name, what: m.what, did, ok, why: 'After the part before it', go: () => this.offer(m) }; }), ...this.asker(), ...this.dare()] });
+    groups.push({ name: this.on.dayName(a.kind), note: (gadol && GADOL[a.kind]) || WHEN[a.kind], src: WHEN_SRC[a.kind], items: [...wait.map((m, i) => { const did = a.did.includes(m.id), ok = did || !(gadol && a.kind === 'yk') || !i || a.did.includes(wait[i - 1].id); return { name: m.name, what: m.what, did, ok, why: 'After the part before it', go: () => this.offer(m) }; }), ...this.dare()] });
     if (chol && !gadol) groups.push({ name: 'Every day', items: TASKS.filter(t => open.has(t.from || t.id)).map(t => ({ name: t.name, what: t.what, ok: true, go: () => this.go(t) })) });
     if (chol && gadol) groups.push({ name: 'Once a year', items: [{ name: 'Prepare for Yom Kippur', what: 'The whole story of the Kohen Gadol, in seven parts', ok: true, go: () => { a.kind = 'yk'; a.did = []; this.keep(); this.hub(); } }] });
     const turn = open.has('gadol') ? { text: gadol ? 'Serve as an ordinary kohen' : 'Serve as the Kohen Gadol', go: () => { a.gadol = !gadol; a.kind = 'chol'; a.offers = null; a.did = []; this.keep(); this.hub(); } } : null; this.keep();
@@ -34,14 +33,6 @@ export class Day {
   }
   offer(m) { this.task = { id: 'offer' }; this.on.play(this.on.make(m.id, this.on.rand(), m.choose?.any), false, null, { day: this.a.kind, role: this.a.gadol ? 'gadol' : 'kohen' }); }
   did(id) { if (!this.a.did.includes(id)) this.a.did.push(id); this.keep(); }
-  // Somebody who stops him with a question, once on every ordinary day.
-  asker() {
-    const a = this.a; if (a.kind !== 'chol') return []; const q = ASKS[(a.day - 1) % ASKS.length], did = a.did.includes('asked');
-    return [{ name: q.who, what: did ? 'You answered him' : 'He stops you, and wants to ask you something', did, ok: !did, go: () => {
-      const end = right => { const up = right ? this.gain(ASKED) : ''; this.did('asked'); this.ui.ask(right ? 'Well said' : 'Not quite', q.so, [{ text: 'Go on with the day', esc: true, go: () => this.hub() }], right ? [`You gain ${ASKED} experience.`, ...(up ? [`You have a new rank: ${up}`] : [])] : [`${T('The right answer:')} ${T(q.answers[0])}`], q.src); };
-      const k = a.day % 3, l = q.answers.map((text, i) => ({ text, go: () => end(!i) })); this.ui.ask(q.who, q.says, [...l.slice(k), ...l.slice(0, k), { text: 'Not now', esc: true, go: () => this.hub() }]);
-    } }];
-  }
   // One of the small games of a kohen, another one each ordinary day.
   dare() { const a = this.a, all = a.kind === 'chol' && !a.gadol ? this.on.dares() : [], g = all[(a.day - 1) % all.length]; return g ? [{ name: g.name, what: g.what, kind: 'A challenge', did: a.did.includes(`game-${g.id}`), ok: true, go: () => this.on.dare(g.id) }] : []; }
   dared(id) { if (this.adventure) this.did(`game-${id}`); return this.adventure ? { text: 'Go on with the day', go: () => this.hub() } : null; }
