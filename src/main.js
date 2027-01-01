@@ -605,6 +605,7 @@ function spotted() {
 const CLOSE = 2.2; function blocking() {
   if (mode !== 'play' || eyes() || goral.on || games.on || film.on) return []; const pal = perf?.pal, c = cam.position;
   const out = [], at = g => { const e = g.matrixWorld.elements; if (g.visible && g !== body && g !== pal && g !== perf?.meet?.g && g !== sheep && Math.hypot(e[12] - c.x, e[14] - c.z) < CLOSE && c.y > e[13] - 1 && c.y < e[13] + 5 * scale) out.push(g); };
+  if (!body.visible && !perf && carry) { const g = acts.props.get(carry.startsWith('pan') ? 'pan' : carry); if (g?.visible) out.push(g); } // when the view is too close to show him, what he carries doesn't hang in the air alone
   for (const g of scene.children) if (g.userData.mesh?.isSkinnedMesh) at(g); else if (g.visible && g !== meshes && g !== land) for (const q of g.children) if (q.userData.mesh?.isSkinnedMesh) at(q); // the people of a mission stand in a group of their own
   return out;
 }
