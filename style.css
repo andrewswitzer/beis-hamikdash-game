@@ -56,7 +56,7 @@ ol{margin:0;padding-inline-start:22px;display:grid;gap:7px}
 .opt mark{background:#fbe0dd;color:var(--red);font-weight:700;border-radius:4px;padding:1px 4px;text-decoration:underline wavy 1.5px;text-underline-offset:4px}
 a.go{display:inline-flex;align-items:center;background:var(--tech);color:#fff;border-radius:6px;padding:10px 22px;text-decoration:none;font-weight:600}
 .big{display:grid;gap:2px;text-align:start;width:100%;padding:11px 16px}.big span{font-weight:400;font-size:15px;opacity:.85}.big span:empty{display:none}
-#sheet.menu{width:min(520px,calc(100% - 24px));gap:9px}.bar{height:10px;border-radius:5px;background:#dfe5f2;overflow:hidden}.bar i{display:block;height:100%;background:var(--tech)}.up{background:#d5e3ff;border-radius:6px;padding:8px 12px;font-weight:700}
+#sheet .picks.one{grid-template-columns:1fr}#sheet.menu .ahead{font-weight:700;margin:8px 0 0}.big .kind{font-size:13px!important;font-weight:700!important;opacity:.75}#sheet.menu{width:min(520px,calc(100% - 24px));gap:9px}.bar{height:10px;border-radius:5px;background:#dfe5f2;overflow:hidden}.bar i{display:block;height:100%;background:var(--tech)}.up{background:#d5e3ff;border-radius:6px;padding:8px 12px;font-weight:700}
 #sheet textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border:1px solid #c9cede;border-radius:6px;padding:8px;background:#fff;color:var(--ink)}#sheet details .acts{margin:8px 0}
 @media(min-width:761px),(min-width:501px) and (max-height:500px){#sheet.low.edge{left:auto;right:16px;top:50%;bottom:auto;transform:translateY(-50%);width:380px;max-height:calc(100% - 140px)}}
 #sheet.done>.acts,#sheet.menu>.acts{position:sticky;bottom:-26px;background:var(--linen);padding:12px 0 14px;margin-bottom:-14px}

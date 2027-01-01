@@ -66,6 +66,6 @@ export class Games {
     if (this.inside) { const done = this.inside, part = r.part ?? { gold: 1, silver: .8, bronze: .6 }[r.medal] ?? 0; this.inside = null; this.stop(); return done({ ...r, part }); }
     this.event?.('gameover', { id: this.now.id, medal: r.medal || '' }); const g = this.now, was = this.best(g.id), better = r.score != null && (was?.score == null || (r.lower ? r.score < was.score : r.score > was.score)), up = RANK.indexOf(r.medal || '') - RANK.indexOf(was?.medal || ''), xp = up > 0 ? XP[r.medal] - (XP[was?.medal] || 0) : 0, seed = this.seed;
     save.setGame(g.id, { medal: up > 0 ? r.medal : was?.medal || '', score: better ? r.score : was?.score ?? null, show: better ? r.show ?? String(r.score) : was?.show ?? '' }); const rank = xp ? this.gain(xp) : ''; this.free = true; this.cam = this.cam || null; this.over = true; this.run = { end: this.run?.end };
-    this.ui.gameOver({ ...r, name: g.name, better: better && was?.score != null, best: this.best(g.id).show, xp, rank, again: () => this.play(g), same: () => this.play(g, seed), list: () => { this.stop(); this.list(); }, home: () => { this.stop(); this.home(); } });
+    const back = this.onward?.(g.id); this.ui.gameOver({ ...r, ...(back && { next: back }), name: g.name, better: better && was?.score != null, best: this.best(g.id).show, xp, rank, again: () => this.play(g), same: () => this.play(g, seed), list: () => { this.stop(); this.list(); }, home: () => { this.stop(); this.home(); } });
   }
 }

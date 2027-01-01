@@ -1,8 +1,9 @@
 import { JOBS, LOTS, NEXT, jobOf } from '../data/missions/avodos.js';
-import { RANKS, TASKS, LOST, LEAD, STEADY, THUMB, NOTE, rank, opened, needs } from '../data/adventure.js';
+import { RANKS, TASKS, LOST, LEAD, STEADY, THUMB, NOTE, ASKED, ASKS, APART, FIRST_DAY, ORDINARY, WHEN, GADOL, GADOL_NOTE, GADOL_SRC, rank, rankOf, opened, special } from '../data/adventure.js';
 import { SRC, COMPLAINTS, SORRY } from '../data/goral.js';
 import { allows } from '../tone/index.js';
 import { NEW, save } from './save.js';
+import { T } from './lang.js';
 // What the kohen does today: a Yisrael's korban, or an avodah that he wins in the goral. It also keeps the adventure's experience.
 // `on` gives {play(def), goral(opts), home(), hub(sheet), rand()}.
 // Offered above the list to somebody who has not finished anything there yet.
@@ -13,11 +14,44 @@ export class Day {
   // ---- the adventure's own screen
   hub() {
     this.on.rest();
-    this.adventure = true; const a = this.a, r = rank(a.xp), next = RANKS[r + 1], open = opened(a.xp);
-    this.ui.hub({ day: a.day, name: RANKS[r].name, level: r + 1, xp: a.xp, from: RANKS[r].xp, to: next?.xp, next: next?.name, note: NOTE,
-      tasks: TASKS.map(t => { const id = t.from || t.id, ok = open.has(id); return { name: t.name, what: t.what, ok, need: needs(id), go: () => this.go(t) }; }),
-      text: () => save.toText(this.a), load: t => { const d = save.fromText(t); if (!d) return false; this.a = d.adventure; this.keep(); if (Object.keys(d.prefs).length) save.setPrefs(d.prefs); return true; }, fresh: () => { this.a = NEW(); this.keep(); }, again: () => this.hub(), back: () => { this.adventure = false; this.on.home(); } });
+    this.adventure = true; const a = this.a, r = rank(a.xp), next = RANKS[r + 1], open = opened(a.xp), gadol = a.gadol = a.gadol && open.has('gadol'), groups = [];
+    if (a.kind !== 'chol' && !this.found(a.kind).length) a.kind = 'chol'; const chol = a.kind === 'chol', wait = this.waiting();
+    groups.push({ name: this.on.dayName(a.kind), note: (gadol && GADOL[a.kind]) || WHEN[a.kind], items: [...wait.map((m, i) => { const did = a.did.includes(m.id), ok = did || !(gadol && a.kind === 'yk') || !i || a.did.includes(wait[i - 1].id); return { name: m.name, what: m.what, did, ok, why: 'After the part before it', go: () => this.offer(m) }; }), ...this.asker(), ...this.dare()] });
+    if (chol && !gadol) groups.push({ name: 'Every day', items: TASKS.filter(t => open.has(t.from || t.id)).map(t => ({ name: t.name, what: t.what, ok: true, go: () => this.go(t) })) });
+    if (chol && gadol) groups.push({ name: 'Once a year', items: [{ name: 'Prepare for Yom Kippur', what: 'The whole story of the Kohen Gadol, in seven parts', ok: true, go: () => { a.kind = 'yk'; a.did = []; this.keep(); this.hub(); } }] });
+    const turn = open.has('gadol') ? { text: gadol ? 'Serve as an ordinary kohen' : 'Serve as the Kohen Gadol', go: () => { a.gadol = !gadol; a.kind = 'chol'; a.offers = null; a.did = []; this.keep(); this.hub(); } } : null; this.keep();
+    this.ui.hub({ day: a.day, name: RANKS[r].name, level: r + 1, xp: a.xp, from: RANKS[r].xp, to: next?.xp, next: next?.name, note: gadol ? GADOL_NOTE : NOTE, src: gadol ? GADOL_SRC : null, groups, turn, sleep: () => this.over(), rested: groups[0].items.every(t => t.did),
+      ahead: RANKS.slice(r + 1).map(q => ({ name: q.name, xp: q.xp, what: q.brings })),
+      text: () => save.toText(this.a), load: t => { const d = save.fromText(t); if (!d) return false; this.a = d.adventure; this.keep(); if (Object.keys(d.prefs).length) save.setPrefs(d.prefs); return true; }, fresh: () => { this.a = NEW(); this.keep(); }, again: () => this.hub(), back: () => { this.adventure = false; this.on.leave(); } });
   }
+  // ---- what a day brings. `found` is everything that there is to do in Bayis Sheini on such a day.
+  found(kind) { return this.on.found(kind, this.a.gadol ? 'gadol' : 'kohen').filter(m => !APART.test(m.id)); }
+  // On an ordinary day three things wait, and what he has never done comes first. They stay the same until he sleeps.
+  waiting() {
+    const a = this.a, all = this.found(a.kind); if (a.kind !== 'chol') return all; const get = l => l.map(id => all.find(m => m.id === id)).filter(Boolean); let l = a.offers && get(a.offers); if (l?.length) return l;
+    const mine = a.gadol ? all : all.filter(m => rankOf(m.id) <= rank(a.xp)), often = m => Math.max(a.done[m.id] || 0, this.on.done(m.key || m.id)), mixed = mine.map(m => ({ m, n: often(m), k: Math.random() })).sort((p, q) => p.n - q.n || p.k - q.k).map(q => q.m);
+    l = a.day === 1 && !a.gadol ? get(FIRST_DAY) : []; if (!l.length) l = mixed.slice(0, 3); a.offers = l.map(m => m.id); return l;
+  }
+  offer(m) { this.task = { id: 'offer' }; this.on.play(this.on.make(m.id, this.on.rand(), m.choose?.any), false, null, { day: this.a.kind, role: this.a.gadol ? 'gadol' : 'kohen' }); }
+  did(id) { if (!this.a.did.includes(id)) this.a.did.push(id); this.keep(); }
+  // Somebody who stops him with a question, once on every ordinary day.
+  asker() {
+    const a = this.a; if (a.kind !== 'chol') return []; const q = ASKS[(a.day - 1) % ASKS.length], did = a.did.includes('asked');
+    return [{ name: q.who, what: did ? 'You answered him' : 'He stops you, and wants to ask you something', did, ok: !did, go: () => {
+      const end = right => { const up = right ? this.gain(ASKED) : ''; this.did('asked'); this.ui.ask(right ? 'Well said' : 'Not quite', q.so, [{ text: 'Go on with the day', esc: true, go: () => this.hub() }], right ? [`You gain ${ASKED} experience.`, ...(up ? [`You have a new rank: ${up}`] : [])] : [`${T('The right answer:')} ${T(q.answers[0])}`], q.src); };
+      const k = a.day % 3, l = q.answers.map((text, i) => ({ text, go: () => end(!i) })); this.ui.ask(q.who, q.says, [...l.slice(k), ...l.slice(0, k), { text: 'Not now', esc: true, go: () => this.hub() }]);
+    } }];
+  }
+  // One of the small games of a kohen, another one each ordinary day.
+  dare() { const a = this.a, all = a.kind === 'chol' && !a.gadol ? this.on.dares() : [], g = all[(a.day - 1) % all.length]; return g ? [{ name: g.name, what: g.what, kind: 'A challenge', did: a.did.includes(`game-${g.id}`), ok: true, go: () => this.on.dare(g.id) }] : []; }
+  dared(id) { if (this.adventure) this.did(`game-${id}`); return this.adventure ? { text: 'Go on with the day', go: () => this.hub() } : null; }
+  // The night. After a few ordinary days comes the next special one. A special day that lasts longer, such as a Yom Kippur in seven parts, also ends here.
+  turn() {
+    const a = this.a; a.day++; a.did = []; a.offers = null; if (a.kind === 'chol') a.plain++; else a.plain = 0; a.kind = 'chol'; if (a.gadol || a.plain < ORDINARY) return this.keep();
+    for (let i = 0; i < 24; i++) { const k = special(a.round++); if (this.found(k).length) { a.kind = k; break; } } this.keep();
+  }
+  // A new morning that came by itself, in the middle of what he was doing. A special day goes on until he sleeps.
+  passed() { if (this.adventure && !this.asleep && this.a.kind === 'chol') { this.a.day++; this.a.did = []; this.a.offers = null; this.a.plain++; this.keep(); } }
   go(t) {
     this.task = t; if (t.types) return this.on.play(this.on.make(`korban-${t.types[Math.floor(Math.random() * t.types.length)]}`, this.on.rand(), { animal: 'any', mum: 'maybe' })); if (t.id === 'lead') return this.lead();
     const open = opened(this.a.xp); this.lots = LOTS.filter(l => open.has(l.id)); this.lot();
@@ -55,11 +89,12 @@ export class Day {
   // Changes the experience by n, and returns what really changed, because a rank is never lost.
   pay(n) { const was = this.a.xp; this.gain(n); return this.a.xp - was; }
   sorry(r, tries, panel) { const got = this.pay(SORRY.gain); this.on.sorry(SORRY, () => panel('Well said', `${tries > 1 ? `After ${tries} complaints, that took courage.` : 'You said it at once, and you meant it.'} You gain ${got} experience for kindness.`, false)); }
-  over() { if (!this.adventure) return this.on.home(); this.on.sleep(); this.hub(); }
+  over() { if (!this.adventure) return this.on.home(); this.asleep = true; this.on.sleep(); this.asleep = false; this.turn(); this.hub(); }
   gain(n) { const was = rank(this.a.xp); this.a.xp = Math.max(RANKS[was].xp, this.a.xp + n); this.keep(); const now = rank(this.a.xp); return now > was ? RANKS[now].name : ''; } // a rank is never lost
   // ---- after a mission: what the last page adds
   finished(m) {
     if (!this.adventure) { const f = m.def.from, { washed, look, ...opts } = f?.opts || {}, on = NEXT[jobOf(f?.id)] || m.def.next, to = n => n?.job && { text: n.text, go: () => { this.task = null; this.on.play(this.on.make(f.id.replace(/avodah-.+$/, `avodah-${n.job}`), this.on.rand(), { washed: true }), true, { watch: !!m.results.at(-1)?.watched, say: `You are now the kohen who ${m.def.given ? 'was given' : 'won'} this: ${JOBS[n.job].name}. He washed his hands and feet earlier this morning.` }); } }, q = this.on.missions().find(o => o.id === f?.id), part = id => { const o = id && this.on.missions().find(q => q.id === id); return o && { text: `Next: ${o.name}`, go: () => { this.task = null; this.on.play(this.on.make(id, this.on.rand()), true, { check: true, watch: !!m.results.at(-1)?.watched }); /* the next part may be in a room without a door, so he stays only where he can walk on from */ } }; }; return { again: m.seen ? 'Now do it yourself' : this.task?.id === 'morning' ? 'Go to the goralos again' : q?.again || 'Do it again', go: () => this.task?.id === 'morning' && !m.seen ? this.first() : f ? this.on.play(this.on.make(f.id, this.on.rand(), m.seen ? { ...opts, washed: false } : opts), true) : this.pick(), next: m.outcome?.stop ? null : to(on) || part(m.def.next), also: to(on?.also), menu: () => this.on.roam(true) }; }
+    if (!m.seen && !m.outcome?.stop && m.def.from) this.did(m.def.from.id);
     if (m.paid && m.score > m.paid.xp) { m.paid.up = this.gain(m.score - m.paid.xp); m.paid.xp = m.score; } if (!m.paid) { m.paid = { xp: Math.max(0, m.score) }; m.paid.up = this.gain(m.paid.xp); if (!m.seen) { this.a.done[m.def.id] = (this.a.done[m.def.id] || 0) + 1; if (m.def.id === 'ketores') this.a.ketores = true; } this.keep(); }
     const r = rank(this.a.xp), next = RANKS[r + 1]; return { lines: [`You gain ${m.paid.xp} experience.${next ? ` ${next.xp - this.a.xp} more to reach: ${next.name}.` : ''}`], up: m.paid.up, again: 'Go on with the day', go: () => this.hub() };
   }
