@@ -2,10 +2,12 @@ import { store } from '../profiles/store.js';
 // Everything the game remembers goes through here, so it can move to another kind of storage in one place.
 // `prefs` holds the shitos the player picked. `adventure` holds progress, and has a version number so old saves can be brought up to date.
 const RUN = 'beis-hamikdash-running-', VERSION = 1, TAG = 'BHMK1.';
-export const NEW = () => ({ v: VERSION, xp: 0, day: 1, ketores: false, done: {} });
+// In the adventure `kind` is what day it is there, `plain` how many ordinary days there were since the last special one, `round` how many special ones there were, `offers` what waits today, `did` what was done today, and `gadol` whether he serves as the Kohen Gadol.
+export const NEW = () => ({ v: VERSION, xp: 0, day: 1, ketores: false, done: {}, kind: 'chol', plain: 0, round: 0, offers: null, did: [], gadol: false });
 const read = k => store.get(k), write = (k, v) => store.set(k, v); // the player who is playing, on this device
 const num = (v, d) => Number.isFinite(v) && v >= 0 ? Math.floor(v) : d;
-const clean = d => { if (!d || typeof d !== 'object' || !(d.v <= VERSION)) return null; const n = NEW(); return { v: VERSION, xp: num(d.xp, n.xp), day: Math.max(1, num(d.day, n.day)), ketores: d.ketores === true, done: Object.fromEntries(Object.entries(d.done || {}).filter(([k, v]) => /^[\w-]{1,30}$/.test(k) && Number.isFinite(v)).map(([k, v]) => [k, num(v, 0)])) }; };
+const ids = l => (Array.isArray(l) ? l : []).filter(q => typeof q === 'string' && /^[\w-]{1,40}$/.test(q)).slice(0, 40);
+const clean = d => { if (!d || typeof d !== 'object' || !(d.v <= VERSION)) return null; const n = NEW(); return { v: VERSION, xp: num(d.xp, n.xp), day: Math.max(1, num(d.day, n.day)), ketores: d.ketores === true, kind: /^[a-z]{1,12}$/.test(d.kind) ? d.kind : n.kind, plain: num(d.plain, 0), round: num(d.round, 0), offers: Array.isArray(d.offers) ? ids(d.offers) : null, did: ids(d.did), gadol: d.gadol === true, done: Object.fromEntries(Object.entries(d.done || {}).filter(([k, v]) => /^[\w-]{1,30}$/.test(k) && Number.isFinite(v)).map(([k, v]) => [k, num(v, 0)])) }; };
 // What was done elsewhere, out of a save text. It can be edited by hand, so each line is checked, and the larger of two counts stays.
 function takeLog(l) {
   if (!l || typeof l !== 'object') return; const mine = { ...(read('log') || {}) };
