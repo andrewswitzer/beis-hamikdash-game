@@ -10,7 +10,7 @@ const korban = (c, h) => sef('Rambam, Maaseh Hakorbanos', `${mt}Sacrificial_Proc
 
 // ---- one talk. `who` is the helper, and the place to stand is `people-<who>`.
 const meet = (who, title, o) => ({ id: who, type: 'do', points: 25, title, at: `people-${who}`, verb: 'Talk to him', hold: 0, with: who, effect: `people-${who}`, ...o });
-const person = (id, name, o) => ({ id, kind: 'man', at: `people-${id}At`, name, ...o });
+const person = (id, name, o) => ({ id, kind: 'man', at: `people-${id}At`, name, voice: name, ...o }); // one voice for whoever it is, in the talk and in the bubbles
 // A spot for a person, and one for the player `side` amos away from him.
 const pair = (p, id, x, z, dx, dz, y) => { p.spots[`people-${id}At`] = { x, z, ...(y != null && { y }) }; p.spots[`people-${id}`] = { x: x + dx, z: z + dz, r: 2.6, ...(y != null && { y }) }; };
 const clear = (p, list, r = 6) => { p.people = p.people.filter(q => !list.some(([x, z]) => Math.hypot(q[0] - x, q[1] - z) < r)); };
@@ -60,7 +60,7 @@ const gate = {
 const gateOf = role => () => ({
   title: 'Meet the people at the gate', finished: 'You are in, and so are they', again: 'Meet them again', start: 'people-start', hour: .6, crowd: .5, place: gate.place, stage: gate.stage, introSrc: [M.mid(2, 2), R.beis(7, 2)],
   intro: role === 'kohen' ? 'You are a kohen on your way up in the morning. You are still in your ordinary clothes, and the bigdei kehunah are waiting inside. But people see a kohen, and they have questions. They will do just what you tell them, so think before you answer.' : 'You are on your way up to the Beis Hamikdash in the morning. Some of the people at the gate have never been here before, and they will do just what you tell them. So think before you answer.',
-  helpers: [person('shoes', 'A man with a stick', { face: -60 }), { id: 'levi', kind: 'levi', at: 'people-leviAt', face: -90, name: 'The Levi at the gate' }, person('avel', 'A man who walks alone', { face: 180, hidden: true }), person('boy', 'A boy who counts', { kind: 'youth', face: 0 }), person('father', 'His father', { face: 90 })],
+  helpers: [person('shoes', 'A man with a stick', { face: -60 }), { id: 'levi', kind: 'levi', at: 'people-leviAt', face: -90, name: 'The Levi at the gate', voice: 'The Levi at the gate' }, person('avel', 'A man who walks alone', { face: 180, hidden: true }), person('boy', 'A boy who counts', { kind: 'youth', face: 0 }), person('father', 'His father', { face: 90 })],
   steps: [
     meet('shoes', 'A man stands outside the gate with his stick and his bag', { src: [ber(9, 5), R.beis(7, 2)], ask: '“I came straight from the road. This is my stick, this is my money belt, and these are my good shoes. Can I go in like this?”', choices: [
       { text: '“Go right in. They will be happy to see you.”', back: 'people-try-in', says: 'He thanks you, and goes straight to the gate.', title: 'He is back. Talk to him again', ask: '“The Levi sent me back,” he says. “He was very friendly, and he sent me back. What did I do?”' },
@@ -108,7 +108,7 @@ const nashim = {
 const nashimOf = role => () => ({
   title: 'Answer people in the Ezras Nashim', finished: 'Three people know where to go now', again: 'Answer them again', start: 'people-start', hour: 2.4, crowd: .5, place: nashim.place, stage: nashim.stage, introSrc: [M.shek(6, 5), bik(1, 3)],
   intro: `${role === 'kohen' ? 'You have a free hour between one avodah and the next' : 'You are early today'}, and the Ezras Nashim is full of people who are looking for something. They will do just what you tell them, so think before you answer.`,
-  helpers: [person('poor', 'A man who counts his coins twice', { face: 180 }), person('friend', 'His neighbor', { face: 150 }), person('shekel', 'A man with one coin', { face: 90 }), person('apples', 'A farmer with a basket', { face: 20 }), { id: 'taker', kind: 'kohen', at: 'people-takerAt', face: 0, name: 'A kohen' }],
+  helpers: [person('poor', 'A man who counts his coins twice', { face: 180 }), person('friend', 'His neighbor', { face: 150 }), person('shekel', 'A man with one coin', { face: 90 }), person('apples', 'A farmer with a basket', { face: 20 }), { id: 'taker', kind: 'kohen', at: 'people-takerAt', face: 0, name: 'A kohen', voice: 'A kohen' }],
   steps: [
     meet('poor', 'A man is counting his coins, and then he counts them again', { src: [['Vayikra 5:11', 'https://www.sefaria.org/Leviticus.5.11'], error(10, 4)], ask: '“I was tamei, and I forgot it, and I went into the Mikdash. Now I have to bring a korban. A lamb I can’t buy. Two birds I can’t buy either. Is there nothing for me?”', choices: [
       { text: '“Borrow the money for a lamb.”', back: 'people-try-borrow', says: 'He goes to ask his neighbor.', title: 'He is back. Talk to him again', ask: '“He will lend me the money when his brother pays him,” he says. “His brother never pays. Is there really nothing that a poor man can bring?”' },
@@ -151,7 +151,7 @@ const azarah = {
 const azarahOf = () => ({
   title: 'Help the new kohanim', finished: 'Tomorrow they will help somebody else', again: 'Help them again', start: 'kohenStart', hour: 1.6, crowd: .4, place: azarah.place, stage: azarah.stage, introSrc: [korban(7, 11), R.bias(5, 17)],
   intro: 'A new beis av came this morning, and some of them have never done it before. Nobody likes to ask the memuneh, so they ask you. They will do just what you tell them, so think before you answer.',
-  helpers: ['turn', 'salt', 'cloth', 'old', 'memuneh'].map((id, i) => ({ id, kind: 'kohen', at: `people-${id}At`, face: [180, 0, 60, 90, 180][i], name: ['A kohen on his first day', 'A kohen with a limb in his hands', 'A young kohen with cold feet', 'An old kohen', 'The memuneh'][i] })),
+  helpers: ['turn', 'salt', 'cloth', 'old', 'memuneh'].map((id, i) => ({ id, kind: 'kohen', at: `people-${id}At`, face: [180, 0, 60, 90, 180][i], name: ['A kohen on his first day', 'A kohen with a limb in his hands', 'A young kohen with cold feet', 'An old kohen', 'The memuneh'][i] })).map(h => ({ ...h, voice: h.name })),
   steps: [
     meet('salt', 'A kohen at the foot of the ramp is looking at his empty hand', { src: [salt(5, 11), salt(5, 12), salt(5, 13)], ask: '“One grain of salt is left,” he says. “One! And I have to bring up this limb.”', choices: [
       { text: '“Then bring it up without salt.”', back: 'people-try-bare', says: 'He starts up the ramp.', title: 'He is back. Talk to him again', ask: '“I didn’t get far,” he says. “No limb goes up without salt. So what do I do with this one grain?”' },
