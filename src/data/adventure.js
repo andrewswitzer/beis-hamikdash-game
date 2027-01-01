@@ -2,9 +2,9 @@
 // These ranks belong to the game. In halachah, experience never makes anyone fit for avodah, and the hub says so.
 // `more` are activities of the packs that can be among the three things of a day from this rank on, and `brings` tells the player what a rank will open.
 export const RANKS = [
-  { name: 'New to the avodah', xp: 0, opens: ['olah'], more: ['story-fit', 'rooms-pinchas', 'rooms-salt', 'rooms-etzim', 'rooms-water'] },
-  { name: 'Trusted with shelamim', xp: 140, opens: ['shelamim'], more: ['minchah', 'bird-olah', 'rooms-parvah', 'seudah-kohen', 'court-visit-kohen'], brings: 'Shelamim and a todah, menachos, birds, and the meal at home' },
-  { name: 'Trusted with chatas and asham', xp: 320, opens: ['sin'], more: ['bird-pair', 'own-chatas', 'seudah-azarah', 'asham-taluy'], brings: 'Chatas and asham, a korban of your own, and the meal in the Azarah' },
+  { name: 'New to the avodah', xp: 0, opens: ['olah'], more: ['people-gate', 'story-fit', 'rooms-pinchas', 'rooms-salt', 'rooms-etzim', 'rooms-water'] },
+  { name: 'Trusted with shelamim', xp: 140, opens: ['shelamim'], more: ['people-nashim', 'minchah', 'bird-olah', 'rooms-parvah', 'seudah-kohen', 'court-visit-kohen'], brings: 'Shelamim and a todah, menachos, birds, and the meal at home' },
+  { name: 'Trusted with chatas and asham', xp: 320, opens: ['sin'], more: ['people-azarah', 'bird-pair', 'own-chatas', 'seudah-azarah', 'asham-taluy'], brings: 'Chatas and asham, a korban of your own, and the meal in the Azarah' },
   { name: 'Called to the first goral', xp: 500, opens: ['lot1'], more: ['moked-night', 'rooms-telaim', 'stubborn-ox', 'handful-of-flour', 'story-oil'], brings: 'The first goral, a night in the Beis Hamoked, and korbanos with a story' },
   { name: 'Called to the second goral', xp: 640, opens: ['lot2'], more: ['rooms-avtinas', 'rooms-lechem', 'rooms-taim', 'captain-olah'], brings: 'The second goral, Beis Avtinas, Beis Garmu, and the small rooms around the Heichal' },
   { name: 'Called to every goral', xp: 820, opens: ['lot3', 'lot4'], more: ['metzora', 'shepherd-nazir', 'choni-bull', 'hidden-omer'], brings: 'Every goral, and people who come with an unusual korban' },
