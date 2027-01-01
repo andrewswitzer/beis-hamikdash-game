@@ -9,7 +9,11 @@ export const ROOM = 12, ITEMS = {
   water: { name: 'Water skins', w: 3, what: 'For everyone, two-legged and four-legged' }, bread: { name: 'Bread, figs and olives', w: 2, what: 'The children are already hungry' }, feed: { name: 'Barley for the animals', w: 2, what: 'They eat before you do' }, blankets: { name: 'Blankets', w: 2, what: 'The nights in the hills are cold' },
   coins: { name: 'A purse of coins', w: 1, what: 'For whatever you will have to buy in Yerushalayim' }, wool: { name: 'Bales of wool', w: 4, what: 'To sell in Yerushalayim, instead of taking coins' }, oil: { name: 'A jar of pure oil', w: 2, what: 'For the menachos, pressed in taharah' }, flute: { name: 'A flute', w: 1, what: 'Your brother plays it. Almost well' }, pot: { name: 'The big iron pot', w: 5, what: 'It belongs to your mother-in-law. She says that you will need it' } };
 export const weight = l => l.reduce((a, k) => a + ITEMS[k].w, 0);
-export const fresh = (from = 'galil', regel = 'sukkos', seed = 1, who = 'yisrael') => ({ from, regel, who, seed: Math.abs(seed | 0) % 9973, at: 0, left: HOMES[from].left, water: 10, food: 10, heart: 8, items: [], flock: [], joined: 0, points: 0, turns: 0, lost: 0 });
+export const fresh = (from = 'galil', regel = 'sukkos', seed = 1, who = 'yisrael', level) => ({ from, regel, who, level, seed: Math.abs(seed | 0) % 9973, at: 0, left: HOMES[from].left, water: 10, food: 10, heart: 8, items: [], flock: [], joined: 0, points: 0, turns: 0, lost: 0 });
+// How hard the way is: 1 is easy, 2 hard, 3 very hard. On the harder ones everything hangs on one side of the donkey, left or right.
+export const hard = t => (t?.level || 1) > 1;
+export const sideOf = (sides, s) => Object.keys(sides || {}).reduce((a, k) => a + (sides[k] === s ? ITEMS[k]?.w || 0 : 0), 0);
+export const uneven = t => { const now = Object.fromEntries(Object.entries(t.sides || {}).filter(([k]) => t.items.includes(k))); return Math.abs(sideOf(now, 'L') - sideOf(now, 'R')) > 1; };
 export const dayOf = t => HOMES[t.from].days[t.at];
 export const lastDay = t => t.at === HOMES[t.from].days.length - 1, toOf = t => HOMES[t.from].to;
 const cap = v => Math.max(0, Math.min(10, v));

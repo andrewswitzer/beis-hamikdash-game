@@ -16,6 +16,22 @@ A journey in missions: home, the days on the road, and the arrival. It leads to 
 - `ways.js`: the days that belong to one of the four, and `dayFor`, which puts a day together. `words.js`: the lines of days.js that sound different on another way (a place of another name, something that hasn't happened yet). `roles.js`: what only a Levi or a Kohen meets.
 - `node tools/tests/regel.mjs words` finds a line of words.js that is no longer in days.js. When a line there changes, its other forms have to change too.
 
+## The harder ways (hard.js)
+
+`trip.level`: 1 easy (the journey as it always was), 2 hard, 3 very hard. The player is asked before setting out. stage.js calls `S.more` wherever a harder way is different, and everything for it is in `hard.js`.
+
+- **Choosing the animals:** he looks at each part and decides himself. Which two have a mum depends on the journey's seed, and some of the others have something that only looks like one. Whoever takes one with a mum hears of it in the evening. Rambam, Bias Hamikdash 7:2, 7:5, 7:7, 7:9, 7:10; and that this list counts for an animal: Issurei Mizbeach 2:1.
+- **Loading the donkey:** everything hangs left or right. If one side is more than one heavier, the load slips on the road.
+- **Drawing water:** hold the button to pull, and stay in the green. What spills is missing in the skins.
+- **An animal runs off** once a day. It runs again from whoever runs, and it lets itself be taken by whoever walks. On level 2 a child notices it, and on level 3 nobody does before the evening.
+- **Something lies on the road** once a day: does it have to be called out, or does it belong to the finder? Mishnah Bava Metzia 2:1–2; Rambam, Gezeilah Va'aveidah 11:1, 15:8, 15:9, 15:11, 16:2–3. On the regel he calls it out, and says only what it is: 13:2, 13:8. Everything lies there plainly lost, because what looks put down on purpose may not be touched (15:1–2).
+- **Tefillas haderech** isn't said before he is on the way (Berachos 30a). That this begins at the edge of the town is how later poskim read it, and it wasn't looked up here. The Rambam doesn't bring this tefillah in the Gemara's words; he has one on leaving a walled city (Berachos 10:25). Nobody reminds him of it before the evening.
+- The answers stand in another order, nothing is marked in red, the evening doesn't say that the animals eat first, and asking the family takes a quarter of an hour (on level 3 they can't be asked). Water runs out faster.
+- Nobody loses here either: whatever goes wrong costs points, time or an animal.
+- While he watches ("Watch it done"), none of this happens.
+- Guesses: that the other olei regel look at his animals, and who the owners of the lost things are.
+- Tests: `regel.mjs play '{"level":2}'`, with BAD=1, CROOKED=1, LOSE=1 or SPILL=1 to get things wrong.
+
 ## Hooks in the core
 - `aside: 'sheini'` on a building: it stays out of the choices, and its missions are listed under that building.
 - `w.offer = () => ({ verb, fn })`: something to do where the player stands, outside the steps. E and the button on a phone do it.

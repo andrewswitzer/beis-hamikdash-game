@@ -8,4 +8,5 @@ export const peah = ['Yerushalmi Peah 3:7', 'https://www.sefaria.org/Jerusalem_T
 export const avel = from('Rambam, Avel', 'Mishneh Torah, Mourning'), ter = from('Rambam, Terumos', 'Mishneh Torah, Heave Offerings'), macha = from('Rambam, Maachalos Asuros', 'Mishneh Torah, Forbidden Foods'), mzev = from('Mishnah Zevachim', 'Mishnah Zevachim'), mmeg = from('Mishnah Megillah', 'Mishnah Megillah');
 const pasuk = (name, book) => (c, v) => [`${name} ${c}:${v}`, `https://www.sefaria.org/${book}.${c}.${String(v).replace('–', '-')}`];
 export const bmid = pasuk('Bamidbar', 'Numbers'), vay = pasuk('Vayikra', 'Leviticus'), yeho = pasuk('Yehoshua', 'Joshua'), shof = pasuk('Shoftim', 'Judges'), shm1 = pasuk('Shmuel I', 'I_Samuel'), mel1 = pasuk('Melachim I', 'I_Kings'), dhy2 = pasuk('Divrei Hayamim II', 'II_Chronicles'), yesh = pasuk('Yeshayahu', 'Isaiah'), yech = pasuk('Yechezkel', 'Ezekiel');
+export const bias = R.bias, gez = from('Rambam, Gezeilah Va’aveidah', 'Mishneh Torah, Robbery and Lost Property');
 export { R, G };

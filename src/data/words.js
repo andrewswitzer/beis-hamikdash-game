@@ -275,7 +275,7 @@ export const WORDS = {
   'from Ramah': 'from רמה', 'from Ramasayim': 'from רמתיים', 'written in Shoftim': 'written in שופטים', 'days of the shoftim': 'days of the שופטים', 'the Kineres': 'the כינרת', 'the king of Yehudah': 'the king of יהודה',
   'mesibah': 'מסיבה', 'The mesibah': 'The מסיבה', 'small rooms, called ta’im,': 'תאים', 'ta’im': 'תאים', 'small rooms': 'תאים', 'like small rooms': 'like small rooms',
   'Beis Horadas HaMayim': 'בית הורדת המים', 'Rabbeinu Shemaya': 'רבינו שמעיה', 'lulim': 'לולים', 'yatzia': 'יציע', 'tzela': 'צלע', 'Tzela upon tzela': 'Tzela upon צלע',
-  'Yonasan translates': 'יונתן translates', 'avel': 'אָבֵל', 'the seven kinds': 'the שבעת המינים',
+  'Yonasan translates': 'יונתן translates', 'avel': 'אָבֵל', 'the seven kinds': 'the שבעת המינים', 'his bundles': 'his bundles',
 };
 // The names in citations.
 export const BOOKS = {

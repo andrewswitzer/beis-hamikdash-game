@@ -344,6 +344,10 @@ export const LINES = {
     'He unfolds the cloth again. “Then this is my breakfast,” he says, “only early.”': 'He unfolds the cloth again, and eats it now.',
     '“Another pot,” he says, “is also a pot,” and comes along.': '“Gladly,” he says, and comes along.',
     // src/packs/regel
+    'Clear. It looks at you too, and it isn’t impressed.': 'They are clear.',
+    'It holds, as long as the donkey doesn’t breathe.': 'It holds, but not well.',
+    'It lets you take it, as if nothing had happened. It chews on something, and you don’t ask what.': 'Now it lets you take it.',
+    'Most of it ran back down into the well, and some of it is in your shoes. You can draw once more.': 'Most of it ran back down into the well. You can draw once more.',
     '“Up for the regel? Here? This road goes down to the sea! If you go on, you will be very wet, and then you will be on the islands of the Kittim.”': '“This road goes to the sea. You have to go back.”',
     'He gives the children a salted fish for the way back. They would have preferred the islands.': 'He gives the children a salted fish to eat on the way back.',
     'The small path has only sheep tracks on it. I don’t think that sheep go to Shiloh by themselves.': 'On the small path there are only sheep tracks.',
