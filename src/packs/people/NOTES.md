@@ -9,7 +9,7 @@ Ours, and not from a source: the people, what they say, and what happens when th
 Guesses:
 - Where the thirteen chests stood. The Mishnah says only that they were in the Mikdash. Here they are in the Ezras Nashim.
 - That a Levi at the gate sends somebody back. Leviim kept the gates, but this talk is ours.
-- That a kohen comes up in his ordinary clothes. In `people-gate` he wears them, because he isn't dressed for the avodah yet.
+- How a kohen comes up in the morning. In `people-gate` he wears his ordinary clothes, because he isn't dressed for the avodah yet.
 - Boys and young kohanim practice on the floor south of the Mizbeach. Nothing says that they did.
 
 Left out: a kohen who drank wine. A left-handed kohen, because he is himself a baal mum (Bias Hamikdash 8:11).

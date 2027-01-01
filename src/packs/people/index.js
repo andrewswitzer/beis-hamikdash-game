@@ -31,7 +31,7 @@ function stage(w, c) {
 
 
 // ---- at the gate of Har Habayis, and inside it
-const GATE = 10; // Shaar Chuldah on the right side of whoever comes in
+const GATE = 10; // the eastern one of the two Chuldah gates
 const gate = {
   place(p) {
     const z = p.spots.chuldahEast.z + 1; p.chuldahZ = z; pair(p, 'shoes', GATE - 5, z + 15, -1.6, 2.6); pair(p, 'avel', GATE - 14, z - 27, 2.8, 1.2); pair(p, 'boy', GATE + 3, z - 84, -2.6, 1.6);
@@ -66,7 +66,7 @@ const gateOf = role => () => ({
       { text: '“Go right in. They will be happy to see you.”', back: 'people-try-in', says: 'He thanks you, and goes straight to the gate.', title: 'He is back. Talk to him again', ask: '“The Levi sent me back,” he says. “He was very friendly, and he sent me back. What did I do?”' },
       { text: '“Leave the stick, the belt and the shoes out here.”', id: null },
       { text: '“Go in, but walk quietly.”', back: 'people-try-quiet', says: 'He goes to the gate on the tips of his toes.', title: 'He is back. Talk to him again', ask: '“I was as quiet as a cat,” he says, “and he still sent me back. What does he want from me?”' }], done: '“My good shoes? Well, where I’m going they can’t come along.” He puts everything down by the wall, and wipes the dust off his feet.' }),
-    go('gate', 'people-in', 'Go in through the gate on the right', { src: [M.mid(2, 2)], done: 'Everybody comes in and goes around to the right. Almost everybody.' }),
+    go('gate', 'people-in', 'Go in, and go around to the right', { src: [M.mid(2, 2)], done: 'Everybody comes in and goes around to the right. Almost everybody.' }),
     meet('avel', 'One man goes around to the left. Ask him why', { verb: 'Ask him why', effect0: 'people-comes', src: [M.mid(2, 2), R.beis(7, 3)], ask: 'You ask him why he goes to the left. He looks at the ground. “Because I am an avel,” he says.', choices: [
       { text: '“May He who dwells in this House comfort you.”', id: null },
       { text: '“The right is that way.”', back: 'people-try-right', says: 'He takes a few steps to the right, and stops.', title: 'He turned around. Talk to him again', ask: '“I know where the right is,” he says quietly. “An avel goes to the left, so that people will see it and ask him.”' },
@@ -153,7 +153,7 @@ const azarahOf = () => ({
   intro: 'A new beis av came this morning, and some of them have never done it before. Nobody likes to ask the memuneh, so they ask you. They will do just what you tell them, so think before you answer.',
   helpers: ['turn', 'salt', 'cloth', 'old', 'memuneh'].map((id, i) => ({ id, kind: 'kohen', at: `people-${id}At`, face: [180, 0, 60, 90, 180][i], name: ['A kohen on his first day', 'A kohen with a limb in his hands', 'A young kohen with cold feet', 'An old kohen', 'The memuneh'][i] })),
   steps: [
-    meet('salt', 'A kohen at the foot of the ramp is looking at his empty hand', { src: [salt(5, 11), salt(5, 13)], ask: '“One grain of salt is left,” he says. “One! And I have to bring up this limb.”', choices: [
+    meet('salt', 'A kohen at the foot of the ramp is looking at his empty hand', { src: [salt(5, 11), salt(5, 12), salt(5, 13)], ask: '“One grain of salt is left,” he says. “One! And I have to bring up this limb.”', choices: [
       { text: '“Then bring it up without salt.”', back: 'people-try-bare', says: 'He starts up the ramp.', title: 'He is back. Talk to him again', ask: '“I didn’t get far,” he says. “No limb goes up without salt. So what do I do with this one grain?”' },
       { text: '“Get more. Salt it well, on every side.”', id: null },
       { text: '“One grain? Then it is pasul.”', back: 'people-try-pasul', says: 'He turns pale, and goes to ask the old kohen.', title: 'He is back. Talk to him again', ask: '“He laughed at me,” he says. “If it was salted with one grain, it is kosher. But that isn’t how we do it, he said. So how do we do it?”' }], done: '“Like meat for roasting,” he says, “on this side and on that side.” He goes up to where the salt is. With one grain it would still be kosher, but the mitzvah is to salt it well.' }),
