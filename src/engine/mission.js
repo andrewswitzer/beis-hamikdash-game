@@ -10,7 +10,8 @@ export class Mission {
   constructor(def, plan, ui, fx) { Object.assign(this, { def, plan, ui, fx, i: -1, results: [], flags: new Set(), missed: false, busy: false, held: 0, fines: [], picks: [], order: [0, 1, 2, 3] }); this.turns = new Turns(this); }
   // At the corners of the Mizbeach the step follows the order he really goes in.
   // Whoever began to throw at the southwest corner does the northeast after it.
-  get step() { return this.shown(this.def.steps[this.i]); }
+  // After an answer with `back` the same person comes again, with other words and one answer less.
+  get step() { const s = this.shown(this.def.steps[this.i]); return s && this.retry ? { ...s, ...this.retry } : s; }
   shown(s) { if (s?.show === 'throwBlood' && this.flags.has('swap')) { const sw = s.at === 'neCorner', to = sw ? 'swCorner' : 'neCorner'; s = { ...s, at: to, aim: to, title: s.title.replace(/northeast|southwest/, sw ? 'southwest' : 'northeast'), done: sw ? `${PLACES['zerikah-order'].what} ${PLACES['zerikah-order'].fix}` : s.done }; } const c = s?.corner == null ? null : this.order[s.corner]; return c == null || c === s.corner ? s : { ...s, at: `corner${c}`, aim: `horn${c}`, title: s.title.replace(/(south|north)(east|west)/, ['southeast', 'northeast', 'northwest', 'southwest'][c]) }; }
   get spots() { return this.plan.spots; }
   get score() { return this.results.reduce((a, r) => a + (r.hidden ? 0 : r.got), 0) + this.fines.reduce((a, f) => a + f.points, 0); }
@@ -24,7 +25,7 @@ export class Mission {
     if (this.def.free) { this.i = 0; return true; } this.go(i); Object.assign(this, { missed: !!d.missed, leg: d.leg || 0, turned: d.turned || 0, seenVia: !!d.seenVia }); return true;
   }
   go(i) {
-    Object.assign(this, { i, thought: null, missed: false, way: null, turned: 0, wait: 0, held: 0, leg: 0, seenVia: false, told: false }); const s = this.step;
+    Object.assign(this, { i, thought: null, missed: false, way: null, turned: 0, wait: 0, held: 0, leg: 0, seenVia: false, told: false, retry: null, later: null, away: 0 }); const s = this.step;
     this.ui.goal(s, this); const n = this.def.note, past = n && this.def.steps.findIndex(q => q.id === n.after); this.ui.note(s && n && i > past && this.fx.easy() ? n : null); if (!s) return this.end();
     if (s.grant) this.flags.add(s.grant); if (s.revoke) this.flags.delete(s.revoke); if (s.effect0) this.fx.run(s.effect0);
   }
@@ -89,9 +90,10 @@ export class Mission {
     if (s.mind) return done(); // what he has in mind he picked at the side, before he began
     const said = t => [...t.matchAll(/“([^”]+)”/g)].map(m => m[1]).join(' '), him = s.with && this.def.helpers?.find(h => h.id === s.with)?.name; if (him && s.ask.startsWith('“') || /^(?!The gates)(?:[^“]*[.!] |[^“:]{0,30}: )?“[A-Z]/.test(s.ask)) this.fx.speak(him || 'man', said(s.ask), { full: s.ask }); // what is in quotation marks is heard, also from somebody who is not a helper here
     const pick = c => { if (/^“[^”]+”$/.test(c.text)) this.fx.answer?.(said(c.text)); if (c.rule) { if (!this.fx.allowed()) { this.missed = true; this.ui.ask('Not like that', 'That would be assur, and it is turned off in your settings. Pick another.', s.choices.filter(o => !o.rule && !o.miss).map(o => ({ text: o.text, go: () => pick(o) }))); return; } }
+      if (c.back) { this.busy = false; this.missed = true; this.away = 20; this.later = c.title; this.retry = { ask: c.ask, title: 'Wait, and see what happens', choices: s.choices.filter(o => o !== c) }; this.ui.goal(this.step, this); this.ui.say(c.says); this.fx.narrate?.(c.says); this.fx.run(c.back); return; } // he goes and tries it. The effect sets `away` to 0 when he is back
       if (c.miss) { this.lost = true; return this.ui.ask('Not like that', c.miss, [{ text: 'Do it the right way', go: () => done() }]); }
       if (c.rule) { this.busy = false; this.fx.wrong(c.rule, c.text, () => { this.lost = true; done(true); }); return; } done(); };
-    this.ui.ask(s.ask, /[?!.]$/.test(s.title) ? s.title : s.title + '.', s.choices.map(c => ({ text: c.text, mark: this.fx.easy() && c.mark, go: () => pick(c) })));
+    this.ui.ask(s.ask, this.retry ? '' : /[?!.]$/.test(s.title) ? s.title : s.title + '.', s.choices.map(c => ({ text: c.text, mark: this.fx.easy() && c.mark, go: () => pick(c) })));
   }
   // The thought that counts is the one he had when the avodah was done. A stray thought is the same as nothing in mind.
   mind(s) { const c = this.thought; this.lost = !!c?.id; if (s.counted) { if (c?.id) (this.after ||= []).push({ step: s.id, text: c.text }); return; } this.picks.push(c && !c.stray ? { step: s.id, id: c.id, text: c.text } : { step: s.id, id: null, none: true }); }
@@ -112,7 +114,7 @@ export class Mission {
   // At the corners he may also go to one whose turn hasn't come.
   early(p) { const s = this.step; return s?.corner == null ? -1 : this.order.findIndex((c, i) => i > s.corner && near(p, this.spots[`corner${c}`])); }
   ready(p) { return this.there(p) && !this.fx.coming?.(this.step); }
-  there(p) { const s = this.step; return !!s && !this.busy && !!s.verb && (this.early(p) > 0 || near(p, this.spots[s.at]) || (this.spots[s.at].any && Math.hypot(p.x - this.plan.aims[s.aim].x, p.z - this.plan.aims[s.aim].z) < 4.4)); }
+  there(p) { const s = this.step; return !!s && !this.busy && !this.away && !!s.verb && (this.early(p) > 0 || near(p, this.spots[s.at]) || (this.spots[s.at].any && Math.hypot(p.x - this.plan.aims[s.aim].x, p.z - this.plan.aims[s.aim].z) < 4.4)); }
   // Close enough to the next action to be thinking about it.
   soon(p) { const s = this.step, q = s && this.spots[s.at], o = s?.show === 'throwBlood' && s.at === 'neCorner' && !this.flags.has('swap') && this.spots.swCorner; return this.ready(p) || (!!o && near(p, { ...o, r: o.r + 3 })) || (!!q && (q.y == null || p.y == null || Math.abs(p.y - q.y) < 2.4) && Math.hypot(p.x - q.x, p.z - q.z) < (q.r || 2) + 5); }
   script(s) { this.busy = true; this.fx.pose(null); this.fx.script(s).then(left => { if (left || this.step?.id !== s.id || !this.fx.running(this)) return; this.busy = false; this.close(); }); }
@@ -123,7 +125,7 @@ export class Mission {
   }
   // `press` is true while the action key is down. Short actions fire once; longer ones fill a ring.
   tick(p, yaw, dt, moved, press) {
-    const s = this.step, S = this.spots; if (!s || this.busy || this.fx.waits?.()) return;
+    const s = this.step, S = this.spots; if (!s || this.busy || this.fx.waits?.()) return; if (this.away) { this.away = Math.max(0, this.away - dt); return; } if (this.retry && this.later) { this.retry.title = this.later; this.later = null; return this.ui.goal(this.step, this); }
     if (s.type === 'do') {
       if (s.auto && this.ready(p) && (this.wait += dt) > s.auto) return this.close(); // some things can't wait for the player
       if (!this.ready(p)) { this.held = 0; this.fx.pose(null); return; }

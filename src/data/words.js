@@ -63,7 +63,7 @@ export const WORDS = {
   'blemish': 'מום', 'Blemish': 'מום', 'blemishes': 'מומים', 'Blemishes': 'מומים', 'blood': 'דם', 'Blood': 'דם',
   'ramp': 'כֶּבֶשׁ', 'Ramp': 'כֶּבֶשׁ', 'the fire': 'the אש', 'The fire': 'The אש', 'the whole fire': 'the whole אש', 'The whole fire': 'The whole אש',
   'the big fire': 'the מערכה גדולה', 'The big fire': 'The מערכה גדולה', 'the Mizbeach fire': 'the אש on the מזבח', 'The Mizbeach fire': 'The אש on the מזבח', 'arranges the fires': 'arranges the מערכות', 'Arranges the fires': 'Arranges the מערכות',
-  'limb': 'אבר', 'Limb': 'אבר', 'limbs': 'אברים', 'Limbs': 'אברים', 'ash': 'דשן', 'Ash': 'דשן',
+  'a limb': 'an אבר', 'limb': 'אבר', 'Limb': 'אבר', 'limbs': 'אברים', 'Limbs': 'אברים', 'ash': 'דשן', 'Ash': 'דשן',
   'coal': 'גחלת', 'Coal': 'גחלת', 'coals': 'גחלים', 'Coals': 'גחלים', 'northeast corner': 'קרן צפונית מזרחית', 'Northeast corner': 'קרן צפונית מזרחית',
   'southeast corner': 'קרן דרומית מזרחית', 'Southeast corner': 'קרן דרומית מזרחית', 'southwest corner': 'קרן דרומית מערבית', 'Southwest corner': 'קרן דרומית מערבית', 'northwest corner': 'קרן צפונית מערבית', 'Northwest corner': 'קרן צפונית מערבית',
   'four upper corners': 'four upper קרנות', 'Four upper corners': 'Four upper קרנות', 'four corners of the golden Mizbeach': 'four קרנות of the מזבח הזהב', 'Four corners of the golden Mizbeach': 'Four קרנות of the מזבח הזהב', 'on the corners': 'on the קרנות', 'On the corners': 'On the קרנות',

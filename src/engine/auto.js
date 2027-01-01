@@ -36,6 +36,7 @@ export class Auto {
     const hold = this.held = this.hold(dt); if (ui.modal) { if ((this.wait += dt) > this.reading() && !hold) this.answer(m, s); return; } this.wait = 0;
     if (this.at !== s.id + m.i) { this.at = s.id + m.i; this.beat = this.still = 0; this.best = 1e9; }
     if (p) { this.still = 0; if (p.rush > .5) ctl.btn = true; return; } // the blood can't wait
+    if (m.away) { this.still = 0; this.best = 1e9; return; } // somebody is on his way to him
     if (m.busy) { if (!hold) this.still += dt; if (this.still > 40) { this.still = 0; this.o.pass(); } return; }
     if (m.ready(me)) { if (hold) { this.beat = this.still = 0; return; }
       if (s.mind && !m.thought) { const c = this.o.thoughts.shown && this.o.thoughts.list?.find(q => q.id === null && !q.stray); if (c && (this.beat += dt) > (this.slow ? 1.6 : .7)) { this.o.thoughts.pick(c); this.beat = 0; } else if (!c && (this.still += dt) > 3) this.o.pass(); return; }
@@ -61,7 +62,7 @@ export class Auto {
   // Long enough to read what stands there.
   reading() { return Math.max(1.8, Math.min(this.slow ? 14 : 9, (document.getElementById('sheet').innerText.length || 0) * (this.slow ? .045 : .035))); }
   answer(m, s) {
-    const box = document.getElementById('sheet'), keys = [...box.querySelectorAll('[data-key]')], ch = m.busy && !s.mind && s.choices; if (ch && keys.length === ch.length) { const i = ch.findIndex(c => !c.id && !c.rule && !c.miss); return this.press(keys[Math.max(0, i)]); }
+    const box = document.getElementById('sheet'), keys = [...box.querySelectorAll('[data-key]')], ch = m.busy && !s.mind && s.choices; if (ch && keys.length === ch.length) { const i = ch.findIndex(c => !c.id && !c.rule && !c.miss && !c.back); return this.press(keys[Math.max(0, i)]); }
     this.press(m.busy && s.talk ? keys[0] : box.querySelector('[data-esc]') || box.querySelector('.go') || keys[0]);
   }
   // The button lights up before it is pressed, so that he sees which one it was.

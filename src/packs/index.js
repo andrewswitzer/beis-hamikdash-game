@@ -59,3 +59,4 @@ export { default as news } from './news/index.js';
 export { default as faster } from './faster/index.js';
 export { default as phone } from './phone/index.js';
 export { default as now } from './now/index.js'; // after the others, so that a key of theirs comes first
+export { default as people } from './people/index.js'; // people who ask, and do what they are told
