@@ -1,10 +1,2 @@
-site/src/audio/audio.c6e0aad7c7.js
-site/src/audio/cast.b9445b8cb2.json
-site/src/audio/clips-99d32b1ab7/index.8b34462f78.json
-site/src/data/adventure.6b23dc96d8.js
-site/src/data/feedback.c564bb7a91.js
-site/src/data/he.cd2b20cf4c.js
-site/src/data/words.b4f1716587.js
-site/src/engine/auto.2d7fd021c7.js
-site/src/engine/mission.31540245ee.js
-site/src/packs/index.1c47babe03.js
+site/src/data/feedback.b0096f4a71.js
+site/src/main.52bf5d4203.js
