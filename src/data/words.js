@@ -273,6 +273,8 @@ export const WORDS = {
   'who comes after Reuven': 'who comes after ראובן', 'And after Yehudah comes': 'And after יהודה comes', 'and going to Yehudah': 'and going to יהודה', 'it says Yehudah': 'it says יהודה', 'night in Binyamin': 'night in בנימין', 'inn in Binyamin': 'inn in בנימין',
   'turn toward the sunrise': 'turn toward the sunrise', 'terumas maaser': 'תרומת מעשר', 'it is tevel': 'it is טֶבֶל', 'Kedesh': 'קדש', 'Beis El': 'בית אל', 'to Shechem': 'to שכם',
   'from Ramah': 'from רמה', 'from Ramasayim': 'from רמתיים', 'written in Shoftim': 'written in שופטים', 'days of the shoftim': 'days of the שופטים', 'the Kineres': 'the כינרת', 'the king of Yehudah': 'the king of יהודה',
+  'mesibah': 'מסיבה', 'The mesibah': 'The מסיבה', 'small rooms, called ta’im,': 'תאים', 'ta’im': 'תאים', 'small rooms': 'תאים', 'like small rooms': 'like small rooms',
+  'Beis Horadas HaMayim': 'בית הורדת המים', 'saw small rooms': 'saw small rooms', 'Rabbeinu Shemaya': 'רבינו שמעיה',
 };
 // The names in citations.
 export const BOOKS = {
@@ -323,7 +325,7 @@ export const BOOKS = {
   'with the Radak': 'עם הרד״ק', 'Beis HaBechirah 6:14 and': 'בית הבחירה ו, יד;', 'Daniel': 'דניאל', 'Rambam, Megillah VeChanukah': 'רמב״ם, מגילה וחנוכה', 'Megillah VeChanukah': 'מגילה וחנוכה', 'Esther': 'אסתר',
   'with Rashi and Metzudas David': 'עם רש״י ומצודת דוד', 'with Rashi on': 'עם רש״י על', 'Yeshayahu': 'ישעיה', 'with Radak and Metzudas David': 'עם רד״ק ומצודת דוד', 'Sefer HaChinuch': 'ספר החינוך', 'Yehoshua': 'יהושע',
   'Rashi on Zevachim': 'רש״י לזבחים', 'Radak on Melachim II': 'רד״ק למלכים ב', 'Rashi on Yoma': 'רש״י ליומא', "Chametz U'Matzah": 'חמץ ומצה', 'with Mishneh LaMelech': 'עם משנה למלך', 'Rabbi Elazar bar Rabbi Yose': 'ר׳ אלעזר בר׳ יוסי',
-  'Shoftim': 'שופטים', 'Rambam, Maachalos Asuros': 'רמב״ם, מאכלות אסורות', 'Maachalos Asuros': 'מאכלות אסורות',
+  'Shoftim': 'שופטים', 'Rambam, Maachalos Asuros': 'רמב״ם, מאכלות אסורות', 'Maachalos Asuros': 'מאכלות אסורות', 'Rabbeinu Shemaya': 'רבינו שמעיה',
 };
 
 // ---- how a line is looked up

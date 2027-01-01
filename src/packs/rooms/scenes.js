@@ -11,7 +11,7 @@ const veil = (a, k, from, to) => { const v = k > from && k < to; if (a.veiled !=
 Object.assign(GRIPS, { 'rooms-keys': { R: { p: [0, .13, .03], n: [0, 0, -1], d: [1, -.3, 0], curl: .85 } }, 'rooms-torch': { R: { p: [0, -.25, .04], n: [0, 0, -1], d: [1, .1, 0], curl: .9 } } }); for (const k of ['rooms-dough', 'rooms-loaf']) { GRIPS[k] = { ...GRIPS.dish, L: { ...GRIPS.dish.L, p: [0, .1, -.44] }, R: { ...GRIPS.dish.R, p: [0, .1, .44] } }; CARRY[k] = { at: [.95, 1.95, 0], size: BREAD }; }
 GRIPS['pinchas-set'] = GRIPS['rooms-dough']; Object.assign(CARRY, { 'pinchas-set': { at: [.72, 1.9, 0], size: 1 }, 'rooms-keys': { at: [.5, 1.85, .45], one: 1, size: 1 }, 'rooms-torch': { at: [.75, 2.35, .5], one: 1, size: 1 } });
 // The flame of a torch: one small plane that always turns to the eye.
-const torchFlame = THREE => {
+export const torchFlame = THREE => {
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { t: { value: 0 } },
     vertexShader: 'varying vec2 u;uniform float t;void main(){u=uv;float s=length(modelMatrix[0].xyz);vec4 c=modelViewMatrix*vec4(0.,0.,0.,1.);vec3 up=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),side=normalize(cross(up,vec3(0.,0.,1.)));vec3 p=c.xyz+side*(position.x*.5+sin(t*5.)*.06*uv.y*uv.y)*s+up*(uv.y*.95*s);gl_Position=projectionMatrix*vec4(p,1.);}',
     fragmentShader: `varying vec2 u;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}

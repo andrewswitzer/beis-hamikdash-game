@@ -18,7 +18,7 @@ export function buildMeshes(plan, mats) {
   for (const b of plan.boxes) {
     const lo = [b.x0, b.y0, b.z0], hi = [b.x1, b.y1, b.z1], s = mats[b.mat].userData.size;
     if (hi[0] - lo[0] < .001 || hi[1] - lo[1] < .001 || hi[2] - lo[2] < .001) continue;
-    FACES.forEach(([n, cs, ua, va], f) => { if ((f === 2 && b.noTop) || (f === 3 && b.noBottom) || b.no?.includes('ewtbsn'[f])) return; const pts = cs.map(c => c.map((v, i) => v ? hi[i] : lo[i])); quad(b.mat, pts, n, pts.map(q => [q[ua] / s, q[va] / s]), [.7, .7, 1.04, 1.04]); });
+    FACES.forEach(([n, cs, ua, va], f) => { if ((f === 2 && b.noTop) || (f === 3 && b.noBottom) || b.no?.includes('ewtbsn'[f])) return; const pts = cs.map(c => c.map((v, i) => v ? hi[i] : lo[i])); quad(b.mat, pts, n, pts.map(q => [q[ua] / s, q[va] / s]), b.tone ? [b.tone[0], b.tone[0], b.tone[1], b.tone[1]] : [.7, .7, 1.04, 1.04]); }); // `tone`: a part that was cut out of a larger block keeps its shade
   }
   for (const r of plan.ramps) {
     const s = 12, L = [[r.x0, r.y0, r.zLow], [r.x1, r.y0, r.zLow], [r.x1, r.y1, r.zHigh], [r.x0, r.y1, r.zHigh]], len = Math.hypot(r.zLow - r.zHigh, r.y1 - r.y0), n = [0, (r.zLow - r.zHigh) / len, (r.y1 - r.y0) / len];

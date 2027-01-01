@@ -31,6 +31,10 @@ export const SHITOS = [
     { id: 'wall', name: 'A wall 10 amos high', who: 'Rambam', effect: 'A wall inside the soreg' },
     { id: 'space', name: 'An open space 10 amos wide', who: 'Bartenura', effect: 'A clear terrace inside the soreg' } ],
     view: { pos: [187, 17, 112], look: [152, 4, 62] } },
+  { id: 'taim', name: 'The small rooms around the Heichal', source: 'taim', options: [
+    { id: 'rambam', name: 'Five long spaces, one inside another', who: 'Rambam, Beis HaBechirah 4:4-10; Bartenura', effect: 'The rooms are the spaces between six walls' },
+    { id: 'rashi', name: 'Five rooms in a row along the wall', who: 'Rashi, Yechezkel 41:6', effect: 'Each room is 12 amos long' } ],
+    view: { pos: [-62, 40, 20], look: [-98, 26, 55] } },
   { id: 'treads', name: 'Steps up to the Ulam', source: 'treads', options: [
     { id: 'rambam', name: 'Half an amah deep', who: 'Rambam, Beis HaBechirah 6:4', effect: 'A short, steep flight by the Ulam' },
     { id: 'middos', name: 'An amah deep, with landings', who: 'Middos 3:6', effect: 'A long flight that fills the space' } ],
@@ -53,5 +57,5 @@ export const SHITOS = [
     { id: 'chazon', name: '57.6 cm', who: 'Chazon Ish', effect: 'The Heichal is 57.6 m high', m: 0.576 } ],
     view: { person: true } },
 ];
-export const DEFAULT_PREFS = { altar: 'rambam', outline: 'full', roof: 'all', step: 'reby', gates: '7', chambers: 'south', cheil: 'wall', treads: 'rambam', curtain: 'hung', size: 'rambam', paroches: 'toward', amah: 'naeh' };
+export const DEFAULT_PREFS = { altar: 'rambam', outline: 'full', roof: 'all', step: 'reby', gates: '7', chambers: 'south', cheil: 'wall', taim: 'rambam', treads: 'rambam', curtain: 'hung', size: 'rambam', paroches: 'toward', amah: 'naeh' };
 export const amahMeters = p => SHITOS.find(s => s.id === 'amah').options.find(o => o.id === p.amah).m;

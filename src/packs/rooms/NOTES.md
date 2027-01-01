@@ -47,6 +47,20 @@ Sources read in Hebrew: Middos 1:6-9, Tamid 1:1-3, Rambam Beis Habechirah 5:9-11
 - That the salt of Sedom comes first is from the Gemara (Menachos 21a). It was not found in the Rambam.
 - That the salt on the ramp is brought in a bowl from this chamber, and that the dish there was empty, are made up. So are the kohen with the shovel and the young kohen.
 
+- The ta'im, the small rooms around the Heichal (`taim.js`). Written: how many there are and where, the three openings of each and the five in the northeast corner, the thickness of the walls with the spaces, the small doors, the way of the mesibah, the door of the upper floor in the south and its two poles of cedar. GUESS, all of the following:
+  - How long the rooms are by the Rambam, and how high a story is (6 amos). The bottom story stands beside the solid fill under the Heichal, which also follows the Raavad and the Tosafos Yom Tov, and the middle one is level with the Heichal, because the small door opens into it. The Tiferes Yisrael says that the length and the height are not written.
+  - How each width is divided between wall and room. The Rambam gives them together.
+  - Where each opening and each stair stands, stairs of cedar, beams of cedar, doors of gold, and narrow windows at the western corners.
+  - How the rooms of the west open to those of the north and the south.
+  - The mesibah is one of the five spaces in the north. It goes up by steps, on past the roofs of the rooms, as far as the upper floor.
+  - The roofs of the rooms have the rest of the building over them, since the whole building is drawn a hundred wide and a hundred high.
+  - By Rashi five rooms of 12 amos stand in a row on each side. His three stories are 5, 6 and 7 wide, and the bottom story is under the floor of the Heichal here too. The two rooms of the top story in the west are not equally long.
+  - Not built: the yetziim, balconies 5, 6 and 7 wide, that the Rambam puts outside the wall of the mesibah (4:9), and the opening in one of the western rooms from Zevachim 55b.
+  - The light follows the player. Tosafos Yom Tov asks where these rooms had light from.
+- The round through the ta'im (`mend.js`). Rabbeinu Shemaya (Middos 4:5) says that one went up by the mesibah to see whether the building needs mending. GUESS: that a kohen was sent to do it, with a lamp, charcoal and a list, that there was a crack, leaves in the channel, and somebody in charge of repairs. He wears no avnet, because this is no avodah. What the rooms were used for is not in the Mishnah, and the game says so.
+- The five openings of the corner room. By the Rambam (4:11) and the Bartenura the room with the small door is a different one, beside the corner room. GUESS, for simplicity: in the building that is drawn the small door, and the door into the Heichal, are both in the corner room. The question in the round asks what the Mishnah counts, and not what is drawn.
+- RAV: does one wash hands and feet before going into the ta'im, as for the Heichal (Kelim 1:9)? To be safe the round says that he has washed.
+
 ## Disagreements
 - The ladders are told of the family of Salmai the Netofasi (Taanis 28a). The names are left out in the game.
 - Beis Avtinas is at the Water Gate in the south, by the Yerushalmi (Yoma 1:5). The Bavli (Yoma 19a) weighs north and south, and by Rashi leans to the north.
@@ -72,6 +86,7 @@ Sources read in Hebrew: Middos 1:6-9, Tamid 1:1-3, Rambam Beis Habechirah 5:9-11
 - All the work of the ketores is done in the Azarah (Rambam, Klei Hamikdash 2:6), and an upper room does not usually have its holiness. How that fits with grinding in Beis Avtinas is not said on the screen.
 - The roof of Lishkas HaParvah. Yoma 3:3 calls the place of immersion there holy, while by the Rambam (Beis Habechirah 6:7) roofs are not holy, except one that is level with the floor of the Azarah. The screen says only that he has to immerse in a holy place.
 - Whether a kohen has to wash his hands and feet before he only rinses the innards. The game doesn't bring it up, and the next mission begins at the Kiyor.
+- Whether the order of who goes in to mend (kohanim without a mum first, Beis Habechirah 7:23), which speaks of the Heichal, holds for the ta'im too. The game says that the Rambam writes it about the Heichal. Also whether one may go into the ta'im only to look. The game lets in a kohen who was sent, and nobody else.
 
 ## Left out on purpose
 - The herb that makes the smoke rise, and how it was used. The family did not tell.
@@ -91,3 +106,5 @@ Sources read in Hebrew: Middos 1:6-9, Tamid 1:1-3, Rambam Beis Habechirah 5:9-11
 - `bakers.js` is the chamber of the makers of the chavitin. The Kohen Gadol's mission in `src/packs/gadol/` takes place in it.
 - `golah.js` is the well, and the mission that brings its water to Lishkas HaMedichin.
 - `night.js` is the mission, and `scenes.js` how each action looks.
+- `taim.js` is the ta'im by both shitos (setting `taim`), and `carve.js` cuts the empty spaces out of the solid blocks of the building. `p.taim.walkTo(from, to, start, end)` gives the way between two rooms as turning points for the arrows, and `p.taim.spot(id)` a free place in a room. Test, without a browser: tools/tests/taim.mjs.
+- `mend.js` is the round through them: its steps, the crack, the leaves and the lamp.
