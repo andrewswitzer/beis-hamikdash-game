@@ -1,15 +1,18 @@
 // The things of Sukkos: lulav, aravos, flask, trumpets, torches, instruments and the great lights. One unit is a third of a person's height.
 import { T, std, metal, lathe, mesh } from '../days/kit.js';
+import { joined, once } from '../scenery/made.js';
 const shiny = color => std(color, { metalness: .6, roughness: .3, side: T.DoubleSide }); // also seen by the light of torches
 const PI = Math.PI, rnd = i => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); };
 // Many narrow leaves as one mesh. Each is [x, y, z, along (a vector), length, width].
 const leaves = (list, color) => { const p = [], up = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3(); for (const [x, y, z, d, l, w] of list) { a.set(...d).normalize(); up.set(a.z, .3, -a.x).normalize(); b.crossVectors(a, up).normalize().multiplyScalar(w); const m = [x + a.x * l * .45, y + a.y * l * .45, z + a.z * l * .45], e = [x + a.x * l, y + a.y * l, z + a.z * l]; p.push(x, y, z, m[0] + b.x, m[1] + b.y, m[2] + b.z, e[0], e[1], e[2], x, y, z, e[0], e[1], e[2], m[0] - b.x, m[1] - b.y, m[2] - b.z); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.computeVertexNormals(); const q = new T.Mesh(g, std(color, { side: T.DoubleSide, roughness: .7 })); q.castShadow = true; return q; };
-export function lulav() {
+const TIE = std('#c2b36a');
+const bound = () => {
   const g = new T.Group(), spine = []; for (let i = 0; i < 26; i++) { const a = i * 2.4, y = -.2 + i * .062; spine.push([0, y, 0, [Math.cos(a) * .09, 1, Math.sin(a) * .09], .75, .035]); } g.add(leaves(spine, '#7f9a3c'), mesh(new T.CylinderGeometry(.02, .05, 1.7, 8), std('#93a552'), 0, .45, 0));
   const sprig = (n, x, z, len, l, color) => { const list = []; for (let i = 0; i < n; i++) { const a = i * 2.1, y = -.25 + i / n * len; list.push([x + y * x * .5, y, z + y * z * .5, [Math.cos(a), .9, Math.sin(a)], l, l * .22]); } g.add(leaves(list, color)); }; for (const [x, z] of [[.1, .05], [.12, -.03], [.08, -.09]]) sprig(22, x, z, 1, .17, '#2f6b34'); for (const [x, z] of [[-.1, .05], [-.1, -.05]]) sprig(12, x, z, .95, .3, '#8fae62');
-  for (const y of [-.12, .06]) g.add(mesh(new T.TorusGeometry(.1, .02, 6, 14).rotateX(PI / 2), std('#c2b36a'), 0, y, 0)); return g;
-}
-export const esrog = () => { const g = lathe([[0, -.2], [.07, -.19], [.13, -.08], [.14, .04], [.1, .15], [.04, .21], [.045, .25], [0, .26]], std('#e8c832', { roughness: .55 }), 16); return g; };
+  for (const y of [-.12, .06]) g.add(mesh(new T.TorusGeometry(.1, .02, 6, 14).rotateX(PI / 2), TIE, 0, y, 0)); return joined(g);
+};
+export const lulav = () => once('lulav', bound);
+export const esrog = () => once('esrog', () => { const g = lathe([[0, -.2], [.07, -.19], [.13, -.08], [.14, .04], [.1, .15], [.04, .21], [.045, .25], [0, .26]], std('#e8c832', { roughness: .55 }), 16); return g; });
 // An aravah branch eleven amos high, in amos. The top leans over to +x.
 const curve = new T.CatmullRomCurve3([[0, 0, 0], [.1, 4, 0], [.35, 7.6, .05], [1.1, 9.6, 0], [2.5, 10, 0], [3.4, 9.1, 0]].map(q => new T.Vector3(...q))); let shape = null;
 export function aravah() {

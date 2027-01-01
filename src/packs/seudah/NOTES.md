@@ -34,3 +34,6 @@ A kohen with a mum may not go between the Ulam and the Mizbeach (Kelim 1:9), so 
 - RAV: sitting in the Azarah to eat kodashim. The Rambam (Beis Habechirah 7:6) forbids sitting without speaking of eating; Tosafos (Yoma 25a) have answers that allow it. The game stands, says both, and doesn't count sitting as a mistake.
 - The brocha on eating the korban is from Tosefta Berachos 5:23. The Rambam doesn't bring it for ordinary shelamim.
 - `seudah-kohen` speaks of shelamim, with two days. It isn't offered after a todah, of which the kohanim eat only until midnight.
+
+## The food (from Google's Antigravity, checked)
+`src/packs/scenery/food.js` makes the breads, a roast leg, ribs, a portion, the pots, cups, a jug and olives; `made.js` keeps one of each and hands out copies. Platters have three stages (`'full'`, `'half'`, `'nearly'`), and `fill(n)` in table.js shows the one that fits. The shape of the breads isn't given in the sources, only how they are made. No milk or fish beside the meat.

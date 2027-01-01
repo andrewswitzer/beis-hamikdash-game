@@ -1,7 +1,8 @@
 // The courtyard with its tables, and everybody who comes to eat there: who follows the player through the streets, who sits where, and how the food gets less.
 import { T } from '../days/kit.js';
 import { table, seat, chat, hush, sit } from '../days/more.js';
-import { LOAVES, plate, joint, potOn, props, seatAt } from './things.js';
+import { LOAVES, plate, potOn, props, seatAt } from './things.js';
+import * as dishes from '../scenery/food.js';
 const PI = Math.PI;
 // ---- places. `at(d, u)`: d amos in from the doorway, and u amos along it. The courtyard in the city has two tables, and two more are set up for many guests.
 const HIGH = [11.15, 18.65], LOW = [6.85, 14.35], MID = [9, 16.5], COLS = [-6.5, 6.5];
@@ -35,12 +36,14 @@ export function feast(w, c, what) {
   if (what.many) for (const u of COLS) { const q = at(MID[1], u); table(c, q.x, y, q.z, 2, 5, 1.7); for (const d of [LOW[1], HIGH[1]]) { const b = at(d, u); form(c, b.x, y, b.z); } }
   const mid = at(MID[1], 0); table(c, mid.x, y, mid.z, 2, 3.4, 1.6); const things = [], put = (o, d, u, h, from) => { const q = at(d, u); c.thing(o, q.x, y + h, q.z, u * 1.7); o.visible = false; things.push([o, from]); return o; };
   if (what.food === 'todah') { const left = [0, 1, 9, 22, 36]; for (const [k, kind] of Object.keys(LOAVES).entries()) for (let n = 0; n < 9; n++) { const h = { chametz: .47, chalah: .135, rakik: .045, revuchah: .18 }[kind], stack = kind === 'chametz' ? 2 : 5, row = Math.floor(n / stack), o = LOAVES[kind](), order = n * 4 + k; put(o, kind === 'chametz' ? 15.95 + (row % 2) * 1 : 15.9 + row * .85, kind === 'chametz' ? -1.25 + Math.floor(row / 2) * .92 : [0, .62, 0, 1.3][k] + (kind === 'rakik' ? .25 : 0) + (kind === 'chalah' ? .3 : 0), 1.6 + (n % stack) * h, left.findIndex(v => v > order)); } }
-  else for (let n = 0; n < 6; n++) put(LOAVES.chametz(), 16.1 + (n % 2) * .85, -1.1 + Math.floor(n / 2) * .9, 1.6, 1 + (n % 4));
-  if (what.food !== 'todah') put(joint(), 16.5, 1.15, 1.6, 3);
-  const cols = what.many ? [[9, 6.5], [9, -6.5], [16.5, 6.5], [16.5, -6.5]] : [[9, 6.5], [9, -6.5]]; cols.forEach(([d, u], t) => { put(joint(), d, u, 1.7, 3 - (t % 2)); for (const s of [-1, 1]) for (const e of [-1.5, 1.5]) { put(plate(1), d + s * .55, u + e, 1.7, 2); put(plate(0), d + s * .55, u + e, 1.7, -1); } });
+  else for (let n = 0; n < 6; n++) put(LOAVES.chametz(), 16.1 + (n % 2) * .85, -1.3 + Math.floor(n / 2) * .78, 1.6, 1 + (n % 4)).scale.setScalar(.88);
+  // A platter is whole at first, then half eaten, and at the end only the bones are left.
+  const platter = (kind, d, u, h, from, size = 1) => { for (const [stage, when] of [['full', from], ['half', -2], ['nearly', -1]]) put(kind(stage), d, u, h, when).scale.setScalar(size); };
+  if (what.food !== 'todah') platter(dishes.leg, 16.5, 1.22, 1.6, 3, .78); else put(dishes.jug(), 17.35, 1.2, 1.6, 1);
+  const cols = what.many ? [[9, 6.5], [9, -6.5], [16.5, 6.5], [16.5, -6.5]] : [[9, 6.5], [9, -6.5]]; cols.forEach(([d, u], t) => { platter(t % 2 ? dishes.ribs : dishes.leg, d, u, 1.7, 3); put(dishes.jug(), d + .1, u + 1.05, 1.7, 1); put(dishes.olives(), d - .1, u - 1.05, 1.7, 2); for (const s of [-1, 1]) for (const e of [-1.5, 1.5]) { put(plate(1), d + s * .55, u + e, 1.7, 2); put(plate(0), d + s * .55, u + e, 1.7, -1); put(dishes.cup(), d + s * .5, u + e * .62, 1.7, 1); } });
   const dish = what.pot && c.thing(potOn(false), at(19.6, 9.4).x, y, at(19.6, 9.4).z); if (dish) { dish.visible = false; if (what.pot > 1) { const two = potOn(true); two.position.set(0, 0, 1.9); dish.add(two); } }
   const glow = new T.PointLight('#ffb468', 0, 40, 1.5), g0 = at(12.5, 0); c.thing(glow, g0.x, y + 5.4, g0.z); const lamps = [[9, 5], [9, -5], [16.5, 1.4]].map(([d, u]) => { const q = at(d, u), g = new T.Group(); g.add(new T.Mesh(new T.CylinderGeometry(.16, .12, .12, 14), new T.MeshStandardMaterial({ color: '#a9653f' })), new T.Mesh(new T.SphereGeometry(.05, 8, 8).scale(1, 2, 1), new T.MeshBasicMaterial({ color: new T.Color('#ffc36a').multiplyScalar(2.4) }))); g.children[0].position.y = .06; g.children[1].position.y = .2; c.thing(g, q.x, y + 1.7, q.z); g.visible = false; return g; });
-  const fill = n => { food = n; for (const [o, from] of things) o.visible = from < 0 ? n > 0 && n < 3 : from <= n && from > 0; };
+  const fill = n => { food = n; for (const [o, from] of things) o.visible = from < 0 ? n === -from : from <= n && from > 0; };
   // ---- people
   const rise = f => { if (!sat.has(f)) return; sat.delete(f); f.each = null; sit(f.g, 0); };
   const place = (f, now) => { f.near = false; f.g.visible = true; if (stands.has(f)) { const g = stands.get(f), q = w.plan.spots['seudah-' + g.stand], h = w.helper(g.helper), end = () => { f.g.visible = false; f.put(q.x, q.z, 0, q.y); if (!h) return; h.show?.(); h.g.visible = true; h.g.position.set(q.x, q.y, q.z); h.face(g.face); }, a = at(12.9, 0); if (c.jump) return end(); f.go([[a.x, a.z], [q.x, q.z, q.y, g.face * PI / 180]], 6.5).then(end); return; }

@@ -5,6 +5,7 @@ import { crowned, man, mat } from '../stories/cast.js';
 import city from '../city/index.js';
 import { home } from './home.js';
 import { at } from './measure.js';
+import { joined, once } from '../scenery/made.js';
 const PI = Math.PI, EAST = 0, NORTH = PI / 2, SOUTH = -PI / 2, WEST = PI, BLUE = '#1c3f8f', RED = '#a3231c', GOLD = '#b57a00', GREY = '#4c4a45', V = (x, y, z) => new T.Vector3(x, y, z);
 export const FIELD = { x: 262, z: 110, rx: 46, rz: 24 }, SQUARE = { x: 262, z: 110, y: 3.3 }, STREET = { x: -60, z: 492 }, PLAZA = { x: 13.5, z: 300 }, COURT = { x: -13, z: 92 }, CORNER = { x: -54, z: 92.5 }, YARD = { x: -19, z: 38 };
 const rnd = i => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); };
@@ -14,21 +15,23 @@ export function temple(p) { const { EK, AZ } = p.levels; Object.assign(p.spots, 
 
 // ---- fruit. Each is one piece, and a basket is heaped with it.
 const COLOR = { fig: '#5d3a5e', grape: '#4c2a55', green: '#9bb24a', rimon: '#b5322b', dryfig: '#8f6b45', raisin: '#3a2320', date: '#6b3a1c', olive: '#5a6334', esrog: '#e8c832', quince: '#cfc04a', leaf: '#4f7136' };
-const paint = {}, tint = c => paint[c] ||= std(COLOR[c] || c, { roughness: .55 }), ball = new T.SphereGeometry(1, 14, 10); ball.userData.keep = true;
+const paint = {}, tint = c => paint[c] ||= std(COLOR[c] || c, { roughness: .55 }), ball = new T.SphereGeometry(1, 14, 10), bead = new T.SphereGeometry(1, 8, 6); ball.userData.keep = bead.userData.keep = true;
 const FRUIT = {
   fig: c => { const g = new T.Group(), q = mesh(ball, tint(c || 'fig'), 0, 0, 0); q.scale.set(.13, .13, .13); const n = mesh(new T.ConeGeometry(.075, .16, 10), tint(c || 'fig'), 0, .13, 0); g.add(q, n); return g; },
-  grape: c => { const g = new T.Group(); for (let i = 0; i < 22; i++) { const r = Math.floor(i / 4), w = .13 * (1 - r / 7), q = mesh(ball, tint(c || 'grape'), Math.cos(i * 2.4) * w, -r * .085, Math.sin(i * 2.4) * w); q.scale.setScalar(.065); g.add(q); } return g; },
+  grape: c => { const g = new T.Group(); for (let i = 0; i < 22; i++) { const r = Math.floor(i / 4), w = .13 * (1 - r / 7), q = mesh(bead, tint(c || 'grape'), Math.cos(i * 2.4) * w, -r * .085, Math.sin(i * 2.4) * w); q.scale.setScalar(.065); g.add(q); } return g; },
   rimon: () => { const g = new T.Group(), q = mesh(ball, tint('rimon')); q.scale.setScalar(.19); g.add(q, mesh(new T.CylinderGeometry(.075, .04, .09, 6, 1, true), tint('rimon'), 0, .21, 0)); return g; },
   one: (c, s = .1, long = 1) => { const q = mesh(ball, tint(c)); q.scale.set(s * long, s, s); return q; },
 };
 const piece = kind => kind === 'grape' || kind === 'green' ? FRUIT.grape(kind) : kind === 'rimon' ? FRUIT.rimon() : kind === 'fig' ? FRUIT.fig() : kind === 'dryfig' ? (() => { const q = FRUIT.one('dryfig', .13); q.scale.y = .06; return q; })() : kind === 'raisin' ? FRUIT.one('raisin', .055) : kind === 'date' ? FRUIT.one('date', .07, 1.9) : kind === 'olive' ? FRUIT.one('olive', .07, 1.35) : FRUIT.one(kind, .125, 1.25);
 const SKIN = { wicker: () => std('#a5804e', { roughness: 1, side: T.DoubleSide }), willow: () => std('#e9dcbc', { roughness: .9, side: T.DoubleSide }), silver: () => metal('#e4e6ea', .2), gold: () => std('#e8ad36', { metalness: .4, roughness: .4, side: T.DoubleSide }) };
 // A basket: `kinds` lie in it, and `wreath` goes around its edge.
-export function basket(skin = 'wicker', kinds = ['fig'], wreath = null, doves = 0) {
+const heaped = (skin, kinds, wreath) => once(`basket ${skin} ${kinds} ${wreath}`, () => {
   const g = new T.Group(), m = SKIN[skin](); g.add(lathe([[0, 0], [.34, 0], [.45, .34], [.5, .42], [.46, .43], [.41, .34], [.3, .04], [0, .04]], m, 30)); if (skin === 'wicker' || skin === 'willow') for (let i = 0; i < 4; i++) g.add(mesh(new T.TorusGeometry(.355 + i * .035, .022, 6, 30).rotateX(PI / 2), m, 0, .06 + i * .1, 0));
   const small = kinds.every(k => k === 'raisin' || k === 'olive' || k === 'date'), n = small ? 46 : 20; for (let i = 0; i < n; i++) { const r = .36 * Math.sqrt(i / n), q = piece(kinds[i % kinds.length]); q.position.set(Math.cos(i * 2.4) * r, .36 + (.36 - r) * .55 + rnd(i) * .03, Math.sin(i * 2.4) * r); q.rotation.set(rnd(i) * 2, i, rnd(i + 3)); g.add(q); }
   if (wreath) for (let i = 0; i < 13; i++) { const a = i / 13 * 2 * PI, q = piece(wreath[i % wreath.length]); q.position.set(Math.cos(a) * .5, .43, Math.sin(a) * .5); g.add(q); const l = mesh(new T.ConeGeometry(.07, .3, 4), tint('leaf'), Math.cos(a + .24) * .52, .4, Math.sin(a + .24) * .52); l.rotation.set(1.4, a, 0); g.add(l); }
-  g.birds = Array.from({ length: doves }, (_, i) => { const b = animal('dove', 1, i), a = PI + (i - (doves - 1) / 2) * 1; b.position.set(Math.cos(a) * .66, -.02, Math.sin(a) * .66); b.rotation.y = -a; g.add(b, mesh(new T.CylinderGeometry(.012, .012, .3, 5), std('#7a5a34'), Math.cos(a) * .56, .3, Math.sin(a) * .56)); return b; });
+  return joined(g); });
+export function basket(skin = 'wicker', kinds = ['fig'], wreath = null, doves = 0) {
+  const g = heaped(skin, kinds, wreath); g.birds = Array.from({ length: doves }, (_, i) => { const b = animal('dove', 1, i), a = PI + (i - (doves - 1) / 2) * 1; b.position.set(Math.cos(a) * .66, -.02, Math.sin(a) * .66); b.rotation.y = -a; g.add(b, mesh(new T.CylinderGeometry(.012, .012, .3, 5), std('#7a5a34'), Math.cos(a) * .56, .3, Math.sin(a) * .56)); return b; });
   return g;
 }
 const lay = (k, o, x, y, z, turn = 0, s = 1) => { o.position.set(x, y, z); o.rotation.y = turn; o.scale.setScalar(s); return k.put(o); };

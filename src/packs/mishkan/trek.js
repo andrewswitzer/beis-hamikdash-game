@@ -6,6 +6,7 @@
 // The order of taking down is a guess (see NOTES.md). The order of setting up follows Shemos 40:18-33.
 import { look, own } from './decorate.js';
 import { animal, trot } from '../../people/animals.js';
+import * as carts from '../scenery/wagons.js';
 const S = 'https://www.sefaria.org/', RASHI = ['Rashi, Bamidbar 10:17', 'https://www.sefaria.org/Rashi_on_Numbers.10.17'], N = (c, v, to) => [`Bamidbar ${c}:${v}${to ? '-' + to : ''}`, `${S}Numbers.${c}.${v}${to ? '-' + to : ''}`], X = (v, to) => [`Shemos 40:${v}${to ? '-' + to : ''}`, `${S}Exodus.40.${v}${to ? '-' + to : ''}`];
 export const FAMILIES = { g: { name: 'the sons of Gershon', wagons: 2, src: [N(4, 24, 26), N(7, 7)], z: 6, via: [-30, 6], carry: 'the curtains, the covers, the screens and the hangings, with their cords' }, m: { name: 'the sons of Merari', wagons: 4, src: [N(4, 31, 32), N(7, 8)], z: 44, via: [-30, 45.5], carry: 'the planks, the bars, the pillars and the sockets' } };
 const LINEN = '#efe6d0', WOOL = '#4a3f8a', GOAT = '#6a5139', SKIN = '#8a3b2e', WOOD = '#b58a3c', SILVER = '#c9ccd2', COPPER = '#b8743a';
@@ -75,21 +76,24 @@ export default {
         if (f >= 1 && n === u.path.length - 2) { u.down = true; u.load.visible = false; u.src.visible = true; api.fx('setdown'); const out = u.i === 4 ? [[-8, 14], [24, 14]] : [[-47, 22], [-8, 13], [24, 13]]; for (const [j, m] of u.men.entries()) m.go(out.map(([x, z]) => [x + (j % 2) * 1.3, z + (j >> 1) * 1.3]), 8).then(() => { m.g.visible = false; }); } }
       if (all && coming) { const ok = coming; coming = null; ok(); } };
     // The wagons, each with two oxen (Bamidbar 7:7-8).
-    const wagons = [], wood = mat('#8a6a45'), dark = mat('#4a3a2a');
-    const wagon = (f, i) => { const g = new THREE.Group(), bed = new THREE.Mesh(new THREE.BoxGeometry(4.2, .25, 2), wood); bed.position.y = 1.05; g.add(bed);
-      for (const [x, z, sx, sz] of [[0, .95, 4.2, .1], [0, -.95, 4.2, .1], [-2.05, 0, .1, 2]]) { const s = new THREE.Mesh(new THREE.BoxGeometry(sx, .7, sz), wood); s.position.set(x, 1.5, z); g.add(s); }
-      for (const x of [-1.4, 1.4]) for (const z of [-1.12, 1.12]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.8, .8, .16, 18).rotateX(Math.PI / 2), dark); w.position.set(x, .8, z); w.userData.wheel = 1; g.add(w); }
-      const pole = new THREE.Mesh(new THREE.BoxGeometry(3.4, .12, .12), wood); pole.position.set(3.7, 1.05, 0); g.add(pole); const yoke = new THREE.Mesh(new THREE.BoxGeometry(.14, .14, 2.2), wood); yoke.position.set(4.9, 1.5, 0); g.add(yoke);
-      const oxen = [-1, 1].map((s, k) => { const a = animal('cow', api.scale || 1, i * 2 + k + 3); a.position.set(4.2, 0, s * .75); g.add(a); return a; });
-      const x = -9 - (i % 2) * 9, z = FAMILIES[f].z + (i > 1 ? (f === 'm' ? -4.6 : 4.6) : 0); g.position.set(x, 0, z); api.group.add(g); const w = { g, f, i, oxen, home: [x, z], n: 0, loads: new THREE.Group() }; g.add(w.loads); wagons.push(w); return w; };
+    // They are covered. One of Merari has no roof on its hoops: the planks lie across it, with a cloth over them.
+    const wagons = [], dark = mat('#4a3a2a'), FLAT = 2;
+    const wagon = (f, i) => { const flat = f === 'm' && i === FLAT, g = carts.wagon(!flat);
+      const oxen = [-1, 1].map((s, k) => { const a = animal('cow', api.scale || 1, i * 2 + k + 3); a.position.set(4.35, 0, s * .75); g.add(a); return a; });
+      const x = -9 - (i % 2) * 9, z = FAMILIES[f].z + (i > 1 ? (f === 'm' ? -11 : 4.6) : 0); g.position.set(x, 0, z); api.group.add(g); const w = { g, f, i, oxen, home: [x, z], n: 0, flat, loads: g.userData.cargo }; wagons.push(w); return w; };
     for (const f of ['g', 'm']) for (let i = 0; i < FAMILIES[f].wagons; i++) wagon(f, i);
     const bundle = c => { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, 1.5, 12).rotateZ(Math.PI / 2), mat(c)); g.add(m); for (const x of [-.45, .45]) { const r = new THREE.Mesh(new THREE.TorusGeometry(.33, .03, 6, 14).rotateY(Math.PI / 2), dark); r.position.x = x; g.add(r); } return g; };
-    const of = f => wagons.filter(w => w.f === f), load = (f, c) => { const l = of(f), w = l.reduce((a, q) => q.n < a.n ? q : a, l[0]), b = bundle(c); b.position.set(-1.3 + (w.n % 3) * 1.25, 1.5 + Math.floor(w.n / 3) * .62, ((w.n % 2) - .5) * .7); b.rotation.y = Math.PI / 2; w.loads.add(b); w.n++; api.fx('setdown'); };
-    const unload = f => { const w = of(f).reduce((a, q) => q.n > a.n ? q : a, of(f)[0]); if (w.n) { w.loads.remove(w.loads.children[w.loads.children.length - 1]); w.n--; } };
+    // What lies on the wagon: [what, its size, how high it lies]. The planks lie across the wagon, on its sides (Shabbos 99a).
+    const LOADS = { gate: ['curtains', 1], hangings: ['linen', 1.1], skins: ['goathair', 1.15], goat: ['goathair', 1.1], woven: ['curtains', 1.15], door: ['curtains', .8], pillars: ['pillars', 1], posts: ['pillars', .9], bars: ['bars', 1], planks: ['planks', 1], sockets: ['sockets', 1.15] };
+    const of = f => wagons.filter(w => w.f === f), load = s => { const long = s.id === 'planks', l = of(s.fam).filter(w => w.flat === long), w = l.reduce((a, q) => q.n < a.n ? q : a, l[0]), [kind, size] = LOADS[s.id], g = new THREE.Group(), add = (x, y, z, turn = 0) => { const o = carts.load(kind); o.scale.setScalar(size); o.position.set(x, y, z); o.rotation.y = turn; g.add(o); return o; };
+      if (long) { for (const x of [-1.55, 0, 1.55]) add(x, .86, 0, Math.PI / 2); const c = carts.sheet(); c.position.y = 1.62; g.add(c); } else if (s.fam === 'm') { if (kind === 'sockets') { add(-1.2, 0, 0); add(1, 0, 0); } else for (const z of [-.55, .55]) add(0, 0, z); } else add(w.n % 2 ? 1.1 : -1.1, w.n > 1 ? .8 : 0, 0, Math.PI / 2);
+      if (s.id === 'pillars') { const o = carts.load('cords-pegs'); o.position.set(-1.9, .5, 0); g.add(o); } g.userData.id = s.id; w.loads.add(g); w.n++; api.fx('setdown'); };
+    // Taken off again: that part itself, or what was loaded last. The pillars of the courtyard and those of the Mishkan come from different loads.
+    const unload = s => { const all = of(s.fam).flatMap(w => w.loads.children.map(g => [w, g])), [w, g] = all.find(([, g]) => g.userData.id === s.id) || (s.id === 'posts' || s.id === 'door' ? [] : all[all.length - 1]) || []; if (g) { w.loads.remove(g); w.n--; } };
     const spot = f => { const w = of(f)[0]; return [w.home[0] - 4, w.home[1] + (f === 'g' ? 2.6 : -2.6)]; };
     const tags = ['g', 'm'].map(f => { const t = api.tag?.(FAMILIES[f].name.replace(/^the s/, 'S')), p = spot(f); if (t) t.position.set(p[0], 3.4, p[1]); return t; });
     const men = { g: [], m: [] }; for (const f of ['g', 'm']) for (let i = 0; i < 2; i++) { const p = spot(f), q = api.person?.('levi', (f === 'g' ? 0 : 7) + i, { x: p[0] + 1 - i * 1.8, z: p[1] + (f === 'g' ? -5.6 : 5.6), face: face(0, f === 'g' ? 1 : -1) }); if (q) men[f].push(q); }
-    const hand = new THREE.Group(); api.group.add(hand); hand.visible = false; const hold = c => { hand.clear(); if (c) hand.add(bundle(c)); hand.visible = !!c; };
+    const hand = new THREE.Group(); api.group.add(hand); hand.visible = false; const hold = s => { hand.clear(); if (s) { if (s.fam === 'g') { const o = carts.load(LOADS[s.id][0]); o.scale.setScalar(.8); o.position.y = -.25; hand.add(o); } else hand.add(bundle(s.color)); } hand.visible = !!s; };
     const step = (p, verb, fn) => { want = { p, verb, fn }; api.arrow?.({ x: p[0], z: p[1], r: 1.8 }); }, wait = s => new Promise(ok => api.wait(s, ok)), press = (p, verb) => new Promise(ok => step(p, verb, ok));
     // The other family's work: two of them go to the place, do it, and come back to their wagon.
     const others = async (f, at, fn) => { const l = men[f], h = l.map(q => [q.x, q.z]), v = FAMILIES[f].via; if (!l.length) { await wait(2); fn(); return; } await Promise.all(l.map((q, i) => q.go([[v[0], v[1] + i], [at[0] + i * 1.2, at[1]]], 10))); if (over) return; fn(); await wait(1.2); await Promise.all(l.map((q, i) => q.go([[v[0], v[1] + i], h[i]], 10))); for (const q of l) q.face(face(0, f === 'g' ? 1 : -1)); };
@@ -98,8 +102,8 @@ export default {
     const takeDown = async () => {
       part = 1; api.say(`You are with ${FAMILIES[fam].name}. On the journey they carry ${FAMILIES[fam].carry}. Aharon and his sons have covered the holy vessels, and nobody else comes near them.`, [...FAMILIES[fam].src, N(4, 15), N(4, 20)]);
       for (const s of DOWN) { if (over) return; const down = () => { for (const n of s.off) look.off.add(n); api.fx('cloth'); };
-        if (s.fam === fam) { await press(s.at, s.verb); down(); hold(s.color); api.say(`Carry ${s.load} to the wagon.`, [s.src]); await press(spot(fam), 'Load the wagon'); hold(null); load(fam, s.color); count(); }
-        else { api.arrow?.(null); api.say(`${FAMILIES[s.fam].name.replace(/^t/, 'T')} take down ${s.load}. That is their work, and each family keeps to its own.`, [s.src]); await others(s.fam, s.at, down); if (over) return; load(s.fam, s.color); count(); } }
+        if (s.fam === fam) { await press(s.at, s.verb); down(); hold(s); api.say(`Carry ${s.load} to the wagon.`, [s.src]); await press(spot(fam), 'Load the wagon'); hold(null); load(s); count(); }
+        else { api.arrow?.(null); api.say(`${FAMILIES[s.fam].name.replace(/^t/, 'T')} take down ${s.load}. That is their work, and each family keeps to its own.`, [s.src]); await others(s.fam, s.at, down); if (over) return; load(s); count(); } }
       api.arrow?.(null); api.say('The Mishkan is down, and the wagons are loaded. The sons of Kehas will carry the covered vessels on their shoulders, and they set out later, after the camp of Reuven.', [N(10, 17), RASHI, N(7, 9), N(10, 21)]); await wait(5); if (!over) travel();
     };
 
@@ -120,7 +124,7 @@ export default {
       trip.v += (go * 10 - trip.v) * Math.min(1, dt * 4); trip.u = Math.min(1, trip.u + trip.v / LENGTH * dt); const p = along(trip.u); api.put(p.x, p.z, face(p.dx, p.dz)); api.stride(trip.v / 10);
       api.camera({ pos: [p.x - p.dx * 12 - p.dz * 4, 4.6, p.z - p.dz * 12 + p.dx * 4], look: [p.x + p.dx * 12, 2.6, p.z + p.dz * 12] });
       { const q = along(Math.min(c.u, 1.08)); look.cloud = [c.u >= 1 ? -66 : q.x, c.u >= 1 ? 25 : q.z, c.rest > 0 || c.u >= 1 ? -12 : 4, .42]; }
-      for (const t of train) { const q = along(trip.u + t.back / LENGTH), side = t.back > 0 ? 0 : 0; t.w.g.position.set(q.x + q.dz * side, 0, q.z - q.dx * side); t.w.g.rotation.y = Math.atan2(-q.dz, q.dx); for (const o of t.w.oxen) { o.userData.walk += trip.v * dt * 1.1 / (api.scale || 1); trot(o, trip.v / 10, T); } for (const o of t.w.g.children) if (o.userData.wheel) o.rotation.z -= trip.v * dt / .8; }
+      for (const t of train) { const q = along(trip.u + t.back / LENGTH), side = t.back > 0 ? 0 : 0; t.w.g.position.set(q.x + q.dz * side, 0, q.z - q.dx * side); t.w.g.rotation.y = Math.atan2(-q.dz, q.dx); for (const o of t.w.oxen) { o.userData.walk += trip.v * dt * 1.1 / (api.scale || 1); trot(o, trip.v / 10, T); } carts.roll(t.w.g, trip.v * dt); }
       for (const u of units) { const q = along(trip.u - u.lag / LENGTH); if (trip.u * LENGTH > u.lag + 6) { if (!u.load.visible) seen(u, true); carry(u, q.x, q.z, q.dx, q.dz, trip.v); } }
       { const on = trip.u > .4 && trip.u < .52 ? 1 : 0; trip.back = (trip.back || 0) + (on - (trip.back || 0)) * Math.min(1, dt * 2.5); if (on && !trip.told) { trip.told = true; api.say('Look back. Behind the camp come the sons of Kehas, carrying the covered holy vessels on their shoulders.', [N(10, 21), N(7, 9), N(4, 15)]); }
         if (trip.back > .02) { const k = trip.back, cam = [p.x + p.dx * 13 + p.dz * 7, 6.5, p.z + p.dz * 13 - p.dx * 7], at = [p.x - p.dx * 60, 2.5, p.z - p.dz * 60], was = { pos: [p.x - p.dx * 12 - p.dz * 4, 4.6, p.z - p.dz * 12 + p.dx * 4], look: [p.x + p.dx * 12, 2.6, p.z + p.dz * 12] }; api.camera({ pos: was.pos.map((v, i) => v + (cam[i] - v) * k), look: was.look.map((v, i) => v + (at[i] - v) * k) }); } }
@@ -136,8 +140,8 @@ export default {
         if (s.id === 'kehas') { api.arrow?.(null); api.say('The Mishkan stands. Now the sons of Kehas arrive, and set the covered vessels in their places.', [N(10, 21)]); for (const d of drapes.children) d.visible = false; drapes.visible = true; for (const u of units) { u.t = 0; u.down = false; for (const f of u.men) f.put(u.path[0][0], u.path[0][1]); } await new Promise(ok => { coming = ok; }); if (over) return; await wait(2.5); if (over) return; show(true); look.off.delete('altar'); look.off.delete('aron');
           await wait(1.5); if (over) return; drapes.visible = false; look.veil = true; look.off.delete('fire'); api.fx('cloth'); api.say('The kohanim take off the covers, and the paroches hangs in front of the aron again.', [X(21)]); await wait(3.5); continue; }
         const up = () => { for (const n of s.on) look.off.delete(n); api.fx('cloth'); };
-        if (s.fam === fam) { await press(spot(fam), `Take ${s.load} from the wagon`); unload(fam); hold(s.color); api.fx('tick'); await press(s.at, s.verb); hold(null); up(); count(); api.say(`${s.load.replace(/^t/, 'T')} ${/^the screen/.test(s.load) ? 'stands' : 'stand'} in place.`, [s.src]); }
-        else { api.arrow?.(null); api.say(`${FAMILIES[s.fam].name.replace(/^t/, 'T')} bring ${s.load}.`, [s.src]); unload(s.fam); await others(s.fam, s.at, up); if (over) return; count(); } }
+        if (s.fam === fam) { await press(spot(fam), `Take ${s.load} from the wagon`); unload(s); hold(s); api.fx('tick'); await press(s.at, s.verb); hold(null); up(); count(); api.say(`${s.load.replace(/^t/, 'T')} ${/^the screen/.test(s.load) ? 'stands' : 'stand'} in place.`, [s.src]); }
+        else { api.arrow?.(null); api.say(`${FAMILIES[s.fam].name.replace(/^t/, 'T')} bring ${s.load}.`, [s.src]); unload(s); await others(s.fam, s.at, up); if (over) return; count(); } }
       finish();
     };
     const finish = () => { if (ended) return; ended = true; over = true; api.arrow?.(null); api.button(null); look.cloud = null; const m = medal(strikes, time), min = Math.round(time / 60);
